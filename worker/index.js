@@ -441,7 +441,7 @@ function buildMessage(from, to, record) {
     `Email:     ${record.email}`,
     `Website:   ${record.website || "—"}`,
     `Service:   ${record.service || "—"}`,
-    `Budget:    ${record.budget || "—"}`,
+    `Service fee budget: ${record.budget || "—"}`,
     "",
     "Message:",
     record.message || "—",

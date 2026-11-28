@@ -62,9 +62,10 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | I | 28 Nov, 07:01–08:31 | Competing nationally | Gap plan vs Jijo Joseph; "SEO consultant India" pages and pricing; owner inputs | PRs #17, #20, #21, release 28.1 | Done |
 | J | 28 Nov, 07:54–08:05 | Contact details | Area address in schema; phone shown only after email + mobile checks; hours; "SEO since 2015" | PRs #18–#19, releases 28.2–28.3 | Done |
 | K | 28 Nov, 08:56–10:21 | Phone safeguards | Signed email link, daily cap (KV), Turnstile | PRs #22–#25 | Done |
-| L | 28 Nov, 10:39–11:20 | Email verification switched on and debugged | Brevo sender, invalid key replaced, token reuse fixed, logs on, link bug fixed | PRs #26–#29 | PR #29 awaiting merge |
+| L | 28 Nov, 10:39–11:20 | Email verification switched on and debugged | Brevo sender, invalid key replaced, token reuse fixed, logs on, link bug fixed | PRs #26–#29 | Done (PR #29 merged 18:13) |
 | M | 28 Nov, 12:04 | Log book | Complete history; mandatory logging rules for every PR | PR #30, `AGENTS.md` | Awaiting merge |
 | N | 28 Nov, 15:09 | Evidence and accuracy (Codex) | Unverified dates removed, consulting scope, pricing claims trimmed | PR #31 | Done |
+| P | 28 Nov, 18:12 | Pricing plans (Codex) | SEO and Google Ads monthly plans and hourly fees on service and location pages | PR #34 | Done |
 
 ---
 
@@ -299,6 +300,20 @@ Recorded by Codex in the earlier log format and moved here when the log was rebu
 - **Where:** `scripts/generate_site.py`, `public/`, `SEO-STRATEGY.md`.
 - **Evidence:** 53 indexable pages regenerated; sitemap URLs unique with canonicals, one H1 and parseable JSON-LD.
 - **Open:** confirm real per-article dates before publishing them; run Google's Rich Results Test; confirm business days.
+
+---
+
+## Phase P — Pricing plans (28 Nov 2026, PR #34)
+
+Recorded by Codex in the earlier log format and moved here. Merged by the owner 18:12 UTC.
+
+### P1. Clear SEO and Google Ads pricing
+- **What:** the owner's approved SEO and Google Ads monthly plans, monthly hour limits and hourly support fees added to service pages, with pricing summaries on location pages. The enquiry form's budget field now reads "Monthly service fee budget" and separates Google advertising spend.
+- **Why:** help prospective clients choose support that matches their needs and budget, with clear expectations for scope and time. Owner confirmed the three monthly fees, hour limits and hourly fees.
+- **Where:** `scripts/generate_site.py`, generated service and location pages, enquiry forms, privacy wording, `worker/index.js` and the email fallback.
+- **How:** a shared pricing component reused across pages; location summaries link to the full plans; email labels aligned.
+- **Evidence:** 53 indexable pages rebuilt; JavaScript syntax and generated-price checks passed.
+- **Open:** verify rendered pages and the enquiry flow after deployment. Location-specific fee differences are not approved and are not shown.
 
 ---
 
