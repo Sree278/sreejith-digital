@@ -11,6 +11,20 @@ Newest first. Each entry records what changed, why, the evidence, and what comes
 
 ---
 
+## Phase P1 — Clear SEO and Google Ads pricing (28 Nov 2026)
+
+**What:** Added the owner's approved SEO and Google Ads monthly plans, time limits and hourly support fees to service pages, and added pricing summaries to location pages. Clarified the enquiry form's service-fee budget and separated Google advertising spend.
+
+**Why:** Help prospective clients choose support that matches their needs and budget while setting clear expectations for scope and time.
+
+**When:** 28 Nov 2026. **Where:** Site generator, generated service and location pages, enquiry forms, privacy wording, enquiry Worker and email fallback. **How:** Reused a shared pricing component, linked location summaries to the full plans, kept the existing form field, and aligned the email labels.
+
+**Evidence:** Owner confirmed the three monthly fees, monthly hour limits, and hourly fees in this chat. The generator rebuilt 53 indexable pages; JavaScript syntax checks and generated-price checks passed.
+
+**Open:** Review and publish through the applicable release workflow; verify the rendered pages and enquiry flow after deployment. Location-specific fee differences are not approved and are not presented as market prices.
+
+---
+
 ## Phase S2 — Buyer clarity and accurate article dates (28 Nov 2026)
 
 **What:** Expanded consulting deliverables and responsibilities; removed unsupported India-wide pricing generalizations and the Kochi ranking timeline; omitted unverified shared article dates from visible bylines, Open Graph and article schema; corrected FAQ rich-result guidance.
