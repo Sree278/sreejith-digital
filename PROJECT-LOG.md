@@ -63,12 +63,13 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | J | 28 Nov, 07:54–08:05 | Contact details | Area address in schema; phone shown only after email + mobile checks; hours; "SEO since 2015" | PRs #18–#19, releases 28.2–28.3 | Done |
 | K | 28 Nov, 08:56–10:21 | Phone safeguards | Signed email link, daily cap (KV), Turnstile | PRs #22–#25 | Done |
 | L | 28 Nov, 10:39–11:20 | Email verification switched on and debugged | Brevo sender, invalid key replaced, token reuse fixed, logs on, link bug fixed | PRs #26–#29 | Done (PR #29 merged 18:13) |
-| M | 28 Nov, 12:04 | Log book | Complete history; mandatory logging rules for every PR | PR #30, `AGENTS.md` | Awaiting merge |
+| M | 28 Nov, 12:04 | Log book | Complete history; mandatory logging rules for every PR | PR #30, `AGENTS.md` | Done |
 | N | 28 Nov, 15:09 | Evidence and accuracy (Codex) | Unverified dates removed, consulting scope, pricing claims trimmed | PR #31 | Done |
-| O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #33, release 28.6 | Awaiting merge |
+| O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #33, release 28.6 | Done |
 | P | 28 Nov, 18:12 | Pricing plans (Codex) | SEO and Google Ads monthly plans and hourly fees on service and location pages | PR #34 | Done |
-| Q | 28 Nov, 18:15 | Phone reveal verified live | End-to-end test passed; confirmation made instant and the number scrolled into view | PR #35 | Awaiting merge |
-| R | 29 Nov | Quieter consent | Analytics ask shown after scroll or 10 s as a small corner bar; phone CTA stays visible | PR #36, release 29.1 | Awaiting merge |
+| Q | 28 Nov, 18:15 | Phone reveal verified live | End-to-end test passed; confirmation made instant and the number scrolled into view | PR #35 | Done |
+| R | 29 Nov | Quieter consent | Analytics ask shown after scroll or 10 s as a small corner bar; phone CTA stays visible | PR #36, release 29.1 | Done |
+| S | 29 Nov, 18:58 | Release 29.1 live | #30, #33, #35, #36 merged and deployed; live checks passed | PR #37 | Done |
 
 ---
 
@@ -366,6 +367,19 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** headless Chromium at 390 and 1280 px on the Thrissur page and the home page.
 - **Evidence:** not shown on load; shown after a scroll and after 10 s idle; not shown again after "No" and a reload; footer "Cookie settings" reopens it; no Google Tag Manager request after "No", requests start after "Allow"; on phones the bar (y 645–724) sits above the call to action (y 736–788) with no overlap; no script errors; 53 indexable pages pass the build checks.
 - **Open:** owner merges (after #30, #33 and #35, on which this branch is built).
+
+---
+
+## Phase S — Release 2026-11-29.1 live (29 Nov 2026)
+
+### S1. PRs #30, #33, #35 and #36 merged and deployed
+- **What:** the log book (#30), customer-facing city pages (#33), instant phone reveal (#35) and the quieter consent bar (#36) merged to `main` and deployed by Cloudflare Workers Builds.
+- **Why:** owner asked to merge and push to production.
+- **When:** merged 29 Nov 2026 about 18:56 UTC (merge commits, in that order; #36 needed `main` merged into it first, with no conflicts); `/version.txt` showed `release: 2026-11-29.1` at 18:58 UTC.
+- **Where:** GitHub `main`, Cloudflare Workers, `https://sreejithdigital.com`.
+- **How:** merged through the GitHub API, polled `/version.txt`, then checked live pages with curl and the owner's Chrome.
+- **Evidence:** all 53 sitemap URLs return 200; Thrissur shows "How I’d start with a Thrissur business" and no "What page 1 looked like"; Salem H1 is "SEO services in Salem"; home page carries the new consent text; live `main.js` has the scroll-into-view and 10-second consent timer; the consent bar appeared as the small bottom-left card on `/contact/`; a forged verify token returns 410.
+- **Open:** a live phone-reveal run to confirm the faster response: Turnstile showed an interactive "Verify you are human" box in the test, which only a person may tick, so the owner runs it. Codex's PR #32 still adds an entry to the old log format and needs moving into this log.
 
 ---
 
