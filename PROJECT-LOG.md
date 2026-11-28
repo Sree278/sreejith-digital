@@ -65,7 +65,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | L | 28 Nov, 10:39–11:20 | Email verification switched on and debugged | Brevo sender, invalid key replaced, token reuse fixed, logs on, link bug fixed | PRs #26–#29 | PR #29 awaiting merge |
 | M | 28 Nov, 12:04 | Log book | Complete history; mandatory logging rules for every PR | PR #30, `AGENTS.md` | Awaiting merge |
 | N | 28 Nov, 15:09 | Evidence and accuracy (Codex) | Unverified dates removed, consulting scope, pricing claims trimmed | PR #31 | Done |
-| O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #32, release 28.5 | Awaiting merge |
+| O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #33, release 28.5 | Awaiting merge |
 
 ---
 
@@ -303,7 +303,7 @@ Recorded by Codex in the earlier log format and moved here when the log was rebu
 
 ## Phase O — Customer-facing content only (28 Nov 2026)
 
-### O1. City pages rebuilt around buyer intent; internal notes removed (PR #32, release 2026-11-28.5)
+### O1. City pages rebuilt around buyer intent; internal notes removed (PR #33, release 2026-11-28.5)
 - **What:**
   - On all 11 city pages (8 Kerala, 3 Tamil Nadu), removed the "What page 1 looked like" research section and replaced it with **"How I'd start with a <city> business"**: three steps written for that city's buyers (e.g. Thrissur jewellers and Guruvayur hospitality, Kollam cashew exporters, Salem sago and steel suppliers).
   - Removed other internal notes from live pages: "a town gets its own page only when…", "page-1 snapshot" and "page-1 observations" intros, dated autocomplete research (Calicut, Trivandrum, Malappuram), "Tamil-language consulting is not claimed", "No … office … is claimed" answer blocks, and the Tamil Nadu hub paragraphs about schema and the doorway test.
@@ -312,11 +312,11 @@ Recorded by Codex in the earlier log format and moved here when the log was rebu
   - Proof sections renamed "Results you can check"; the no-local-result line now appears once, framed as "it will be here with its dates". Tamil content FAQ now explains how Tamil pages are produced (native writer, SEO planned and checked by Sreejith).
   - Chennai meta description shortened from 182 to 153 characters.
 - **Why:** owner decision: live pages must carry only marketing content mapped to commercial and user intent. No internal strategy, research steps or process notes; no spam, doorway pages, keyword stuffing or deceptive SEO. The snapshot section served no visitor intent and named competitors.
-- **When:** 28 Nov 2026, PR #32.
+- **When:** 28 Nov 2026, PR #33.
 - **Where:** `scripts/generate_site.py` (new `CITY_PLANS`; `landscape` data and `SERP_DATE` removed), `public/` (regenerated), this log.
 - **How:** searched every page's visible text for research and process terms (snapshot, logged out, autocomplete, page 1 looked, is claimed, doorway, schema, observations) and rewrote each hit. Kept client-facing method content: the doorway guide for businesses, the Mindtech case study timeline and service pages.
 - **Evidence:** 53 indexable pages; titles unique and ≤ 62 chars; descriptions 70–160; one H1 each; JSON-LD parses; canonicals self-referencing; 0 broken internal links. City pages with city names removed: Kerala 29–48% similar, Tamil Nadu 27–31% (limit 60%). "SEO expert/services/company in" appears 6–7 times in about 1,000 words per city page, mostly navigation links. Rendered Thrissur, Salem, the locations hub and both state hubs at 390 and 1280 px: no overflow, no script errors. Research terms: 0 visible hits outside client-facing guides and the case study.
-- **Open:** owner merges PR #32 (after #29 and #30); check the live pages after deploy.
+- **Open:** owner merges PR #33 (after #29 and #30); check the live pages after deploy.
 
 ---
 
