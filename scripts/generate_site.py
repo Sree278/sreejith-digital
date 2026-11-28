@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-28.5"
+SITE_VERSION = "2026-11-28.6"
 DEFAULT_DESCRIPTION = (
     "SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
@@ -182,7 +182,7 @@ SERVICES = [
             ("Will you write every brief?", "The scope is flexible. Some teams want strategy only; others want briefs and implementation review too."),
             ("Who implements the recommendations?", "That is agreed before work starts. Your developers or writers can implement the recommendations while I provide direction and review; any hands-on work is specified in the scope."),
             ("What will an audit or roadmap show?", "An assessment can list the issue, supporting evidence, impact, recommended action and priority. A roadmap adds proposed ownership and dependencies, so your team can decide what to do first."),
-            ("How much does an SEO consultant cost in India?", "Costs vary with the size and condition of the site, the work required and who implements it. I provide a written quote after a free review once the scope is clear; one-off audits and ongoing support can have different scopes."),
+            ("How much does an SEO consultant cost in India?", "My monthly SEO plans for one website start at ₹8,000 for up to 8 hours. One-off SEO support is ₹1,000 per hour. The work and who implements it are agreed in advance; extra work is quoted separately."),
             ("SEO consultant or SEO agency: which should I choose?", "Choose an agency if you need ads, social media, design and SEO delivered by one team. Choose a consultant if you want one accountable specialist to set the strategy, review the work and report results. The guide on consultant versus agency in India sets out the questions to ask either one."),
         ],
     },
@@ -2607,6 +2607,57 @@ def card_grid(cards: list[dict], columns: int = 3) -> str:
     return f'<div class="card-grid card-grid--{columns}">{"".join(items)}</div>'
 
 
+def pricing_section(service: str) -> str:
+    """Show the agreed monthly scope and separate hourly support for one service."""
+    if service == "seo":
+        title = "SEO plans for one website"
+        intro = "Choose the amount of support your site needs. Every plan receives professional attention; higher plans provide more time and wider scope."
+        cards = [
+            {"tag": "₹8,000 / month · Up to 8 hours", "title": "Starter", "text": "Focus on the most important SEO priorities for one website."},
+            {"tag": "₹10,000 / month · Up to 10 hours", "title": "Growth", "text": "More time for page and technical improvements on one website."},
+            {"tag": "₹12,000 / month · Up to 12 hours", "title": "Advanced", "text": "Deeper work across pages, technical issues and content planning for one website."},
+        ]
+        hourly = "One-off SEO support: ₹1,000 per hour."
+        detail = "One website is included in each SEO plan."
+    else:
+        title = "Google Ads management plans"
+        intro = "Choose the support that fits your account. Every plan receives professional attention; higher plans provide more time for a broader or more complex account."
+        cards = [
+            {"tag": "₹20,000 / month · Up to 10 hours", "title": "Starter", "text": "A focused campaign setup and its main management priorities."},
+            {"tag": "₹35,000 / month · Up to 17 hours", "title": "Growth", "text": "Broader campaign scope with more analysis and optimisation."},
+            {"tag": "₹50,000 / month · Up to 25 hours", "title": "Advanced", "text": "Deeper analysis and planning for a more complex account."},
+        ]
+        hourly = "One-off Google Ads support: ₹2,000 per hour."
+        detail = "Advertising spend is separate from my fee and is paid to Google."
+    section = f'''<section class="section section--surface" id="pricing">
+  <div class="container">
+    {section_header("Pricing", title, intro)}
+    {card_grid(cards, 3)}
+    <div class="prose">
+      <p><strong>{e(hourly)}</strong> {e(detail)}</p>
+      <p>Each monthly plan includes a monthly update within the stated hours. We agree the specific work and who implements it before starting. Extra work is quoted separately. Rankings, leads and results are not guaranteed.</p>
+      <p><a class="text-link" href="/contact/">Discuss your requirements <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>'''
+    return "\n".join(line.rstrip() for line in section.splitlines())
+
+
+def location_pricing() -> str:
+    """Link location visitors to the same approved plans, without inventing local rates."""
+    cards = [
+        {"tag": "Monthly from ₹8,000 · One-off ₹1,000/hour", "title": "SEO", "text": "Monthly plans for one website, with up to 8, 10 or 12 hours of support, depending on the plan.", "href": "/services/seo-services/#pricing", "link_label": "See SEO plans"},
+        {"tag": "Monthly from ₹20,000 · One-off ₹2,000/hour", "title": "Google Ads management", "text": "Monthly plans offer up to 10, 17 or 25 hours, depending on the plan. Advertising spend is separate and paid to Google.", "href": "/services/google-ads-management/#pricing", "link_label": "See Google Ads plans"},
+    ]
+    section = f'''<section class="section section--surface">
+  <div class="container">
+    {section_header("Pricing", "Choose the level of support you need", "Every plan receives professional attention. Larger plans provide more time and wider scope; the work is agreed before we begin.")}
+    {card_grid(cards, 2)}
+  </div>
+</section>'''
+    return "\n".join(line.rstrip() for line in section.splitlines())
+
+
 def check_list(items: list[str]) -> str:
     return '<ul class="check-list">' + "".join(
         f'<li><span aria-hidden="true">✓</span><span>{e(item)}</span></li>' for item in items
@@ -2826,7 +2877,8 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
       </select>
     </div>
     <div class="field field--full">
-      <label for="budget">Monthly marketing budget</label>
+      <label for="budget">Monthly service fee budget</label>
+      <p class="form-note">For Google Ads, this excludes the advertising spend paid to Google. If known, include that amount in your message.</p>
       <select id="budget" name="budget">
         {budget_options}
       </select>
@@ -3211,6 +3263,7 @@ def service_page(service: dict) -> None:
     aside = f'''<p class="eyebrow">Best for</p>
 <p>{e(service["audience"])}</p>
 <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>'''
+    pricing = pricing_section("seo") if service["slug"] in {"seo-services", "seo-consulting"} else pricing_section("ads") if service["slug"] == "google-ads-management" else ""
     main = f'''{page_hero(
         path=path,
         eyebrow="Service",
@@ -3234,6 +3287,8 @@ def service_page(service: dict) -> None:
 </section>
 
 {proof_html}
+
+{pricing}
 
 <section class="section section--surface">
   <div class="container split-section split-section--reverse">
@@ -3557,6 +3612,8 @@ def location_page(location: dict) -> None:
 
 {cities_html}
 
+{location_pricing()}
+
 <section class="section{' section--surface' if location['slug'] not in {'kerala', 'tamil-nadu'} else ''}">
   <div class="container split-section split-section--reverse">
     <aside class="aside-panel">
@@ -3755,6 +3812,8 @@ def state_city_page(state_slug: str, city: dict) -> None:
     </aside>
   </div>
 </section>
+
+{location_pricing()}
 
 <section class="section">
   <div class="container">
@@ -4292,7 +4351,7 @@ def privacy_page() -> None:
       <h2>Who is responsible</h2>
       <p>{e(OWNER_NAME)}, trading as {e(SITE_NAME)}, Chennai, India, is responsible for personal data collected through this website. Contact: <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p>
       <h2>Information you send</h2>
-      <p>The enquiry and free-review forms ask for your name, email, website, the service you need, a budget range and an optional message. They are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
+      <p>The enquiry and free-review forms ask for your name, email, website, the service you need and a service fee budget range. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
       <p>The contact page can show my phone number after you enter an email address. That address is checked for validity (including a DNS lookup of its domain), your number is checked for format, and a notice of the request, with your email address and number, is sent to my inbox so I can follow up. It is not used for marketing and is deleted with other enquiries.</p>
       <p>Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
       <h2>How long it is kept</h2>

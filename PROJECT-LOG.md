@@ -62,10 +62,11 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | I | 28 Nov, 07:01–08:31 | Competing nationally | Gap plan vs Jijo Joseph; "SEO consultant India" pages and pricing; owner inputs | PRs #17, #20, #21, release 28.1 | Done |
 | J | 28 Nov, 07:54–08:05 | Contact details | Area address in schema; phone shown only after email + mobile checks; hours; "SEO since 2015" | PRs #18–#19, releases 28.2–28.3 | Done |
 | K | 28 Nov, 08:56–10:21 | Phone safeguards | Signed email link, daily cap (KV), Turnstile | PRs #22–#25 | Done |
-| L | 28 Nov, 10:39–11:20 | Email verification switched on and debugged | Brevo sender, invalid key replaced, token reuse fixed, logs on, link bug fixed | PRs #26–#29 | PR #29 awaiting merge |
+| L | 28 Nov, 10:39–11:20 | Email verification switched on and debugged | Brevo sender, invalid key replaced, token reuse fixed, logs on, link bug fixed | PRs #26–#29 | Done (PR #29 merged 18:13) |
 | M | 28 Nov, 12:04 | Log book | Complete history; mandatory logging rules for every PR | PR #30, `AGENTS.md` | Awaiting merge |
 | N | 28 Nov, 15:09 | Evidence and accuracy (Codex) | Unverified dates removed, consulting scope, pricing claims trimmed | PR #31 | Done |
-| O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #33, release 28.5 | Awaiting merge |
+| O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #33, release 28.6 | Awaiting merge |
+| P | 28 Nov, 18:12 | Pricing plans (Codex) | SEO and Google Ads monthly plans and hourly fees on service and location pages | PR #34 | Done |
 
 ---
 
@@ -303,7 +304,7 @@ Recorded by Codex in the earlier log format and moved here when the log was rebu
 
 ## Phase O — Customer-facing content only (28 Nov 2026)
 
-### O1. City pages rebuilt around buyer intent; internal notes removed (PR #33, release 2026-11-28.5)
+### O1. City pages rebuilt around buyer intent; internal notes removed (PR #33, release 2026-11-28.6)
 - **What:**
   - On all 11 city pages (8 Kerala, 3 Tamil Nadu), removed the "What page 1 looked like" research section and replaced it with **"How I'd start with a <city> business"**: three steps written for that city's buyers (e.g. Thrissur jewellers and Guruvayur hospitality, Kollam cashew exporters, Salem sago and steel suppliers).
   - Removed other internal notes from live pages: "a town gets its own page only when…", "page-1 snapshot" and "page-1 observations" intros, dated autocomplete research (Calicut, Trivandrum, Malappuram), "Tamil-language consulting is not claimed", "No … office … is claimed" answer blocks, and the Tamil Nadu hub paragraphs about schema and the doorway test.
@@ -315,8 +316,22 @@ Recorded by Codex in the earlier log format and moved here when the log was rebu
 - **When:** 28 Nov 2026, PR #33.
 - **Where:** `scripts/generate_site.py` (new `CITY_PLANS`; `landscape` data and `SERP_DATE` removed), `public/` (regenerated), this log.
 - **How:** searched every page's visible text for research and process terms (snapshot, logged out, autocomplete, page 1 looked, is claimed, doorway, schema, observations) and rewrote each hit. Kept client-facing method content: the doorway guide for businesses, the Mindtech case study timeline and service pages.
-- **Evidence:** 53 indexable pages; titles unique and ≤ 62 chars; descriptions 70–160; one H1 each; JSON-LD parses; canonicals self-referencing; 0 broken internal links. City pages with city names removed: Kerala 29–48% similar, Tamil Nadu 27–31% (limit 60%). "SEO expert/services/company in" appears 6–7 times in about 1,000 words per city page, mostly navigation links. Rendered Thrissur, Salem, the locations hub and both state hubs at 390 and 1280 px: no overflow, no script errors. Research terms: 0 visible hits outside client-facing guides and the case study.
+- **Evidence:** 53 indexable pages; titles unique and ≤ 62 chars; descriptions 70–160; one H1 each; JSON-LD parses; canonicals self-referencing; 0 broken internal links. City pages with city names removed: Kerala 29–48% similar, Tamil Nadu 27–31% (limit 60%); after merging the pricing plans (PR #34), which add a shared pricing summary, Kerala 35–52% and Tamil Nadu 32–36%. "SEO expert/services/company in" appears 6–7 times in about 1,000 words per city page, mostly navigation links. Rendered Thrissur, Salem, the locations hub and both state hubs at 390 and 1280 px: no overflow, no script errors. Research terms: 0 visible hits outside client-facing guides and the case study.
 - **Open:** owner merges PR #33 (after #29 and #30); check the live pages after deploy.
+
+---
+
+## Phase P — Pricing plans (28 Nov 2026, PR #34)
+
+Recorded by Codex in the earlier log format and moved here. Merged by the owner 18:12 UTC.
+
+### P1. Clear SEO and Google Ads pricing
+- **What:** the owner's approved SEO and Google Ads monthly plans, monthly hour limits and hourly support fees added to service pages, with pricing summaries on location pages. The enquiry form's budget field now reads "Monthly service fee budget" and separates Google advertising spend.
+- **Why:** help prospective clients choose support that matches their needs and budget, with clear expectations for scope and time. Owner confirmed the three monthly fees, hour limits and hourly fees.
+- **Where:** `scripts/generate_site.py`, generated service and location pages, enquiry forms, privacy wording, `worker/index.js` and the email fallback.
+- **How:** a shared pricing component reused across pages; location summaries link to the full plans; email labels aligned.
+- **Evidence:** 53 indexable pages rebuilt; JavaScript syntax and generated-price checks passed.
+- **Open:** verify rendered pages and the enquiry flow after deployment. Location-specific fee differences are not approved and are not shown.
 
 ---
 
