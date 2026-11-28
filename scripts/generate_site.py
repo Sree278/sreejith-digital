@@ -2663,8 +2663,8 @@ def pricing_section(service: str) -> str:
 def location_pricing() -> str:
     """Link location visitors to the same approved plans, without inventing local rates."""
     cards = [
-        {"tag": "Monthly from ₹8,000 · One-off ₹1,000/hour", "title": "SEO", "text": "Monthly plans for one website, with 8, 10 or 12 hours of support.", "href": "/services/seo-services/#pricing", "link_label": "See SEO plans"},
-        {"tag": "Monthly from ₹20,000 · One-off ₹2,000/hour", "title": "Google Ads management", "text": "Monthly plans include 10, 17 or 25 hours. Advertising spend is separate and paid to Google.", "href": "/services/google-ads-management/#pricing", "link_label": "See Google Ads plans"},
+        {"tag": "Monthly from ₹8,000 · One-off ₹1,000/hour", "title": "SEO", "text": "Monthly plans for one website, with up to 8, 10 or 12 hours of support, depending on the plan.", "href": "/services/seo-services/#pricing", "link_label": "See SEO plans"},
+        {"tag": "Monthly from ₹20,000 · One-off ₹2,000/hour", "title": "Google Ads management", "text": "Monthly plans offer up to 10, 17 or 25 hours, depending on the plan. Advertising spend is separate and paid to Google.", "href": "/services/google-ads-management/#pricing", "link_label": "See Google Ads plans"},
     ]
     section = f'''<section class="section section--surface">
   <div class="container">
