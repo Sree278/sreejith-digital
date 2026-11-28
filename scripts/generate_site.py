@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-28.5"
+SITE_VERSION = "2026-11-28.6"
 DEFAULT_DESCRIPTION = (
     "SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
@@ -689,7 +689,7 @@ LOCATIONS = [
         "status": "Home base",
         "status_key": "home",
         "title": "SEO Expert in Chennai | Sreejith Digital",
-        "description": "SEO expert in Chennai offering SEO services to local, B2B and manufacturing firms: a senior specialist you work with directly, not an agency account team, and easy to meet in person.",
+        "description": "SEO expert in Chennai for local, B2B and manufacturing firms: a senior specialist you work with directly, not an agency team, and easy to meet in person.",
         "h1": "SEO expert in Chennai",
         "lede": "I’m based in south Chennai, on the GST Road side of the city. Chennai clients get the same method as everyone else — plus a consultant in the same city.",
         "short": "My home base, with meetings possible when a project needs one.",
@@ -747,7 +747,7 @@ LOCATIONS = [
         "engage_heading": "Working with Kerala businesses",
         "engage": [
             "Calls in Malayalam or English; meetings in Kerala when I travel",
-            "City pages for eight Kerala cities; towns only where search demand exists",
+            "Pages for eight Kerala cities, from Kochi to Kannur",
             "Reporting that separates in-state, NRI and visitor enquiries",
         ],
         "faqs": [
@@ -759,7 +759,7 @@ LOCATIONS = [
             ("Do you work with ecommerce businesses in Kerala?", "Yes. Kerala stores selling spices, handloom, Ayurveda products, snacks or jewellery usually need national rather than local SEO: category and product pages that can rank across India, product structured data, and fixing the crawl waste that filters and duplicate product URLs create."),
             ("Do you work with Kerala businesses remotely?", "Yes. Kerala clients work with me the same way Chennai and Bengaluru clients do — shared documents, scheduled calls in Malayalam or English and a written roadmap. I’m from Thrissur and based in Chennai, and I can meet in person when I travel to Kerala."),
             ("Should a Kerala business target NRI searches?", "If NRIs are a real share of your customers — common in real estate, jewellery, education and healthcare — yes. That usually means pages that answer questions asked from abroad and reporting by country, not a separate website."),
-            ("Do you have pages for individual Kerala cities?", "Yes — for the eight cities where Google’s autocomplete shows steady demand for an SEO expert: Kochi, Trivandrum, Calicut, Thrissur, Malappuram, Kannur, Kollam and Palakkad. Each covers that city’s industries, how its customers search and what page 1 looks like there. A town gets its own page only when people search for it."),
+            ("Do you have pages for individual Kerala cities?", "Yes — Kochi, Trivandrum, Calicut, Thrissur, Malappuram, Kannur, Kollam and Palakkad. Each covers that city’s main industries, how its customers search and how I would start. If your town isn’t listed, I still work with you; the approach is the same anywhere in Kerala."),
         ],
         "services": ["local-seo", "content-strategy", "seo-consulting"],
         "industries": ["professional-services", "local-multi-location"],
@@ -770,34 +770,34 @@ LOCATIONS = [
         "status": "Same state",
         "status_key": "home",
         "title": "SEO Expert in Tamil Nadu | Sreejith Digital",
-        "description": "SEO expert and consultant for Tamil Nadu businesses, based in Chennai, with honest city-level guidance and no invented local results.",
+        "description": "SEO expert for Tamil Nadu businesses, based in Chennai: manufacturers, exporters, hospitals, colleges and hotels, with dated reporting tied to enquiries.",
         "h1": "SEO expert in Tamil Nadu",
-        "lede": "I’m based in Chennai, in Tamil Nadu. This hub is for businesses comparing an SEO company with a dedicated expert, and for city-level searches that need more than a name swapped into a template.",
-        "short": "Same-state hub for Chennai and city-level Tamil Nadu search demand.",
+        "lede": "I’m based in Chennai, in Tamil Nadu, and work with businesses across the state — from Coimbatore manufacturers and Madurai hotels to Salem exporters. You work with me directly, from the first audit to the monthly report.",
+        "short": "Based in Chennai: SEO for businesses across Tamil Nadu.",
         "delivery": "Based in Chennai, same state",
         "results_city": "",
-        "context_heading": "Why this state hub exists",
+        "context_heading": "What Tamil Nadu businesses need from search",
         "context": [
             "Tamil Nadu searchers use both “SEO expert” and “SEO company” phrasing. A state hub should make the difference clear: an agency can coordinate ads, design and social, while a dedicated consultant gives one accountable specialist for strategy and technical SEO.",
-            "Chennai keeps its own home-base page at /locations/chennai/. Its schema already sits inside Tamil Nadu, so the state hub links to it rather than duplicating it.",
-            "A separate city page is published only when it has distinct sectors, search behaviour, localities and FAQs. Swapping the city name must make the copy false; otherwise the page stays a doorway page and does not ship.",
+            "Buyers search differently across the state: Coimbatore’s industrial buyers compare specifications, Madurai’s visitors plan trips around the temple, and Salem’s customers search for a product before a place. The pages that win answer those questions directly.",
+            "Chennai businesses have their own page with what I offer locally, including in-person meetings. Elsewhere in Tamil Nadu I work remotely, with meetings when I travel.",
         ],
         "work_heading": "Work connected to Tamil Nadu",
         "work": [
-            "I don’t have a published client result from Coimbatore, Madurai or Salem yet, and I won’t imply one. The published case study is from Bengaluru, where an MEP contractor reached page-one commercial positions on Google India and was cited in Google’s AI Overview for a sector query.",
-            "The method is the same across states: a written baseline, one page per intent, approved proof next to each claim, clean internal links and dated reporting. When there is a Tamil Nadu city result, it will be dated and shown on that city’s page.",
+            "My published case study is from Bengaluru, where an MEP contractor reached page-one commercial positions on Google India and was cited in Google’s AI Overview for a sector query. I don’t have a published Tamil Nadu city result yet; when I do, it will appear on that city’s page with dates.",
+            "The approach is the same in every state: a written baseline, one page for each thing buyers search for, proof next to each claim, clean internal links and reporting tied to enquiries.",
         ],
         "engage_heading": "Working with Tamil Nadu teams",
         "engage": [
             "Calls in English or Malayalam",
             "Based in Chennai, same state; meetings when travelling",
-            "No local office or local client result claimed",
+            "Reporting tied to enquiries, not just rankings",
         ],
         "faqs": [
             ("Should I hire an SEO company in Tamil Nadu or a dedicated expert?", "A company fits if you want ads, design, social media and SEO coordinated by one team. A dedicated expert fits if you want one accountable specialist leading the strategy, technical audit and reporting. I’m based in Chennai and lead every engagement myself."),
             ("Do you have an office outside Chennai in Tamil Nadu?", "No. I’m based in Chennai and can meet in person when travelling in the same state, but I don’t list offices in other cities. A fake address is a trust risk and a Google Business Profile risk."),
             ("Do you have published client results from Coimbatore, Madurai or Salem?", "No. I don’t have a published local client result from those cities, and I won’t invent one. The dated case study on this site is from other markets, with both wins and misses written up."),
-            ("Can we work in Tamil?", "I consult in English or Malayalam. Tamil-language consulting is not claimed, so content and calls should be planned around those confirmed languages."),
+            ("Can we work in Tamil?", "I consult in English or Malayalam. If your customers search in Tamil, Tamil pages should be written by a native Tamil writer; I plan the pages, brief the writer and check the SEO."),
             ("Do you have separate pages for every Tamil Nadu city?", "No. Chennai has its own home-base page. A separate city page is added only when there is real local substance, distinct demand and copy that would become false if the city name were swapped."),
         ],
         "services": ["local-seo", "technical-seo", "seo-consulting"],
@@ -833,7 +833,6 @@ LOCATION_PLACES = {
     "tamil-nadu": STATE_PLACES["Tamil Nadu"],
 }
 
-SERP_DATE = "27 November 2026"
 
 # Kerala city pages. Gate: Google India autocomplete shows "seo expert in <city>"
 # as a popular suggestion (checked 27 Nov 2026). Each page must pass the
@@ -864,11 +863,6 @@ STATE_CITIES = {
             "For local services, the locality often carries more intent than the city: “Kakkanad”, “Edappally” or “Vyttila” searches come from people ready to visit. Those belong in service pages and in your Google Business Profile service areas.",
         ],
         "areas": ["Kakkanad", "Edappally", "Vyttila", "Palarivattom", "Kaloor", "MG Road", "Fort Kochi", "Kalamassery", "Aluva", "Tripunithura"],
-        "landscape": [
-            "An AI Overview sat at the top, listing four individual consultants drawn from their own websites and profiles.",
-            "The map pack showed three providers with between 10 and 80 Google reviews.",
-            "Below that: personal-brand sites with a page for each city, a LinkedIn profile and free-hosted sites.",
-        ],
         "faqs": [
             ("Should my Kochi business target “Kochi”, “Cochin” or “Ernakulam”?", "All three are searched. Lead with the name your customers use (check your Search Console queries), mention the others once where it reads naturally, and use locality names like Kakkanad or Edappally where you actually serve. Don’t build a separate page for each name; that is duplication."),
             ("Should I hire an SEO company in Kochi or a dedicated expert?", "If you want ads, social media, design and SEO run by one team, an agency fits. If you want one accountable person doing the strategy and the hands-on SEO, a dedicated expert fits. I lead every engagement myself and work with Kochi businesses remotely."),
@@ -899,15 +893,10 @@ STATE_CITIES = {
             ("Coastal tourism and the new port", "Kovalam, Varkala and Poovar stays compete with booking platforms for direct bookings, and the Vizhinjam seaport, commissioned in 2025 and now handling export-import cargo, adds a logistics market in the south of the district."),
         ],
         "search": [
-            "Searches use “Trivandrum”, “Thiruvananthapuram” and “TVM”. For searches like this one, Google’s autocomplete offers “Trivandrum”, so it belongs in titles, with the official name in the body and the structured data.",
+            "People type “Trivandrum”, “Thiruvananthapuram” and “TVM” for the same city. Your titles should use the name your customers type — usually Trivandrum — with the official name in your address, body copy and business profile.",
             "Locality matters: Kazhakkoottam for Technopark-area services, Pattom, Kowdiar and Vazhuthacaud for central offices and clinics. Patients and parents often search the locality plus the specialty, not the city name.",
         ],
         "areas": ["Kazhakkoottam", "Technopark", "Pattom", "Kowdiar", "Vazhuthacaud", "Thampanoor", "Kesavadasapuram", "Peroorkada", "Kovalam", "Varkala"],
-        "landscape": [
-            "An AI Overview listed eight individual consultants and pointed to directories for agencies.",
-            "The map pack showed providers with between 3 and 128 Google reviews, the top one in business for 15+ years.",
-            "Google noted that two results had been removed from the page after copyright (DMCA) complaints.",
-        ],
         "faqs": [
             ("Trivandrum or Thiruvananthapuram — which should my website use?", "Use “Trivandrum” in titles if that is what your customers type (check Search Console), and the official name in your address, body copy and structured data. Search engines understand both refer to the same city; your job is to match the words buyers use."),
             ("Do hospitals and clinics in Trivandrum need a different approach?", "Yes. Health pages are held to a higher standard. Show who wrote and reviewed each page, list doctors’ qualifications, avoid outcome promises, and keep department and doctor pages consistent with your Google Business Profile."),
@@ -938,15 +927,10 @@ STATE_CITIES = {
             ("Education and IT", "IIM Kozhikode, NIT Calicut and the Cyberpark campuses bring B2B firms and training providers whose buyers are outside Kerala. Their search work is national content, not local listings."),
         ],
         "search": [
-            "In English searches, people type “Calicut” far more than “Kozhikode”: on 27 November 2026, Google’s autocomplete offered “seo expert in calicut” as a popular suggestion and “kozhikode” only as a minor one. Titles should use Calicut; addresses and structured data should use Kozhikode.",
+            "In English searches, people type “Calicut” far more often than “Kozhikode”. Titles and headings should use the name customers type; your address and Google Business Profile should use the official name, Kozhikode.",
             "Gulf-based customers search on Gulf time and in English or Manglish. Pages that answer remote questions — price, delivery, appointments, documents — capture demand that “near me” targeting misses.",
         ],
         "areas": ["Mavoor Road", "Palayam", "Nadakkavu", "Eranhipalam", "West Hill", "Feroke", "Ramanattukara", "Vadakara", "Koyilandy", "Thamarassery"],
-        "landscape": [
-            "No AI Overview appeared; the first organic result was a consultant who also trains SEO students.",
-            "The map pack’s leader had 83 Google reviews; the other two had one or two.",
-            "A directory on page 1 listed 367 SEO service providers in Kozhikode.",
-        ],
         "faqs": [
             ("Should my site say Calicut or Kozhikode?", "Both, in different places. Searchers mostly type “Calicut”, so use it in titles and headings where it reads naturally. Use “Kozhikode” in your address, Google Business Profile and structured data, which follow the official name."),
             ("Most of my customers’ decision-makers are in the Gulf. Can SEO reach them?", "Yes. Build pages that answer questions asked from abroad, make enquiry and payment easy across time zones, and report enquiries by country so you can see what the Gulf audience is worth."),
@@ -981,11 +965,6 @@ STATE_CITIES = {
             "Searches spread across the district’s towns — Guruvayur, Chalakudy, Irinjalakuda, Kunnamkulam, Kodungallur — so a business serving them should cover each town where it really operates, not only the city.",
         ],
         "areas": ["Swaraj Round", "Punkunnam", "Ayyanthole", "Poonkunnam", "Guruvayur", "Kunnamkulam", "Irinjalakuda", "Chalakudy", "Kodungallur", "Wadakkanchery"],
-        "landscape": [
-            "An AI Overview listed five individual consultants and four agencies; the agencies had between 114 and 329 Google reviews.",
-            "Organic results mixed consultant sites with Justdial and Sortlist directories.",
-            "Two map-pack listings used the search phrase itself in the business name — a practice Google’s business-profile guidelines prohibit.",
-        ],
         "faqs": [
             ("Can a small Thrissur jeweller compete with the national chains?", "Not for “jewellery”, but yes for specific searches: product types, bridal collections, hallmark questions and your locality. Detailed product pages, real photos and a strong Google profile can beat a chain’s generic page."),
             ("Is SEO different for banks and finance companies?", "Yes. Google treats financial pages as high-stakes, so they need clear terms, named authors or reviewers, regulator details and consistent branch information. Every claim should be checked by compliance before it goes live."),
@@ -1015,18 +994,13 @@ STATE_CITIES = {
         ],
         "search": [
             "Many decisions are made by family members in the Gulf, on Gulf time. Pages should answer what a remote decision-maker asks — fees, documents, timelines — and enquiry forms should work well on a phone.",
-            "Searches spread across the district’s towns rather than centring on Malappuram town: Manjeri, Tirur, Perinthalmanna, Kottakkal and Kondotty all have their own demand. Kottakkal already shows up in Google’s suggestions for SEO searches.",
+            "Searches spread across the district’s towns rather than centring on Malappuram town: Manjeri, Tirur, Perinthalmanna, Kottakkal and Kondotty all have their own demand.",
         ],
         "areas": ["Malappuram town", "Manjeri", "Tirur", "Perinthalmanna", "Kottakkal", "Kondotty", "Nilambur", "Ponnani", "Valanchery", "Tirurangadi"],
-        "landscape": [
-            "An AI Overview listed seven providers, mostly with ratings and phone numbers quoted from their business profiles.",
-            "Ads from national SEO companies ran above the organic results.",
-            "Many page-1 titles described their owner as the “best” or “No. 1” SEO expert in Malappuram.",
-        ],
         "faqs": [
             ("My customers’ families decide from the Gulf. What should the website do?", "Answer their questions without a phone call: prices or fee ranges, documents, timelines and how payment works from abroad. Then track enquiries by country, so you can see how much of your business the Gulf audience drives."),
             ("Is Malayalam content worth it in Malappuram?", "Check your Search Console queries first. If people search in Malayalam or Manglish for your services, a few well-written Malayalam pages can work; translating the whole site rarely pays off."),
-            ("Do you work with businesses in Tirur, Manjeri and Perinthalmanna?", "Yes. A business that genuinely serves several towns should cover each one properly on its own site. A town gets its own page only when people search for it and the page has something specific to say."),
+            ("Do you work with businesses in Tirur, Manjeri and Perinthalmanna?", "Yes. I work with businesses anywhere in Malappuram district, remotely. If you serve several towns, your site should cover each one where you genuinely operate, with details that are specific to that town."),
             ("Do you have an office in Malappuram?", "No. I’m from Thrissur and based in Chennai. I work with Malappuram businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
         ],
         "nearby": ["calicut", "palakkad", "thrissur"],
@@ -1055,11 +1029,6 @@ STATE_CITIES = {
             "Tourism searches are strongly seasonal and timed around festivals. Content published after the season starts is usually too late to rank for it.",
         ],
         "areas": ["Kannur town", "Thalassery", "Payyanur", "Taliparamba", "Mattannur", "Iritty", "Kuthuparamba", "Payyambalam", "Azhikode", "Chirakkal"],
-        "landscape": [
-            "An AI Overview listed seven consultants and quoted packages starting around ₹10,000 a month.",
-            "The map pack showed three providers with 0 to 34 reviews; all three used the search phrase in their business name.",
-            "Ads from national and overseas SEO agencies ran on the page.",
-        ],
         "faqs": [
             ("Can a Kannur handloom unit sell online through search?", "Yes, if the product pages do the selling: real photos, materials, sizes, care instructions, wholesale terms and shipping details. Marketplaces help with reach; your own site builds the brand and the margin."),
             ("When should homestays publish Theyyam content?", "Well before the season — a guide that is live by early autumn has time to rank. Keep it factual and dated, and link it to the rooms and booking page."),
@@ -1092,11 +1061,6 @@ STATE_CITIES = {
             "Local searches spread across Karunagappally, Kottarakkara and Punalur, so district businesses should cover the towns they genuinely serve.",
         ],
         "areas": ["Chinnakada", "Kollam town", "Karunagappally", "Kottarakkara", "Punalur", "Paravur", "Chavara", "Kundara", "Kadappakada", "Ashtamudi"],
-        "landscape": [
-            "No AI Overview appeared; Google led with the map pack.",
-            "Two of the three map-pack businesses were agencies with 163 and 182 Google reviews.",
-            "One page-1 agency advertised SEO from ₹3,000 a month.",
-        ],
         "faqs": [
             ("We export cashews. Should our website mention Kollam at all?", "Yes, in your story, address and structured data — it is part of your credibility. But your titles should carry what buyers search: the product, grade and certification. Kollam is rarely in an importer’s query."),
             ("Can a backwater homestay rank against booking platforms?", "For specific searches, yes: routes, houseboat timings, Ashtamudi activities and questions a guest asks before booking. A well-kept Google profile and your own detailed pages can win direct bookings."),
@@ -1129,11 +1093,6 @@ STATE_CITIES = {
             "Parts of the district are bilingual, and some searches are in Tamil as well as Malayalam and English. Check Search Console before adding language pages; build them only where real queries exist.",
         ],
         "areas": ["Palakkad town", "Kanjikode", "Ottapalam", "Shoranur", "Chittur", "Mannarkkad", "Alathur", "Pattambi", "Kalpathy", "Walayar"],
-        "landscape": [
-            "No AI Overview appeared; the map pack showed three individual consultants with 5 to 17 reviews.",
-            "A directory on page 1 listed 36+ SEO consultants in Palakkad.",
-            "Most organic results were individual consultant sites, one on a free hosting subdomain.",
-        ],
         "faqs": [
             ("Should a Palakkad manufacturer target Coimbatore too?", "If you sell there, yes. Name the areas you really supply on your service and product pages, and make sure the specifications Coimbatore buyers compare are on the page, not only in a brochure."),
             ("Is Tamil content useful in Palakkad?", "Sometimes. Parts of the district are bilingual and some buyers search in Tamil. Check your Search Console queries first and add Tamil pages only where people are searching that way."),
@@ -1151,8 +1110,8 @@ STATE_CITIES = {
           'district': 'Coimbatore',
           'status_label': 'Same state',
           'title': 'SEO Expert in Coimbatore | Sreejith Digital',
-          'description': 'SEO expert in Coimbatore for textile, pump, foundry, IT park and hospital firms: '
-                         'city-specific research, no local office and no invented client results.',
+          'description': 'SEO expert in Coimbatore for textile, pump, foundry, IT park and hospital firms: pages '
+                         'that answer buyers’ checks and reporting tied to enquiries.',
           'h1': 'SEO expert in Coimbatore',
           'lede': 'Coimbatore’s buyers range from textile-mill procurement teams and pump exporters to TIDEL Park '
                   'software firms and hospital departments. I help those businesses build pages around the questions '
@@ -1193,15 +1152,6 @@ STATE_CITIES = {
                     'Kalapatti',
                     'Ganapathy',
                     'Saibaba Colony'],
-          'landscape': ['On 27 November 2026, logged-out Google India searches for “seo expert in coimbatore” and '
-                        '“seo company in coimbatore” detected Coimbatore, Tamil Nadu and reported about 54 and 53 '
-                        'results respectively.',
-                        'The local pack for the expert query showed BAA GROUPS (4.9, 744 reviews), Keywordit (4.9, '
-                        '293) and CLOUD DREAMS (4.8, 493); the company query showed BAA GROUPS, Webnox Technologies '
-                        '(4.8, 451) and CLOUD DREAMS.',
-                        'AI Mode replies summarised local agencies, while web results included Webnox’s AI SEO '
-                        'services page, an Upwork consultant listing and a OneCity local comparison page. Results '
-                        'change daily, so the checklist beside this asks for dated evidence.'],
           'faqs': [('Should I hire an SEO company in Coimbatore or a dedicated expert?',
                     'If a textile machinery exporter needs a new website, ads, social media and SEO coordinated by '
                     'one team, a company can fit. If a pump manufacturer wants one person to audit specification '
@@ -1211,33 +1161,31 @@ STATE_CITIES = {
                     'Yes, and that is usually the right goal. Buyers in Chennai, Bengaluru or overseas rarely search '
                     'for a Coimbatore address; they search for the problem, integration, pricing model or proof. '
                     'Build solution pages around those queries and keep the city as context.'),
-                   ('Do you have a Coimbatore office or a published local client result?',
-                    'No. I am based in Chennai, in the same state, and can meet in person when travelling. I do not '
-                    'list a Coimbatore office, and I do not have a published Coimbatore client result. The dated '
-                    'case study on this site is from other markets.'),
+                   ('Do you have an office in Coimbatore?',
+                    'No. I am based in Chennai, in the same state. I work with Coimbatore businesses remotely, in English '
+                    'or Malayalam, and can meet in person when I travel. I won’t list an address I don’t have.'),
                    ('Should my Coimbatore pages use Kovai as well?',
-                    'Only where real query data supports it. Use the spelling your customers already search, mention '
-                    'the alternate name once in useful copy, and avoid creating duplicate pages for Coimbatore and '
-                    'Kovai. Search Console should settle which name leads.'),
-                   ('Do you offer Tamil-language SEO consulting in Coimbatore?',
-                    'I consult in English or Malayalam. Tamil-language consulting is not claimed, so content, calls '
-                    'and reporting are planned around the confirmed languages rather than an unverified '
-                    'capability.')],
+                    'Only if your customers search that way. Use the name they already type, mention the other once '
+                    'where it reads naturally, and keep one page rather than separate Coimbatore and Kovai pages. '
+                    'Your Search Console data shows which name leads.'),
+                   ('Can the website content be in Tamil?',
+                    'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
+                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
           'nearby': ['madurai', 'salem'],
           'answer': 'Sreejith CU is an SEO consultant based in Chennai who works with Coimbatore textile '
-                    'mills, pump and motor exporters, TIDEL Park teams and hospital departments remotely in English '
-                    'or Malayalam. His dated case study is from Bengaluru, not Coimbatore. No Coimbatore office, '
-                    'local client result or Tamil-language consulting is claimed.'},
+                    'mills, pump and motor exporters, TIDEL Park teams and hospital departments remotely, in English '
+                    'or Malayalam. His published work took an MEP contractor to page 1 on Google India for '
+                    'commercial terms; that case study is from Bengaluru.'},
          {'slug': 'madurai',
           'name': 'Madurai',
           'crumb': 'Madurai',
           'wiki': 'Madurai',
           'district': 'Madurai',
           'status_label': 'Same state',
-          'title': 'SEO Company in Madurai | Sreejith Digital',
-          'description': 'SEO company in Madurai advice for temple tourism, textiles, eye care and colleges, with '
-                         'verified local context and a consultant based in Chennai.',
-          'h1': 'SEO company in Madurai',
+          'title': 'SEO Services in Madurai | Sreejith Digital',
+          'description': 'SEO services in Madurai for hotels and guides near the temple, textile units, eye care and '
+                         'colleges: pages built around what visitors, students and buyers ask.',
+          'h1': 'SEO services in Madurai',
           'lede': 'Madurai’s search demand is shaped by visitors planning a temple trip, families comparing colleges '
                   'and hospitals, and textile buyers checking product detail. I help those organisations separate '
                   'visitor, local and admission enquiries instead of chasing one generic city keyword.',
@@ -1261,10 +1209,10 @@ STATE_CITIES = {
                        'information, with enquiries separated from local service calls.')],
           'search': ['Madurai queries split by intent: temple visitors ask about timings, routes and stays; students '
                      'ask about courses, fees and eligibility; textile buyers ask about fabric, minimum order and '
-                     'dispatch. One page with one H1 cannot serve all three jobs well.',
+                     'dispatch. One page cannot serve all three well, so each needs its own.',
                      'Area names such as Anna Nagar, KK Nagar, Goripalayam, SS Colony and Thiruparankundram often '
-                     'carry local intent. They belong in profile service areas and contact pages. A separate page '
-                     'for each area is justified only when its own query data and content are distinct.'],
+                     'come from people nearby and ready to visit. They belong in your Google profile’s service areas and '
+                     'your contact page; a separate page for an area makes sense only when you have something specific to say about it.'],
           'areas': ['Anna Nagar',
                     'KK Nagar',
                     'Tallakulam',
@@ -1275,15 +1223,6 @@ STATE_CITIES = {
                     'Thiruparankundram',
                     'Alagar Kovil Road',
                     'Vilangudi'],
-          'landscape': ['On 27 November 2026, logged-out Google India searches for “seo expert in madurai” and “seo '
-                        'company in madurai” detected Madurai, Tamil Nadu and reported about 58 and 55 results '
-                        'respectively.',
-                        'The local pack for the expert query showed Rank You Higher (4.8, 337 reviews), Digital Hari '
-                        '(5.0, 98) and Findway Digital (5.0, 268); the company query showed SEO Business Company '
-                        '(4.8, 46), Findway Digital and Century Minds (4.9, 191).',
-                        'AI Mode replies named local agencies, while web results included Lavish Technologies’ '
-                        'specialist page, a Moris Media small-business guide and a 10SEOS directory page. Results '
-                        'change daily; that is why this page asks for the URL, date and method behind any claim.'],
           'faqs': [('Should I hire an SEO company in Madurai or a dedicated expert?',
                     'A company suits a hotel group that wants design, paid campaigns, social content and SEO '
                     'coordinated together. A dedicated expert suits a textile exporter or college that wants one '
@@ -1293,34 +1232,31 @@ STATE_CITIES = {
                     'Yes, but the page has to answer the visitor’s actual questions: distance and route to the '
                     'temple, check-in times, parking, family rooms and festival dates. A page that only repeats the '
                     'city name rarely beats a useful itinerary or stay page.'),
-                   ('Do you have a Madurai office or a published local client result?',
-                    'No. I am based in Chennai, in the same state, and can meet in person when travelling. I do not '
-                    'list a Madurai office, and I do not have a published Madurai client result. The dated case '
-                    'study on this site is from other markets.'),
+                   ('Do you have an office in Madurai?',
+                    'No. I am based in Chennai, in the same state. I work with Madurai businesses remotely, in English '
+                    'or Malayalam, and can meet in person when I travel. I won’t list an address I don’t have.'),
                    ('How should a college or hospital structure its Madurai pages?',
                     'Give each course, department or treatment its own evidence-backed page, then connect it to one '
                     'clear Madurai hub. Medical and education pages need reviewed facts, dates and credentials; '
                     'reporting should separate admission, appointment and general enquiries.'),
-                   ('Do you offer Tamil-language SEO consulting in Madurai?',
-                    'I consult in English or Malayalam. Tamil-language consulting is not claimed, so content, calls '
-                    'and reporting are planned around the confirmed languages rather than an unverified '
-                    'capability.')],
+                   ('Can the website content be in Tamil?',
+                    'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
+                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
           'nearby': ['coimbatore', 'salem'],
           'answer': 'Sreejith CU is an SEO consultant based in Chennai who works with Madurai visitor, '
-                    'textile, eye-care and education pages remotely in English or Malayalam. The Meenakshi Temple '
-                    'visitor economy, cotton textile units, Aravind Eye Hospital and university colleges shape the '
-                    'page structure here. No Madurai office, local client result or Tamil-language consulting is '
-                    'claimed.'},
+                    'textile, eye-care and education organisations remotely, in English or Malayalam. He builds '
+                    'separate paths for temple visitors, students, patients and trade buyers, each with its own '
+                    'enquiry route and reporting.'},
          {'slug': 'salem',
           'name': 'Salem',
           'crumb': 'Salem',
           'wiki': 'Salem,_Tamil_Nadu',
           'district': 'Salem',
           'status_label': 'Same state',
-          'title': 'SEO Company in Salem | Sreejith Digital',
-          'description': 'SEO company in Salem for steel, sago, handloom, mango and transport businesses: local '
-                         'search research, English or Malayalam consulting, and honest status.',
-          'h1': 'SEO company in Salem',
+          'title': 'SEO Services in Salem | Sreejith Digital',
+          'description': 'SEO services in Salem for steel, sago, handloom, mango and transport businesses: product '
+                         'pages buyers trust, coverage pages and enquiry reporting.',
+          'h1': 'SEO services in Salem',
           'lede': 'Salem is a manufacturing and distribution city: steel, sago, handloom, mangoes and road–rail '
                   'links all shape what buyers search. I help Salem firms turn those supply-chain details into '
                   'specification pages, service areas and enquiry reporting that a generic city template cannot '
@@ -1360,16 +1296,6 @@ STATE_CITIES = {
                     'Kondalampatti',
                     'Chinna Thirupathi',
                     'Swarnapuri'],
-          'landscape': ['On 27 November 2026, logged-out Google India searches for “seo expert in salem” and “seo '
-                        'company in salem” detected Salem, Tamil Nadu and reported about 43 and 54 results '
-                        'respectively.',
-                        'The local pack for the expert query showed First Success Technologies (4.8, 1.8K reviews), '
-                        'a local SEO consultant listing, Vijay SEO Expert (5.0, 3) and SEO Expert with no reviews; the '
-                        'company query showed First Success Technologies, OctaDigi (5.0, 56) and Vijay Digital India '
-                        '(5.0, 3).',
-                        'An AI Overview was unavailable on both queries, while web results included a Justdial '
-                        'directory listing, a Moris Media small-business guide and Doozy Info’s company page. Dated '
-                        'observations are useful context, not a ranking promise.'],
           'faqs': [('Should I hire an SEO company in Salem or a dedicated expert?',
                     'A company fits a textile retailer that wants website design, paid ads, social media and SEO run '
                     'by one team. A dedicated expert fits a sago exporter or steel supplier that wants one person '
@@ -1379,23 +1305,80 @@ STATE_CITIES = {
                     'Yes, if the page answers the buyer’s commercial checks: origin, variety, pack sizes, season, '
                     'minimum order, shipping and certification. Buyers in other states rarely search only for Salem; '
                     'they search for the product and then check the supplier.'),
-                   ('Do you have a Salem office or a published local client result?',
-                    'No. I am based in Chennai, in the same state, and can meet in person when travelling. I do not '
-                    'list a Salem office, and I do not have a published Salem client result. The dated case study on '
-                    'this site is from other markets.'),
+                   ('Do you have an office in Salem?',
+                    'No. I am based in Chennai, in the same state. I work with Salem businesses remotely, in English '
+                    'or Malayalam, and can meet in person when I travel. I won’t list an address I don’t have.'),
                    ('Should a Salem logistics firm create a page for every route?',
                     'Only when each route has real demand and distinct content. Start with one clear coverage page, '
                     'name the corridors you actually serve, add depot and contact detail, then split routes out once '
                     'Search Console shows separate queries and you have something true to say about each.'),
-                   ('Do you offer Tamil-language SEO consulting in Salem?',
-                    'I consult in English or Malayalam. Tamil-language consulting is not claimed, so content, calls '
-                    'and reporting are planned around the confirmed languages rather than an unverified '
-                    'capability.')],
+                   ('Can the website content be in Tamil?',
+                    'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
+                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
           'nearby': ['coimbatore', 'madurai'],
           'answer': 'Sreejith CU is an SEO consultant based in Chennai who works with Salem steel, sago, '
                     'handloom, mango and transport businesses remotely in English or Malayalam. Product '
-                    'specifications, dispatch regions and route pages matter more here than a repeated city name. No '
-                    'Salem office, local client result or Tamil-language consulting is claimed.'}],
+                    'specifications, delivery regions and coverage pages do most of the selling for Salem firms, and he '
+                    'reports enquiries from Salem and other districts separately.'}],
+}
+
+# How I would start, per city: three steps written for that city's buyers.
+CITY_PLANS = {
+    "kochi": [
+        ("Find the buyer, not just the city", "For an Infopark firm or an exporter, I map what buyers in Bengaluru, the Gulf or overseas actually type. For a retailer or clinic, it is the Kakkanad, Edappally and Vyttila searches that bring visits. Every page gets one clear job."),
+        ("Build the pages that sell", "Specification pages for exporters, project pages with registration details for builders, and room and route pages for Fort Kochi stays — each answering what a buyer checks before they enquire."),
+        ("Prove it in enquiries", "A Google Business Profile that matches your site, tracking that separates Kochi, NRI and export enquiries, and a monthly report on which pages brought them in."),
+    ],
+    "trivandrum": [
+        ("Put proof beside every claim", "Doctor credentials, dated course results and vendor case studies go next to the claims they support, because Trivandrum buyers compare carefully before they call."),
+        ("Be live before demand peaks", "Admission pages ready months before intake, and Kovalam and Varkala stay pages before the season, so they are already ranking when people start planning."),
+        ("Keep every listing consistent", "Department, branch and clinic details identical on your site and your Google profile, with enquiries reported by locality, such as Kazhakkoottam or Pattom."),
+    ],
+    "calicut": [
+        ("Serve both audiences", "Separate paths for customers in Kozhikode and for families and buyers in the Gulf: local service pages and Google Maps for one, clear remote answers for the other."),
+        ("Turn reputation into searches", "A complete Google profile for trading and retail businesses, category pages for wholesalers, and product pages that let Kozhikode food brands sell across India."),
+        ("Make enquiring easy from anywhere", "WhatsApp and form enquiries that work across time zones, tracked by country, so you can see what the Gulf audience is worth to you."),
+    ],
+    "thrissur": [
+        ("Pick the searches size doesn’t win", "Bridal sets, temple jewellery, gold-loan terms in your area: specific searches where a local firm with better pages can beat a national chain’s generic one."),
+        ("Win on Google Maps", "An accurate Google profile, a steady flow of genuine reviews and proper pages for the towns you really serve, from Guruvayur to Chalakudy."),
+        ("Be ready before the season", "Wedding and Pooram pages live months ahead, and monthly reporting that shows which pages and towns bring enquiries."),
+    ],
+    "malappuram": [
+        ("Answer the family abroad", "Fees, documents, timelines and paying from abroad answered on the page, so a decision-maker in Dubai or Riyadh can choose without a phone call."),
+        ("Cover the towns you serve", "Proper coverage of Manjeri, Tirur, Perinthalmanna or Kottakkal where you genuinely operate, and Ayurveda and hospital pages built for patients who travel."),
+        ("Measure by country and town", "Enquiries tracked by country and town, so you can see how much business comes from the Gulf and which towns are growing."),
+    ],
+    "kannur": [
+        ("Let the products sell", "Handloom product pages with materials, sizes, care instructions and trade terms that reach retail and wholesale buyers beyond Kerala."),
+        ("Publish before the season", "Theyyam and beach guides for homestays, live by early autumn and linked to rooms and booking, to win bookings without platform commission."),
+        ("Cover the whole district", "Accurate pages and profiles for Thalassery, Payyanur, Taliparamba or Mattannur where you operate, with enquiries reported by town."),
+    ],
+    "kollam": [
+        ("Lead with the product", "For cashew and mineral firms, pages built around grade, certification and packing — what importers and industrial buyers actually type."),
+        ("Win direct bookings", "Ashtamudi and backwater stay pages with routes, timings and what is included, plus a well-kept Google profile, so guests book with you rather than a platform."),
+        ("Know what each page earns", "Enquiries split into export, tourism and local, with a monthly report on what each page brought in."),
+    ],
+    "palakkad": [
+        ("Sell across the Palakkad Gap", "Service and product pages that name the areas you really supply on both sides of the border, from Kanjikode to Coimbatore, Pollachi and Tiruppur."),
+        ("Put the specifications online", "Technical pages and data sheets for Kanjikode manufacturers, and origin-led product pages for Matta rice and agri brands that ship across India."),
+        ("Track both markets", "Enquiries reported separately for Kerala and Tamil Nadu, so you can see which side of the border is growing."),
+    ],
+    "coimbatore": [
+        ("Answer the buyer’s checks", "Capacity, materials, standards and delivery areas on pump, motor and foundry pages; specification and certification detail for textile and knitwear exporters."),
+        ("Go where the buyers are", "Solution and comparison pages for TIDEL Park firms selling to Chennai, Bengaluru or overseas, instead of locality pages they don’t need."),
+        ("Report real enquiries", "Enquiries reported by product line and region, so you invest in the pages that bring orders."),
+    ],
+    "madurai": [
+        ("One page for each visitor question", "Stay, route and festival-date pages for hotels and guides near the Meenakshi Temple, built around what visitors ask before they book."),
+        ("Give each audience its own path", "Course pages for colleges, department pages for eye care and hospitals, and fabric and wholesale pages for textile units, each with its own enquiry route."),
+        ("Report by intent", "Visitor, admission, appointment and trade enquiries tracked separately, so you know which pages are working."),
+    ],
+    "salem": [
+        ("Product first, place second", "Pages for sago, steel grades, handloom sarees or Malgova mangoes that answer the buyer’s checks: grade, pack size, season, minimum order and shipping."),
+        ("Show where you deliver", "Coverage pages for logistics and service firms that name real routes, depots and contacts, plus local areas such as Fairlands and Suramangalam for local services."),
+        ("Separate local and outside orders", "Enquiries reported for Salem and for other districts and states, so you can see where growth comes from."),
+    ],
 }
 
 KERALA_CITIES = STATE_CITIES["kerala"]
@@ -3042,7 +3025,7 @@ def home_page() -> None:
 
 <section class="section section--surface">
   <div class="container">
-    {section_header("Where I work", "Six markets, each with an honest status", "Client results, work in progress, home ground or same-state hub — every location page says which. I work remotely with businesses anywhere in India.", ("All locations", "/locations/"))}
+    {section_header("Where I work", "Six markets, each with an honest status", "Client results, work in progress or home ground — every location page says which. I work remotely with businesses anywhere in India.", ("All locations", "/locations/"))}
     {location_cards(LOCATIONS, 3)}
     <p class="section-intro">SEO expert in Kerala, city by city: {" · ".join(f'<a href="/locations/kerala/{city["slug"]}/">{e(city_label(city))}</a>' for city in KERALA_CITIES)}</p>
     <p class="section-intro">SEO company intent in Tamil Nadu, city by city: {" · ".join(f'<a href="/locations/tamil-nadu/{city["slug"]}/">{e(city_label(city))}</a>' for city in STATE_CITIES["tamil-nadu"])}</p>
@@ -3492,27 +3475,27 @@ def locations_hub() -> None:
         path="/locations/",
         eyebrow="Locations",
         title="Where I work — and what I’ve done there",
-        lede="India first, then states and cities: six markets with an honest status each, eight Kerala cities and three Tamil Nadu cities with their own pages. A city gets a page only when people search for it and there is something true and useful to say.",
-        meta=["Based in Chennai", "Remote across India", "No invented local offices"],
+        lede="I’m based in Chennai and work with businesses across India. Pick your market to see what businesses there need from search, how I’d start, and the results I can show.",
+        meta=["Based in Chennai", "Remote across India", "Dated, verifiable results"],
     )}
 
 <section class="section">
   <div class="container">
-    {section_header("Markets", "City pages with real substance", "Each page carries local context, the work actually done there and a reason to get in touch.", ("Local SEO service", "/services/local-seo/"))}
+    {section_header("Markets", "Markets I work in", "Local context, the work done there and how to get started.", ("Local SEO service", "/services/local-seo/"))}
     {location_cards(LOCATIONS, 3)}
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    {section_header("Kerala", "Kerala, city by city", "Pages for the eight Kerala cities where Google’s autocomplete shows steady demand for an SEO expert.", ("Kerala overview", "/locations/kerala/"))}
+    {section_header("Kerala", "Kerala, city by city", "Eight Kerala cities, each with its main industries, how its customers search and how I would start.", ("Kerala overview", "/locations/kerala/"))}
     {state_city_cards("kerala", KERALA_CITIES, 4)}
   </div>
 </section>
 
 <section class="section section--surface">
   <div class="container">
-    {section_header("Tamil Nadu", "Tamil Nadu, city by city", "Three city pages where “SEO company” intent is common, each with its own sectors, localities, FAQs and dated page-1 observations.", ("Tamil Nadu overview", "/locations/tamil-nadu/"))}
+    {section_header("Tamil Nadu", "Tamil Nadu, city by city", "Coimbatore, Madurai and Salem, each with its main industries, how its customers search and how I would start.", ("Tamil Nadu overview", "/locations/tamil-nadu/"))}
     {state_city_cards("tamil-nadu", STATE_CITIES["tamil-nadu"], 3)}
   </div>
 </section>
@@ -3520,28 +3503,28 @@ def locations_hub() -> None:
 <section class="section">
   <div class="container prose-layout">
     <div class="prose">
-      <p class="lead">I work remotely with businesses anywhere in India. These pages exist because each one has real work or real local knowledge behind it.</p>
-      <h2>The rule behind these pages</h2>
-      <p>Before a city page is published, I swap the city name for another city and read it again. If it is still true, it isn’t a city page — it is a doorway page wearing a city name, and it doesn’t go live. The same rule applies to client sites.</p>
-      <h2>Honest status, always</h2>
-      <p>Bengaluru and Delhi NCR show client results with dates. Hyderabad shows work in progress. Chennai and Kerala are home ground; the Kerala city pages and the new Tamil Nadu city pages say plainly that no local client result is published yet. When the status changes, the page changes.</p>
-      <p><a href="/resources/location-pages-without-doorway-risk/">Read the full city-page guide →</a></p>
+      <p class="lead">Wherever you are in India, you work with me directly: one specialist from the first audit to the monthly report.</p>
+      <h2>How working together goes</h2>
+      <p>We start with a written baseline of where your site stands, which searches bring enquiries today and which could. Then we agree a short list of changes, ship them carefully and report what moved, in plain language, every month.</p>
+      <h2>Results you can check</h2>
+      <p>Bengaluru and Delhi NCR show client results with dates and the pages that ranked. Hyderabad shows work in progress. Where I don’t have a published local result yet, the page says so, and it will be updated when that changes.</p>
+      <p><a href="/case-studies/">See the case study →</a></p>
     </div>
     <aside class="aside-panel">
-      <p class="eyebrow">Architecture rule</p>
-      <h3>One page, one job</h3>
+      <p class="eyebrow">What you get</p>
+      <h3>One specialist, start to finish</h3>
       {check_list([
-        "A hub for navigation",
-        "A page only for a genuine market",
-        "Service pages for the offer",
-        "Industry pages for context",
-        "Case studies for proof",
+        "A written baseline before any change",
+        "Calls in English or Malayalam",
+        "In-person meetings in Chennai",
+        "Reporting tied to enquiries",
+        "No ranking guarantees",
       ])}
     </aside>
   </div>
 </section>
 
-{cta_section("Planning city pages for your own business?", "A short review can prevent months of duplicated pages and overlapping keywords.")}
+{cta_section("Want more enquiries from your area?", "Send your website and the places you serve. You’ll get the three changes I’d make first.")}
 '''
     write_page(
         path="/locations/",
@@ -3580,16 +3563,16 @@ def location_page(location: dict) -> None:
     if location["slug"] == "kerala":
         cities_html = f'''<section class="section section--surface">
   <div class="container">
-    {section_header("Across the state", "SEO expert in each Kerala city", "Eight city pages, each with that city’s industries, how its customers search and what page 1 looked like on " + SERP_DATE + ".")}
+    {section_header("Across the state", "SEO expert in each Kerala city", "Eight cities, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("kerala", KERALA_CITIES, 4)}
   </div>
 </section>'''
     elif location["slug"] == "tamil-nadu":
         cities_html = f'''<section class="section section--surface">
   <div class="container">
-    {section_header("Across the state", "SEO company in each Tamil Nadu city", "Three city pages, each with that city’s sectors, search behaviour, localities, FAQs and dated page-1 observations.")}
+    {section_header("Across the state", "SEO services in Tamil Nadu cities", "Coimbatore, Madurai and Salem, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("tamil-nadu", STATE_CITIES["tamil-nadu"], 3)}
-    <div class="prose"><p><a class="text-link" href="/locations/chennai/">Read the Chennai home-base page <span aria-hidden="true">→</span></a></p></div>
+    <div class="prose"><p><a class="text-link" href="/locations/chennai/">SEO in Chennai, where I’m based <span aria-hidden="true">→</span></a></p></div>
   </div>
 </section>'''
     results_html = ""
@@ -3703,7 +3686,7 @@ def city_answer(city: dict) -> str:
         f"{OWNER_NAME} is an SEO consultant from Thrissur, Kerala, based in Chennai, who works with "
         f"{label} businesses remotely, in Malayalam or English. His published work took an MEP contractor to #1 on Google India "
         f"in Bengaluru ({RESULTS_DATE}) and into Google’s AI Overview for “MEP contractors in India” "
-        f"({AI_CITATION_DATE}). No {label} client result is published yet."
+        f"({AI_CITATION_DATE})."
     )
 
 
@@ -3737,12 +3720,10 @@ def state_city_page(state_slug: str, city: dict) -> None:
     economy_cards = [{"tag": "Sector", "title": title, "text": text} for title, text in city["economy"]]
     search_paragraphs = "".join(f"<p>{e(paragraph)}</p>" for paragraph in city["search"])
     if state_slug == "kerala":
-        serp_heading = f'What page 1 looked like for “SEO expert in {label}”'
-        serp_intro = f"Google India, logged out, with Google placing the search in {label}, checked on {SERP_DATE}:"
         gap_html = (
-            f'<p>I don’t have a published {e(label)} client result yet, and I won’t invent one. My published work is in other markets: '
-            f'an MEP contractor’s pages reached #1, #3, #4, #5 and #8 on Google India for commercial terms ({e(RESULTS_DATE)}), '
-            f'and the client was cited in Google’s AI Overview for “MEP contractors in India” ({e(AI_CITATION_DATE)}).</p>'
+            f'<p>My published work: an MEP contractor’s pages reached #1, #3, #4, #5 and #8 on Google India for commercial terms ({e(RESULTS_DATE)}), '
+            f'and the client was cited in Google’s AI Overview for “MEP contractors in India” ({e(AI_CITATION_DATE)}). '
+            f'That work is in other markets; when I have a published {e(label)} result, it will be here with its dates.</p>'
         )
         working_together_items = [
             "A written baseline before any change",
@@ -3750,27 +3731,21 @@ def state_city_page(state_slug: str, city: dict) -> None:
             "Reporting that separates local, NRI and visitor enquiries",
         ]
         nearby_heading = "Other Kerala cities"
-        nearby_intro = "Each city page has its own market, search patterns and page-1 snapshot."
+        nearby_intro = "What businesses in nearby cities need from search."
     else:
-        serp_heading = f'What page 1 looked like for “SEO expert / company in {label}”'
-        serp_intro = (
-            f"Google India, logged out (gl=in, pws=0), with the location detected as {label}, "
-            f"{state_label}, checked on {SERP_DATE}:"
-        )
         gap_html = (
-            f'<p>I don’t have a published {e(label)} client result yet, and I won’t invent one. The published case study is '
-            f'from Bengaluru, where an MEP contractor reached page-one commercial positions on Google India '
+            f'<p>My published case study is from Bengaluru, where an MEP contractor reached page-one commercial positions on Google India '
             f'({e(RESULTS_DATE)}) and was cited in Google’s AI Overview for “MEP contractors in India” '
-            f'({e(AI_CITATION_DATE)}). There is no {e(label)} office, and no local result is implied.</p>'
+            f'({e(AI_CITATION_DATE)}). When I have a published {e(label)} result, it will be here with its dates.</p>'
         )
         working_together_items = [
             "A written baseline before any change",
-            "Calls in English or Malayalam; no Tamil-language claim",
+            "Calls in English or Malayalam",
             "Based in Chennai, same state; meetings when travelling",
             "Reporting that separates city, state and national enquiries",
         ]
         nearby_heading = "Other Tamil Nadu cities"
-        nearby_intro = "Each city page has its own market, search patterns and dated page-1 observations."
+        nearby_intro = "What businesses in nearby cities need from search."
     main = f'''{page_hero(
         path=path,
         eyebrow=f"{state_label} · {label}{aka}",
@@ -3803,34 +3778,32 @@ def state_city_page(state_slug: str, city: dict) -> None:
       <p class="eyebrow">Areas covered</p>
       <h3>{e(district_heading)}</h3>
       {check_list(city["areas"])}
-      <p class="table-note">A town gets its own page only when people search for it and there is something specific to say.</p>
     </aside>
   </div>
 </section>
 
 <section class="section">
-  <div class="container split-section split-section--reverse">
+  <div class="container split-section">
+    <div>
+      <h2>How I’d start with a {e(label)} business</h2>
+      <p class="lead">The first three months of work, shaped by what your buyers search for.</p>
+      {numbered_steps(CITY_PLANS[city["slug"]])}
+    </div>
     <aside class="aside-panel">
       <p class="eyebrow">Hiring checklist</p>
-      <h3>Ask any SEO expert — including me</h3>
-      {check_list(["The URL that ranked", "The date it was recorded", "What didn’t work, and why"])}
+      <h3>Before you hire anyone, ask for</h3>
+      {check_list(["The page that ranked", "The date it was recorded", "What didn’t work, and why"])}
       <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
     </aside>
-    <div class="prose">
-      <h2>{e(serp_heading)}</h2>
-      <p>{e(serp_intro)}</p>
-      {dash_list(city["landscape"])}
-      <p>Results change daily, and lists in AI answers are assembled from websites and profiles, not verified results. That is why the checklist beside this asks for evidence rather than adjectives.</p>
-    </div>
   </div>
 </section>
 
 <section class="section section--surface">
   <div class="container prose-layout">
     <div class="prose">
-      <h2>Published results — and the honest gap</h2>
+      <h2>Results you can check</h2>
       {gap_html}
-      <p><a href="{CASE_STUDY_URL}">Read how it was done, including what hasn’t reached page 1 →</a></p>
+      <p><a href="{CASE_STUDY_URL}">Read the case study, including what hasn’t reached page 1 yet →</a></p>
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Working together</p>
