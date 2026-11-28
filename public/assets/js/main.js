@@ -234,7 +234,7 @@
     email: "Business email",
     website: "Website",
     service: "What do you need?",
-    budget: "Monthly marketing budget",
+    budget: "Monthly service fee budget",
     message: "Message",
     offer: "Enquiry type",
     form_location: "Form",
