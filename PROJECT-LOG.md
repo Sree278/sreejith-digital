@@ -11,6 +11,20 @@ Newest first. Each entry records what changed, why, the evidence, and what comes
 
 ---
 
+## Phase S1 — Evidence-led SEO foundations (28 Nov 2026)
+
+**What:** Documented a Google Search competitor snapshot and phased SEO programme; removed unverified shared modification dates from the sitemap and WebPage schema; clarified the case study's AI Overview observation.
+
+**Why:** Google result positions depend on context, and similarity to source text does not establish ranking or citation causation. Search engines should receive modification dates only when accurate per page.
+
+**When:** 28 Nov 2026. **Where:** SEO-STRATEGY.md, scripts/generate_site.py and generated public pages and sitemap. **How:** Reviewed competitor pages, Google Search Central guidance, Search Console and one Google India results page; regenerated the site.
+
+**Evidence:** The Search Console Web report showed zero clicks and impressions for the available 26 Nov data; indexing was still processing. A Chennai desktop search for “seo consultant in india” showed MysticDigi first among web results, below the AI Overview and local results. This is a dated observation, not a universal ranking. Google says sitemap lastmod should reflect significant changes and be consistently accurate.
+
+**Open:** Recheck Search Console as data matures; audit location pages for distinct value and article-specific dates; evaluate priority service pages and use only verifiable client proof. Release and live verification remain pending.
+
+---
+
 ## 2026-11-28 — Phone safeguards switched on
 
 - Turnstile widget created and enforced on `/api/contact` (a request without a token is refused with `challenge_failed`). The widget renders on `/contact/`.

@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-28.3"
+SITE_VERSION = "2026-11-28.4"
 DEFAULT_DESCRIPTION = (
     "SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
@@ -2431,7 +2431,6 @@ def base_schema(path: str, title: str, description: str, page_type: str, about_i
         "isPartOf": {"@id": WEBSITE_ID},
         "about": {"@id": about_id},
         "inLanguage": "en-IN",
-        "dateModified": LAST_UPDATED,
     }
     if page_type == "ProfilePage":
         web_page["mainEntity"] = {"@id": PERSON_ID}
@@ -4088,7 +4087,7 @@ def case_study_page(study: dict) -> None:
       <h3>Google positions, {e(RESULTS_DATE)}</h3>
       {rankings_table(CLIENT_RANKINGS, f"Client pages, Google India, recorded {RESULTS_DATE}.")}
       <h3>Google AI Overview, {e(AI_CITATION_DATE)}</h3>
-      <p>A logged-out Google search for “MEP contractors in India” showed an AI Overview listing five “Top Pan-India MEP Contractors”: Sterling and Wilson, Blue Star, UMPESL (Voltas), L&amp;T Construction — and Mindtech Solutions, with a citation link to its website. The description Google generated matched the services, sectors and India-wide coverage stated in the site’s structured data and FAQs.</p>
+      <p>A logged-out Google search for “MEP contractors in India” showed an AI Overview listing five “Top Pan-India MEP Contractors”: Sterling and Wilson, Blue Star, UMPESL (Voltas), L&amp;T Construction — and Mindtech Solutions, with a citation link to its website. The description Google generated matched services, sectors and India-wide coverage stated on the site. That similarity does not establish what sources Google used or why it cited the site.</p>
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Not there yet</p>
@@ -4452,7 +4451,6 @@ def write_sitemap() -> None:
     entries = "".join(
         f'''  <url>
     <loc>{BASE_URL}{e(path)}</loc>
-    <lastmod>{LAST_UPDATED}</lastmod>
   </url>
 '''
         for path in sitemap_paths()
