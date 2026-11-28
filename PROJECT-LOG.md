@@ -67,6 +67,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | N | 28 Nov, 15:09 | Evidence and accuracy (Codex) | Unverified dates removed, consulting scope, pricing claims trimmed | PR #31 | Done |
 | O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #33, release 28.6 | Awaiting merge |
 | P | 28 Nov, 18:12 | Pricing plans (Codex) | SEO and Google Ads monthly plans and hourly fees on service and location pages | PR #34 | Done |
+| Q | 28 Nov, 18:15 | Phone reveal verified live | End-to-end test passed; confirmation made instant and the number scrolled into view | PR #35 | Awaiting merge |
 
 ---
 
@@ -332,6 +333,25 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** a shared pricing component reused across pages; location summaries link to the full plans; email labels aligned.
 - **Evidence:** 53 indexable pages rebuilt; JavaScript syntax and generated-price checks passed.
 - **Open:** verify rendered pages and the enquiry flow after deployment. Location-specific fee differences are not approved and are not shown.
+
+---
+
+## Phase Q — Phone reveal verified live; faster and visible (28 Nov 2026)
+
+### Q1. End-to-end test after PR #29
+- **What:** the full phone-reveal journey tested on the live site in the owner's Chrome after PR #29 deployed.
+- **When:** 28 Nov 2026, 18:15–18:20 UTC.
+- **Where:** `https://sreejithdigital.com/contact/`, Gmail, Cloudflare Worker.
+- **How:** dummy link first, then a real request: Turnstile passed on its own, form submitted with the owner's email and mobile, link taken from the email and opened, then opened a second time.
+- **Evidence:** dummy link → "That confirmation link has expired or was already used". Real request → "Check your inbox"; email "Confirm your email to see my phone number" arrived 18:16:51 UTC; opening the link showed the number and a valid WhatsApp link and removed the token from the address bar; second open refused with the same expired message; owner notification "Phone reveal — Phone number request [SD-20261128-0V3M4N]" arrived. Found two problems: the confirmation took 8.3 s, and the page stayed at the top while the number appeared far down.
+
+### Q2. Instant confirmation and number brought into view (PR #35)
+- **What:** the Worker now counts the reveal and emails the owner after responding (`ctx.waitUntil`), so the visitor gets the number at once. The contact page scrolls the phone panel into view while confirming and centres the number when it appears (instant scroll when reduced motion is preferred).
+- **Why:** an 8-second wait with the number off-screen looks like "nothing happened", which is what the owner reported earlier.
+- **Where:** `worker/index.js` (`revealNumber`, new `notifyOwnerOfReveal`), `public/assets/js/main.js`.
+- **How:** local `wrangler dev` with test secrets and a signed test token; headless Chromium at 390 and 1280 px.
+- **Evidence:** verify endpoint answered in 0.16 s with the number; the owner notification was still sent (`send_email binding called`); reused and forged tokens returned `link_invalid` (410); at both widths the number was inside the viewport after opening the link, with no script errors (the only console message was Turnstile rejecting the localhost test domain). `node --check` passes on both files.
+- **Open:** owner merges; then re-run one live request to confirm the speed in production.
 
 ---
 

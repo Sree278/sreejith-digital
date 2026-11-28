@@ -27,16 +27,16 @@ const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120,
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/enquiry") {
       return handleEnquiry(request, env);
     }
     if (url.pathname === "/api/contact") {
-      return handleContactReveal(request, env);
+      return handleContactReveal(request, env, ctx);
     }
     if (url.pathname === "/api/contact/verify") {
-      return handleContactVerify(request, env);
+      return handleContactVerify(request, env, ctx);
     }
     if (url.pathname.startsWith("/api/")) {
       return json({ ok: false, code: "not_found" }, 404);
@@ -147,7 +147,7 @@ async function domainReceivesMail(domain) {
   }
 }
 
-async function handleContactReveal(request, env) {
+async function handleContactReveal(request, env, ctx) {
   if (request.method !== "POST") {
     return json({ ok: false, code: "method_not_allowed" }, 405, { Allow: "POST" });
   }
@@ -227,7 +227,7 @@ async function handleContactReveal(request, env) {
   }
 
   if (await dailyCapReached(env)) return json({ ok: false, code: "daily_limit" }, 429);
-  return revealNumber(env, email, visitorPhone, phone);
+  return revealNumber(env, ctx, email, visitorPhone, phone);
 }
 
 const VERIFY_TTL_MS = 30 * 60 * 1000;
@@ -315,7 +315,7 @@ async function countReveal(env) {
   await env.CONTACT_KV.put(key, String(Number(await env.CONTACT_KV.get(key)) + 1), { expirationTtl: 2 * 24 * 60 * 60 });
 }
 
-async function handleContactVerify(request, env) {
+async function handleContactVerify(request, env, ctx) {
   if (request.method !== "POST") {
     return json({ ok: false, code: "method_not_allowed" }, 405, { Allow: "POST" });
   }
@@ -339,12 +339,21 @@ async function handleContactVerify(request, env) {
     if (await dailyCapReached(env)) return json({ ok: false, code: "daily_limit" }, 429);
     await env.CONTACT_KV.put(usedKey, "1", { expirationTtl: 2 * 60 * 60 });
   }
-  return revealNumber(env, payload.e, payload.p, phone);
+  return revealNumber(env, ctx, payload.e, payload.p, phone);
 }
 
-async function revealNumber(env, email, visitorPhone, phone) {
-  await countReveal(env).catch(() => {});
-  // Tell the owner who asked — every reveal is also a lead. Best effort.
+async function revealNumber(env, ctx, email, visitorPhone, phone) {
+  // Counting and the owner notification run after the response is sent, so the
+  // visitor sees the number at once (sending the email took several seconds).
+  const background = (task) => (ctx && ctx.waitUntil ? ctx.waitUntil(task) : task);
+  await background(countReveal(env).catch(() => {}));
+  await background(notifyOwnerOfReveal(env, email, visitorPhone));
+  const digits = phone.replace(/^\+/, "");
+  return json({ ok: true, phone: `+${digits}`, whatsapp: `https://wa.me/${digits}` });
+}
+
+// Tell the owner who asked — every reveal is also a lead. Best effort.
+async function notifyOwnerOfReveal(env, email, visitorPhone) {
   if (env.ENQUIRY_EMAIL && env.ENQUIRY_TO && env.ENQUIRY_FROM) {
     try {
       const record = {
@@ -358,8 +367,6 @@ async function revealNumber(env, email, visitorPhone, phone) {
       // The reveal must not depend on the notification.
     }
   }
-  const digits = phone.replace(/^\+/, "");
-  return json({ ok: true, phone: `+${digits}`, whatsapp: `https://wa.me/${digits}` });
 }
 
 async function handleEnquiry(request, env) {
