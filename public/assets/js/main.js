@@ -183,7 +183,21 @@
   if (analyticsConfig) {
     const choice = store.get(CONSENT_KEY);
     if (choice === "granted") loadAnalytics();
-    if (!choice) setBannerOpen(true);
+    if (!choice && banner) {
+      // Ask quietly: only once the visitor has started reading (a scroll) or
+      // after 10 seconds, never the moment the page opens.
+      let asked = false;
+      const ask = () => {
+        if (asked) return;
+        asked = true;
+        window.removeEventListener("scroll", onScroll);
+        window.clearTimeout(timer);
+        setBannerOpen(true);
+      };
+      const onScroll = () => { if (window.scrollY > 300) ask(); };
+      const timer = window.setTimeout(ask, 10000);
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
   }
 
   document.addEventListener("click", (event) => {

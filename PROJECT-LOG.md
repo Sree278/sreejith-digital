@@ -68,6 +68,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | O | 28 Nov | Customer-facing content | City pages rebuilt for buyer intent; internal research and process notes removed from live pages | PR #33, release 28.6 | Awaiting merge |
 | P | 28 Nov, 18:12 | Pricing plans (Codex) | SEO and Google Ads monthly plans and hourly fees on service and location pages | PR #34 | Done |
 | Q | 28 Nov, 18:15 | Phone reveal verified live | End-to-end test passed; confirmation made instant and the number scrolled into view | PR #35 | Awaiting merge |
+| R | 29 Nov | Quieter consent | Analytics ask shown after scroll or 10 s as a small corner bar; phone CTA stays visible | PR #36, release 29.1 | Awaiting merge |
 
 ---
 
@@ -352,6 +353,19 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** local `wrangler dev` with test secrets and a signed test token; headless Chromium at 390 and 1280 px.
 - **Evidence:** verify endpoint answered in 0.16 s with the number; the owner notification was still sent (`send_email binding called`); reused and forged tokens returned `link_invalid` (410); at both widths the number was inside the viewport after opening the link, with no script errors (the only console message was Turnstile rejecting the localhost test domain). `node --check` passes on both files.
 - **Open:** owner merges; then re-run one live request to confirm the speed in production.
+
+---
+
+## Phase R — Quieter analytics consent (29 Nov 2026)
+
+### R1. Consent popup becomes a small, delayed corner bar (PR #36, release 2026-11-29.1)
+- **What:** the analytics consent popup no longer appears the moment a page opens. It shows only after the visitor scrolls past 300 px or after 10 seconds, as a small corner card (about 400 px wide on desktop; a slim bar above the "Get a free SEO review" button on phones). Text shortened to "Allow Google Analytics and Clarity to help improve this site? Details" with "Allow" and "No". The sticky mobile call to action is no longer hidden while the bar is open.
+- **Why:** owner found the popup disturbing and annoying. Choice offered: a quiet bar (keeps GA4/Clarity data for future Google Ads), no popup (Cloudflare's cookieless counter only), or no change. **Owner chose the quiet bar.** Analytics still load only after "Allow", as the privacy policy and India's DPDP Act require.
+- **When:** 29 Nov 2026, PR #36.
+- **Where:** `scripts/generate_site.py` (`consent_banner`), `public/assets/js/main.js`, `public/assets/css/styles.css`, all generated pages.
+- **How:** headless Chromium at 390 and 1280 px on the Thrissur page and the home page.
+- **Evidence:** not shown on load; shown after a scroll and after 10 s idle; not shown again after "No" and a reload; footer "Cookie settings" reopens it; no Google Tag Manager request after "No", requests start after "Allow"; on phones the bar (y 645–724) sits above the call to action (y 736–788) with no overlap; no script errors; 53 indexable pages pass the build checks.
+- **Open:** owner merges (after #30, #33 and #35, on which this branch is built).
 
 ---
 

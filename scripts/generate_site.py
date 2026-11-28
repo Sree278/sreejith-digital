@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-28.6"
+SITE_VERSION = "2026-11-29.1"
 DEFAULT_DESCRIPTION = (
     "SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
@@ -2452,10 +2452,10 @@ def consent_banner() -> str:
     if not analytics_enabled():
         return ""
     return '''<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Analytics choice">
-  <p>May I use analytics (Google Analytics and Microsoft Clarity) to see which pages help visitors? Nothing loads unless you allow it. <a href="/privacy/">Privacy policy</a></p>
+  <p>Allow Google Analytics and Clarity to help improve this site? <a href="/privacy/">Details</a></p>
   <div class="consent-actions">
-    <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow analytics</button>
-    <button class="btn btn--small btn--secondary" type="button" data-consent="denied">No thanks</button>
+    <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow</button>
+    <button class="btn btn--small btn--secondary" type="button" data-consent="denied">No</button>
   </div>
 </div>'''
 
