@@ -11,6 +11,18 @@ Newest first. Each entry records what changed, why, the evidence, and what comes
 
 ---
 
+## Phase R1 — Owner's automated release preference (28 Nov 2026)
+
+**What:** Recorded the owner's preference for agents to implement, review, merge and verify explicitly requested changes without repeated approval when permitted.
+
+**Why:** Reduce manual handoffs while preserving traceability, validation and production verification. **When:** 28 Nov 2026. **Where:** `DEPLOYMENT.md` and this log. **How:** Documented the preference and the boundary that higher-priority instructions, permissions and branch protections still apply.
+
+**Evidence:** The owner explicitly requested direct updates in this chat. The current session's Codex instructions require owner merges; the repository's deployment guide alone does not change that requirement. PR #31 was merged by the owner and release `2026-11-28.4` was verified live.
+
+**Open:** Merge this documentation update through the applicable owner-merge workflow; agent merge authority remains dependent on the instructions governing future sessions.
+
+---
+
 ## Phase S2 — Buyer clarity and accurate article dates (28 Nov 2026)
 
 **What:** Expanded consulting deliverables and responsibilities; removed unsupported India-wide pricing generalizations and the Kochi ranking timeline; omitted unverified shared article dates from visible bylines, Open Graph and article schema; corrected FAQ rich-result guidance.

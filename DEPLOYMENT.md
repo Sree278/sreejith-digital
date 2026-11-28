@@ -1,5 +1,11 @@
 # Deployment guide — sreejithdigital.com
 
+## Owner's release preference (28 Nov 2026)
+
+The owner authorizes an assisting agent to carry an explicitly requested change through implementation, validation, review, merge and production verification without asking for a second approval, when the agent's governing instructions and available permissions allow it. The owner expects a traceable branch and pull request, appropriate checks, and confirmation of the actual live outcome. This preference is not a grant of new account permissions and does not override higher-priority instructions, branch protection or mandatory review requirements. If a governing instruction requires the owner to merge, prepare the PR and clearly identify that remaining step.
+
+For a permitted release: confirm the repository and clean starting point; make and test the scoped change; record material changes in `PROJECT-LOG.md`; review the PR and its checks; use the authorized merge path; confirm that Cloudflare's production build completed; then verify the live version and affected pages or functionality. A merged PR, preview build or successful command alone is not proof of production. If a check or deployment fails, diagnose and report the actual state; avoid bypassing safeguards. Keep a rollback path and preserve unrelated work.
+
 This repository now supports both Cloudflare deployment paths. The original failed build came from **Workers Builds / Wrangler**, not classic Cloudflare Pages:
 
 ```text
