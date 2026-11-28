@@ -64,6 +64,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | K | 28 Nov, 08:56–10:21 | Phone safeguards | Signed email link, daily cap (KV), Turnstile | PRs #22–#25 | Done |
 | L | 28 Nov, 10:39–11:20 | Email verification switched on and debugged | Brevo sender, invalid key replaced, token reuse fixed, logs on, link bug fixed | PRs #26–#29 | PR #29 awaiting merge |
 | M | 28 Nov, 12:04 | Log book | Complete history; mandatory logging rules for every PR | PR #30, `AGENTS.md` | Awaiting merge |
+| N | 28 Nov, 15:09 | Evidence and accuracy (Codex) | Unverified dates removed, consulting scope, pricing claims trimmed | PR #31 | Done |
 
 ---
 
@@ -277,6 +278,27 @@ This file is the permanent log book of the website. It lives in the repo and is 
 - **How:** history rebuilt from GitHub PRs #1–#29, the full git history, `SEO-STRATEGY.md`, `DEPLOYMENT.md` and the earlier log; dates and PR numbers checked against the GitHub API.
 - **Evidence:** all 29 PRs and their merge times appear in the phases above.
 - **Open:** owner merges PR #30.
+
+---
+
+## Phase N — Evidence and accuracy pass by Codex (28 Nov 2026, PR #31)
+
+Recorded by Codex in the earlier log format and moved here when the log was rebuilt. Merged by the owner 15:09 UTC.
+
+### N1. Evidence-led SEO foundations
+- **What:** documented a Google Search competitor snapshot and a phased SEO programme; removed unverified shared modification dates from the sitemap and WebPage schema; clarified the case study's AI Overview observation.
+- **Why:** result positions depend on context, and similarity to source text does not prove ranking or citation causes. Search engines should get modification dates only when accurate per page.
+- **Where:** `SEO-STRATEGY.md`, `scripts/generate_site.py`, `public/` and the sitemap.
+- **How:** reviewed competitor pages, Google Search Central guidance, Search Console and one Google India results page; regenerated the site.
+- **Evidence:** Search Console showed zero clicks and impressions for the available 26 Nov data; indexing still processing. A Chennai desktop search for "seo consultant in india" showed MysticDigi first among web results (a dated observation, not a universal ranking).
+- **Open:** recheck Search Console as data matures; audit location pages for distinct value; use only verifiable client proof.
+
+### N2. Buyer clarity and accurate article dates
+- **What:** expanded consulting deliverables and responsibilities; removed unsupported India-wide pricing generalisations and the Kochi ranking timeline; removed unverified shared article dates from bylines, Open Graph and article schema; corrected FAQ rich-result guidance.
+- **Why:** buyers need a clear, honest scope; article dates must reflect real publication or major updates. Google stopped showing FAQ rich results on 7 May 2026.
+- **Where:** `scripts/generate_site.py`, `public/`, `SEO-STRATEGY.md`.
+- **Evidence:** 53 indexable pages regenerated; sitemap URLs unique with canonicals, one H1 and parseable JSON-LD.
+- **Open:** confirm real per-article dates before publishing them; run Google's Rich Results Test; confirm business days.
 
 ---
 
