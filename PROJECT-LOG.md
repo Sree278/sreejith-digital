@@ -11,6 +11,20 @@ Newest first. Each entry records what changed, why, the evidence, and what comes
 
 ---
 
+## Phase S2 — Buyer clarity and accurate article dates (28 Nov 2026)
+
+**What:** Expanded consulting deliverables and responsibilities; removed unsupported India-wide pricing generalizations and the Kochi ranking timeline; omitted unverified shared article dates from visible bylines, Open Graph and article schema; corrected FAQ rich-result guidance.
+
+**Why:** Buyers need a clear, honest scope and reliable information; article dates should reflect their actual publication or significant update, not a site-wide default.
+
+**When:** 28 Nov 2026. **Where:** scripts/generate_site.py, generated public pages, SEO-STRATEGY.md and this log. **How:** Reviewed the existing consulting and location copy, compared Google Search guidance, updated the generator and rebuilt the site.
+
+**Evidence:** The consultant-versus-agency guide entered the repository on 28 Nov, while the previous shared date said 27 Nov. Google stopped displaying FAQ rich results on 7 May 2026 and says publication dates should reflect real dates. Search Console data is still insufficient to select keywords by performance.
+
+**Open:** Confirm actual per-article dates before publishing them; review remaining city pages for distinctive value and freshness; validate eligible structured data with Google's Rich Results Test and confirm business days. Owner merge, deployment and live verification remain pending.
+
+---
+
 ## Phase S1 — Evidence-led SEO foundations (28 Nov 2026)
 
 **What:** Documented a Google Search competitor snapshot and phased SEO programme; removed unverified shared modification dates from the sitemap and WebPage schema; clarified the case study's AI Overview observation.

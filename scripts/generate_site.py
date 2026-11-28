@@ -152,35 +152,37 @@ SERVICES = [
         "slug": "seo-consulting",
         "name": "SEO Consulting",
         "short": "Senior-level direction for teams that already have execution capacity.",
-        "description": "SEO consultant in India for in-house teams: senior-led audit, roadmap and release review. Market retainers run ₹10,000–₹50,000 a month; quote after a free review.",
+        "description": "SEO consultant in India for in-house teams: an audit, prioritised roadmap and implementation review. Get a written quote after a free review.",
         "intro": (
             "An SEO consultant in India for teams that can ship the work but need "
             "a sharper strategy, a second opinion, or a reliable decision framework."
         ),
-        "audience": "In-house teams, founders, and agencies that need expertise without a full outsourced programme.",
+        "audience": "In-house teams, founders, and agencies with developers or writers who need a clear SEO plan, a second opinion, or help reviewing changes.",
         "included": [
             ("Strategy sessions", "Working sessions that turn ambiguous goals into a focused search plan."),
-            ("Objective audit", "An unbiased review of current performance, technical debt, and content gaps."),
+            ("Objective audit", "Review search performance, crawl and indexing issues, priority pages, and content gaps using the data available."),
             ("Migration guidance", "Risk reviews and launch checklists for redesigns, replatforms, and domain changes."),
-            ("Stakeholder alignment", "Documentation that helps marketing, engineering, and leadership make the same decisions."),
+            ("Stakeholder alignment", "Explain recommendations and trade-offs so marketing, engineering and leadership can agree on ownership and priorities."),
             ("Quality assurance", "Review implementations before they reach production."),
         ],
         "deliverables": [
-            "Written opportunity assessment",
-            "Quarterly priority framework",
+            "Written assessment with findings, evidence and recommended actions",
+            "Prioritised roadmap with proposed owners and dependencies",
             "Decision log and implementation checklist",
-            "Optional workshop recordings or notes",
+            "Performance commentary and next actions, as agreed in scope",
         ],
         "process": [
             ("Align", "Clarify commercial goals, team structure, and the decisions that need support."),
             ("Review", "Inspect data, site architecture, content, and current ways of working."),
             ("Recommend", "Present options with trade-offs rather than a generic best-practice list."),
-            ("Support", "Stay available for implementation questions, QA, and monthly recalibration."),
+            ("Support", "Review agreed changes, answer implementation questions and discuss performance and next actions at the agreed cadence."),
         ],
         "faq": [
             ("Is this a retainer?", "It can be. Advisory support is usually most useful as a recurring monthly or quarterly engagement."),
             ("Will you write every brief?", "The scope is flexible. Some teams want strategy only; others want briefs and implementation review too."),
-            ("How much does an SEO consultant cost in India?", "Published monthly SEO retainers in India commonly sit between about ₹10,000 and ₹50,000, depending on site size, competition and deliverables; one-off audits are priced separately. I checked published Kerala packages and an AI summary on Google India in November 2026. My own quote is set after a free review, once the scope is clear, and is written down before work starts."),
+            ("Who implements the recommendations?", "That is agreed before work starts. Your developers or writers can implement the recommendations while I provide direction and review; any hands-on work is specified in the scope."),
+            ("What will an audit or roadmap show?", "An assessment can list the issue, supporting evidence, impact, recommended action and priority. A roadmap adds proposed ownership and dependencies, so your team can decide what to do first."),
+            ("How much does an SEO consultant cost in India?", "Costs vary with the size and condition of the site, the work required and who implements it. I provide a written quote after a free review once the scope is clear; one-off audits and ongoing support can have different scopes."),
             ("SEO consultant or SEO agency: which should I choose?", "Choose an agency if you need ads, social media, design and SEO delivered by one team. Choose a consultant if you want one accountable specialist to set the strategy, review the work and report results. The guide on consultant versus agency in India sets out the questions to ask either one."),
         ],
     },
@@ -871,7 +873,7 @@ STATE_CITIES = {
             ("Should my Kochi business target “Kochi”, “Cochin” or “Ernakulam”?", "All three are searched. Lead with the name your customers use (check your Search Console queries), mention the others once where it reads naturally, and use locality names like Kakkanad or Edappally where you actually serve. Don’t build a separate page for each name; that is duplication."),
             ("Should I hire an SEO company in Kochi or a dedicated expert?", "If you want ads, social media, design and SEO run by one team, an agency fits. If you want one accountable person doing the strategy and the hands-on SEO, a dedicated expert fits. I lead every engagement myself and work with Kochi businesses remotely."),
             ("Can an Infopark company rank outside Kerala?", "Yes, and that is usually the right goal. Product and service firms in Kochi rarely need the city in their keywords. They need pages built around what buyers in Bengaluru, the Gulf or overseas type, plus proof those buyers trust."),
-            ("How long does SEO take for a Kochi business?", "With a sound site, local service terms often move within two to three months and settle over four to six. In my published case study, five commercial terms reached page 1 in about three months — in other markets, so treat it as a reference, not a promise."),
+            ("How long does SEO take for a Kochi business?", "There is no reliable fixed timeline: the site's starting point, competition, indexing and how quickly changes are implemented all matter. In my published case study, five commercial terms reached page 1 in about three months in other markets; that is one dated result, not a forecast for Kochi."),
             ("Do you have an office in Kochi?", "No. I’m from Thrissur and based in Chennai. I work with Kochi businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
         ],
         "nearby": ["thrissur", "trivandrum", "calicut"],
@@ -1638,7 +1640,7 @@ RESOURCES = [
         "slug": "seo-cost-india",
         "name": "SEO Cost in India: A Practical Pricing Guide for 2026",
         "short": "Understand pricing models, scope variables and the questions to ask before comparing quotes.",
-        "description": "SEO cost in India, 2026: published retainer ranges of ₹10,000–₹50,000 a month, what changes the price, how to compare quotes and the red flags to avoid.",
+        "description": "Understand SEO cost in India: compare audits, consulting and ongoing programmes, what changes the scope, and the questions to ask before choosing a quote.",
         "category": "SEO Strategy",
         "reading": "7 min read",
         "intro": "SEO quotes are difficult to compare because two proposals with the same monthly fee can describe completely different work. Start by comparing scope, evidence and ownership.",
@@ -1656,15 +1658,15 @@ RESOURCES = [
                 ],
             },
             {
-                "heading": "Published price ranges in India (checked November 2026)",
+                "heading": "Why SEO prices vary",
                 "paragraphs": [
-                    "These are ranges businesses actually see, gathered from published packages and from an AI summary on Google India on 28 November 2026. They are market context, not a quote, and they move with scope.",
+                    "Published prices and quotes vary widely. A small sample of packages or a search-generated summary cannot establish a typical price across India. Ask each provider for a written scope and compare like with like.",
                 ],
                 "bullets": [
-                    "Local or basic SEO: roughly ₹5,000–₹20,000 a month for a smaller scope.",
-                    "E-commerce or multi-market SEO: often ₹10,000–₹50,000 or more a month, depending on catalogue size and competition.",
-                    "Kerala SEO providers: published packages started between about ₹10,000 and ₹15,000 a month, with larger plans up to ₹50,000; one agency advertised from ₹3,000.",
-                    "Hourly platform rates for individual consultants: often quoted around $5–$10 an hour on global marketplaces.",
+                    "Check whether the quote covers a one-off audit, advisory support or ongoing implementation.",
+                    "Compare the number and complexity of pages, markets and technical changes included.",
+                    "Check whether writing, development, tools and reporting are included or billed separately.",
+                    "Ask who will carry out the work and what happens when the scope changes.",
                 ],
                 "callout": "A very low fee is not automatically poor value, and a high fee is not automatically better. Compare written scope, who does the work and how results are reported.",
             },
@@ -1978,7 +1980,7 @@ RESOURCES.append(
             {
                 "heading": "Cost and accountability",
                 "paragraphs": [
-                    "Published SEO retainers in India commonly run from about ₹10,000 to ₹50,000 a month across both models, with wide variation by scope. Price alone does not separate the two. What matters is who does the work, how it is written down and how results are reported.",
+                    "Consulting and agency prices vary with the scope and the people involved. Price alone does not separate the two. Compare who does the work, what is written into the agreement and how results are reported.",
                 ],
                 "bullets": [
                     "Ask who will actually work on your site, and for how many hours.",
@@ -2499,11 +2501,7 @@ def render_page(
         raise ValueError(f"Expected exactly one H1 on {path}")
     article_meta = ""
     if og_type == "article":
-        article_meta = (
-            f'  <meta property="article:published_time" content="{LAST_UPDATED}">\n'
-            f'  <meta property="article:modified_time" content="{LAST_UPDATED}">\n'
-            f'  <meta property="article:author" content="{e(OWNER_NAME)}">\n'
-        )
+        article_meta = f'  <meta property="article:author" content="{e(OWNER_NAME)}">\n'
     canonical = BASE_URL + path
     graph = base_schema(path, title, description, page_type, about_id)
     if schema_extra:
@@ -3896,8 +3894,6 @@ def resource_page(resource: dict) -> None:
         "headline": resource["name"],
         "description": resource["description"],
         "about": resource["category"],
-        "datePublished": LAST_UPDATED,
-        "dateModified": LAST_UPDATED,
         "author": {"@id": PERSON_ID},
         "publisher": {"@id": BUSINESS_ID},
         "mainEntityOfPage": {"@id": BASE_URL + path + "#webpage"},
@@ -3909,13 +3905,13 @@ def resource_page(resource: dict) -> None:
         eyebrow=resource["category"],
         title=resource["name"],
         lede=resource["intro"],
-        meta=[resource["category"], resource["reading"], f"Updated {LAST_UPDATED}"],
+        meta=[resource["category"], resource["reading"]],
     )}
 
 <section class="section">
   <div class="container article-layout">
     <article class="prose article-prose">
-      <p class="byline">By <a href="/about/">{e(OWNER_NAME)}</a>, SEO consultant · Updated {e(LAST_UPDATED)}</p>
+      <p class="byline">By <a href="/about/">{e(OWNER_NAME)}</a>, SEO consultant</p>
       {''.join(sections)}
       <div class="article-end"><span aria-hidden="true">✦</span><p>Written by <a href="/about/"><strong>{e(OWNER_NAME)}</strong></a> · Practical SEO guidance from real client work.</p></div>
     </article>
@@ -4027,8 +4023,6 @@ def case_study_page(study: dict) -> None:
         "@id": BASE_URL + path + "#article",
         "headline": study["h1"],
         "description": study["description"],
-        "datePublished": LAST_UPDATED,
-        "dateModified": LAST_UPDATED,
         "author": {"@id": PERSON_ID},
         "publisher": {"@id": BUSINESS_ID},
         "mainEntityOfPage": {"@id": BASE_URL + path + "#webpage"},
