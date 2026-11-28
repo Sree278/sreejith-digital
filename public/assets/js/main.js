@@ -365,7 +365,14 @@
       if (wa && /^https:\/\/wa\.me\/[0-9]+$/.test(data.whatsapp || "")) wa.setAttribute("href", data.whatsapp);
       form.hidden = true;
       if (result) result.hidden = false;
+      bringIntoView(result || panel);
       trackEvent("phone_reveal", {});
+    };
+    // The panel sits low on the page; show the visitor where the answer appears.
+    const bringIntoView = (element) => {
+      if (!element || !element.scrollIntoView) return;
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      element.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     };
     const setStatus = (text, state) => {
       if (!status) return;
@@ -378,6 +385,7 @@
     const verifyToken = new URLSearchParams(window.location.search).get("verify");
     if (verifyToken) {
       setStatus("Confirming your email…");
+      bringIntoView(panel);
       fetch("/api/contact/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
