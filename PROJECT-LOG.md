@@ -459,6 +459,15 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### W1. Contractor ranking observations and Kerala consulting offers
+
+- **What and why:** Added dated contractor search examples, an early written-review offer on the contractor page, and pricing and next steps for Kochi and Thrissur prospects.
+- **When and where:** 30 November 2026, release 2026-11-30.1. Updated the generator, resulting pages and the dated case study. The shared Hyderabad navigation summary also needed correction.
+- **How and evidence:** Counted standard organic results in Google India from Kerala. Mindtech appeared seventh in Chennai and Delhi, fifth for Delhi NCR and sixth for MEP companies in Chennai. Hyderabad varied between absent and seventh. Kept the earlier November baseline dated separately. Regenerated 53 sitemap pages and checked headings, structured data and both city offers.
+- **Open:** Compare later Search Console periods and genuine enquiries. Rankings are dated observations.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |

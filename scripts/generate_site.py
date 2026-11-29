@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-29.3"
+SITE_VERSION = "2026-11-30.1"
 ASSET_VERSION = "2026-11-29.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -103,6 +103,12 @@ CLIENT_RANKINGS = [
     {"term": "Fire protection contractor", "city": "Bengaluru", "position": 5},
     {"term": "HVAC contractor", "city": "Bengaluru", "position": 8},
 ]
+NOVEMBER_MEP_CHECK = (
+    "On 30 November 2026, a Google India check from Kerala showed Mindtech’s city pages at #7 for "
+    "“MEP contractors in Chennai” and “MEP contractors in Delhi”, and #5 for “MEP contractors in Delhi NCR”. "
+    "For “MEP contractors in Hyderabad”, the page was absent on the first check and #7 on the second. "
+    "These positions count organic web results, excluding ads and Maps."
+)
 CLIENT_NOT_YET = [
     "Electrical contractor (Bengaluru)",
     "AC / HVAC AMC (Bengaluru)",
@@ -709,8 +715,8 @@ LOCATIONS = [
         "title": "SEO Expert in Hyderabad | Sreejith Digital",
         "description": "Remote SEO consulting for Hyderabad and Secunderabad businesses: technical SEO, B2B search and honest, dated reporting on work in progress.",
         "h1": "SEO expert in Hyderabad",
-        "lede": "Hyderabad is active in my client work right now: a dedicated page built on the client’s Telangana projects. It is not on page 1 yet, and this page will say so until it is.",
-        "short": "Active client work, not on page 1 yet — reported honestly.",
+        "lede": "Hyderabad is active in my client work right now: a dedicated page built on the client’s Telangana projects. On 30 November 2026 it appeared on page one for “MEP contractors in Hyderabad” on one of two Google India checks from Kerala.",
+        "short": "Dated search results for a contractor serving Telangana.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "",
         "context_heading": "How Hyderabad searches",
@@ -3461,14 +3467,14 @@ def industry_page(industry: dict) -> None:
         proof_html = f'''<section class="section section--surface">
   <div class="container split-section">
     <div>
-      {section_header("Evidence", "Results for an MEP contractor", "Client pages in Google India on the date they were recorded, and what has not reached page 1 yet.", ("Read the case study", CASE_STUDY_URL))}
+      {section_header("Evidence", "Results for an MEP contractor", "Google India results for Mindtech Solutions, with the exact searches and observation dates.", ("Read the case study", CASE_STUDY_URL))}
       {rankings_table(CLIENT_RANKINGS, f"Client pages, Google India, recorded {RESULTS_DATE}.")}
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Google AI Overview · {e(AI_CITATION_DATE)}</p>
       <h3>Cited for “MEP contractors in India”</h3>
       <p>Google’s AI Overview listed the client beside four national MEP contractors, with a link to its website.</p>
-      <p class="eyebrow">Not on page 1 yet</p>
+      <p class="eyebrow">Outside page one on {e(RESULTS_DATE)}</p>
       {dash_list(CLIENT_NOT_YET)}
     </aside>
   </div>
@@ -3517,6 +3523,9 @@ def industry_page(industry: dict) -> None:
         body = f'''<section class="section section--tight">
   <div class="container">
     {answer_block(flagship["answer"])}
+    <div class="prose"><p>{e(NOVEMBER_MEP_CHECK)}</p>
+    <p>Send your website, the trade you want enquiries for and the cities you serve. I’ll send a free written review with the first three changes I’d make.</p>
+    <p><a href="/free-seo-review/">Request a contractor website review →</a></p></div>
   </div>
 </section>
 
@@ -3928,6 +3937,19 @@ def state_city_page(state_slug: str, city: dict) -> None:
         ]
         nearby_heading = "Other Tamil Nadu cities"
         nearby_intro = "What businesses in nearby cities need from search."
+    city_offers = {
+        "kochi": ("SEO for Kochi contractors and service businesses",
+                  "Tell me which contracts you want and where your buyers search. I’ll review one service page and suggest three changes in writing."),
+        "thrissur": ("SEO consulting for Thrissur small businesses",
+                     "Tell me what you sell and which customers you want to reach. We can discuss your site in Malayalam or English. Your free written review covers the first three changes I’d make."),
+    }
+    offer_html = ""
+    if state_slug == "kerala" and city["slug"] in city_offers:
+        heading, description = city_offers[city["slug"]]
+        offer_html = f'''<div class="prose"><h2>{e(heading)}</h2><p>{e(description)}</p>
+    <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
+    <p><a href="/free-seo-review/">Get a free written SEO review →</a></p>
+    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” respectively in a Google India check from Kerala. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p></div>'''
     main = f'''{page_hero(
         path=path,
         eyebrow=f"{state_label} · {label}{aka}",
@@ -3939,7 +3961,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
 
 <section class="section section--tight">
   <div class="container">
-    {answer_block(state_city_answer(state_slug, city))}
+    {answer_block(state_city_answer(state_slug, city))}{offer_html}
   </div>
 </section>
 
@@ -4294,12 +4316,14 @@ def case_study_page(study: dict) -> None:
       <h2>Outcomes</h2>
       <h3>Google positions, {e(RESULTS_DATE)}</h3>
       {rankings_table(CLIENT_RANKINGS, f"Client pages, Google India, recorded {RESULTS_DATE}.")}
+      <h3>City searches on 30 November 2026</h3>
+      <p>{e(NOVEMBER_MEP_CHECK)} The same Chennai page also appeared at #6 for “MEP companies in Chennai”.</p>
       <h3>Google AI Overview, {e(AI_CITATION_DATE)}</h3>
       <p>A logged-out Google search for “MEP contractors in India” showed an AI Overview listing five “Top Pan-India MEP Contractors”: Sterling and Wilson, Blue Star, UMPESL (Voltas), L&amp;T Construction — and Mindtech Solutions, with a citation link to its website. The description Google generated matched services, sectors and India-wide coverage stated on the site. That similarity does not establish what sources Google used or why it cited the site.</p>
     </div>
     <aside class="aside-panel">
-      <p class="eyebrow">Not there yet</p>
-      <h3>What hasn’t reached page 1</h3>
+      <p class="eyebrow">{e(RESULTS_DATE)} baseline</p>
+      <h3>Outside page one at the earlier check</h3>
       {not_yet}
       <p class="table-note">Reported because results pages that only show wins mean nothing.</p>
     </aside>
