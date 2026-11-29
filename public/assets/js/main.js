@@ -183,7 +183,21 @@
   if (analyticsConfig) {
     const choice = store.get(CONSENT_KEY);
     if (choice === "granted") loadAnalytics();
-    if (!choice) setBannerOpen(true);
+    if (!choice && banner) {
+      // Ask quietly: only once the visitor has started reading (a scroll) or
+      // after 10 seconds, never the moment the page opens.
+      let asked = false;
+      const ask = () => {
+        if (asked) return;
+        asked = true;
+        window.removeEventListener("scroll", onScroll);
+        window.clearTimeout(timer);
+        setBannerOpen(true);
+      };
+      const onScroll = () => { if (window.scrollY > 300) ask(); };
+      const timer = window.setTimeout(ask, 10000);
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
   }
 
   document.addEventListener("click", (event) => {
@@ -234,7 +248,7 @@
     email: "Business email",
     website: "Website",
     service: "What do you need?",
-    budget: "Monthly marketing budget",
+    budget: "Monthly service fee budget",
     message: "Message",
     offer: "Enquiry type",
     form_location: "Form",
@@ -365,12 +379,27 @@
       if (wa && /^https:\/\/wa\.me\/[0-9]+$/.test(data.whatsapp || "")) wa.setAttribute("href", data.whatsapp);
       form.hidden = true;
       if (result) result.hidden = false;
+      bringIntoView(result || panel);
       trackEvent("phone_reveal", {});
     };
+    // The panel sits low on the page; show the visitor where the answer appears.
+    const bringIntoView = (element) => {
+      if (!element || !element.scrollIntoView) return;
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      element.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    };
+    const setStatus = (text, state) => {
+      if (!status) return;
+      status.textContent = text;
+      if (state) status.dataset.state = state;
+      else status.removeAttribute("data-state");
+    };
+
     // Opened from the confirmation email: ?verify=<signed token>
     const verifyToken = new URLSearchParams(window.location.search).get("verify");
     if (verifyToken) {
       setStatus("Confirming your email…");
+      bringIntoView(panel);
       fetch("/api/contact/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -387,13 +416,6 @@
         })
         .catch(() => setStatus("The check couldn’t reach the server. Please use the enquiry form or email.", "error"));
     }
-    const setStatus = (text, state) => {
-      if (!status) return;
-      status.textContent = text;
-      if (state) status.dataset.state = state;
-      else status.removeAttribute("data-state");
-    };
-
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const emailField = form.querySelector('[name="email"]');

@@ -59,7 +59,7 @@ Configured in the Cloudflare dashboard and verified live (SSL Labs A+ on all fou
 | Email Routing | On. `hello@sreejithdigital.com` → owner's verified inbox. MX ×3, SPF `include:_spf.mx.cloudflare.net ~all`, DKIM `cf2024-1`, DMARC `p=reject; sp=reject; adkim=s; aspf=s` |
 | Google Search Console | Domain property verified by DNS TXT; sitemap submitted |
 | Bing Webmaster Tools | Verified by CNAME (DNS only, not proxied); sitemap submitted |
-| Crawler Hints (IndexNow) | On |
+| Crawler Hints (IndexNow) | On — but on 29 Nov 2026 Bing Webmaster Tools showed no IndexNow submissions received, so it does not cover this Worker-served site. Replaced by `scripts/indexnow.py` and the IndexNow GitHub Action (section 3) |
 | Registrar | Transfer lock, WHOIS privacy and auto-renew on; expires 26 Nov 2027 |
 
 Keep the `google-site-verification` TXT record and the Bing CNAME (`18cbf232….sreejithdigital.com` → `verify.bing.com`), or the search consoles lose verification.
@@ -129,6 +129,15 @@ Without the binding or the secret the form still works: it opens the visitor's e
 - Bing Webmaster Tools → **Import from Google Search Console**.
 - Cloudflare → **Security → Bots / AI Crawl Control**: make sure search and citation crawlers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) are allowed. Blocking only training crawlers is a valid choice.
 - Add the `www` → apex Redirect Rule described below.
+
+#### IndexNow for Bing, ChatGPT search and Copilot (29 Nov 2026)
+
+**Why:** on 29 Nov 2026 Bing had indexed none of the pages; URL Inspection showed the homepage as "Discovered but not crawled" (discovered 27 Nov), and the IndexNow report had received nothing. Bing's index also feeds ChatGPT search and Microsoft Copilot.
+
+- **Key file:** `public/0e3534535e2618238beb261c7b65557b.txt` (contains its own name). Public by design: IndexNow checks this file to confirm the site owns the submissions. Do not rename or delete it; if it is ever changed, the script finds the new one automatically.
+- **Automatic:** `.github/workflows/indexnow.yml` runs on every push to `main` that touches `public/`. It waits until Cloudflare serves the new build (key file and one changed page match the commit), then submits the changed pages to `api.indexnow.org`. The first run after the key file is added submits all sitemap URLs.
+- **Manual, all pages:** GitHub → Actions → IndexNow → Run workflow → tick "Submit every sitemap URL". Or locally: `python3 scripts/indexnow.py --all --wait` (`--dry-run` prints the list without sending).
+- **Check it worked:** Bing Webmaster Tools → IndexNow shows the URLs received; URL Inspection for `/` should move from "Discovered but not crawled" to indexed. A red workflow run means a configuration error (HTTP 400, 403 or 422); temporary errors (429, 5xx) are logged but do not fail the run.
 
 ## What changed in the repository
 
