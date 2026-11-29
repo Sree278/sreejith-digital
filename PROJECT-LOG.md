@@ -459,6 +459,16 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### V1. Reconcile an organic enquiry to its business outcome
+
+- **What and why:** Enabled GA4 reporting by opaque enquiry reference so the owner can match a consented web enquiry to its inbox record, qualification and first cleared payment.
+- **When and where:** 29 Nov 2026, GA4 property 565911323, production free-review form, receiving inbox, private offline register and `DEPLOYMENT.md`.
+- **How:** Followed an unpaid Google result, allowed analytics, submitted one labelled internal enquiry and matched its receipt to the inbox and GA4 Realtime. Created and verified the event-scoped Enquiry reference dimension. Kept the private register outside the repository.
+- **Evidence:** One matching inbox message and one matching GA4 event. The generate_lead key event was already active. A simulated qualification and payment exercised the register formulas. The saved test contributes zero enquiries, wins and receipts.
+- **Open:** Reconcile the first genuine payment against a receipt. Check the processed session source/medium in GA4 when the new dimension has data. Outcome entry remains manual.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
@@ -496,5 +506,5 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
-- **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
+- **Owner:** internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
 - **Milestones:** M1 measurement live (due 4 Dec 2026, mostly done); M2 indexed + entity (26 Dec 2026); M3 first traction (25 Jan 2027) — see `SEO-STRATEGY.md` §10.
