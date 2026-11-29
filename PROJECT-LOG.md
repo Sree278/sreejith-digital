@@ -70,7 +70,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | Q | 28 Nov, 18:15 | Phone reveal verified live | End-to-end test passed; confirmation made instant and the number scrolled into view | PR #35 | Done |
 | R | 29 Nov | Quieter consent | Analytics ask shown after scroll or 10 s as a small corner bar; phone CTA stays visible | PR #36, release 29.1 | Done |
 | S | 29 Nov, 18:58 | Release 29.1 live | #30, #33, #35, #36 merged and deployed; live checks passed | PR #37 | Done |
-| T | 29 Nov | SEO buyer offers | India contractor SEO and Kerala small-business consulting | Two existing landing pages and SEO strategy | Draft |
+| T | 29 Nov | SEO buyer offers | India contractor SEO and Kerala small-business consulting | PR #39, two existing landing pages and SEO strategy | Draft |
 
 ---
 
@@ -386,7 +386,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ## Phase T — Contractor SEO and Kerala consulting offers (29 Nov 2026)
 
-### T1. Clearer SEO offers on two priority pages (draft PR, proposed release 2026-11-29.2)
+### T1. Clearer SEO offers on two priority pages (draft PR #39, proposed release 2026-11-29.2)
 
 - **What:** Clarified the contractor page’s India-wide offer, first-month scope and dated Mindtech proof. Put published hourly and monthly SEO options and the free written review at the top of the Kerala page. Aligned the Kerala price FAQ and the priority keyword map.
 - **Why:** The owner chose ongoing SEO for contractors across India and consulting for small businesses in Kerala. Prospects needed to see the starting cost, what work they could buy and how to start.
