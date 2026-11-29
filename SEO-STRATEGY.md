@@ -112,7 +112,7 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 | `/services/ai-search-optimization/` | ai seo expert (100–1k; Trends rising +60%) | ai seo expert in kerala (<100) | |
 | `/resources/seo-cost-india/` | how much does seo cost in india (popular autosuggest) | seo cost for small business per month | PAA "How much does it cost to hire an SEO expert?" on every Kerala SERP |
 | `/industries/ecommerce/` | ecommerce seo expert in kerala (<100) | — | LSIGraph AI prompt |
-| `/industries/construction-mep-contractors/` | seo for construction companies in India | seo for MEP contractors · HVAC contractor SEO | Ongoing SEO, with dated contractor results from Bengaluru and Delhi NCR. |
+| `/industries/construction-mep-contractors/` | seo for mep contractors (L) | hvac contractor seo | Proof-backed quick win |
 
 **Not targeted:** training intent ("seo expert course", "kaise bane", salary, interview questions — YouTube autosuggest) and "top 10 / no 1 seo expert" lists (self-ranking).
 
@@ -185,7 +185,7 @@ Targets are estimates for a domain registered on 26 Nov 2026, not guarantees.
 | Reviews | Clutch, GoodFirms, LinkedIn, GBP (if eligible) | Monthly |
 | Core Web Vitals, UX friction | PageSpeed Insights, Clarity | Monthly |
 
-**Buyer-intent pages (29 Nov 2026):** Review the contractor and Kerala pages weekly in Search Console using India and Web filters. Compare complete 28-day periods for the same pages and queries. Use the enquiry record to track qualified opportunities, paid one-off work and retainers. Keep the source marked unknown where attribution cannot be verified.
+**Kerala consulting (29 Nov 2026):** Review the Kerala page weekly in Search Console using India and Web filters. Compare complete 28-day periods for the same pages and queries. Use the enquiry record to track qualified opportunities, paid one-off work and retainers. Keep the source marked unknown where attribution cannot be verified.
 
 **Monthly routine (first working day):** export GSC queries → update tracker → run the 20-keyword check and 15 AI prompts → note what moved and why → one decision for the month → log it in `PROJECT-LOG.md`.
 
@@ -383,3 +383,106 @@ This section supersedes conflicting assumptions in sections 15–18. The previou
 - Keep existing accurate structured data and test eligible features; do not add schema merely to increase its quantity. Google does not guarantee a rich result even for valid markup. Verify the stated business days before presenting assumed hours as fact. The Rich Results Test remains a pending check, not a completed validation.
 
 **Release and review rules.** Every public change should be checked for factual accuracy, mobile usability, crawlability and broken links, documented in the project log, and verified on the production domain after deployment. Review results after sufficient data accumulates; no assumed 3-, 6- or 12-month ranking deadlines. Follow Google's [people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content): publish original, accurate material that solves a real buyer problem, not pages created solely to capture near-identical searches. Structured data should reflect visible content; it is not evidence of an AI citation or a ranking guarantee. The previously stated review and referring-domain counts are activity ideas, not rankings requirements or purchase targets.
+
+## 20. Lead review: evidence, calls and experiments (29 Nov 2026)
+
+Written by Claude as SEO lead at the owner's request: make the call, test it in the real world and keep learning until the site brings more of the right clients. It does not change the guardrails in section 14. Where it conflicts with the content plan in section 12, this section wins until the 27 Dec 2026 review.
+
+### Baseline, day 3
+
+Method: Google India (`gl=in`, `hl=en`, `pws=0`, 10 results) and Bing India in the owner's signed-in built-in browser, Chennai IP, 29 Nov 2026 about 09:15–09:40 UTC; Google Search Console and Bing Webmaster Tools read the same hour. Positions are one observation, not a fixed ranking.
+
+| Check | Result |
+| --- | --- |
+| Google index | Search Console HTTPS report: 41 indexed URLs (breadcrumbs valid on 42). URL Inspection: `/services/seo-consulting/` "URL is on Google". The page indexing report was still processing |
+| Google performance (data to 27 Nov) | 0 clicks; 3 impressions on each of 10 pages at average position 1, consistent with `site:` checks; no organic query data yet |
+| Bing index | 0 pages: `site:sreejithdigital.com` returns unrelated results. URL Inspection for `/`: "Discovered but not crawled", discovered 27 Nov. Sitemap last read 27 Nov with 36 URLs (53 today). IndexNow report: nothing received |
+| "sreejith digital" (Google) | #1 `/locations/chennai/`, #2 `/`, #4 `/about/`. The AI Overview describes other people named Sreejith (an Instagram page "Sreejith DigitalX", a banker), not this practice |
+| "sreejith digital seo" (Bing) | Not in the top 10; other Sreejiths' sites and LinkedIn profiles fill it |
+| "seo expert in kerala" | Not in the top 9. Page 1: Jijo Joseph #1, a LinkedIn profile #4, two "top SEO" listicles, a map pack and an AI Overview |
+| "seo consultant in chennai" | Not in the top 9. Page 1: Jijo Joseph's Chennai page #1, Upwork #2, a LinkedIn profile #5, the Semrush agency directory #6, a map pack, and an AI Overview that lists a local agency with 184 reviews |
+| "seo for mep contractors" | Not in the top 8. Only 8 results, all agency service pages or blogs (judged from their titles and URLs). AI Overview present |
+| "seo for construction companies in india" | Not in the top 9. Agency pages, two listicles, LinkedIn Pulse, the Semrush directory. AI Overview present |
+| "seo for hvac companies india" | Not in the top 9. Nine agency HVAC pages |
+| "seo for construction companies" | Not in the top 9. Global blogs; the AI Overview cites a LinkedIn article |
+
+### What the evidence says
+
+1. **Google indexing is not the bottleneck.** About 41 of 53 URLs were indexed within three days of launch.
+2. **Bing is the gap, and it matters for AI answers.** No page is in Bing, and Bing's index feeds ChatGPT search and Copilot. Cloudflare Crawler Hints sent no IndexNow pings for this Worker-served site.
+3. **Core city terms are won off-site.** Page 1 for "seo expert in kerala" and "seo consultant in chennai" holds LinkedIn profiles, directories, listicles and a map pack. This site has no profiles, reviews or referring domains yet. More pages will not close that gap.
+4. **The brand entity is unclaimed.** Google's AI Overview for the brand name describes other people.
+5. **The niche with proof is thin.** Contractor-SEO results are agency service pages and blogs, judged from their titles and URLs. It is also the one market where this site has a dated, named result to show.
+
+### Calls (decided 29 Nov 2026)
+
+| # | Call | Who | Status |
+| --- | --- | --- | --- |
+| C1 | Submit every deploy to IndexNow (`scripts/indexnow.py` + GitHub Action) | Claude | In the 29 Nov PR |
+| C2 | Make `/industries/construction-mep-contractors/` the flagship niche page: answer block, dated rankings and misses, buyer table, deliverables, fit / not a fit, pricing, six FAQs, Service + FAQPage schema | Claude | In the 29 Nov PR |
+| C3 | Off-site before more on-site: LinkedIn → business number → Google Business Profile (if eligible) → Clutch, GoodFirms, DesignRush → Mindtech credit link; then add profile URLs to `OWNER_PROFILES` (`sameAs`) | Owner, kit below | Open |
+| C4 | Pause new location and industry pages until the 27 Dec review; improve existing pages from Search Console data instead | Claude (owner can override) | Adopted |
+| C5 | Make the GitHub repository private: it publishes this strategy, competitor research and the contact-form spam rules, which conflicts with the rule that no internal strategy is exposed | Owner decision | Recommended |
+| C6 | A business phone / WhatsApp number for the Business Profile and directories; the personal number stays gated | Owner decision | Recommended |
+| — | Not pursued: Semrush Agency Partners (listing needs the paid Lead Generation Solution, $90/month); Upwork (a freelance marketplace, against the positioning) | — | Rejected |
+
+### Experiments and check dates
+
+Thresholds decide the next move; they are not promises.
+
+| # | Hypothesis | Change | Measure | Check | Threshold |
+| --- | --- | --- | --- | --- | --- |
+| E1 | Bing has not crawled because it received no IndexNow pings and sees no links | C1, Mindtech credit link | Bing URL Inspection for `/`, the contractor page and the case study; Bing `site:` count | 3 Dec, 10 Dec | ≥ 20 pages in Bing by 10 Dec |
+| E2 | A proof-led niche page reaches the top 20 sooner than city pages do | C2 | Positions for the three contractor queries above; Search Console impressions for queries with mep, hvac, contractor, construction or fit-out | 13 Dec, 27 Dec, 24 Jan | Contractor-query impressions by 13 Dec; top 20 for one contractor query by 27 Dec |
+| E3 | Off-site profiles claim the brand | C3 | Google AI Overview for "sreejith digital"; Bing "sreejith digital seo" | 27 Dec, 24 Jan | The AI Overview describes this practice; brand in Bing's top 3 |
+| E4 | City terms move with authority, not page count | C4 | Search Console impressions and position for Kerala and Chennai queries | 27 Dec | Resume, consolidate or hold city pages |
+| North star | The right clients | All | Qualified enquiries by landing page (GA4 `generate_lead` + inbox), share from contractors | Monthly | First qualified contractor enquiry by 31 Jan 2027 |
+
+Avoid `site:` searches on Google between checks: each one adds impressions to every listed page in Search Console.
+
+### Owner kit (ready to paste)
+
+**1. LinkedIn profile (first; it ranks on both core results pages)**
+- Custom URL: `linkedin.com/in/sreejith-cu-seo-consultant`
+- Headline: `SEO Consultant, Chennai | SEO expert for Kerala and pan-India businesses | Multi-city SEO for MEP, HVAC & fit-out contractors | Technical, local and AI search | Sreejith Digital`
+- Location: Chennai. Photo: a real headshot (the same one goes on the About page as `OWNER_PHOTO`).
+- About:
+
+  > I help Indian businesses get found on Google and in AI answers, and turn that visibility into enquiries.
+  >
+  > I've worked in SEO since 2015. I'm from Thrissur, Kerala, based in Chennai, and I consult in English and Malayalam.
+  >
+  > What I do: SEO strategy and consulting for in-house teams · technical SEO audits · local SEO and multi-city service pages that pass Google's doorway rules · AI search optimisation (Google AI Overviews, ChatGPT, Perplexity) · Google Ads management and privacy-safe lead tracking.
+  >
+  > Recent work: Mindtech Solutions, an MEP, HVAC and fit-out contractor, went from brand-only Google visibility in August 2026 to page 1 for five commercial terms on 6 November 2026, including #1 for retail fit-out contractor in Bengaluru. On 25 November 2026 Google's AI Overview cited it for "MEP contractors in India". The case study, with what hasn't moved yet: sreejithdigital.com/case-studies/
+  >
+  > How I work: dated results, misses included. No ranking guarantees, no doorway pages, no bought links.
+  >
+  > Free SEO review — send your website and goal, get the three changes I'd make first: sreejithdigital.com/free-seo-review/
+
+- Experience: "SEO Consultant · Sreejith Digital · Chennai · Nov 2026–present" (leave the employment-type field empty), then earlier roles since 2015. Add Mindtech under **Projects**, not as an employer.
+- Featured: the case study, the contractor page, the free review. Services section: SEO, SEM, digital marketing.
+- Optional: a "Sreejith Digital" company page with the same description.
+
+**2. Business number (before the profile and directories).** A second SIM with WhatsApp Business. The site keeps the personal number gated.
+
+**3. Google Business Profile — only if you meet Chennai clients in person** (Google requires in-person contact; the Chennai page already says a meeting is easy to arrange).
+- Name: `Sreejith Digital` (no keywords in the name). Categories: Internet marketing service; secondary Marketing consultant (or the closest Google offers).
+- Service-area business: enter Perungalathur, Chennai 600063 for verification, then hide the address. Service areas: Chennai and nearby districts only (Kerala is too far for one profile).
+- Hours: Mon–Fri 9:00–18:00 (confirm the days). Phone: the business number.
+- Website: `https://sreejithdigital.com/locations/chennai/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
+- Description:
+
+  > Sreejith Digital is the SEO practice of Sreejith CU, an SEO consultant based in Perungalathur, Chennai, working in SEO since 2015. I help businesses in Chennai and across India get found on Google and in AI answers: technical SEO audits, local SEO, multi-city service pages, AI search optimisation and Google Ads management. Recent work: an MEP and fit-out contractor reached page 1 of Google for five commercial terms within about three months. Results are reported with dates, including what hasn't moved yet. No ranking guarantees. Consultations in English and Malayalam. Start with a free SEO review: the three changes I'd make first.
+
+- Then ask Mindtech for the first genuine review (no incentives).
+
+**4. Free directory profiles** (skip every paid upgrade): Clutch, GoodFirms, DesignRush. Same name, description, logo and website on each.
+
+**5. Mindtech credit link.** With Mindtech's OK, make the existing "Site by Sreejith CU" credit a link to `https://sreejithdigital.com/case-studies/mindtech-solutions-mep-seo/` (brand anchor only). It would be the site's first referring domain and a crawl path for Bing. Keep a written copy of Mindtech's permission to be named.
+
+**6. Send the profile URLs to Claude** to add to `OWNER_PROFILES` (`sameAs`) and the About page.
+
+### Open question: pricing
+
+Published plans run ₹8,000–₹12,000 a month for one website, up to 12 hours. A multi-city contractor programme like Mindtech's (seven services across four cities) may need more time than the top plan includes. Should a scoped "multi-city programme" be quoted separately? No new price is published without owner approval.
