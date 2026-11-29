@@ -43,7 +43,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 
 ---
 
-**Who did the work.** Owner: Sreejith CU (decisions, approvals, merges, passkeys, sign-ins, payments). Builders: the Arena coding agent (site build on 26 Nov; Tamil Nadu pages on 27 Nov) and Claude (audit, SEO, infrastructure, measurement, contact safeguards from 27 Nov). Every change reached production through a GitHub pull request merged by the owner.
+**Who did the work.** Owner: Sreejith (decisions, approvals, merges, passkeys, sign-ins, payments). Builders: the Arena coding agent (site build on 26 Nov; Tamil Nadu pages on 27 Nov) and Claude (audit, SEO, infrastructure, measurement, contact safeguards from 27 Nov). Every change reached production through a GitHub pull request merged by the owner.
 
 ---
 
@@ -80,7 +80,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 - **Domain:** `sreejithdigital.com` registered through Cloudflare Registrar on 26 Nov 2026 (expires 26 Nov 2027).
 - **Repository:** `Sree278/sreejith-digital` created 26 Nov 2026 08:37 UTC with only a README.
 - **Search presence:** 0 indexed pages, 0 rankings, 0 referring domains, 0 reviews, 0 enquiries, no Google Business Profile.
-- **Business:** Sreejith CU, SEO consultant from Thrissur, Kerala, now based in Chennai (Perungalathur, GST Road), selling SEO consulting across India. One named client result available: Mindtech Solutions (MEP/HVAC contractor).
+- **Business:** Sreejith, SEO consultant from Thrissur, Kerala, now based in Chennai (Perungalathur, GST Road), selling SEO consulting across India. One named client result available: Mindtech Solutions (MEP/HVAC contractor).
 
 ---
 
@@ -130,7 +130,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
   - **Proof:** `/case-studies/` hub and the Mindtech Solutions case study (Aug 2026 baseline → page-1 positions 6 Nov 2026 → Google AI Overview citation 25 Nov 2026), including what had not moved.
   - **New pages:** AI search optimisation service; construction and MEP contractors industry page; "City pages without doorway risk" guide; free SEO review offer; thank-you page.
   - **Conversion:** `/api/enquiry` Worker endpoint with a `mailto:` fallback, enquiry references, header and sticky mobile "Free SEO review" buttons, a short qualifying form.
-  - **Entity and schema:** one graph per page — ProfessionalService → founder Person "Sreejith CU"; ProfilePage on About; author bylines; Service and FAQPage only where content is visible.
+  - **Entity and schema:** one graph per page — ProfessionalService → founder Person "Sreejith"; ProfilePage on About; author bylines; Service and FAQPage only where content is visible.
   - **Fixes:** phone menu button pushed off-screen by a CSS specificity bug; SVG social image replaced by a 1200 × 630 PNG; privacy policy rewritten for India's DPDP Act; terms updated.
 - **Why:** a deep-research audit found a `mailto:`-only form and no analytics; city pages 81–87% identical once city names were removed (doorway risk); the same title pattern on all 37 files; at least six other "Sreejith" SEO professionals in search (entity collision). Opportunity: Chennai and Kerala results full of unverifiable "No.1" claims and few dated case studies.
 - **When:** PR opened 27 Nov 02:58 UTC; merged 15:23 UTC.

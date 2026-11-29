@@ -36,7 +36,7 @@ Optionally, after `npm install`, `npm run dev` starts Wrangler’s local static-
 ├── public/                    # Deployable static output
 │   ├── index.html              # Home page
 │   ├── 404.html                # Custom not-found page
-│   ├── about/                  # Person entity page (Sreejith CU)
+│   ├── about/                  # Person entity page (Sreejith)
 │   ├── case-studies/           # Work hub + Mindtech Solutions case study
 │   ├── services/               # Service hub + 9 service pages
 │   ├── industries/             # Industry hub + 5 industry pages

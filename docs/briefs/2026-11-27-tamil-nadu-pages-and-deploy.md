@@ -1,7 +1,7 @@
 # Task brief — Tamil Nadu location pages, then deploy
 
 **Issued:** 27 Nov 2026 by Claude (instructor) for Arena agents (implementers).
-**Owner approval:** Sreejith CU approved this work *and* deployment on 27 Nov 2026.
+**Owner approval:** Sreejith approved this work *and* deployment on 27 Nov 2026.
 **Repo:** `Sree278/sreejith-digital`
 
 ## 0. Before you start
