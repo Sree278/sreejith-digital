@@ -2347,7 +2347,7 @@ def render_footer() -> str:
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© <span data-year>2026</span> {e(SITE_NAME)} · {e(OWNER_NAME)}</p>
+    <p>© <span data-year>2026</span> {e(SITE_NAME)} · Designed, developed, maintained &amp; optimized by {e(OWNER_NAME)}</p>
     <p>{e(OWNER_BASE_CITY)}, India · Remote-first across India</p>
   </div>
 </footer>'''
