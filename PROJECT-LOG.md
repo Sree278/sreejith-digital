@@ -71,6 +71,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | R | 29 Nov | Quieter consent | Analytics ask shown after scroll or 10 s as a small corner bar; phone CTA stays visible | PR #36, release 29.1 | Done |
 | S | 29 Nov, 18:58 | Release 29.1 live | #30, #33, #35, #36 merged and deployed; live checks passed | PR #37 | Done |
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
+| U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 
 ---
 
@@ -430,12 +431,27 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+## Phase U — Kerala small-business SEO consulting (29 Nov 2026)
+
+### U1. Consulting scope, pricing and free review ([PR #39](https://github.com/Sree278/sreejith-digital/pull/39), proposed release 2026-11-29.3)
+
+- **What:** Put published hourly and monthly SEO options and the free written review at the top of the Kerala page. Aligned its price FAQ and the keyword map with the consulting offer.
+- **Why:** The owner chose contractor SEO across India and consulting for small businesses in Kerala. The contractor work is covered by PR #38. This follow-up makes Kerala’s distinct offer easier to evaluate before enquiring.
+- **When:** 29 Nov 2026, 09:44 UTC (follow-up prepared).
+- **Where:** `scripts/generate_site.py`, `public/locations/kerala/index.html`, `public/version.txt`, `SEO-STRATEGY.md` and Google Search Console.
+- **How:** Reused the existing landing-page layout, approved SEO pricing and free-review form. Regenerated the site and checked the Kerala page, its form and price links, FAQ markup and sitemap.
+- **Evidence:** All 53 sitemap pages passed canonical, title, H1 and JSON-LD checks. All 3,700 internal links resolved. The Kerala pricing FAQ matched its structured data. The form link opened at 390 and 1280 px with zero horizontal overflow, and the plan link opened the consulting pricing section. The generated contractor page matched PR #38 byte for byte. Google URL Inspection showed the Kerala hub and contractor pages indexed. Google’s live test found the Kochi page eligible and Google accepted its indexing request.
+- **Release check (29 Nov 2026):** [Contractor PR #38](https://github.com/Sree278/sreejith-digital/pull/38) merged. The [production marker](https://sreejithdigital.com/version.txt) returned 2026-11-29.2 with 53 indexable pages. Kerala PR #39 was open for review against main. Its Cloudflare Workers build check reported failure without a cause in the GitHub summary. The local Wrangler dry run compiled the Worker and reported 133 assets.
+- **Open:** The Kerala change awaits release. After deployment, verify the live offer and form. Review query and landing-page impressions and clicks weekly in Search Console, then review qualified enquiries and paid work monthly. Recheck Kochi in URL Inspection.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (release 2026-11-29.1 live; 29.2 in PR #38): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
-| Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow in PR #38 |
+| Pages | 53 indexable pages (release 2026-11-29.2 live; Kerala follow-up in PR #39): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
+| Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; GA4, Clarity via GTM behind consent |
 | Contact safeguards | Turnstile, email + mobile checks, signed single-use email link, daily cap 20, owner notified per reveal |
@@ -463,7 +479,8 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ## Open items and next milestones
 
-- **Now:** owner merges PR #38 (IndexNow + contractor page), then checks the IndexNow workflow run and the live page. Earlier items still open: delete unused Brevo keys; decide branch-preview builds; move Codex PR #32 into this log; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
+- **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
+- **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; move Codex PR #32 into this log; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
 - **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.

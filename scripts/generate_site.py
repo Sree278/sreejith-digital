@@ -21,7 +21,11 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-29.2"
+SITE_VERSION = "2026-11-29.3"
+ASSET_VERSION = "2026-11-29.2"  # Update when the shared stylesheet or script changes.
+SEO_STARTER_FEE = "₹8,000"
+SEO_STARTER_HOURS = 8
+SEO_HOURLY_FEE = "₹1,000"
 DEFAULT_DESCRIPTION = (
     "SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
@@ -778,9 +782,9 @@ LOCATIONS = [
         "status": "Home state",
         "status_key": "home",
         "title": "SEO Expert in Kerala — Kochi, Trivandrum, Calicut",
-        "description": "SEO expert from Thrissur, consulting in Malayalam or English, for Kochi, Trivandrum, Calicut, Thrissur, Malappuram, Kannur, Kollam and Palakkad.",
+        "description": "SEO consulting for small businesses in Kerala, with one-off and monthly options. Work directly with Sreejith CU in Malayalam or English.",
         "h1": "SEO expert in Kerala",
-        "lede": "I’m from Thrissur and now work from Chennai, consulting in Malayalam or English. I know how Kerala businesses sell — often to people who are searching from somewhere else.",
+        "lede": "I help small businesses in Kerala get found for the services they sell. I’m from Thrissur, based in Chennai and available for consulting calls in Malayalam or English.",
         "short": "Where I’m from: a Kerala hub with pages for eight cities.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "",
@@ -803,7 +807,12 @@ LOCATIONS = [
         ],
         "faqs": [
             ("Who is the best SEO expert in Kerala?", "There is no official ranking, and lists in AI answers are assembled from websites and profiles, not verified results. Judge any SEO expert — including me — by dated results you can check: the page that ranked, the date it was recorded and what didn’t work."),
-            ("How much does an SEO expert in Kerala cost?", "Published monthly packages from Kerala SEO providers I checked in November 2026 started between about ₹10,000 and ₹15,000, with larger plans up to ₹50,000; one agency advertised from ₹3,000. Compare what is included — technical fixes, content, reporting — not the price alone."),
+            (
+                "How much does SEO consulting cost for a Kerala business?",
+                f"My one-off SEO support is {SEO_HOURLY_FEE} per hour. Monthly plans for one website start at "
+                f"{SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, including a progress update. "
+                "We agree the work and who will implement it before starting.",
+            ),
             ("Should I hire an SEO company in Kerala or a dedicated SEO expert?", "An agency suits you if you need many services at once — ads, social media, design and SEO — handled by a team. A dedicated SEO expert suits you if you want one accountable specialist leading the strategy and the hands-on work. That is how I work: you deal with me directly, from audit to release."),
             ("What should I look for when hiring an SEO expert in Kerala?", "Dated results you can check — the search term, the page that ranked and the date — a written plan before any work starts, clarity on who does the work, honest timelines without ranking guarantees, and reporting tied to enquiries. Be wary of unverified “No. 1” claims and of Google Maps listings with keywords stuffed into the business name, which Google’s guidelines prohibit."),
             ("Can you improve my local Google rankings in Kerala?", "Local rankings depend mostly on your Google Business Profile, your reviews, your relevance and how close you are to the searcher. I fix the profile, build pages for the places you really serve and clean up listings elsewhere, then report Maps and organic positions separately. Nobody can promise a position; reviews from real customers matter most in the map pack."),
@@ -2578,11 +2587,11 @@ def render_page(
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/assets/css/styles.css?v={SITE_VERSION}">
+  <link rel="stylesheet" href="/assets/css/styles.css?v={ASSET_VERSION}">
   <script type="application/ld+json">
 {structured_data}
   </script>
-{analytics_head()}  <script src="/assets/js/main.js?v={SITE_VERSION}" defer></script>
+{analytics_head()}  <script src="/assets/js/main.js?v={ASSET_VERSION}" defer></script>
 </head>
 <body{body_class_attr}>
 {render_header(path)}
@@ -2664,11 +2673,11 @@ def pricing_section(service: str) -> str:
         title = "SEO plans for one website"
         intro = "Choose the amount of support your site needs. Every plan receives professional attention; higher plans provide more time and wider scope."
         cards = [
-            {"tag": "₹8,000 / month · Up to 8 hours", "title": "Starter", "text": "Focus on the most important SEO priorities for one website."},
+            {"tag": f"{SEO_STARTER_FEE} / month · Up to {SEO_STARTER_HOURS} hours", "title": "Starter", "text": "Focus on the most important SEO priorities for one website."},
             {"tag": "₹10,000 / month · Up to 10 hours", "title": "Growth", "text": "More time for page and technical improvements on one website."},
             {"tag": "₹12,000 / month · Up to 12 hours", "title": "Advanced", "text": "Deeper work across pages, technical issues and content planning for one website."},
         ]
-        hourly = "One-off SEO support: ₹1,000 per hour."
+        hourly = f"One-off SEO support: {SEO_HOURLY_FEE} per hour."
         detail = "One website is included in each SEO plan."
     else:
         title = "Google Ads management plans"
@@ -2697,7 +2706,7 @@ def pricing_section(service: str) -> str:
 def location_pricing() -> str:
     """Link location visitors to the same approved plans, without inventing local rates."""
     cards = [
-        {"tag": "Monthly from ₹8,000 · One-off ₹1,000/hour", "title": "SEO", "text": "Monthly plans for one website, with up to 8, 10 or 12 hours of support, depending on the plan.", "href": "/services/seo-services/#pricing", "link_label": "See SEO plans"},
+        {"tag": f"Monthly from {SEO_STARTER_FEE} · One-off {SEO_HOURLY_FEE}/hour", "title": "SEO", "text": "Monthly plans for one website, with up to 8, 10 or 12 hours of support, depending on the plan.", "href": "/services/seo-services/#pricing", "link_label": "See SEO plans"},
         {"tag": "Monthly from ₹20,000 · One-off ₹2,000/hour", "title": "Google Ads management", "text": "Monthly plans offer up to 10, 17 or 25 hours, depending on the plan. Advertising spend is separate and paid to Google.", "href": "/services/google-ads-management/#pricing", "link_label": "See Google Ads plans"},
     ]
     section = f'''<section class="section section--surface">
@@ -3750,12 +3759,30 @@ def location_page(location: dict) -> None:
         {"tag": "Industry", "title": INDUSTRY_BY_SLUG[slug]["name"], "text": INDUSTRY_BY_SLUG[slug]["short"], "href": f"/industries/{slug}/", "link_label": "View approach"}
         for slug in location["industries"][:1]
     ]
+    offer_panel = ""
+    work_layout = " split-section split-section--reverse"
+    review_panel = f'''
+    <aside class="aside-panel">
+      <p class="eyebrow">{e(location["engage_heading"])}</p>
+      <h3>How it works</h3>
+      {check_list(location["engage"])}
+      <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
+    </aside>'''
+    if location["slug"] == "kerala":
+        offer_panel = f'''<h2>SEO consulting for small businesses</h2>
+<p>Get help with a specific issue at {SEO_HOURLY_FEE} per hour, or ongoing support for one website from {SEO_STARTER_FEE} per month for up to {SEO_STARTER_HOURS} hours.</p>
+<p>Send your website and goal for a free written review with the three changes I’d make first.</p>
+<a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
+<p><a class="text-link" href="/services/seo-consulting/#pricing">See SEO consulting plans <span aria-hidden="true">→</span></a></p>'''
+        review_panel = ""
+        work_layout = ""
     main = f'''{page_hero(
         path=path,
         eyebrow=f'Location · {location["name"]}',
         title=location["h1"],
         lede=location["lede"],
         meta=[location["status"], location["delivery"], "Dated, honest reporting"],
+        aside=offer_panel,
         tag_html=status_tag(location["status_key"], location["status"]),
     )}
 
@@ -3776,13 +3803,7 @@ def location_page(location: dict) -> None:
 {location_pricing()}
 
 <section class="section{' section--surface' if location['slug'] not in {'kerala', 'tamil-nadu'} else ''}">
-  <div class="container split-section split-section--reverse">
-    <aside class="aside-panel">
-      <p class="eyebrow">{e(location["engage_heading"])}</p>
-      <h3>How it works</h3>
-      {check_list(location["engage"])}
-      <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
-    </aside>
+  <div class="container{work_layout}">{review_panel}
     <div class="prose">
       <h2>{e(location["work_heading"])}</h2>
       {work_first}
