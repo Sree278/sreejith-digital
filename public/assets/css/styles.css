@@ -2174,6 +2174,45 @@ ol {
   color: var(--muted-strong);
 }
 
+/* Stacked variant: on phones each row becomes a labelled block (contractor page buyer table) */
+@media (max-width: 560px) {
+  .data-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .data-table--stack tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .data-table--stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .data-table--stack td {
+    display: block;
+    padding: 4px 16px;
+    border-bottom: 0;
+  }
+
+  .data-table--stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 760;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
 .data-table .num {
   text-align: right;
   white-space: nowrap;

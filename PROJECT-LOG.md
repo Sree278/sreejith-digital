@@ -70,6 +70,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | Q | 28 Nov, 18:15 | Phone reveal verified live | End-to-end test passed; confirmation made instant and the number scrolled into view | PR #35 | Done |
 | R | 29 Nov | Quieter consent | Analytics ask shown after scroll or 10 s as a small corner bar; phone CTA stays visible | PR #36, release 29.1 | Done |
 | S | 29 Nov, 18:58 | Release 29.1 live | #30, #33, #35, #36 merged and deployed; live checks passed | PR #37 | Done |
+| T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 
 ---
 
@@ -383,16 +384,62 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-## Where things stand (28 Nov 2026)
+## Phase T — SEO lead review: evidence, calls and first experiments (29 Nov 2026)
+
+**Correction (29 Nov 2026) to Phases R and S and the "At a glance" rows R and S:** the GitHub API shows the merges on **28 Nov** UTC, not 29 Nov: #30 18:56:51, #33 18:56:58, #35 18:57:04, #36 18:57:31 and #37 19:01:00 UTC (29 Nov 00:26–00:31 IST). The release name 2026-11-29.1 follows the IST date.
+
+### T1. Real-world baseline (no code)
+- **What:** Search Console, Bing Webmaster Tools and nine live Google and Bing results checked and recorded as the day-3 baseline in `SEO-STRATEGY.md` §20.
+- **Why:** owner asked Claude to act as SEO lead: find missed opportunities, question assumptions, make the call and test it in the real world.
+- **When:** 29 Nov 2026, 09:10–09:45 UTC. The owner was away; nothing that needed approval was done.
+- **Where:** Search Console (Performance, Overview, URL Inspection), Bing Webmaster Tools (Sitemaps, URL Submission, URL Inspection, IndexNow), Google India and Bing India results, `SEO-STRATEGY.md` §20.
+- **How:** the owner's signed-in built-in browser (Chennai IP); Google with `gl=in&hl=en&pws=0`; result URLs read from the page with a script; no Google `site:` query (it adds impressions to Search Console). Perplexity asked for sign-up and was skipped.
+- **Evidence:**
+  - Google: 41 indexed URLs in the HTTPS report; `/services/seo-consulting/` "URL is on Google"; the only impressions (3 per page on 10 pages, position 1) match `site:` checks.
+  - Bing: 0 pages indexed; `/` "Discovered but not crawled" since 27 Nov; sitemap last read 27 Nov with 36 URLs; IndexNow report empty, so Crawler Hints sends nothing for this site.
+  - Brand: "sreejith digital" ranks the site #1, #2 and #4 on Google, but the AI Overview describes other people named Sreejith; on Bing the site is not in the top 10 for "sreejith digital seo".
+  - Core terms: not in the top 9 for "seo expert in kerala" or "seo consultant in chennai"; both pages hold a LinkedIn profile, directories or listicles, a map pack and an AI Overview.
+  - Niche terms: not ranked yet; "seo for mep contractors" shows only 8 generic agency and blog results and none with a dated MEP result.
+- **Open:** re-checks on 3, 10, 13 and 27 Dec 2026 and 24 Jan 2027 (`SEO-STRATEGY.md` §20, experiments E1–E4).
+
+### T2. IndexNow on every deploy (PR #38, release 2026-11-29.2)
+- **What:** IndexNow key file `public/0e3534535e2618238beb261c7b65557b.txt`; `scripts/indexnow.py` submits changed pages (or every sitemap URL) to `api.indexnow.org`; `.github/workflows/indexnow.yml` runs it after each push to `main` that touches `public/`, waiting until Cloudflare serves the new build. The first run submits all 53 URLs because the key file is new. `DEPLOYMENT.md` and `README.md` updated; the Crawler Hints row in `DEPLOYMENT.md` corrected.
+- **Why:** T1 showed no page in Bing and no IndexNow submissions received. Bing's index feeds ChatGPT search and Copilot, so the site cannot be cited there until Bing crawls it.
+- **When:** 29 Nov 2026, PR #38.
+- **Where:** `public/<key>.txt`, `scripts/indexnow.py`, `.github/workflows/indexnow.yml`, `DEPLOYMENT.md`, `README.md`.
+- **How:** checked that live HTML is byte-identical to the build (`/`, `/about/`, the contractor page), so the deploy wait can compare files; dry runs for `--all` (53 URLs) and `--changed` (nothing changed → nothing sent); `python3 -m py_compile`.
+- **Evidence:** dry runs as above. The real submission is not verified yet: it runs after the merge.
+- **Open:** after merge, check the IndexNow workflow run is green and Bing's IndexNow report lists the URLs; E1 thresholds on 3 and 10 Dec.
+
+### T3. Construction & MEP contractors becomes the flagship niche page (PR #38, release 2026-11-29.2)
+- **What:** `/industries/construction-mep-contractors/` gains an "In short" answer, the dated client rankings table with the AI Overview citation and the misses, a buyer table (who searches, for what, what they check), six deliverables, a fit / not-a-fit section (government e-tenders, next-week leads and guarantees named as poor fits), the approved pricing summary, six visible FAQs, a contractor CTA, and Service + FAQPage structured data. Title: "SEO for Construction & MEP Contractors in India"; meta description leads with the dated result. A stacked phone layout for that buyer table (`.data-table--stack`, below 560 px). Main content 498 → 1,377 words. The other four industry pages are byte-identical apart from the release marker.
+- **Why:** the site's only published proof is an MEP contractor, contractor-SEO results pages are thin and generic (T1), and contractor projects are high value, which fits "the right clients". Owner rules kept: every fact comes from the case study or the approved plans; no new prices, guarantees or claims.
+- **When:** 29 Nov 2026, PR #38.
+- **Where:** `scripts/generate_site.py` (`flagship` data on the industry, `industry_page()`), `public/assets/css/styles.css`, `public/` regenerated (`SITE_VERSION` 2026-11-29.2).
+- **How:** build checks over all 53 sitemap URLs; headless Chromium at 390 and 1280 px.
+- **Evidence:** 53 URLs: titles ≤ 62 characters and unique, descriptions 70–160 and unique, one H1, self-canonicals, JSON-LD parses, 0 broken internal links. JSON-LD on the page: ProfessionalService, Person, WebSite, WebPage, BreadcrumbList, Service, FAQPage. Renders: no page overflow at either width, no script errors, the buyer table fits phones (360 of 360 px) and the case study table still renders as a table.
+- **Open:** owner merges; then check the page live, request indexing in Search Console, and track E2.
+
+### T4. Decisions and recommendations
+- **What:** calls C3–C6 in `SEO-STRATEGY.md` §20. Adopted by Claude as lead: pause new location and industry pages until the 27 Dec review (owner can override). Recommended, owner to decide: make the GitHub repository private; a business phone/WhatsApp number; Google Business Profile if he meets Chennai clients in person; LinkedIn first, then three free directories and the Mindtech credit link (ready-to-paste kit in §20). Rejected: Semrush Agency Partners (paid, $90/month), Upwork (freelance marketplace). Open question: whether published plans cover a multi-city contractor programme.
+- **Why:** T1 shows the gaps are off-site (profiles, reviews, links, entity) and on Bing, not page count. The public repository exposes the strategy, competitor research and the spam-filter rules, against the owner's rule that internal strategy is not exposed.
+- **When:** 29 Nov 2026.
+- **Where:** `SEO-STRATEGY.md` §20, this log.
+- **Evidence:** T1; Semrush knowledge base (Agency Partners listing is part of the paid Lead Generation Solution).
+- **Open:** owner decisions on C5 (private repo), C6 (business number) and Business Profile eligibility; owner creates LinkedIn and sends the URL for `sameAs`.
+
+---
+
+## Where things stand (29 Nov 2026)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (release 2026-11-28.3): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
-| Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on |
+| Pages | 53 indexable pages (release 2026-11-29.1 live; 29.2 in PR #38): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
+| Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; GA4, Clarity via GTM behind consent |
 | Contact safeguards | Turnstile, email + mobile checks, signed single-use email link, daily cap 20, owner notified per reveal |
-| Search results | Not yet indexed by Google ("Discovered – currently not indexed" on 27 Nov); baseline still 0 rankings, 0 referring domains, 0 reviews |
+| Search results | Google: about 41 of 53 URLs indexed; ranks #1 for "sreejith digital" but the brand AI Overview describes other people; no organic queries yet. Bing: 0 pages indexed. 0 referring domains, 0 reviews, no profiles (29 Nov baseline, `SEO-STRATEGY.md` §20) |
 
 ## Decisions and rules adopted (for the case study)
 
@@ -411,9 +458,13 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - Turn on logs before debugging a third-party integration: the Brevo failure took one log line to diagnose once observability was on.
 - Single-use tokens (Turnstile) need a reset after every attempt, not just after success.
 - A JavaScript error on a rarely used path (the emailed link) hides easily; test the whole journey, not just the form.
+- A setting that says "On" is not proof it works: Crawler Hints showed On while Bing's IndexNow report had received nothing. Check the receiving end.
+- Three days after launch, Google had indexed most pages while Bing had indexed none. Check every engine that feeds AI answers, not only Google.
 
 ## Open items and next milestones
 
-- **Now:** merge PR #29 and run the end-to-end link test; delete unused Brevo keys; decide branch-preview builds; decide on analytics approach.
+- **Now:** owner merges PR #38 (IndexNow + contractor page), then checks the IndexNow workflow run and the live page. Earlier items still open: delete unused Brevo keys; decide branch-preview builds; move Codex PR #32 into this log; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
+- **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
+- **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
 - **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
 - **Milestones:** M1 measurement live (due 4 Dec 2026, mostly done); M2 indexed + entity (26 Dec 2026); M3 first traction (25 Jan 2027) — see `SEO-STRATEGY.md` §10.

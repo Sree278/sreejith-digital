@@ -1,0 +1,43 @@
+# Tells Bing (and other IndexNow engines) which pages changed after each deploy.
+# Bing had indexed no pages by 29 Nov 2026 and had received no IndexNow pings.
+# Bing's index also feeds ChatGPT search and Microsoft Copilot. See PROJECT-LOG.md, Phase T.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["public/**"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every sitemap URL, not only changed pages"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Submit changed pages once the Cloudflare deploy is live
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          SUBMIT_ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          if [ "$SUBMIT_ALL" = "true" ] || [ -z "$BEFORE" ]; then
+            python3 scripts/indexnow.py --all --wait
+          else
+            python3 scripts/indexnow.py --changed "$BEFORE" "$AFTER" --wait
+          fi

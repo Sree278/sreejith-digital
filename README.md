@@ -53,8 +53,11 @@ Optionally, after `npm install`, `npm run dev` starts Wrangler’s local static-
 │   ├── _headers
 │   ├── _redirects
 │   ├── CNAME
+│   ├── <32-hex>.txt            # IndexNow key file (public by design)
 │   └── .nojekyll
 ├── scripts/generate_site.py    # Source for all generated HTML and sitemap.xml
+├── scripts/indexnow.py         # Tells Bing and other IndexNow engines which pages changed
+├── .github/workflows/indexnow.yml  # Runs indexnow.py after each deploy of main
 ├── worker/index.js             # POST /api/enquiry → email (Cloudflare Email Routing)
 ├── wrangler.toml               # Workers config: static assets + /api/* Worker
 ├── package.json                # Pinned Wrangler development dependency
