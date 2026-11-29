@@ -70,6 +70,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | Q | 28 Nov, 18:15 | Phone reveal verified live | End-to-end test passed; confirmation made instant and the number scrolled into view | PR #35 | Done |
 | R | 29 Nov | Quieter consent | Analytics ask shown after scroll or 10 s as a small corner bar; phone CTA stays visible | PR #36, release 29.1 | Done |
 | S | 29 Nov, 18:58 | Release 29.1 live | #30, #33, #35, #36 merged and deployed; live checks passed | PR #37 | Done |
+| T | 29 Nov | SEO buyer offers | India contractor SEO and Kerala small-business consulting | Two existing landing pages and SEO strategy | Draft |
 
 ---
 
@@ -383,7 +384,21 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-## Where things stand (28 Nov 2026)
+## Phase T — Contractor SEO and Kerala consulting offers (29 Nov 2026)
+
+### T1. Clearer SEO offers on two priority pages (draft PR, proposed release 2026-11-29.2)
+
+- **What:** Clarified the contractor page’s India-wide offer, first-month scope and dated Mindtech proof. Put published hourly and monthly SEO options and the free written review at the top of the Kerala page. Aligned the Kerala price FAQ and the priority keyword map.
+- **Why:** The owner chose ongoing SEO for contractors across India and consulting for small businesses in Kerala. Prospects needed to see the starting cost, what work they could buy and how to start.
+- **When:** 29 Nov 2026, 09:41 UTC (draft prepared).
+- **Where:** `scripts/generate_site.py`, `public/industries/construction-mep-contractors/`, `public/locations/kerala/`, `public/version.txt`, `SEO-STRATEGY.md` and Google Search Console.
+- **How:** Reused the existing landing-page layout, approved SEO pricing and free-review form. Regenerated the site, checked sitemap entries and internal links, and opened the review form from each page in a local browser at 390 and 1280 px.
+- **Evidence:** All 53 sitemap pages had self-canonicals, one H1, unique titles and parseable JSON-LD, and 3,702 internal links resolved. Both pages opened the review form at both widths with zero horizontal overflow. The Kerala FAQ matched its structured data. On 29 Nov Google URL Inspection showed both priority pages indexed. Google’s live test found the Kochi page eligible and Google accepted its indexing request.
+- **Open:** Owner review and merge. After release, verify the live pages and version marker, and compare the first complete reporting periods. Google has queued the Kochi URL and its index status still needs a follow-up check.
+
+---
+
+## Where things stand
 
 | Area | State |
 | --- | --- |
@@ -392,7 +407,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; GA4, Clarity via GTM behind consent |
 | Contact safeguards | Turnstile, email + mobile checks, signed single-use email link, daily cap 20, owner notified per reveal |
-| Search results | Not yet indexed by Google ("Discovered – currently not indexed" on 27 Nov); baseline still 0 rankings, 0 referring domains, 0 reviews |
+| Search results | On 29 Nov, the contractor and Kerala hub pages were indexed. The Kochi page passed the live test and its indexing request was accepted. |
 
 ## Decisions and rules adopted (for the case study)
 
@@ -414,6 +429,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ## Open items and next milestones
 
+- **Phase T:** Owner review and merge, then verify the contractor and Kerala pages on the live site. Recheck Kochi indexing and review the two priority pages weekly in Search Console.
 - **Now:** merge PR #29 and run the end-to-end link test; delete unused Brevo keys; decide branch-preview builds; decide on analytics approach.
 - **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
 - **Milestones:** M1 measurement live (due 4 Dec 2026, mostly done); M2 indexed + entity (26 Dec 2026); M3 first traction (25 Jan 2027) — see `SEO-STRATEGY.md` §10.

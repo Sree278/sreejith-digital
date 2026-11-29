@@ -94,7 +94,7 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 | Page | Primary keyword (volume, KD) | Secondary keywords | Notes |
 | --- | --- | --- | --- |
 | `/` | seo expert in india (1k–10k) | seo services india (1k–10k) · seo consultant india (100–1k) · freelance seo expert india (10–100) | Bing en-IN ranks "seo expert in india" first; Trends +50% |
-| `/locations/kerala/` | seo expert in kerala (1k–10k; ATP 1.9K; Easy) | seo company in kerala (1k–10k; Easy; +900% YoY) · best seo expert in kerala (100–1k; Medium) · freelance seo expert in kerala (100–1k) · seo services in kerala (100–1k) · best seo company in kerala (Easy) | Trends: Kerala has India's highest interest in "seo expert" (index 100), but it is down 50% year on year |
+| `/locations/kerala/` | seo consultant in kerala | seo services for small businesses in kerala · seo expert in kerala | Small-business consulting offer. Track “seo expert in Kerala” as the broader ranking benchmark. |
 | `/locations/kerala/kochi/` | seo expert in kochi (100–1k; Easy) | seo services / company / agency in kochi (100–1k each) · seo expert in ernakulam (10–100) | |
 | `/locations/kerala/calicut/` | seo expert in calicut (100–1k; +900% 3-month) | seo company in calicut (100–1k) · seo expert in kozhikode (—) | |
 | `/locations/kerala/thrissur/` | seo expert in thrissur (100–1k; +900% 3-month) | — | Home town |
@@ -112,7 +112,7 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 | `/services/ai-search-optimization/` | ai seo expert (100–1k; Trends rising +60%) | ai seo expert in kerala (<100) | |
 | `/resources/seo-cost-india/` | how much does seo cost in india (popular autosuggest) | seo cost for small business per month | PAA "How much does it cost to hire an SEO expert?" on every Kerala SERP |
 | `/industries/ecommerce/` | ecommerce seo expert in kerala (<100) | — | LSIGraph AI prompt |
-| `/industries/construction-mep-contractors/` | seo for mep contractors (L) | hvac contractor seo | Proof-backed quick win |
+| `/industries/construction-mep-contractors/` | seo for construction companies in India | seo for MEP contractors · HVAC contractor SEO | Ongoing SEO, with dated contractor results from Bengaluru and Delhi NCR. |
 
 **Not targeted:** training intent ("seo expert course", "kaise bane", salary, interview questions — YouTube autosuggest) and "top 10 / no 1 seo expert" lists (self-ranking).
 
@@ -184,6 +184,8 @@ Targets are estimates for a domain registered on 26 Nov 2026, not guarantees.
 | Referring domains | Ahrefs Webmaster Tools, GSC Links | Monthly |
 | Reviews | Clutch, GoodFirms, LinkedIn, GBP (if eligible) | Monthly |
 | Core Web Vitals, UX friction | PageSpeed Insights, Clarity | Monthly |
+
+**Buyer-intent pages (29 Nov 2026):** Review the contractor and Kerala pages weekly in Search Console using India and Web filters. Compare complete 28-day periods for the same pages and queries. Use the enquiry record to track qualified opportunities, paid one-off work and retainers. Keep the source marked unknown where attribution cannot be verified.
 
 **Monthly routine (first working day):** export GSC queries → update tracker → run the 20-keyword check and 15 AI prompts → note what moved and why → one decision for the month → log it in `PROJECT-LOG.md`.
 
