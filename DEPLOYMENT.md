@@ -117,7 +117,12 @@ Without the binding or the secret the form still works: it opens the visitor's e
 
 - `main.js` loads GTM only after the visitor chooses **Allow analytics**. Before GTM loads it sets Consent Mode v2 defaults: `analytics_storage` granted, `ad_storage`, `ad_user_data` and `ad_personalization` denied. "No thanks" loads nothing.
 - Events pushed to the dataLayer: `form_start` (`form_location`) and `generate_lead` (`reference`, sent to GA4 as `enquiry_reference`), each with a GA4 event tag in GTM.
-- GA4: data retention 14 months; linked to the Search Console Domain property. Mark `generate_lead` as a key event in Admin → Events once the first one arrives (GA4 only lists events it has received).
+- GA4: data retention 14 months; linked to the Search Console Domain property. Verified on 29 Nov 2026: `generate_lead` is a key event. The event-scoped **Enquiry reference** dimension uses `enquiry_reference`.
+
+For monthly reconciliation, use a GA4 exploration with rows **Enquiry reference**, **Session source / medium** and **Session default channel group**, metric **Event count**, filtered to `generate_lead`. Match the reference to one delivered enquiry email and one row in the private register. Exclude internal test references from the report. Consent, reporting thresholds or missing attribution can prevent a match. Record unknown and keep self-reported sources separately. Search Console queries describe aggregate demand.
+
+Use the private register to capture the business type, target market, primary goal and indicative budget during follow-up. Leave unknown details blank. Enter the qualification date once service fit is confirmed. Enter the first cleared payment date, amount, work type and receipt reference once money arrives. Count a job once in its first payment month. Keep all client records and receipts outside the public repository.
+
 - Keep `GA4_MEASUREMENT_ID` and `CLARITY_PROJECT_ID` empty while GTM is set, or the tools load twice.
 - **Before adding Google Ads tags:** add an advertising choice to the consent banner and send `ad_storage`, `ad_user_data` and `ad_personalization` updates from it. Ads conversion tags then go into GTM without code changes.
 
