@@ -35,7 +35,7 @@ DEFAULT_DESCRIPTION = (
 # Owner / entity details. Only confirmed facts go here; optional lists render
 # nothing while they are empty, so no placeholder ever reaches a live page.
 # ---------------------------------------------------------------------------
-OWNER_NAME = "Sreejith CU"  # as credited publicly on client work ("Site by Sreejith CU")
+OWNER_NAME = "Sreejith"  # first name only — privacy preference (29 Nov 2026)
 OWNER_JOB_TITLE = "SEO consultant"
 OWNER_BASE_CITY = "Chennai"
 OWNER_SEO_SINCE = 2015
@@ -44,7 +44,7 @@ OWNER_LOCALITY = "Perungalathur"
 OWNER_POSTAL_CODE = "600063"  # area-level address only: no street or flat is published
 TURNSTILE_SITE_KEY = "0x4AAAAAAGW5sEQeVXFwtYXI"  # Cloudflare Turnstile site key (public). Leave empty until the owner creates one.
 OWNER_ORIGIN = "Thrissur, Kerala"  # owner-confirmed home town, 27 Nov 2026
-OWNER_PHOTO = ""  # e.g. "/assets/img/sreejith-cu.jpg" once a real headshot is added
+OWNER_PHOTO = ""  # e.g. "/assets/img/sreejith.jpg" once a real headshot is added
 OWNER_PROFILES: list[str] = []  # verified profile URLs, e.g. LinkedIn — feeds schema sameAs + About page
 OWNER_LANGUAGES: list[str] = ["English", "Malayalam"]  # owner-confirmed 27 Nov 2026
 OWNER_KNOWS_ABOUT = [
@@ -782,7 +782,7 @@ LOCATIONS = [
         "status": "Home state",
         "status_key": "home",
         "title": "SEO Expert in Kerala — Kochi, Trivandrum, Calicut",
-        "description": "SEO consulting for small businesses in Kerala, with one-off and monthly options. Work directly with Sreejith CU in Malayalam or English.",
+        "description": "SEO consulting for small businesses in Kerala, with one-off and monthly options. Work directly with Sreejith in Malayalam or English.",
         "h1": "SEO expert in Kerala",
         "lede": "I help small businesses in Kerala get found for the services they sell. I’m from Thrissur, based in Chennai and available for consulting calls in Malayalam or English.",
         "short": "Where I’m from: a Kerala hub with pages for eight cities.",
@@ -1232,7 +1232,7 @@ STATE_CITIES = {
                     'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
                     'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
           'nearby': ['madurai', 'salem'],
-          'answer': 'Sreejith CU is an SEO consultant based in Chennai who works with Coimbatore textile '
+          'answer': 'Sreejith is an SEO consultant based in Chennai who works with Coimbatore textile '
                     'mills, pump and motor exporters, TIDEL Park teams and hospital departments remotely, in English '
                     'or Malayalam. His published work took an MEP contractor to page 1 on Google India for '
                     'commercial terms; that case study is from Bengaluru.'},
@@ -1303,7 +1303,7 @@ STATE_CITIES = {
                     'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
                     'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
           'nearby': ['coimbatore', 'salem'],
-          'answer': 'Sreejith CU is an SEO consultant based in Chennai who works with Madurai visitor, '
+          'answer': 'Sreejith is an SEO consultant based in Chennai who works with Madurai visitor, '
                     'textile, eye-care and education organisations remotely, in English or Malayalam. He builds '
                     'separate paths for temple visitors, students, patients and trade buyers, each with its own '
                     'enquiry route and reporting.'},
@@ -1376,7 +1376,7 @@ STATE_CITIES = {
                     'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
                     'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
           'nearby': ['coimbatore', 'madurai'],
-          'answer': 'Sreejith CU is an SEO consultant based in Chennai who works with Salem steel, sago, '
+          'answer': 'Sreejith is an SEO consultant based in Chennai who works with Salem steel, sago, '
                     'handloom, mango and transport businesses remotely in English or Malayalam. Product '
                     'specifications, delivery regions and coverage pages do most of the selling for Salem firms, and he '
                     'reports enquiries from Salem and other districts separately.'}],

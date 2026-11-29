@@ -4,7 +4,7 @@ The single strategy document for this site. It replaces v1 (26 Nov 2026). Day-by
 
 ## 1. Positioning
 
-**Who:** Sreejith CU, senior SEO consultant. Originally from Kerala, based in Chennai (south Chennai, GST Road), working with businesses across India.
+**Who:** Sreejith, senior SEO consultant. Originally from Kerala, based in Chennai (south Chennai, GST Road), working with businesses across India.
 
 **Promise:** SEO that produces enquiries, shown with **dated, verifiable results — including the misses** — instead of ranking promises.
 
@@ -62,7 +62,7 @@ Google rewards pages that are the most useful, trustworthy answer for a search. 
 
 ```text
 /                                   National: "SEO expert in India" + proof + CTA
-/about/                             Person entity home (ProfilePage → Person "Sreejith CU")
+/about/                             Person entity home (ProfilePage → Person "Sreejith")
 /case-studies/                      Work and results hub (+ work history)
   /case-studies/mindtech-solutions-mep-seo/
 /services/  (9)                     seo-consulting, technical-seo, local-seo, ai-search-optimization,
@@ -134,14 +134,14 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 ## 8. Entity, E-E-A-T and off-page plan
 
 **Entity (M1–M2)**
-- Same name, photo, headline and one-line bio on the site, LinkedIn, Clutch, GoodFirms and author bios: "Sreejith CU — SEO consultant, Chennai".
+- Same name, photo, headline and one-line bio on the site, LinkedIn, Clutch, GoodFirms and author bios: "Sreejith — SEO consultant, Chennai".
 - Add verified profile URLs to `OWNER_PROFILES` (feeds `sameAs`), a headshot to `OWNER_PHOTO`, and confirmed roles to `EXPERIENCE` in `scripts/generate_site.py`.
 - Google Business Profile **only if** you meet Chennai clients in person (Google requires in-person contact). Then: service-area business, address hidden, business-only number, service areas within the Chennai region. If remote-only, skip it.
 
 **Links and mentions that work for a solo consultant (M2 onward)**
 - Directories with reviews: Clutch, GoodFirms, DesignRush (free), Sulekha, Justdial, LinkedIn company page.
 - Journalist requests: Featured (free tier), Qwoted (free tier), #JournoRequest — 3 pitches a week.
-- Client credit links with permission (brand anchor, e.g. the existing "Site by Sreejith CU" footer credit on mindtechsolutions.co.in).
+- Client credit links with permission (brand anchor, e.g. the existing "Site by Sreejith" footer credit on mindtechsolutions.co.in).
 - Original data asset (M4): e.g. "Core Web Vitals and schema on 50 Chennai SMB websites".
 - Talks and posts with Chennai and Kerala business and startup communities; contractor trade media.
 
@@ -202,7 +202,7 @@ Targets are estimates for a domain registered on 26 Nov 2026, not guarantees.
 
 ## 13. Owner inputs needed
 
-- [ ] Confirm public name **"Sreejith CU"** (add a surname if preferred)
+- [ ] Confirm public name **"Sreejith"** (add a surname if preferred)
 - [ ] LinkedIn and other profile URLs → `OWNER_PROFILES` (owner has none to share yet, 28 Nov 2026)
 - [ ] Headshot → `OWNER_PHOTO` (not available yet, 28 Nov 2026)
 - [ ] Work history (employers, roles, years) → `EXPERIENCE`
@@ -473,13 +473,13 @@ Avoid `site:` searches on Google between checks: each one adds impressions to ev
 - Website: `https://sreejithdigital.com/locations/chennai/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
 - Description:
 
-  > Sreejith Digital is the SEO practice of Sreejith CU, an SEO consultant based in Perungalathur, Chennai, working in SEO since 2015. I help businesses in Chennai and across India get found on Google and in AI answers: technical SEO audits, local SEO, multi-city service pages, AI search optimisation and Google Ads management. Recent work: an MEP and fit-out contractor reached page 1 of Google for five commercial terms within about three months. Results are reported with dates, including what hasn't moved yet. No ranking guarantees. Consultations in English and Malayalam. Start with a free SEO review: the three changes I'd make first.
+  > Sreejith Digital is the SEO practice of Sreejith, an SEO consultant based in Perungalathur, Chennai, working in SEO since 2015. I help businesses in Chennai and across India get found on Google and in AI answers: technical SEO audits, local SEO, multi-city service pages, AI search optimisation and Google Ads management. Recent work: an MEP and fit-out contractor reached page 1 of Google for five commercial terms within about three months. Results are reported with dates, including what hasn't moved yet. No ranking guarantees. Consultations in English and Malayalam. Start with a free SEO review: the three changes I'd make first.
 
 - Then ask Mindtech for the first genuine review (no incentives).
 
 **4. Free directory profiles** (skip every paid upgrade): Clutch, GoodFirms, DesignRush. Same name, description, logo and website on each.
 
-**5. Mindtech credit link.** With Mindtech's OK, make the existing "Site by Sreejith CU" credit a link to `https://sreejithdigital.com/case-studies/mindtech-solutions-mep-seo/` (brand anchor only). It would be the site's first referring domain and a crawl path for Bing. Keep a written copy of Mindtech's permission to be named.
+**5. Mindtech credit link.** With Mindtech's OK, make the existing "Site by Sreejith" credit a link to `https://sreejithdigital.com/case-studies/mindtech-solutions-mep-seo/` (brand anchor only). It would be the site's first referring domain and a crawl path for Bing. Keep a written copy of Mindtech's permission to be named.
 
 **6. Send the profile URLs to Claude** to add to `OWNER_PROFILES` (`sameAs`) and the About page.
 
