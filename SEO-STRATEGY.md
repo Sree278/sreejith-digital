@@ -398,8 +398,8 @@ Method: Google India (`gl=in`, `hl=en`, `pws=0`, 10 results) and Bing India in t
 | "sreejith digital" (Google) | #1 `/locations/chennai/`, #2 `/`, #4 `/about/`. The AI Overview describes other people named Sreejith (an Instagram page "Sreejith DigitalX", a banker), not this practice |
 | "sreejith digital seo" (Bing) | Not in the top 10; other Sreejiths' sites and LinkedIn profiles fill it |
 | "seo expert in kerala" | Not in the top 9. Page 1: Jijo Joseph #1, a LinkedIn profile #4, two "top SEO" listicles, a map pack and an AI Overview |
-| "seo consultant in chennai" | Not in the top 9. Page 1: Jijo Joseph's Chennai page #1, Upwork #2, a LinkedIn profile #5, the Semrush agency directory #6, a map pack (leader shows 184 reviews) and an AI Overview |
-| "seo for mep contractors" | Not in the top 8. Only 8 results: generic agency industry pages and blogs; none shows a dated MEP result. AI Overview present |
+| "seo consultant in chennai" | Not in the top 9. Page 1: Jijo Joseph's Chennai page #1, Upwork #2, a LinkedIn profile #5, the Semrush agency directory #6, a map pack, and an AI Overview that lists a local agency with 184 reviews |
+| "seo for mep contractors" | Not in the top 8. Only 8 results, all agency service pages or blogs (judged from their titles and URLs). AI Overview present |
 | "seo for construction companies in india" | Not in the top 9. Agency pages, two listicles, LinkedIn Pulse, the Semrush directory. AI Overview present |
 | "seo for hvac companies india" | Not in the top 9. Nine agency HVAC pages |
 | "seo for construction companies" | Not in the top 9. Global blogs; the AI Overview cites a LinkedIn article |
@@ -410,7 +410,7 @@ Method: Google India (`gl=in`, `hl=en`, `pws=0`, 10 results) and Bing India in t
 2. **Bing is the gap, and it matters for AI answers.** No page is in Bing, and Bing's index feeds ChatGPT search and Copilot. Cloudflare Crawler Hints sent no IndexNow pings for this Worker-served site.
 3. **Core city terms are won off-site.** Page 1 for "seo expert in kerala" and "seo consultant in chennai" holds LinkedIn profiles, directories, listicles and a map pack. This site has no profiles, reviews or referring domains yet. More pages will not close that gap.
 4. **The brand entity is unclaimed.** Google's AI Overview for the brand name describes other people.
-5. **The niche with proof is thin.** Contractor-SEO results are generic agency templates; nobody shows a dated MEP result. That is the one place the site has proof.
+5. **The niche with proof is thin.** Contractor-SEO results are agency service pages and blogs, judged from their titles and URLs. It is also the one market where this site has a dated, named result to show.
 
 ### Calls (decided 29 Nov 2026)
 

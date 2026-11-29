@@ -399,7 +399,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
   - Bing: 0 pages indexed; `/` "Discovered but not crawled" since 27 Nov; sitemap last read 27 Nov with 36 URLs; IndexNow report empty, so Crawler Hints sends nothing for this site.
   - Brand: "sreejith digital" ranks the site #1, #2 and #4 on Google, but the AI Overview describes other people named Sreejith; on Bing the site is not in the top 10 for "sreejith digital seo".
   - Core terms: not in the top 9 for "seo expert in kerala" or "seo consultant in chennai"; both pages hold a LinkedIn profile, directories or listicles, a map pack and an AI Overview.
-  - Niche terms: not ranked yet; "seo for mep contractors" shows only 8 generic agency and blog results and none with a dated MEP result.
+  - Niche terms: not ranked yet; "seo for mep contractors" shows only 8 results, all agency service pages or blogs (judged from their titles and URLs).
 - **Open:** re-checks on 3, 10, 13 and 27 Dec 2026 and 24 Jan 2027 (`SEO-STRATEGY.md` §20, experiments E1–E4).
 
 ### T2. IndexNow on every deploy (PR #38, release 2026-11-29.2)
@@ -413,7 +413,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ### T3. Construction & MEP contractors becomes the flagship niche page (PR #38, release 2026-11-29.2)
 - **What:** `/industries/construction-mep-contractors/` gains an "In short" answer, the dated client rankings table with the AI Overview citation and the misses, a buyer table (who searches, for what, what they check), six deliverables, a fit / not-a-fit section (government e-tenders, next-week leads and guarantees named as poor fits), the approved pricing summary, six visible FAQs, a contractor CTA, and Service + FAQPage structured data. Title: "SEO for Construction & MEP Contractors in India"; meta description leads with the dated result. A stacked phone layout for that buyer table (`.data-table--stack`, below 560 px). Main content 498 → 1,377 words. The other four industry pages are byte-identical apart from the release marker.
-- **Why:** the site's only published proof is an MEP contractor, contractor-SEO results pages are thin and generic (T1), and contractor projects are high value, which fits "the right clients". Owner rules kept: every fact comes from the case study or the approved plans; no new prices, guarantees or claims.
+- **Why:** the site's only published proof is an MEP contractor, contractor-SEO results pages are thin (T1), and contractor projects are high value, which fits "the right clients". Owner rules kept: every fact comes from the case study or the approved plans; no new prices, guarantees or claims.
 - **When:** 29 Nov 2026, PR #38.
 - **Where:** `scripts/generate_site.py` (`flagship` data on the industry, `industry_page()`), `public/assets/css/styles.css`, `public/` regenerated (`SITE_VERSION` 2026-11-29.2).
 - **How:** build checks over all 53 sitemap URLs; headless Chromium at 390 and 1280 px.
