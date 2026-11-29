@@ -446,6 +446,19 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+## Phase R1 — Owner's automated release preference (28 Nov 2026)
+
+**What:** Recorded the owner's preference for agents to implement, review, merge and verify explicitly requested changes without repeated approval when permitted.
+
+**Why:** Reduce manual handoffs while preserving traceability, validation and production verification. **When:** 28 Nov 2026. **Where:** `DEPLOYMENT.md` and this log. **How:** Documented the preference and the boundary that higher-priority instructions, permissions and branch protections still apply.
+
+**Evidence:** The owner explicitly requested direct updates in this chat. The current session's Codex instructions require owner merges; the repository's deployment guide alone does not change that requirement. PR #31 was merged by the owner and release `2026-11-28.4` was verified live.
+
+**Open:** Merge this documentation update through the applicable owner-merge workflow; agent merge authority remains dependent on the instructions governing future sessions.
+
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
@@ -480,7 +493,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 ## Open items and next milestones
 
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
-- **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; move Codex PR #32 into this log; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
+- **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
 - **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
