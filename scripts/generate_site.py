@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-29.1"
+SITE_VERSION = "2026-11-29.2"
 DEFAULT_DESCRIPTION = (
     "SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
@@ -568,6 +568,57 @@ INDUSTRIES.insert(
         ],
         "services": ["local-seo", "technical-seo", "ai-search-optimization"],
         "proof": True,
+        # Flagship niche page (29 Nov 2026): the only vertical with published proof.
+        # Every fact here comes from the Mindtech case study or the approved plans.
+        "flagship": {
+            "meta_description": "SEO for MEP, HVAC, fire, electrical and fit-out contractors in India — with a dated client result: page 1 for five commercial terms in about three months.",
+            "hero_meta": ["MEP · HVAC · fire · electrical · fit-out", "Published case study", "Plans and prices shown"],
+            "constraints_intro": "Contractor websites tend to lose buyers in the same four places. Each one is fixable without publishing more thin pages.",
+            "answer": (
+                "SEO for a contractor means appearing when developers, main contractors, facility managers and brands "
+                "search for your service in a city you work in, and showing them the projects and approvals they check "
+                "before shortlisting. For one MEP contractor, this approach reached page 1 of Google for five commercial "
+                "terms within about three months."
+            ),
+            "buyers": [
+                ("Developers and builders", "An MEP or HVAC contractor in the city of their next project", "Completed projects of a similar size and type"),
+                ("Main and civil contractors", "Specialist packages such as fire fighting, electrical or BMS", "Approvals experience, certifications and capacity"),
+                ("Facility and property managers", "HVAC AMC and fire-system maintenance partners", "Coverage of their sites and how service calls are handled"),
+                ("Retail and office brands", "Fit-out contractors in each city they are opening in", "Similar store or office fit-outs and their timelines"),
+                ("Architects and MEP consultants", "Contractors to recommend to their clients", "The services each firm actually delivers, with proof"),
+            ],
+            "work": [
+                ("A service × city plan", "One page for each service in each city where there is search demand and real proof, plus a list of combinations held back until there is. For the case-study client: seven services planned across four cities."),
+                ("Project proof beside every claim", "Approved project cards, certifications and video on the page that makes the claim, with matching structured data."),
+                ("Answers to approval questions", "Plain explanations of fire NOCs, electrical inspectorate sign-off and load sanctions: the questions buyers raise before they trust a contractor."),
+                ("Google Business Profile for real offices", "A profile for each office where you meet customers, with services, photos and reviews, so you can compete in the map results."),
+                ("Enquiry tracking that names the page", "A reference on every enquiry plus source and landing-page fields, so you can see which pages produce RFQs. Analytics load only after consent."),
+                ("Corroboration for AI answers", "Profiles in the directories and industry lists that AI Overviews cite, started alongside the on-page work rather than after it."),
+            ],
+            "fit": [
+                "You deliver MEP, HVAC, fire, electrical, BMS or fit-out work and can show approved projects.",
+                "You serve defined cities, or want to add one where you can prove work.",
+                "You want private-sector enquiries from developers, main contractors, facility managers or brands.",
+                "Someone on your team can approve project details and photos each month.",
+            ],
+            "not_fit": [
+                "Most of your work comes through government e-tenders: those are won on procurement portals, not in Google search.",
+                "You need enquiries next week. Google Ads is faster for that, and I manage it too.",
+                "You want a ranking guarantee. Nobody can honestly give one.",
+            ],
+            "faqs": [
+                ("How long does SEO take for a contractor?", "For the MEP contractor in the case study, the first page-1 positions came about three months after the August 2026 baseline. That is one client’s timeline, not a promise: it depends on your market, your current site and how quickly project proof can be approved. The free review gives an honest view for your cities."),
+                ("Do we need a page for every service in every city?", "No. A city page earns its place only when it says something true about your work there: projects, local approvals, teams or clients. Google treats near-identical city pages as doorway pages, so a combination without real proof is held back or merged until it has some."),
+                ("Can SEO bring RFQs from developers and main contractors?", "It puts your services in front of private-sector buyers when they search by service and city, and gives them the proof they check before they call. Enquiry tracking then shows which page produced each RFQ. Public-sector tenders are different: they are published and won on e-procurement portals."),
+                ("Most of our work comes from referrals. Why invest in SEO?", "Referred buyers still check you before they shortlist. When they search your company name, your service or your city, they should find the projects, certifications and services that back up the recommendation. SEO also reaches buyers in cities where nobody has referred you yet."),
+                ("What does SEO for a contractor cost?", "Monthly SEO plans start at ₹8,000 for one website, with more hours and wider scope on the higher plans; one-off work is ₹1,000 an hour. A site with many services and cities usually needs more hours. You get a written quote after the free review."),
+                ("Do you work with contractors outside Chennai?", "Yes. The case-study client works across Bengaluru, Hyderabad, Chennai and Delhi NCR. I’m based in Chennai and work with contractors across India remotely. In Chennai, and in Kerala when I travel there, we can also meet in person."),
+            ],
+            "cta": (
+                "Want more RFQs from the cities you work in?",
+                "Send your website, your services and the cities you want. You’ll get the three changes I’d make first and a straight answer on whether SEO or Google Ads should come first.",
+            ),
+        },
     },
 )
 
@@ -2090,7 +2141,7 @@ SERVICE_SEO_TITLES = {
 }
 
 INDUSTRY_SEO_TITLES = {
-    "construction-mep-contractors": "SEO for Construction & MEP Contractors | Sreejith Digital",
+    "construction-mep-contractors": "SEO for Construction & MEP Contractors in India",
     "b2b-saas": "B2B & SaaS SEO India | Sreejith Digital",
     "professional-services": "SEO for Professional Services Firms | Sreejith Digital",
     "ecommerce": "Ecommerce SEO India | Category & Technical SEO",
@@ -3395,27 +3446,40 @@ def industry_page(industry: dict) -> None:
         }
         for slug in industry["services"]
     ]
+    flagship = industry.get("flagship")
     proof_html = ""
-    if industry.get("proof"):
+    if industry.get("proof") and flagship:
+        proof_html = f'''<section class="section section--surface">
+  <div class="container split-section">
+    <div>
+      {section_header("Evidence", "Results for an MEP contractor", "Client pages in Google India on the date they were recorded, and what has not reached page 1 yet.", ("Read the case study", CASE_STUDY_URL))}
+      {rankings_table(CLIENT_RANKINGS, f"Client pages, Google India, recorded {RESULTS_DATE}.")}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Google AI Overview · {e(AI_CITATION_DATE)}</p>
+      <h3>Cited for “MEP contractors in India”</h3>
+      <p>Google’s AI Overview listed the client beside four national MEP contractors, with a link to its website.</p>
+      <p class="eyebrow">Not on page 1 yet</p>
+      {dash_list(CLIENT_NOT_YET)}
+    </aside>
+  </div>
+</section>'''
+    elif industry.get("proof"):
         proof_html = f'''<section class="section section--surface">
   <div class="container">
     {section_header("Evidence", "This approach in real work", "A multi-city MEP contractor, from brand-only visibility to page 1 — with dates and the misses.", ("Read the case study", CASE_STUDY_URL))}
     {case_study_cards()}
   </div>
 </section>'''
-    main = f'''{page_hero(
-        path=path,
-        eyebrow="Industry",
-        title=INDUSTRY_H1[industry["slug"]],
-        lede=industry["intro"],
-        meta=["Context-led strategy", "No generic template"] + (["Published case study"] if industry.get("proof") else []),
-    )}
-
-<section class="section">
+    hero_meta = (flagship or {}).get("hero_meta") or (
+        ["Context-led strategy", "No generic template"] + (["Published case study"] if industry.get("proof") else [])
+    )
+    constraints_lead = "" if flagship else f'<div class="prose"><p class="lead">{e(industry["intro"])}</p></div>'
+    constraints_html = f'''<section class="section{" section--surface" if flagship else ""}">
   <div class="container split-section">
     <div>
-      {section_header("Common constraints", "What usually gets in the way", industry["description"])}
-      <div class="prose"><p class="lead">{e(industry["intro"])}</p></div>
+      {section_header("Common constraints", "What usually gets in the way", flagship["constraints_intro"] if flagship else industry["description"])}
+      {constraints_lead}
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Watch for</p>
@@ -3423,7 +3487,99 @@ def industry_page(industry: dict) -> None:
       {check_list(industry["challenges"])}
     </aside>
   </div>
+</section>'''
+    services_html = f'''<section class="section{"" if flagship else " section--surface"}">
+  <div class="container">
+    {section_header("Useful starting points", "Services that often fit", "Common combinations, not fixed bundles.", ("All services", "/services/"))}
+    {card_grid(service_links, 3)}
+  </div>
+</section>'''
+    schema_extra = None
+    if flagship:
+        buyer_rows = "".join(
+            f'<tr><td><strong>{e(who)}</strong></td><td data-label="Searches for">{e(searches)}</td><td data-label="Checks before calling">{e(checks)}</td></tr>'
+            for who, searches, checks in flagship["buyers"]
+        )
+        work_cards = [
+            {"tag": f"{index:02d}", "title": title, "text": text}
+            for index, (title, text) in enumerate(flagship["work"], start=1)
+        ]
+        cta_title, cta_text = flagship["cta"]
+        body = f'''<section class="section section--tight">
+  <div class="container">
+    {answer_block(flagship["answer"])}
+  </div>
 </section>
+
+{proof_html}
+
+<section class="section">
+  <div class="container">
+    {section_header("Your buyers", "Who searches for a contractor, and what they check", "Buyers shortlist by service and city, then look for proof before they call.")}
+    <div class="table-wrap">
+      <table class="data-table data-table--stack">
+        <caption class="visually-hidden">Who searches for a contractor, what they search for and what they check</caption>
+        <thead><tr><th scope="col">Buyer</th><th scope="col">Searches for</th><th scope="col">Checks before calling</th></tr></thead>
+        <tbody>{buyer_rows}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{constraints_html}
+
+<section class="section">
+  <div class="container">
+    {section_header("What you get", "What the work includes", "The building blocks behind the case-study results, applied to your services and cities.")}
+    {card_grid(work_cards, 3)}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container split-section">
+    <div>
+      {section_header("Fit", "Who this works for", "An honest check before you spend time on a call.")}
+      {check_list(flagship["fit"])}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Not a fit yet</p>
+      <h3>When something else should come first</h3>
+      {dash_list(flagship["not_fit"])}
+    </aside>
+  </div>
+</section>
+
+{location_pricing().replace('class="section section--surface"', 'class="section"', 1)}
+
+<section class="section section--surface">
+  <div class="container">
+    {section_header("FAQs", "Questions contractors ask")}
+    {faq_html(flagship["faqs"])}
+  </div>
+</section>
+
+{services_html}
+
+{cta_section(cta_title, cta_text)}'''
+        schema_extra = [
+            {
+                "@type": "Service",
+                "@id": BASE_URL + path + "#service",
+                "name": INDUSTRY_H1[industry["slug"]],
+                "serviceType": "Search engine optimization",
+                "description": flagship["meta_description"],
+                "provider": {"@id": BUSINESS_ID},
+                "areaServed": {"@type": "Country", "name": "India"},
+                "audience": {
+                    "@type": "BusinessAudience",
+                    "audienceType": "Construction, MEP, HVAC, fire protection, electrical and fit-out contractors",
+                },
+                "url": BASE_URL + path,
+            },
+            faq_schema(flagship["faqs"]),
+        ]
+    else:
+        body = f'''{constraints_html}
 
 {proof_html}
 
@@ -3434,20 +3590,25 @@ def industry_page(industry: dict) -> None:
   </div>
 </section>
 
-<section class="section section--surface">
-  <div class="container">
-    {section_header("Useful starting points", "Services that often fit", "Common combinations, not fixed bundles.", ("All services", "/services/"))}
-    {card_grid(service_links, 3)}
-  </div>
-</section>
+{services_html}
 
-{cta_section()}
+{cta_section()}'''
+    main = f'''{page_hero(
+        path=path,
+        eyebrow="Industry",
+        title=INDUSTRY_H1[industry["slug"]],
+        lede=industry["intro"],
+        meta=hero_meta,
+    )}
+
+{body}
 '''
     write_page(
         path=path,
         title=INDUSTRY_SEO_TITLES[industry["slug"]],
-        description=industry["description"],
+        description=(flagship or {}).get("meta_description", industry["description"]),
         main=main,
+        schema_extra=schema_extra,
     )
 
 
