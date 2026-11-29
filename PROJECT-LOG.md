@@ -468,6 +468,15 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### W2. Bengaluru trade searches on the contractor page and case study
+
+- **What and why:** Show prospective contractors which client service page appeared for each buyer search, including a trade that still needs work.
+- **When and where:** 30 November 2026, release 2026-11-30.2, contractor SEO page and Mindtech case study.
+- **How and evidence:** Checked Google India web results from Kerala. Mindtech’s Bengaluru MEP page appeared first for “MEP contractors in Bangalore” and its fire protection page third for “fire fighting contractors in Bangalore”. Mindtech did not appear on the first organic page for “HVAC contractors Bangalore” in this check. The case study links to both ranking pages.
+- **Open:** Recheck positions over time. These observations establish visibility only.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |

@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-30.1"
+SITE_VERSION = "2026-11-30.2"
 ASSET_VERSION = "2026-11-29.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -3523,7 +3523,7 @@ def industry_page(industry: dict) -> None:
         body = f'''<section class="section section--tight">
   <div class="container">
     {answer_block(flagship["answer"])}
-    <div class="prose"><p>{e(NOVEMBER_MEP_CHECK)}</p>
+    <div class="prose"><p>On 30 November 2026, Mindtech’s Bengaluru MEP page appeared first for “MEP contractors in Bangalore”. Its fire protection page appeared third for “fire fighting contractors in Bangalore”. <a href="{CASE_STUDY_URL}#bangalore-trade-searches">See the pages and how the rankings were checked</a>.</p>
     <p>Send your website, the trade you want enquiries for and the cities you serve. I’ll send a free written review with the first three changes I’d make.</p>
     <p><a href="/free-seo-review/">Request a contractor website review →</a></p></div>
   </div>
@@ -4316,6 +4316,13 @@ def case_study_page(study: dict) -> None:
       <h2>Outcomes</h2>
       <h3>Google positions, {e(RESULTS_DATE)}</h3>
       {rankings_table(CLIENT_RANKINGS, f"Client pages, Google India, recorded {RESULTS_DATE}.")}
+      <h3 id="bangalore-trade-searches">Which pages appeared for Bangalore buyers?</h3>
+      <p>In a Google India check from Kerala on 30 November 2026, two searches led to different Mindtech service pages:</p>
+      <ul>
+        <li>“MEP contractors in Bangalore” — #1, <a href="https://mindtechsolutions.co.in/mep-contractor-bangalore.html">Mindtech’s Bengaluru MEP contracting page</a>.</li>
+        <li>“fire fighting contractors in Bangalore” — #3, <a href="https://mindtechsolutions.co.in/fire-protection-contractor-bangalore.html">Mindtech’s fire protection page</a>.</li>
+      </ul>
+      <p>For “HVAC contractors Bangalore”, Mindtech was outside the first page of organic results in the same check. For a contractor selling several trades, I check each service separately so we can see which pages still need work.</p>
       <h3>City searches on 30 November 2026</h3>
       <p>{e(NOVEMBER_MEP_CHECK)} The same Chennai page also appeared at #6 for “MEP companies in Chennai”.</p>
       <h3>Google AI Overview, {e(AI_CITATION_DATE)}</h3>
@@ -4336,7 +4343,7 @@ def case_study_page(study: dict) -> None:
       <h2>What I’d do differently</h2>
       {differently}
       <h2>How the results were measured</h2>
-      <p>Positions are Google India results recorded on {e(RESULTS_DATE)}. Rankings move daily, so treat them as a dated snapshot rather than a guarantee. The AI Overview was observed in a logged-out session on {e(AI_CITATION_DATE)}. The client’s private analytics are not published here.</p>
+      <p>The baseline rankings were checked on {e(RESULTS_DATE)}. The 30 November checks count organic web results, excluding ads and Maps. Rankings move daily, so treat them as a dated snapshot rather than a guarantee. The AI Overview was observed in a logged-out session on {e(AI_CITATION_DATE)}. The client’s private analytics are not published here.</p>
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Related</p>
