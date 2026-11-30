@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-30.2"
+SITE_VERSION = "2026-11-30.3"
 ASSET_VERSION = "2026-11-29.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -912,10 +912,10 @@ STATE_CITIES = {
         "alt_names": ["Cochin", "Ernakulam"],
         "wiki": "Kochi",
         "district": "Ernakulam",
-        "title": "SEO Expert in Kochi (Ernakulam) | Sreejith Digital",
-        "description": "SEO for Kochi and Ernakulam businesses: Infopark tech firms, exporters, retailers, hospitals and Fort Kochi stays. Remote, with dated results, not promises.",
-        "h1": "SEO expert in Kochi",
-        "lede": "Kochi is Kerala’s busiest commercial market, and many of its businesses sell well beyond the city. I help Kochi firms — from Infopark product companies to Edappally retailers and Fort Kochi stays — win the searches that bring enquiries, with dated, verifiable reporting.",
+        "title": "SEO Services in Kochi (Ernakulam) | Sreejith Digital",
+        "description": "SEO services for Kochi and Ernakulam businesses. Explore technical audits for Kakkanad firms and ongoing SEO for contractors. Request a written review.",
+        "h1": "SEO services in Kochi",
+        "lede": "If you run an MEP or fit-out business in Kalamassery, I can help buyers find the trades you handle, see your completed projects and request a quote. For a Kakkanad technology firm, I start with a technical audit of the service pages prospective clients use to shortlist suppliers.",
         "short": "Kerala’s commercial centre: Infopark, the port, retail and tourism.",
         "economy_heading": "What Kochi businesses need from search",
         "economy": [
@@ -1013,9 +1013,9 @@ STATE_CITIES = {
         "alt_names": ["Trichur"],
         "wiki": "Thrissur",
         "district": "Thrissur",
-        "title": "SEO Expert in Thrissur | Sreejith Digital",
-        "description": "SEO expert from Thrissur for jewellers, banks, hospitals and Guruvayur-area hospitality. Malayalam or English, with dated, honest reporting.",
-        "h1": "SEO expert in Thrissur",
+        "title": "SEO Consultant in Thrissur | Sreejith Digital",
+        "description": "Work remotely with an SEO consultant from Thrissur. Get a one-off review or ongoing support for your business in Malayalam or English. See pricing and client work.",
+        "h1": "Looking for an SEO consultant in Thrissur?",
         "lede": "Thrissur is my home town — and home to some of India’s best-known jewellery and banking brands, so local businesses compete with big names and big budgets. I help Thrissur firms win where size doesn’t decide: specific product and service pages, Google Maps and the trust signals buyers check.",
         "status_label": "Home town",
         "short": "My home town: jewellery, banking, hospitals and temple towns.",
@@ -3941,7 +3941,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
         "kochi": ("SEO for Kochi contractors and service businesses",
                   "Tell me which contracts you want and where your buyers search. I’ll review one service page and suggest three changes in writing."),
         "thrissur": ("SEO consulting for Thrissur small businesses",
-                     "Tell me what you sell and which customers you want to reach. We can discuss your site in Malayalam or English. Your free written review covers the first three changes I’d make."),
+                     "A Thrissur jeweller may want more bridal appointments. A technology consultancy in Koratty may want project enquiries from outside Kerala. Send me your website and the kind of enquiry you want. I’ll suggest three changes in writing, in Malayalam or English."),
     }
     offer_html = ""
     if state_slug == "kerala" and city["slug"] in city_offers:
