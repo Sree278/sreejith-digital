@@ -477,6 +477,15 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### W3. Test commercial SEO enquiries in Kochi and Thrissur
+
+- **What and why:** The owner approved targeting Kochi SEO services and Thrissur consulting on the existing pages. The Kalamassery contractor offer uses the existing Mindtech case study. Kakkanad firms see a technical audit offer and Koratty firms see a project enquiry example.
+- **When and where:** 30 Nov 2026, 09:06 UTC. Release 2026-11-30.3, city records in scripts/generate_site.py and their generated pages.
+- **How and evidence:** Generated 53 indexable pages. Checked both titles, headings, city examples, case study and written-review destinations. The existing Chennai service-area Business Profile was corrected separately. Its last observed verification step required an owner-recorded video.
+- **Open:** Weekly India/Web Search Console checks for both landing pages. On the first weekly review each month, compare qualified organic enquiries and paid work by customer market. Record unknown attribution separately. No ranking or revenue lift established at release.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
