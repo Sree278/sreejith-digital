@@ -486,6 +486,15 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### W4. Screen unsolicited sales pitches on the enquiry forms
+
+- **What and why:** Two unsolicited sales templates reached the owner through the contact form. Screen their specific combinations of seller language before enquiry storage or email and clarify the buyer prompt on both forms.
+- **When and where:** 30 Nov 2026, 09:18 UTC, release 2026-11-30.4. Shared Worker enquiry endpoint, contact and free-review forms, and browser submission handler.
+- **How and evidence:** Twelve local endpoint checks covered JSON and native form posts with mocked storage and mail. Both pitch templates produced HTTP 422 with zero writes and sends. Buyer quote, indexing, agency and empty-message controls passed. JS syntax checks and site generation passed.
+- **Open:** Watch for different pitches and genuine enquiries that encounter the filter. Broad keywords and email providers remain valid.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
