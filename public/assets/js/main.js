@@ -325,6 +325,10 @@
           window.location.href = `/thank-you/?ref=${encodeURIComponent(ref)}`;
           return;
         }
+        if (response.status === 422 && result && result.code === "vendor_pitch") {
+          setStatus(result.message, "error");
+          return;
+        }
         fallbackToEmail(data, reference);
       } catch (error) {
         fallbackToEmail(data, reference);

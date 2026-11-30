@@ -369,6 +369,15 @@ async function notifyOwnerOfReveal(env, email, visitorPhone) {
   }
 }
 
+function isVendorPitch(message) {
+  const text = message.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
+  const indexSolicitation = /\b(register|submit|add)\b.{0,100}\b(search index|google.s index|sreejithdigital\.com)\b/.test(text)
+    && /\bsiteindex\.pro\b/.test(text);
+  const rankingOffer = /\bwe (?:help|can help) (?:businesses|you) rank higher\b/.test(text)
+    && /\b(?:may|can) i send you (?:a |our )?(?:quote|price list)\b/.test(text);
+  return indexSolicitation || rankingOffer;
+}
+
 async function handleEnquiry(request, env) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { Allow: "POST, OPTIONS" } });
@@ -408,6 +417,12 @@ async function handleEnquiry(request, env) {
   const consent = String(fields.consent || "").toLowerCase();
   if (!clean.name || !EMAIL_RE.test(clean.email) || !["yes", "on", "true"].includes(consent)) {
     return respond(wantsJson, { ok: false, code: "invalid" }, 422);
+  }
+
+  if (isVendorPitch(clean.message)) {
+    const message = "This form is for customers seeking help with their website. If that’s you, describe your own project and try again.";
+    if (wantsJson) return json({ ok: false, code: "vendor_pitch", message }, 422);
+    return new Response(message, { status: 422, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   }
 
   const record = { ...clean, reference, received_at: new Date().toISOString() };

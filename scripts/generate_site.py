@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-30.3"
+SITE_VERSION = "2026-11-30.4"
 ASSET_VERSION = "2026-11-29.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -2597,7 +2597,7 @@ def render_page(
   <script type="application/ld+json">
 {structured_data}
   </script>
-{analytics_head()}  <script src="/assets/js/main.js?v={ASSET_VERSION}" defer></script>
+{analytics_head()}  <script src="/assets/js/main.js?v={SITE_VERSION if path in ("/contact/", "/free-seo-review/") else ASSET_VERSION}" defer></script>
 </head>
 <body{body_class_attr}>
 {render_header(path)}
@@ -2912,7 +2912,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     )
     budget_options = "".join(f'<option value="{e(value)}">{e(value)}</option>' for value in BUDGET_OPTIONS)
     star = ' <span aria-hidden="true">*</span>'
-    message_label = "What would you like to improve?" + ("" if message_required else " (optional)")
+    message_label = "What would you like help with on your website?" + ("" if message_required else " (optional)")
     return f'''<form class="contact-form" id="enquiry-form" data-enquiry-form data-contact-email="{e(CONTACT_EMAIL)}" action="{e(ENQUIRY_ENDPOINT)}" method="post">
   <input type="hidden" name="offer" value="{e(offer)}">
   <input type="hidden" name="form_location" value="{e(form_location)}">
