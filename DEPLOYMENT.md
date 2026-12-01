@@ -121,6 +121,30 @@ Without the binding or the secret the form still works: it opens the visitor's e
 - Keep `GA4_MEASUREMENT_ID` and `CLARITY_PROJECT_ID` empty while GTM is set, or the tools load twice.
 - **Before adding Google Ads tags:** add an advertising choice to the consent banner and send `ad_storage`, `ad_user_data` and `ad_personalization` updates from it. Ads conversion tags then go into GTM without code changes.
 
+### 2a. Google Ads conversion tracking (blocked on advertising consent)
+
+**Status 1 Dec 2026: not live, and deliberately so.**
+
+Google Ads account `AW-18605691972` has a published container, `GTM-T69LXV7Z`. It was created by Google Ads' own tag-install flow and contains Google Ads conversion tags (destination `AW-18605691972`, enhanced conversions for leads) and nothing else: no GA4, no `form_start`, no `generate_lead`.
+
+The site does **not** load it. `GTM_CONTAINER_ID` stays `GTM-K4MJL3SM`, which already holds the GA4 and event tags. Do not paste the `GTM-T69LXV7Z` snippet into the template and do not add a second container: the consent gate loads exactly one container ID, and two containers would mean two loaders and two things to keep in sync.
+
+**The prerequisite, per the rule above:** add an advertising choice to the consent banner, update the privacy policy to match, and send `ad_storage`, `ad_user_data` and `ad_personalization` updates from that choice. Analytics consent is not advertising consent under the DPDP Act, so Ads tags must not be published on the back of the existing "Allow analytics" choice.
+
+Once that choice exists, configure it inside `GTM-K4MJL3SM` (no site code change):
+
+1. **Conversion Linker** tag, trigger **Initialization – All Pages**. It reads Google Ads click IDs (`gclid`) so conversions can be attributed.
+2. **Google Ads Conversion Tracking** tag, trigger **Custom Event** where `event` equals `generate_lead`. The site pushes `event: "generate_lead"` with a `reference` value on every successful enquiry, so no extra event is needed.
+3. Paste the conversion ID and label from Google Ads → Goals → Conversions (the label is not in this repository and must not be guessed).
+4. Optionally map `reference` into a conversion parameter for reconciliation with the enquiry email.
+5. Publish, note the version, then submit a test enquiry and check the conversion in Google Ads after its reporting delay.
+
+Then delete or archive `GTM-T69LXV7Z` so there is only one container to reason about.
+
+### 2b. Microsoft Clarity is not recording
+
+The Clarity tag (`zkbxk7xkbk`) exists in `GTM-K4MJL3SM` but is **paused** in the published version, and `main.js` does not load Clarity directly while GTM is set. Net effect: no Clarity sessions are being recorded. Either unpause the existing tag or clear `CLARITY_PROJECT_ID`-style fallbacks for good. Verify in Clarity's Live view after a consenting visit.
+
 ### 3. Search engines and crawlers
 
 **Status 27 Nov 2026:** Search Console, Bing Webmaster Tools and the `www` redirect are done (see the hardening table above). Still to do: request indexing for the key pages.

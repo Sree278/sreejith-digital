@@ -495,6 +495,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X1. Second GTM container found; Google Ads tracking is not live (no code change)
+
+- **What:** The owner pasted a Google Tag Manager snippet for `GTM-T69LXV7Z` and asked for it to be added to the site. It was **not** added. Both published containers were fetched from Google and compared. `GTM-K4MJL3SM` (live, set on 27 Nov) holds the GA4 tag `G-EP5M7JTRXK`, the `form_start` tag (reads `form_location`) and the `generate_lead` tag (reads `reference`); its Clarity tag is **paused**. `GTM-T69LXV7Z` holds only Google Ads conversion tags for `AW-18605691972` and enhanced-conversion settings — no GA4, no events. Decision: keep one container, `GTM-K4MJL3SM`, and add the Ads tags there once advertising consent exists. Decision made by the owner (merge into `K4MJL3SM`); the consent call below was made by the agent and flagged as reversible.
+- **Why:** Two half-built containers would mean two loaders behind one consent gate and two things to keep in sync. `main.js` loads exactly one container ID. Adding the Ads tags on the existing "Allow analytics" choice would also break the documented rule in `DEPLOYMENT.md` §2: advertising needs its own consent choice and `ad_storage` / `ad_user_data` / `ad_personalization` updates first. The agent first suggested shipping Ads tags with ad signals left denied, then found that rule on `main` and corrected the recommendation — ad signals stay **denied** for now.
+- **When:** 1 Dec 2026. No release; no site code changed.
+- **Where:** `DEPLOYMENT.md` §2a and §2b (new); `PROJECT-LOG.md`. Verified by reading `origin/main` (`680996a`, release 2026-11-30.4) and the live site.
+- **How:** `fetch_page` against `https://www.googletagmanager.com/gtm.js?id=GTM-T69LXV7Z` and `?id=GTM-K4MJL3SM`, reading the `tags` block of each published container. Live checks of `/version.txt`, `/`, `/privacy/`, `/locations/`, `/locations/tamil-nadu/coimbatore/`, `/locations/kerala/kochi/` and `/sitemap.xml`.
+- **Evidence:** Live `/version.txt` reports `release: 2026-11-30.4`, `indexable-pages: 53`; the sitemap lists 53 URLs including the Tamil Nadu hub, Coimbatore, Madurai and Salem. `GTM-T69LXV7Z` → `__ccd_ads_first` with `AW-18605691972`, `__ccd_add_1p_data`, `__dest_aw`, `__rep`. `GTM-K4MJL3SM` → `__googtag` `G-EP5M7JTRXK`, `__gaawe` `form_start`, `__gaawe` `generate_lead`, and `__paused` for the Clarity custom HTML tag.
+- **Open (owner):** (1) Decide whether to build the advertising consent choice; until then no Ads tag ships and no Ads conversion is recorded individually. (2) Unpause or remove the Clarity tag to make that decision explicit — right now Clarity records nothing. (3) Configure the Ads conversion tag inside `GTM-K4MJL3SM` per `DEPLOYMENT.md` §2a, using the conversion label from Google Ads (not in this repository). (4) Archive `GTM-T69LXV7Z`. (5) An earlier agent commit on this branch (`b80ac56`, container `T69LXV7Z`) was built on a stale checkout and superseded; the branch was reset to `main` on 1 Dec and that commit must not be merged.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
@@ -532,5 +544,5 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
-- **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
+- **Owner, measurement (1 Dec):** Google Ads tracking is not live — build advertising consent before any Ads tag ships, unpause the paused Clarity tag, and archive the second container `GTM-T69LXV7Z` (X1). Star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
 - **Milestones:** M1 measurement live (due 4 Dec 2026, mostly done); M2 indexed + entity (26 Dec 2026); M3 first traction (25 Jan 2027) — see `SEO-STRATEGY.md` §10.
