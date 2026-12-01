@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-27.2"
+SITE_VERSION = "2026-12-01.1"
 DEFAULT_DESCRIPTION = (
     "Independent SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
@@ -68,6 +68,8 @@ EXPERIENCE: list[dict] = [
 # Analytics stay off until IDs are added AND a visitor opts in (consent banner).
 GA4_MEASUREMENT_ID = ""  # e.g. "G-XXXXXXXXXX"
 CLARITY_PROJECT_ID = ""  # e.g. "abcd1234ef"
+# Google Tag Manager container, loaded only after "Allow analytics" (see main.js).
+GTM_CONTAINER_ID = "GTM-T69LXV7Z"
 
 # Enquiries POST here (Cloudflare Worker in worker/index.js). If the endpoint is
 # not configured yet, main.js falls back to preparing an email instead.
@@ -2162,7 +2164,7 @@ def render_header(current: str) -> str:
 
 
 def analytics_enabled() -> bool:
-    return bool(GA4_MEASUREMENT_ID or CLARITY_PROJECT_ID)
+    return bool(GA4_MEASUREMENT_ID or CLARITY_PROJECT_ID or GTM_CONTAINER_ID)
 
 
 def render_footer() -> str:
@@ -2359,7 +2361,9 @@ def faq_schema(faqs: list[tuple[str, str]]) -> dict:
 def analytics_head() -> str:
     if not analytics_enabled():
         return ""
-    config = json.dumps({"ga4": GA4_MEASUREMENT_ID, "clarity": CLARITY_PROJECT_ID})
+    config = json.dumps(
+        {"ga4": GA4_MEASUREMENT_ID, "clarity": CLARITY_PROJECT_ID, "gtm": GTM_CONTAINER_ID}
+    )
     return f"  <script>window.SD_ANALYTICS = {config};</script>\n"
 
 
@@ -2367,7 +2371,7 @@ def consent_banner() -> str:
     if not analytics_enabled():
         return ""
     return '''<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Analytics choice">
-  <p>May I use analytics (Google Analytics and Microsoft Clarity) to see which pages help visitors? Nothing loads unless you allow it. <a href="/privacy/">Privacy policy</a></p>
+  <p>May I use analytics (Google Analytics and Microsoft Clarity, loaded through Google Tag Manager) to see which pages help visitors? Nothing loads unless you allow it. <a href="/privacy/">Privacy policy</a></p>
   <div class="consent-actions">
     <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow analytics</button>
     <button class="btn btn--small btn--secondary" type="button" data-consent="denied">No thanks</button>
@@ -4192,7 +4196,7 @@ def privacy_page() -> None:
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
-      <p>Analytics are off by default. If analytics are enabled on this site, Google Analytics 4 and Microsoft Clarity load only after you choose “Allow analytics”, and they set cookies to measure visits and how pages are used. You can change your choice at any time with “Cookie settings” in the footer. The site’s own scripts store only that choice in your browser.</p>
+      <p>Analytics are off by default. If analytics are enabled on this site, Google Tag Manager, Google Analytics 4 and Microsoft Clarity load only after you choose “Allow analytics”, and they set cookies to measure visits and how pages are used. You can change your choice at any time with “Cookie settings” in the footer. The site’s own scripts store only that choice in your browser.</p>
       <h2>Technical information</h2>
       <p>The hosting provider may process routine technical data such as IP addresses, request times and requested URLs to deliver the site, keep it secure and prevent abuse. This data is not used for advertising.</p>
       <h2>Your rights</h2>

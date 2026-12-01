@@ -24,7 +24,7 @@ Google rewards pages that are the most useful, trustworthy answer for a search. 
 | Technical health | Crawlable static HTML, clean URLs, canonical host, fast pages | Done; verify CWV after launch |
 | No spam patterns | No doorway city pages, no boilerplate keyword stuffing, no link schemes, no fake reviews | Fixed 27 Nov 2026 (section 3) |
 | Earned trust signals | Reviews, directory profiles, mentions, links | Starts in M2 |
-| Conversion + measurement | Working form, consent-based analytics, lead events | Built; needs owner configuration (M1) |
+| Conversion + measurement | Working form, consent-gated Google Tag Manager, lead events | Built; GTM `GTM-T69LXV7Z` gated behind consent; owner publishes tags in GTM (M1) |
 
 ## 3. Doorway and spam fixes (27 Nov 2026)
 
@@ -129,7 +129,8 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 5. **Thank-you page with reference** (`/thank-you/?ref=SD-…`), noindex, fires `generate_lead` once per enquiry (only with analytics consent).
 6. **Trust:** no guarantees, misses published, reply-time expectation ("usually within one business day"), privacy policy written for DPDP.
 7. **Privacy preference respected:** no personal phone number. Optional later: a WhatsApp Business link on a separate business number.
-8. **Events to track:** `form_start`, `generate_lead` (key event), outbound case-study clicks (optional).
+8. **Events to track:** `form_start`, `generate_lead` (key event), outbound case-study clicks (optional). They are pushed to the GTM `dataLayer` (container `GTM-T69LXV7Z`), so they can be forwarded to GA4 or any other tool without further site changes.
+9. **Tag loading is consent-gated:** the GTM container is injected by `main.js` only after **Allow analytics**; no `gtm.js` request is made before that choice. Services entered in the container inherit the same gate.
 
 ## 8. Entity, E-E-A-T and off-page plan
 

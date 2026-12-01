@@ -129,4 +129,4 @@ If the endpoint is not configured yet, or is unreachable (for example on GitHub 
 
 ## Analytics
 
-None by default. Add `GA4_MEASUREMENT_ID` and/or `CLARITY_PROJECT_ID` in the generator to show a consent banner; scripts load only after a visitor chooses **Allow analytics**. Events: `form_start`, `generate_lead` (once per enquiry reference).
+Google Tag Manager container `GTM-T69LXV7Z` is wired in, but **nothing loads until a visitor chooses "Allow analytics"**. The consent banner appears because `GTM_CONTAINER_ID` (or `GA4_MEASUREMENT_ID` / `CLARITY_PROJECT_ID`) is set in the generator; the container is then injected by `main.js`, never in the raw HTML. Add `GA4_MEASUREMENT_ID` and/or `CLARITY_PROJECT_ID` for direct gtag/Clarity loading, or publish GA4 and Clarity tags inside the GTM container instead. Events: `form_start`, `generate_lead` (once per enquiry reference), pushed to the GTM `dataLayer`.

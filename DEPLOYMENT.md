@@ -76,7 +76,14 @@ Until this is done the form still works: it opens the visitor's email app with t
 
 ### 2. Analytics (only after consent)
 
-Create a GA4 property and a Microsoft Clarity project, put the IDs in `GA4_MEASUREMENT_ID` and `CLARITY_PROJECT_ID` at the top of `scripts/generate_site.py`, and run `python3 scripts/generate_site.py`. A consent banner then appears; nothing loads until a visitor chooses **Allow analytics**. In GA4, mark `generate_lead` as a key event.
+The Google Tag Manager container is `GTM_CONTAINER_ID = "GTM-T69LXV7Z"` at the top of `scripts/generate_site.py`. It is loaded by `main.js` only after a visitor chooses **Allow analytics**, so the consent gate and the privacy policy stay true; do not paste the GTM snippet into the HTML template, because that would fire it before consent.
+
+In Google Tag Manager:
+1. **Admin → Container settings** — GTM will not publish a container with no tags, so add at least one.
+2. Create a **GA4 Configuration** (or Google Tag) tag, or a Custom HTML tag, triggered on **All Pages** — this tag only runs once the container has loaded, which already requires consent.
+3. Publish and note the version so changes are traceable.
+
+Optional alternatives: put `GA4_MEASUREMENT_ID` and/or `CLARITY_PROJECT_ID` directly in the generator to load those without GTM (`window.gtag` and Clarity's `clarity()` queue are still available for events). In GA4, mark `generate_lead` as a key event. To test consent: load the site with an empty `localStorage`, confirm no `gtm.js` request fires before you click **Allow analytics**, then confirm exactly one `gtm.js?id=GTM-T69LXV7Z` request afterwards (Tag Assistant in preview mode).
 
 ### 3. Search engines and crawlers
 

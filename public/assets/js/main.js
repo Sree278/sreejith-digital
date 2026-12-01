@@ -120,6 +120,17 @@
   const loadAnalytics = () => {
     if (!analyticsConfig || analyticsLoaded) return;
     analyticsLoaded = true;
+    // Google Tag Manager (once, before any GA4/clarity calls). The container
+    // snippet is injected in the same order Google documents: script, then the
+    // dataLayer bootstrap with `js` and `config`.
+    if (analyticsConfig.gtm) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      const gtm = document.createElement("script");
+      gtm.async = true;
+      gtm.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(analyticsConfig.gtm)}`;
+      document.head.appendChild(gtm);
+    }
     if (analyticsConfig.ga4) {
       const tag = document.createElement("script");
       tag.async = true;
@@ -142,7 +153,15 @@
     }
   };
 
+  // Events go to the GTM dataLayer when a container is configured, otherwise to
+  // gtag/GA4 directly. Both are no-ops until the visitor allows analytics.
   const trackEvent = (name, params) => {
+    if (!analyticsLoaded) return; // never queue events before consent
+    if (analyticsConfig.gtm) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name, ...(params || {}) });
+      return;
+    }
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});
   };
 
