@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-11-30.4"
+SITE_VERSION = "2026-12-01.2"
 ASSET_VERSION = "2026-11-29.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -82,6 +82,10 @@ EXPERIENCE: list[dict] = [
 GTM_CONTAINER_ID = "GTM-K4MJL3SM"
 GA4_MEASUREMENT_ID = ""  # direct-load fallback only, e.g. "G-XXXXXXXXXX"
 CLARITY_PROJECT_ID = ""  # direct-load fallback only, e.g. "abcd1234ef"
+# Google Ads destination, loaded only after the visitor allows advertising.
+# This is the AW-… id from the Google Ads install snippet; gtm.js?id=AW-… serves
+# the same Ads tag data as the GTM container created by that flow.
+GOOGLE_ADS_ID = "AW-18605691972"
 
 # Enquiries POST here (Cloudflare Worker in worker/index.js). If the endpoint is
 # not configured yet, main.js falls back to preparing an email instead.
@@ -1014,7 +1018,7 @@ STATE_CITIES = {
         "wiki": "Thrissur",
         "district": "Thrissur",
         "title": "SEO Consultant in Thrissur | Sreejith Digital",
-        "description": "Work remotely with an SEO consultant from Thrissur. Get a one-off review or ongoing support for your business in Malayalam or English. See pricing and client work.",
+        "description": "Work remotely with an SEO consultant from Thrissur: a one-off review or ongoing support in Malayalam or English. See pricing and client work.",
         "h1": "Looking for an SEO consultant in Thrissur?",
         "lede": "Thrissur is my home town — and home to some of India’s best-known jewellery and banking brands, so local businesses compete with big names and big budgets. I help Thrissur firms win where size doesn’t decide: specific product and service pages, Google Maps and the trust signals buyers check.",
         "status_label": "Home town",
@@ -2300,7 +2304,7 @@ def render_header(current: str) -> str:
 
 
 def analytics_enabled() -> bool:
-    return bool(GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or CLARITY_PROJECT_ID)
+    return bool(GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or CLARITY_PROJECT_ID or GOOGLE_ADS_ID)
 
 
 def render_footer() -> str:
@@ -2510,17 +2514,18 @@ def faq_schema(faqs: list[tuple[str, str]]) -> dict:
 def analytics_head() -> str:
     if not analytics_enabled():
         return ""
-    config = json.dumps({"gtm": GTM_CONTAINER_ID, "ga4": GA4_MEASUREMENT_ID, "clarity": CLARITY_PROJECT_ID})
+    config = json.dumps({"gtm": GTM_CONTAINER_ID, "ga4": GA4_MEASUREMENT_ID, "clarity": CLARITY_PROJECT_ID, "ads": GOOGLE_ADS_ID})
     return f"  <script>window.SD_ANALYTICS = {config};</script>\n"
 
 
 def consent_banner() -> str:
     if not analytics_enabled():
         return ""
-    return '''<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Analytics choice">
-  <p>Allow Google Analytics and Clarity to help improve this site? <a href="/privacy/">Details</a></p>
+    return '''<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Cookie choice">
+  <p>May I use Google Analytics and Clarity to improve this site, and Google Ads to measure enquiries? Nothing loads until you choose. <a href="/privacy/">Details</a></p>
   <div class="consent-actions">
-    <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow</button>
+    <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow all</button>
+    <button class="btn btn--small btn--secondary" type="button" data-consent="analytics">Analytics only</button>
     <button class="btn btn--small btn--secondary" type="button" data-consent="denied">No</button>
   </div>
 </div>'''
@@ -4570,7 +4575,7 @@ def privacy_page() -> None:
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
-      <p>Analytics are off by default. Google Tag Manager, Google Analytics 4 and Microsoft Clarity load only after you choose “Allow analytics”, and Google Analytics and Clarity then set cookies to measure visits and how pages are used. Advertising cookies stay off. You can change your choice at any time with “Cookie settings” in the footer. The site’s own scripts store only that choice in your browser.</p>
+      <p>Tags are off by default and nothing loads until you choose. <strong>Analytics only</strong> loads Google Tag Manager, Google Analytics 4 and Microsoft Clarity, which set cookies to measure visits and how pages are used. <strong>Allow all</strong> also loads Google Ads (<span>AW-18605691972</span>), which sets advertising cookies and receives interaction data so enquiries from ads can be measured. Advertising tags do not load if you choose <strong>Analytics only</strong> or <strong>No</strong>. You can change your choice at any time with “Cookie settings” in the footer; the site’s own scripts store only that choice in your browser.</p>
       <h2>Technical information</h2>
       <p>The hosting provider may process routine technical data such as IP addresses, request times and requested URLs to deliver the site, keep it secure and prevent abuse. This data is not used for advertising.</p>
       <h2>Your rights</h2>

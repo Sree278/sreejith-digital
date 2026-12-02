@@ -121,29 +121,20 @@ Without the binding or the secret the form still works: it opens the visitor's e
 - Keep `GA4_MEASUREMENT_ID` and `CLARITY_PROJECT_ID` empty while GTM is set, or the tools load twice.
 - **Before adding Google Ads tags:** add an advertising choice to the consent banner and send `ad_storage`, `ad_user_data` and `ad_personalization` updates from it. Ads conversion tags then go into GTM without code changes.
 
-### 2a. Google Ads conversion tracking (blocked on advertising consent)
+### 2a. Google Ads (live, behind a separate advertising consent)
 
-**Status 1 Dec 2026: not live, and deliberately so.**
+**Status 1 Dec 2026: implemented in release 2026-12-01.2.**
 
-Google Ads account `AW-18605691972` has a published container, `GTM-T69LXV7Z`. It was created by Google Ads' own tag-install flow and contains Google Ads conversion tags (destination `AW-18605691972`, enhanced conversions for leads) and nothing else: no GA4, no `form_start`, no `generate_lead`.
+| Tool | ID | Where it is configured |
+| --- | --- | --- |
+| Google Ads | `AW-18605691972` | `GOOGLE_ADS_ID` in `scripts/generate_site.py` |
 
-The site does **not** load it. `GTM_CONTAINER_ID` stays `GTM-K4MJL3SM`, which already holds the GA4 and event tags. Do not paste the `GTM-T69LXV7Z` snippet into the template and do not add a second container: the consent gate loads exactly one container ID, and two containers would mean two loaders and two things to keep in sync.
-
-**The prerequisite, per the rule above:** add an advertising choice to the consent banner, update the privacy policy to match, and send `ad_storage`, `ad_user_data` and `ad_personalization` updates from that choice. Analytics consent is not advertising consent under the DPDP Act, so Ads tags must not be published on the back of the existing "Allow analytics" choice.
-
-Once that choice exists, configure it inside `GTM-K4MJL3SM` (no site code change):
-
-1. **Conversion Linker** tag, trigger **Initialization – All Pages**. It reads Google Ads click IDs (`gclid`) so conversions can be attributed.
-2. **Google Ads Conversion Tracking** tag, trigger **Custom Event** where `event` equals `generate_lead`. The site pushes `event: "generate_lead"` with a `reference` value on every successful enquiry, so no extra event is needed.
-3. Paste the conversion ID and label from Google Ads → Goals → Conversions (the label is not in this repository and must not be guessed).
-4. Optionally map `reference` into a conversion parameter for reconciliation with the enquiry email.
-5. Publish, note the version, then submit a test enquiry and check the conversion in Google Ads after its reporting delay.
-
-Then delete or archive `GTM-T69LXV7Z` so there is only one container to reason about.
-
-### 2b. Microsoft Clarity is not recording
-
-The Clarity tag (`zkbxk7xkbk`) exists in `GTM-K4MJL3SM` but is **paused** in the published version, and `main.js` does not load Clarity directly while GTM is set. Net effect: no Clarity sessions are being recorded. Either unpause the existing tag or clear `CLARITY_PROJECT_ID`-style fallbacks for good. Verify in Clarity's Live view after a consenting visit.
+- The consent bar now offers three choices: **Allow all**, **Analytics only** and **No**. Advertising is its own stored choice (`sd-ads-consent`), separate from analytics (`sd-analytics-consent`). A visitor who chose before 1 Dec is recorded as `granted` for analytics only and is never opted into ads silently.
+- `main.js` sets Consent Mode v2 defaults to everything **denied** before any tag loads, then sends `consent update` calls as choices are made. `aws`/`ad_*` signals are granted only by **Allow all**.
+- The Ads loader is `https://www.googletagmanager.com/gtm.js?id=AW-18605691972` — the `gtm.js` form of the Google Ads destination, which serves the same Ads tag data as container `GTM-T69LXV7Z`. It is injected only after advertising consent, and `gtag('js', …)` is called once so the analytics container does not count a second page view.
+- Nothing is in the raw HTML: no `async` script tag and no page-level `gtag()` call, so no Google request happens before consent.
+- Conversions: add a **Google Ads Conversion Tracking** tag in `GTM-K4MJL3SM` (or finish it in Google Ads) on the `generate_lead` dataLayer event. The conversion label comes from Google Ads → Goals → Conversions and is not stored in this repository. Conversion tracking fires only for visitors who allowed advertising; others are covered by consent-mode modelling.
+- Tested in Node against the real `main.js`: no choice → 0 requests; `No` → 0; `Analytics only` → GTM only, ad signals denied; `Allow all` → GTM + `gtm.js?id=AW-18605691972`, all ad signals granted.
 
 ### 3. Search engines and crawlers
 

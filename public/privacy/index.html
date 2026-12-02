@@ -250,7 +250,7 @@
   ]
 }
   </script>
-  <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": ""};</script>
+  <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": "", "ads": "AW-18605691972"};</script>
   <script src="/assets/js/main.js?v=2026-11-29.2" defer></script>
 </head>
 <body>
@@ -340,7 +340,7 @@
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
-      <p>Analytics are off by default. Google Tag Manager, Google Analytics 4 and Microsoft Clarity load only after you choose “Allow analytics”, and Google Analytics and Clarity then set cookies to measure visits and how pages are used. Advertising cookies stay off. You can change your choice at any time with “Cookie settings” in the footer. The site’s own scripts store only that choice in your browser.</p>
+      <p>Tags are off by default and nothing loads until you choose. <strong>Analytics only</strong> loads Google Tag Manager, Google Analytics 4 and Microsoft Clarity, which set cookies to measure visits and how pages are used. <strong>Allow all</strong> also loads Google Ads (<span>AW-18605691972</span>), which sets advertising cookies and receives interaction data so enquiries from ads can be measured. Advertising tags do not load if you choose <strong>Analytics only</strong> or <strong>No</strong>. You can change your choice at any time with “Cookie settings” in the footer; the site’s own scripts store only that choice in your browser.</p>
       <h2>Technical information</h2>
       <p>The hosting provider may process routine technical data such as IP addresses, request times and requested URLs to deliver the site, keep it secure and prevent abuse. This data is not used for advertising.</p>
       <h2>Your rights</h2>
@@ -390,10 +390,11 @@
   </div>
 </footer>
 
-<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Analytics choice">
-  <p>Allow Google Analytics and Clarity to help improve this site? <a href="/privacy/">Details</a></p>
+<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Cookie choice">
+  <p>May I use Google Analytics and Clarity to improve this site, and Google Ads to measure enquiries? Nothing loads until you choose. <a href="/privacy/">Details</a></p>
   <div class="consent-actions">
-    <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow</button>
+    <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow all</button>
+    <button class="btn btn--small btn--secondary" type="button" data-consent="analytics">Analytics only</button>
     <button class="btn btn--small btn--secondary" type="button" data-consent="denied">No</button>
   </div>
 </div>

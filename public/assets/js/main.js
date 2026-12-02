@@ -110,44 +110,52 @@
   };
 
   /* ---------------------------------------------------------------------
-     Consent-gated analytics. Nothing loads unless IDs are configured in the
-     generator (window.SD_ANALYTICS) AND the visitor chooses "Allow".
+     Consent-gated tags. Two independent choices are stored:
+       sd-analytics-consent : "granted" | "analytics" | "denied"
+       sd-ads-consent       : "granted" | "denied"
+     A stored "granted" in sd-analytics-consent means analytics only: visitors
+     who chose before advertising existed are never opted into ads silently.
+     Nothing external loads until the matching choice is granted.
      --------------------------------------------------------------------- */
-  const analyticsConfig = window.SD_ANALYTICS || null;
   const CONSENT_KEY = "sd-analytics-consent";
-  let analyticsLoaded = false;
+  const ADS_KEY = "sd-ads-consent";
+  const analyticsConfig = window.SD_ANALYTICS || null;
+  const loaded = { analytics: false, ads: false };
 
-  const loadAnalytics = () => {
-    if (!analyticsConfig || analyticsLoaded) return;
-    analyticsLoaded = true;
+  if (analyticsConfig) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-    // Consent Mode v2: the visitor allowed analytics only. Advertising signals
-    // stay denied until the banner asks for advertising consent as well.
+    // Consent Mode v2 defaults, set before any container loads: everything
+    // denied until the visitor chooses. Advertising stays denied unless the
+    // visitor picks "Allow all".
     window.gtag("consent", "default", {
-      analytics_storage: "granted",
+      analytics_storage: "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
       functionality_storage: "granted",
       security_storage: "granted",
     });
+  }
+
+  const allowAnalytics = () => {
+    if (!analyticsConfig) return;
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    if (loaded.analytics) return;
+    loaded.analytics = true;
     if (analyticsConfig.gtm) {
-      // Google Tag Manager carries GA4, Clarity and future ad tags.
+      // The Google Tag Manager container carries GA4 and Clarity.
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       const gtm = document.createElement("script");
       gtm.async = true;
       gtm.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(analyticsConfig.gtm)}`;
       document.head.appendChild(gtm);
-      return;
     }
     if (analyticsConfig.ga4) {
       const tag = document.createElement("script");
       tag.async = true;
       tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsConfig.ga4)}`;
       document.head.appendChild(tag);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag() { window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
       window.gtag("config", analyticsConfig.ga4, { anonymize_ip: true });
     }
@@ -161,6 +169,44 @@
         y.parentNode.insertBefore(t, y);
       })(window, document, "clarity", "script", analyticsConfig.clarity);
     }
+  };
+
+  const allowAds = () => {
+    if (!analyticsConfig || !analyticsConfig.ads) return;
+    window.gtag("consent", "update", {
+      ad_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted",
+    });
+    if (loaded.ads) return;
+    loaded.ads = true;
+    // Google Ads destination loader (gtm.js?id=AW-…), initialised the same way
+    // Google's own Ads snippet does it. No extra `gtm.js` event is pushed, so
+    // the analytics container cannot count a second page view.
+    window.gtag("js", new Date());
+    const ads = document.createElement("script");
+    ads.async = true;
+    ads.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(analyticsConfig.ads)}`;
+    document.head.appendChild(ads);
+  };
+
+  const denyAds = () => {
+    if (!analyticsConfig) return;
+    window.gtag("consent", "update", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+  };
+
+  const denyAll = () => {
+    if (!analyticsConfig) return;
+    window.gtag("consent", "update", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
   };
 
   const trackEvent = (name, params) => {
@@ -181,9 +227,11 @@
   };
 
   if (analyticsConfig) {
-    const choice = store.get(CONSENT_KEY);
-    if (choice === "granted") loadAnalytics();
-    if (!choice && banner) {
+    const analyticsChoice = store.get(CONSENT_KEY);
+    // Legacy "granted" (before advertising existed) unlocks analytics only.
+    if (analyticsChoice === "granted" || analyticsChoice === "analytics") allowAnalytics();
+    if (store.get(ADS_KEY) === "granted") allowAds();
+    if (!analyticsChoice && banner) {
       // Ask quietly: only once the visitor has started reading (a scroll) or
       // after 10 seconds, never the moment the page opens.
       let asked = false;
@@ -205,10 +253,24 @@
     if (!(target instanceof Element)) return;
     const choiceButton = target.closest("[data-consent]");
     if (choiceButton) {
-      const value = choiceButton.getAttribute("data-consent") === "granted" ? "granted" : "denied";
-      store.set(CONSENT_KEY, value);
+      const value = choiceButton.getAttribute("data-consent");
+      if (value === "granted" || value === "analytics") {
+        store.set(CONSENT_KEY, value);
+        allowAnalytics();
+        if (value === "granted") {
+          store.set(ADS_KEY, "granted");
+          allowAds();
+        } else {
+          // "Analytics only" keeps the analytics grant and blocks ad signals.
+          store.set(ADS_KEY, "denied");
+          denyAds();
+        }
+      } else {
+        store.set(CONSENT_KEY, "denied");
+        store.set(ADS_KEY, "denied");
+        denyAll();
+      }
       setBannerOpen(false);
-      if (value === "granted") loadAnalytics();
       return;
     }
     if (target.closest("[data-consent-open]")) setBannerOpen(true);

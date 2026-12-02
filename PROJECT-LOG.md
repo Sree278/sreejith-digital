@@ -507,6 +507,38 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X2. Google Ads tag installed behind its own advertising consent (release 2026-12-01.2)
+
+- **What:** Added `GOOGLE_ADS_ID = "AW-18605691972"` to `scripts/generate_site.py`; every generated page now carries `window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": "", "ads": "AW-18605691972"}`. The consent bar gained a third choice — **Allow all**, **Analytics only**, **No** — with advertising stored separately in `sd-ads-consent`. `main.js` now sets Consent Mode v2 defaults to all-denied before any tag loads and sends `consent update` calls, injects the Ads loader `https://www.googletagmanager.com/gtm.js?id=AW-18605691972` only after advertising consent, and updates the privacy page. `SITE_VERSION` is `2026-12-01.2`. Also fixed a pre-existing failure: the Thrissur description was 163 characters (limit 160).
+- **Why:** The owner asked for the Google Ads snippet on every page. Pasting it raw would have (a) loaded Google Ads before any consent and (b) contradicted the published line "Advertising cookies stay off." The URL was checked first: `gtm.js?id=AW-18605691972` serves the same Ads tag set as container `GTM-T69LXV7Z` (same `__ccd_ads_first`, `__dest_aw`, `__rep` tags for `AW-18605691972`, no GA4), so it is the Ads destination rather than a second GTM container. Per the rule in `DEPLOYMENT.md` §2, advertising needed its own consent choice before any Ads tag could ship — so the banner and privacy policy were changed with it.
+- **When:** 1 Dec 2026. Proposed release `2026-12-01.2`; not deployed by the agent.
+- **Where:** `scripts/generate_site.py` (`GOOGLE_ADS_ID`, banner, privacy copy, `SITE_VERSION`, Thrissur description), `public/assets/js/main.js` (consent logic), regenerated `public/`, `DEPLOYMENT.md` §2a, `README.md`, `PROJECT-LOG.md`.
+- **How:** Fetched the Ads loader from Google and compared its published tag data with `GTM-T69LXV7Z` and `GTM-K4MJL3SM`. Ran the Node consent harness against the real `main.js` for seven scenarios. Ran the full page audit.
+- **Evidence:**
+```
+
+fresh visitor (no choice)            gtm=0 ads=0 gtag=0 gtm.js-events=0
+clicked 'No'                         gtm=0 ads=0 gtag=0 gtm.js-events=0
+clicked 'Analytics only'             gtm=1 ads=0 gtag=0 gtm.js-events=1
+clicked 'Allow all'                  gtm=1 ads=1 gtag=0 gtm.js-events=1
+  ads src: https://www.googletagmanager.com/gtm.js?id=AW-18605691972
+returning: analytics only            gtm=1 ads=0 gtag=0 gtm.js-events=1
+returning: allow all                 gtm=1 ads=1 gtag=0 gtm.js-events=1
+legacy stored 'granted' (pre-ads)    gtm=1 ads=0 gtag=0 gtm.js-events=1
+
+files: 55, sitemap urls: 53, redirect sources: 50
+PROBLEMS: 0
+RESULT: PASS
+```
+
+  - Consent Mode defaults on a fresh visit: `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` all `denied`; `functionality_storage` and `security_storage` granted.
+  - `Analytics only` sends `consent update {analytics_storage: granted}` and then `{ad_storage: denied, ad_user_data: denied, ad_personalization: denied}` — analytics stays granted.
+  - `Allow all` sends `consent update` with all three ad signals granted and injects exactly one Ads script.
+  - No `googletagmanager` reference exists in the raw HTML on any page.
+- **Open (owner):** add the Google Ads conversion action itself (Goals → Conversions) and, if it should fire from the site, a conversion tag keyed to the `generate_lead` dataLayer event; the conversion label is not in this repository. Confirm in Tag Assistant that `gtm.js?id=AW-18605691972` appears only after **Allow all**. Clarity remains paused (see X1).
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
@@ -544,5 +576,5 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
-- **Owner, measurement (1 Dec):** Google Ads tracking is not live — build advertising consent before any Ads tag ships, unpause the paused Clarity tag, and archive the second container `GTM-T69LXV7Z` (X1). Star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
+- **Owner, measurement (1 Dec):** the Google Ads tag `AW-18605691972` ships only after advertising consent (X2); add the Ads conversion action and its label, confirm it in Tag Assistant, unpause the paused Clarity tag, and archive the unused container `GTM-T69LXV7Z` (X1). Star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
 - **Milestones:** M1 measurement live (due 4 Dec 2026, mostly done); M2 indexed + entity (26 Dec 2026); M3 first traction (25 Jan 2027) — see `SEO-STRATEGY.md` §10.
