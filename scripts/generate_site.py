@@ -3415,9 +3415,15 @@ def service_page(service: dict) -> None:
     </aside>
   </div>
 </section>'''
+    hero_proof = ""
+    if service["slug"] == "seo-consulting":
+        hero_proof = f'''<p class="eyebrow">Dated client result · {e(RESULTS_DATE)}</p>
+<p>One MEP contractor reached page 1 for five commercial terms in about three months.</p>
+<a class="text-link" href="{CASE_STUDY_URL}">Read the full case study <span aria-hidden="true">→</span></a>
+'''
     aside = f'''<p class="eyebrow">Best for</p>
 <p>{e(service["audience"])}</p>
-<a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>'''
+{hero_proof}<a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>'''
     pricing = pricing_section("seo") if service["slug"] in {"seo-services", "seo-consulting"} else pricing_section("ads") if service["slug"] == "google-ads-management" else ""
     related_resources_html = ""
     if service["slug"] == "seo-consulting":
