@@ -27,7 +27,7 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-11-29.2">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-03.1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -342,7 +342,7 @@
 }
   </script>
   <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": ""};</script>
-  <script src="/assets/js/main.js?v=2026-11-29.2" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-03.1" defer></script>
 </head>
 <body class="has-mobile-cta">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -627,11 +627,15 @@
 <div class="mobile-cta" data-mobile-cta>
   <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
 </div>
-<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Analytics choice">
-  <p>Allow Google Analytics and Clarity to help improve this site? <a href="/privacy/">Details</a></p>
+<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Optional measurement choices">
+  <p>Choose optional measurement. Both are off until you choose. <a href="/privacy/">Details</a></p>
+  <div class="consent-options">
+    <label class="consent-option"><input type="checkbox" data-consent-analytics><span><strong>Analytics</strong><small>Google Analytics and Clarity help improve this site.</small></span></label>
+    <label class="consent-option"><input type="checkbox" data-consent-ads><span><strong>Google Ads measurement</strong><small>Measure enquiries from ads. No remarketing.</small></span></label>
+  </div>
   <div class="consent-actions">
-    <button class="btn btn--small btn--primary" type="button" data-consent="granted">Allow</button>
-    <button class="btn btn--small btn--secondary" type="button" data-consent="denied">No</button>
+    <button class="btn btn--small btn--primary" type="button" data-consent-save>Save choices</button>
+    <button class="btn btn--small btn--secondary" type="button" data-consent-reject>Reject optional</button>
   </div>
 </div>
 </body>

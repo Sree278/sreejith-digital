@@ -72,6 +72,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | S | 29 Nov, 18:58 | Release 29.1 live | #30, #33, #35, #36 merged and deployed; live checks passed | PR #37 | Done |
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
+| W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
 
 ---
 
@@ -495,6 +496,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### W5. Consent-aware Google Ads lead measurement (draft PR pending, proposed release 2026-12-03.1)
+
+- **What:** Added independent analytics and Google Ads measurement choices. Consent Mode v2 grants `analytics_storage` only for analytics and `ad_storage` plus `ad_user_data` only for Ads measurement; `ad_personalization` remains denied. GTM loads after either choice, while GA4 and Clarity require analytics consent in GTM. The Ads conversion uses a delivered enquiry reference as its transaction ID. A typed thank-you URL or the Worker's decoy success for a dropped bot cannot create a lead event. Updated the privacy policy and deployment instructions.
+- **Why:** The owner asked for a professional Google Ads and GTM setup. The earlier site always denied ad storage and trusted any `?ref=` URL for `generate_lead`; the Worker also returned `ok: true` to silently dropped bot submissions. This could leave Ads unmeasured or count a false lead.
+- **When:** Prepared 2 Dec 2026, with the review fix on 3 Dec 2026 (not released).
+- **Where:** `scripts/generate_site.py`, generated `public/` pages, `public/assets/js/main.js`, `public/assets/css/styles.css`, `worker/index.js`, `tests/measurement.test.mjs`, `DEPLOYMENT.md`; Google Ads account Sreejith Digital (207-064-4725) and GTM container `GTM-K4MJL3SM` (draft, not published).
+- **How:** Added a success-only `delivered` marker after the Worker sends the email and saved the reference in the browser session. The matching thank-you URL emits `generate_lead` for analytics and `ads_generate_lead` for Ads with separate consent and deduplication. A consent-change refresh now restores non-empty enquiry fields once from tab session storage, then clears that draft. Existing Ads action **Submit lead form** was set to count One. Ads auto-tagging and the link to the correct GA4 property were checked. GTM draft tags require the applicable consent signals; the direct Website conversion is the only Primary enquiry action.
+- **Evidence:** `python scripts/generate_site.py` generated 53 indexable pages; `node --check public/assets/js/main.js` and all 10 focused measurement tests pass, including one-time restoration of unfinished form fields. `git diff --check` passes. Ads and GTM settings were inspected in the account UI. No production tag or live conversion is claimed yet.
+- **Open:** Address PR review and the failing Cloudflare Workers Builds check, deploy site and Worker together, test all four consent combinations in GTM Preview, publish the GTM draft after the site release, and verify one labelled internal enquiry against its email reference. Google Ads conversion status may take time to update. Exclude test enquiries from business totals.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
@@ -502,7 +515,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 | Pages | 53 indexable pages (release 2026-11-29.2 live; Kerala follow-up in PR #39): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
-| Measurement | GSC + Bing verified; GA4, Clarity via GTM behind consent |
+| Measurement | GSC + Bing verified; GA4 and Clarity behind analytics consent. Separate Ads consent and a delivered-enquiry conversion are prepared in W5, awaiting release and live verification. |
 | Contact safeguards | Turnstile, email + mobile checks, signed single-use email link, daily cap 20, owner notified per reveal |
 | Search results | Google: about 41 of 53 URLs indexed; ranks #1 for "sreejith digital" but the brand AI Overview describes other people; no organic queries yet. Bing: 0 pages indexed. 0 referring domains, 0 reviews, no profiles (29 Nov baseline, `SEO-STRATEGY.md` §20) |
 
@@ -528,6 +541,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ## Open items and next milestones
 
+- **Phase W5:** Merge the site and Worker change together, test consent paths in GTM Preview, then publish the GTM draft and verify one labelled internal lead against its email reference. Do not count that test as an organic lead or paid win.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
 - **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.

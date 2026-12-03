@@ -105,21 +105,24 @@ Without the binding or the secret the form still works: it opens the visitor's e
 6. Commit, let Workers Builds deploy, then send a test from `/free-seo-review/`. You should land on `/thank-you/?ref=SD-…` and receive an email with the same reference. Reply-To is the visitor's address.
 7. Optional: create a KV namespace, uncomment the `[[kv_namespaces]]` block with its id, and every enquiry is also kept for 180 days.
 
-### 2. Analytics (only after consent)
+### 2. Analytics and Google Ads measurement (only after consent)
 
 **Status 27 Nov 2026: live through Google Tag Manager.**
 
 | Tool | ID | Where it is configured |
 | --- | --- | --- |
 | Google Tag Manager | `GTM-K4MJL3SM` (account "Sreejith") | `GTM_CONTAINER_ID` in `scripts/generate_site.py` |
-| Google Analytics 4 | `G-EP5M7JTRXK` (account "Sreejith Digital", property 565911323) | Google tag in GTM, trigger Initialization – All Pages |
-| Microsoft Clarity | `zkbxk7xkbk` | Custom HTML tag in GTM, trigger All Pages |
+| Google Analytics 4 | `G-EP5M7JTRXK` (account "Sreejith Digital", property 565911323) | Google tag in GTM, trigger Initialization – All Pages; require `analytics_storage` |
+| Microsoft Clarity | `zkbxk7xkbk` | Custom HTML tag in GTM, trigger All Pages; require `analytics_storage` |
+| Google Ads | `AW-18605691972` (account "Sreejith Digital", 207-064-4725) | GTM Google tag and lead conversion tag; require `ad_storage` and `ad_user_data` |
 
-- `main.js` loads GTM only after the visitor chooses **Allow analytics**. Before GTM loads it sets Consent Mode v2 defaults: `analytics_storage` granted, `ad_storage`, `ad_user_data` and `ad_personalization` denied. "No thanks" loads nothing.
-- Events pushed to the dataLayer: `form_start` (`form_location`) and `generate_lead` (`reference`, sent to GA4 as `enquiry_reference`), each with a GA4 event tag in GTM.
+- The visitor can allow analytics and Google Ads measurement separately. Both start off. `main.js` loads GTM only when either is allowed. Before it loads GTM, it sets Consent Mode v2 defaults from the saved choices: `analytics_storage` for analytics; `ad_storage` and `ad_user_data` for Ads measurement. `ad_personalization` stays denied because this site does not use remarketing. Changes are sent as consent updates; revoking consent or newly allowing analytics refreshes the page so loaded trackers stop or start correctly.
+- In GTM, the GA4 Google tag, both GA4 event tags and Clarity must require `analytics_storage`. Clarity has no native Consent Mode support, so its additional consent check is essential. The Ads Google tag and conversion tag must require `ad_storage` and `ad_user_data`. Confirm these checks in GTM Preview before publishing; otherwise an Ads-only choice could load analytics.
+- Events pushed to the dataLayer: `form_start` and `generate_lead` for analytics, and `ads_generate_lead` for Ads. Both lead events carry `reference`, with separate per-purpose deduplication. The lead event requires a matching reference saved from a successful Worker email delivery. A typed thank-you URL, dropped bot submission or mail-app fallback does not produce an Ads conversion.
+- In Google Ads, use the existing **Submit lead form** Website conversion, count **One**, and keep it the sole primary enquiry action for bidding. A GA4 import of the same enquiry must be secondary. The Ads conversion tag uses the `ads_generate_lead` custom event and `reference` dataLayer variable as transaction ID.
 - GA4: data retention 14 months; linked to the Search Console Domain property. Mark `generate_lead` as a key event in Admin → Events once the first one arrives (GA4 only lists events it has received).
 - Keep `GA4_MEASUREMENT_ID` and `CLARITY_PROJECT_ID` empty while GTM is set, or the tools load twice.
-- **Before adding Google Ads tags:** add an advertising choice to the consent banner and send `ad_storage`, `ad_user_data` and `ad_personalization` updates from it. Ads conversion tags then go into GTM without code changes.
+- Before a production release, test fresh and saved choices for analytics only, Ads only, both and neither in Tag Assistant. Then submit one labelled internal test enquiry with Ads consent, check its reference in the received email and Tag Assistant, and check that no event fires for a forged thank-you URL. Google Ads status can lag after the tag begins working; do not treat that delay as a failed submission.
 
 ### 3. Search engines and crawlers
 
