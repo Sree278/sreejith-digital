@@ -9,7 +9,7 @@ const workerScript = readFileSync(new URL("../worker/index.js", import.meta.url)
   .replace("export default {", "const worker = {") + "\nglobalThis.worker = worker;\n";
 const reference = "SD-20261202-ABC123";
 
-function page({ analytics = null, ads = null, confirmed = false, ref = reference, previousSession = [], failLocalWrite = false } = {}) {
+function page({ analytics = null, ads = null, confirmed = false, ref = reference, previousSession = [], failLocalWrite = false, formValues = [] } = {}) {
   const local = new Map();
   const session = new Map(previousSession);
   if (analytics !== null) local.set("sd-analytics-consent", analytics);
@@ -20,6 +20,8 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   const analyticsCheckbox = { checked: false };
   const adsCheckbox = { checked: false };
   const strong = { textContent: "" };
+  class HTMLFormElement {}
+  class HTMLInputElement {}
   const banner = {
     hidden: true,
     querySelector(selector) {
@@ -28,6 +30,12 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
       return null;
     },
   };
+  const enquiryForm = Object.assign(Object.create(HTMLFormElement.prototype), {
+    dataset: {},
+    addEventListener() {},
+    querySelector: () => null,
+    querySelectorAll: () => formValues,
+  });
   const refHolder = { hidden: true, querySelector: () => strong };
   class Element {
     constructor(attribute) { this.attribute = attribute; }
@@ -43,7 +51,7 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
       if (selector === "[data-enquiry-ref]") return refHolder;
       return null;
     },
-    querySelectorAll: () => [],
+    querySelectorAll: (selector) => selector === "[data-enquiry-form]" ? [enquiryForm] : [],
     addEventListener(name, fn) {
       const group = listeners.get(name) || [];
       group.push(fn);
@@ -64,7 +72,7 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
     innerWidth: 1280,
     scrollY: 0,
   };
-  runInNewContext(siteScript, { window, document, Element, URLSearchParams, Date, Math, Set });
+  runInNewContext(siteScript, { window, document, Element, HTMLFormElement, HTMLInputElement, URLSearchParams, Date, Math, Set });
   const click = (attribute) => {
     for (const fn of listeners.get("click") || []) fn({ target: new Element(attribute) });
   };
@@ -100,15 +108,31 @@ test("ad only choice loads GTM with analytics denied and records one confirmed l
   assert.equal(current.adsLeads().length, 1);
 });
 
-test("granting Ads after analytics reloads and records only the newly permitted event", () => {
-  const first = page({ analytics: "granted", ads: "denied", confirmed: true });
+test("granting Ads after analytics preserves an unfinished enquiry and records only the new event", () => {
+  const first = page({
+    analytics: "granted", ads: "denied", confirmed: true,
+    formValues: [
+      { name: "name", type: "text", value: "Buyer Name" },
+      { name: "email", type: "email", value: "buyer@example.com" },
+      { name: "company_url", type: "hidden", value: "" },
+    ],
+  });
   assert.equal(first.leads().length, 1);
   assert.equal(first.adsLeads().length, 0);
   first.analyticsCheckbox.checked = true;
   first.adsCheckbox.checked = true;
   first.click("data-consent-save");
   assert.equal(first.window.reloads, 1);
-  const next = page({ analytics: "granted", ads: "granted", previousSession: first.session });
+  const saved = JSON.parse(first.session.get("sd-pending-form-state"));
+  assert.deepEqual(saved.forms[0].map((field) => field.name), ["name", "email"]);
+  const restoredFields = [
+    { name: "name", type: "text", value: "" },
+    { name: "email", type: "email", value: "" },
+    { name: "company_url", type: "hidden", value: "" },
+  ];
+  const next = page({ analytics: "granted", ads: "granted", previousSession: first.session, formValues: restoredFields });
+  assert.deepEqual(restoredFields.map((field) => field.value), ["Buyer Name", "buyer@example.com", ""]);
+  assert.equal(next.session.has("sd-pending-form-state"), false);
   assert.equal(next.leads().length, 0);
   assert.equal(next.adsLeads().length, 1);
 });

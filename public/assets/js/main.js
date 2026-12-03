@@ -112,6 +112,50 @@
     },
   };
 
+  const PENDING_FORM_STATE_KEY = "sd-pending-form-state";
+  const restorePendingFormState = () => {
+    const raw = store.sessionGet(PENDING_FORM_STATE_KEY);
+    if (!raw) return;
+    store.sessionRemove(PENDING_FORM_STATE_KEY);
+    try {
+      const saved = JSON.parse(raw);
+      if (saved.path !== window.location.pathname || !Array.isArray(saved.forms)) return;
+      const forms = document.querySelectorAll("[data-enquiry-form]");
+      saved.forms.forEach((fields, formIndex) => {
+        const form = forms[formIndex];
+        if (!form || !Array.isArray(fields)) return;
+        const controls = form.querySelectorAll("input, textarea, select");
+        fields.forEach((field) => {
+          const control = controls[field.index];
+          if (!control || control.name !== field.name || control.type === "file" || control.type === "password") return;
+          if (control.type === "checkbox" || control.type === "radio") control.checked = field.checked;
+          else control.value = field.value;
+        });
+      });
+    } catch (error) {
+      // Ignore an invalid one-time draft; never block the page.
+    }
+  };
+  const savePendingFormState = () => {
+    const forms = document.querySelectorAll("[data-enquiry-form]");
+    const saved = Array.from(forms, (form) => Array.from(form.querySelectorAll("input, textarea, select"))
+      .map((control, index) => ({ control, index }))
+      .filter(({ control }) => control.name && control.type !== "hidden" && control.type !== "file" && control.type !== "password")
+      .map(({ control, index }) => ({
+        index,
+        name: control.name,
+        checked: control.type === "checkbox" || control.type === "radio" ? control.checked : undefined,
+        value: control.type === "checkbox" || control.type === "radio" ? undefined : control.value,
+      })))
+      .map((fields) => fields.filter((field) => field.checked || field.value));
+    if (!saved.some((fields) => fields.length)) {
+      store.sessionRemove(PENDING_FORM_STATE_KEY);
+      return;
+    }
+    store.sessionSet(PENDING_FORM_STATE_KEY, JSON.stringify({ path: window.location.pathname, forms: saved }));
+  };
+  restorePendingFormState();
+
   /* ---------------------------------------------------------------------
      Optional measurement loads only after the visitor's saved choice.
      --------------------------------------------------------------------- */
@@ -250,10 +294,15 @@
         window.gtag("consent", "update", consentSignals());
         if (choices.analytics === "denied" && typeof window.clarity === "function") window.clarity("consent", false);
         // A loaded Clarity tag cannot be unloaded, and All Pages tags will not
-        // rerun after analytics is granted. Refresh on these changes.
+        // rerun after analytics is granted. Refresh on these changes, preserving
+        // any unfinished enquiry fields for this tab before leaving the page.
         if (previous.analytics !== choices.analytics || previous.ads !== choices.ads) {
-          if (analyticsSaved && adsSaved) window.location.reload();
-          else window.alert("Your cookie choice could not be saved in this browser. Please enable browser storage and save your choice again.");
+          if (analyticsSaved && adsSaved) {
+            savePendingFormState();
+            window.location.reload();
+          } else {
+            window.alert("Your cookie choice could not be saved in this browser. Please enable browser storage and save your choice again.");
+          }
           return;
         }
       } else if (hasMeasurementConsent()) {
