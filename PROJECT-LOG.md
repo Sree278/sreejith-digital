@@ -73,7 +73,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
-| X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet and contextual internal links | Phase X1, proposed release 2026-12-04.1 | In progress |
+| X | 4 Dec 00:47 IST (3 Dec 19:17 UTC) | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet and contextual internal links | PR #48, proposed release 2026-12-04.1 | PR open |
 
 ---
 
@@ -507,23 +507,23 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** `python scripts/generate_site.py` generated 53 indexable pages; `node --check public/assets/js/main.js` and all 10 focused measurement tests pass, including one-time restoration of unfinished form fields. `git diff --check` passes. Ads and GTM settings were inspected in the account UI. No production tag or live conversion is claimed yet.
 - **Open:** Address PR review and the failing Cloudflare Workers Builds check, deploy site and Worker together, test all four consent combinations in GTM Preview, publish the GTM draft after the site release, and verify one labelled internal enquiry against its email reference. Google Ads conversion status may take time to update. Exclude test enquiries from business totals.
 
-### X1. Commercial SEO visibility and competitor gaps (PR pending, proposed release 2026-12-04.1)
+### X1. Commercial SEO visibility and competitor gaps (PR #48, proposed release 2026-12-04.1)
 
 - **What:** Updated the SEO consultant page's buyer fit, H1, description, answer-first summary and cross-sector FAQ; added contextual links to the two existing consultant buyer guides. Kept the homepage mapped to “SEO expert in India” and the service URL to “SEO consultant in India.” Added a dated competitor and implementation record at `docs/briefs/2026-12-04-seo-commercial-visibility.md`.
 - **Why:** The previous page was framed around in-house teams with developers or writers, excluding owner-led buyers. Public competitor pages show strong local identity, direct consultant access and visible proof. The opportunity is a clear offer with evidence buyers can inspect, not unsupported ranking claims.
-- **When:** 4 Dec 2026 IST; PR and merge timestamps to be recorded after release.
+- **When:** 3 Dec 2026, 19:17 UTC (PR #48 opened; release pending).
 - **Where:** `scripts/generate_site.py`, generated `public/` pages, `public/version.txt`, and the dated SEO implementation record.
 - **How:** Sampled public consultant pages across India, Kerala, Delhi NCR, Jaipur and Bengaluru; checked the copy against current Google Search Central guidance; preserved existing location-page intent and dated Mindtech evidence; regenerated all static pages.
-- **Evidence:** Pending build and live verification. Search Console and enquiry attribution are not refreshed by this change. Competitor figures remain first-party claims unless independently corroborated; the sample is not a controlled city-by-city ranking report.
+- **Evidence:** `python scripts/generate_site.py` generated 53 indexable pages; `git diff --check` passed; the target title, description, canonical, H1, FAQ, guide links, case-study link and JSON-LD were checked locally. PR #48 is open and mergeable; GitHub reports no branch checks. Search Console and enquiry attribution are not refreshed. Competitor figures remain first-party claims unless independently corroborated; the sample is not a controlled city-by-city ranking report.
 - **Open:** Complete the build and release, verify the live version and service-page metadata/content, then manually review Search Console after a complete reporting window. Strengthen independent entity evidence only with accurate owner-approved profiles, genuine reviews and client-authorized mentions.
 
 ---
 
-## Where things stand (4 Dec 2026; SEO release pending)
+## Where things stand (4 Dec 2026; PR #48 pending release)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (production version last checked: 2026-12-03.1; SEO update proposed as 2026-12-04.1): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
+| Pages | 53 indexable pages (production version last checked: 2026-12-03.1; PR #48 proposes 2026-12-04.1): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; GA4 and Clarity behind analytics consent. Separate Ads consent and a delivered-enquiry conversion are prepared in W5, awaiting release and live verification. |

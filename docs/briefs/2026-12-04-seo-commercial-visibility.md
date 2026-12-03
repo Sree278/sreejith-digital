@@ -2,7 +2,7 @@
 
 **Prepared:** 4 December 2026
 **Scope:** Commercial searches for an SEO consultant or SEO expert across sectors and India, with balanced consideration of North and South tier 1/2 cities and Kerala statewide.
-**Status:** SEO implementation built locally; release evidence to be added after production verification.
+**Status:** SEO implementation built; PR #48 is open; release evidence to be added after production verification.
 
 ## Search intent and page assignment
 
@@ -43,7 +43,7 @@ This is a public-page sample, not a controlled Google rank tracker. Search resul
 - Source: `scripts/generate_site.py`.
 - Generated output: `public/services/seo-consulting/index.html` and shared navigation snippets in `public/`.
 - Build result: `python scripts/generate_site.py` generated 53 indexable pages; `git diff --check` passed; the target page's canonical, metadata, intent H1, internal links, and JSON-LD were checked locally.
-- PR / production version: pending.
+- PR: [#48](https://github.com/Sree278/sreejith-digital/pull/48); proposed production version `2026-12-04.1`.
 - Live status/title/canonical/content checks: pending.
 - Search Console and qualified-enquiry outcome: not refreshed or attributed by this implementation. Review manually after the next complete reporting window; do not treat a release as proof of ranking improvement.
 
