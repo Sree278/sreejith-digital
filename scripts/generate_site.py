@@ -22,7 +22,7 @@ SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 SITE_UPDATED = "2026-12-04"
-SITE_VERSION = "2026-12-04.1"
+SITE_VERSION = "2026-12-04.2"
 ASSET_VERSION = "2026-12-03.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -2059,6 +2059,86 @@ RESOURCES.append(
     }
 )
 
+RESOURCES.append(
+    {
+        "slug": "how-long-does-seo-take-india",
+        "name": "How Long Does SEO Take in India?",
+        "short": "A realistic timeline for the first month, early search signals and what one dated client case can tell you.",
+        "description": "How long does SEO take in India? See what to prioritise in month one, how to read early Search Console signals and what one dated client result does—and does not—mean.",
+        "category": "SEO Strategy",
+        "reading": "6 min read",
+        "intro": "There is no fixed deadline for a ranking. The starting site, competition, indexing and implementation capacity all shape the work. This guide sets out what to measure first and how to judge a timeline without relying on a guarantee.",
+        "related_resources": ["choose-seo-consultant-india", "practical-seo-measurement", "seo-cost-india"],
+        "references": [
+            {
+                "title": "Mindtech SEO case study",
+                "href": "/case-studies/mindtech-solutions-mep-seo/",
+                "context": "The dated baseline, work sequence, five commercial page-one terms and limits of this one-client example.",
+            },
+            {
+                "title": "Google's title-link guidance",
+                "href": "https://developers.google.com/search/docs/appearance/title-link",
+                "context": "Google says it may take a few days to a few weeks to recrawl and reprocess page-title changes; that is not a ranking deadline.",
+            },
+        ],
+        "sections": [
+            {
+                "heading": "Why SEO has no fixed deadline",
+                "paragraphs": [
+                    "A timeline depends on what Google can already crawl and index, how clearly each page serves a search intent, how established the site is, and how much relevant competition and independent proof exist. A site blocked from indexation needs different work from a technically sound site whose pages need stronger evidence.",
+                    "Implementation capacity matters too. A sound recommendation creates no search signal until it is shipped, rendered and recrawled. A responsible estimate states these assumptions instead of promising a position by a certain date.",
+                ],
+                "bullets": [],
+                "callout": "Set a baseline and a delivery plan first. A ranking deadline is not under a consultant's control.",
+            },
+            {
+                "heading": "The first month: establish the baseline and remove blockers",
+                "paragraphs": [
+                    "Use the first weeks to confirm which pages are intended to rank, whether search engines can reach their canonical versions, what Search Console already shows and which changes can be implemented safely. For a new or migrated site, this groundwork is the result of month one; it is not reasonable to present it as a ranking guarantee.",
+                ],
+                "bullets": [
+                    "Record the baseline date, target pages, queries, indexing status and qualified-enquiry definition.",
+                    "Check robots rules, sitemap inclusion, redirects, canonicals, mobile rendering and internal links on the money pages.",
+                    "Map each commercial intent to one primary URL; keep the homepage, service pages and genuine location pages distinct.",
+                    "Agree who will implement each fix, how it will be verified and when the next complete reporting window will be reviewed.",
+                ],
+            },
+            {
+                "heading": "Months two and three: look for evidence, not a promise",
+                "paragraphs": [
+                    "Once important changes are live and crawlable, review query and page impressions, positions, clicks and qualified enquiries together. Early impressions can show that a URL is being considered for a query; they do not prove it is competitive or that a visitor will enquire. Compare like-for-like periods and note reporting gaps.",
+                    "In one published case, an MEP contractor moved from mostly brand searches at an August 2026 baseline to page-one Google positions for five commercial terms by 6 November. The work also covered technical foundations, intent-matched pages, client-approved proof, tracking and controlled releases. This is one dated client result in a specific market, not an average timeline or a forecast for another sector.",
+                ],
+                "bullets": [],
+                "callout": "The case study shows what happened in one programme. It cannot promise the same timing, positions or enquiries for another business.",
+            },
+            {
+                "heading": "After early movement: improve what the data identifies",
+                "paragraphs": [
+                    "Keep the pages that attract relevant queries useful and distinct. Improve a result when Search Console shows a real mismatch between the query and the page, strengthen proof where it is accurate and approved, and earn relevant third-party mentions through real work. Do not respond to a slow week by multiplying near-identical city or sector pages.",
+                    "Measure rankings as an intermediate signal. The business outcome is qualified enquiries and sustainable delivery capacity, so review lead quality and the work required to produce each result alongside visibility.",
+                ],
+                "bullets": [],
+            },
+            {
+                "heading": "Questions to ask before agreeing to a timeline",
+                "paragraphs": [
+                    "A useful proposal should explain what can be verified at each stage and what depends on your team, the market or search-engine processing. Ask for the starting date and the specific URLs, not a broad promise to rank your whole business.",
+                ],
+                "bullets": [
+                    "What will be checked and shipped in the first 30 days?",
+                    "Which pages and search intents are in scope, and what evidence selected them?",
+                    "Who implements the work and how will each change be checked after release?",
+                    "How will the report separate impressions, clicks, rankings and qualified enquiries?",
+                    "What will happen if a page is still not indexed or the early signal is flat?",
+                    "Is any stated result a dated case study or a guarantee? No provider controls Google's ranking decisions.",
+                ],
+                "callout": "A credible SEO timeline is a sequence of checked work and review points—not a promised #1 date.",
+            },
+        ],
+    }
+)
+
 RESOURCE_SERVICE_LINKS = {
     "location-pages-without-doorway-risk": ["local-seo", "content-strategy", "seo-consulting"],
     "technical-seo-audit-checklist": ["technical-seo", "seo-services", "analytics-reporting"],
@@ -2070,6 +2150,7 @@ RESOURCE_SERVICE_LINKS = {
     "seo-consultant-vs-agency-india": ["seo-consulting", "seo-services", "analytics-reporting"],
     "local-seo-indian-businesses": ["local-seo", "website-design", "analytics-reporting"],
     "seo-vs-google-ads-india": ["google-ads-management", "seo-services", "analytics-reporting"],
+    "how-long-does-seo-take-india": ["seo-consulting", "analytics-reporting"],
 }
 
 STATIC_LABELS = {
@@ -3355,6 +3436,13 @@ def service_page(service: dict) -> None:
                 "href": "/resources/seo-consultant-vs-agency-india/",
                 "link_label": "Compare the options",
             },
+            {
+                "tag": "SEO timeline",
+                "title": "How Long Does SEO Take in India?",
+                "text": "Set realistic review points and separate early search signals from business outcomes.",
+                "href": "/resources/how-long-does-seo-take-india/",
+                "link_label": "Read the timeline guide",
+            },
         ]
         related_resources_html = f'''<section class="section section--surface">
   <div class="container">
@@ -3362,10 +3450,10 @@ def service_page(service: dict) -> None:
       <div>
         <p class="eyebrow">Helpful next steps</p>
         <h2>Compare your options</h2>
-        <p class="section-intro">Use these guides to assess fit and decide what kind of SEO support your business needs.</p>
+        <p class="section-intro">Use these guides to assess fit, scope and realistic SEO timelines before you decide.</p>
       </div>
     </div>
-    {card_grid(guide_cards, 2)}
+    {card_grid(guide_cards, 3)}
   </div>
 </section>'''
     main = f'''{page_hero(
@@ -4142,7 +4230,22 @@ def resource_page(resource: dict) -> None:
   {callout}
 </section>'''
         )
-    related = [item for item in RESOURCES if item["slug"] != resource["slug"]][:3]
+    references_html = ""
+    if resource.get("references"):
+        reference_items = "".join(
+            f'<li><a href="{e(item["href"])}">{e(item["title"])}</a> — {e(item["context"])}</li>'
+            for item in resource["references"]
+        )
+        references_html = f'''<section class="prose-section" aria-labelledby="evidence-sources">
+  <h2 id="evidence-sources">Evidence and sources</h2>
+  <ul>{reference_items}</ul>
+</section>'''
+    related_slugs = resource.get("related_resources")
+    related = (
+        [RESOURCE_BY_SLUG[slug] for slug in related_slugs if slug in RESOURCE_BY_SLUG]
+        if related_slugs
+        else [item for item in RESOURCES if item["slug"] != resource["slug"]][:3]
+    )
     related_cards = [
         {
             "tag": item["category"],
@@ -4188,6 +4291,7 @@ def resource_page(resource: dict) -> None:
     <article class="prose article-prose">
       <p class="byline">By <a href="/about/">{e(OWNER_NAME)}</a>, SEO consultant</p>
       {''.join(sections)}
+{references_html}
       <div class="article-end"><span aria-hidden="true">✦</span><p>Written by <a href="/about/"><strong>{e(OWNER_NAME)}</strong></a> · Practical SEO guidance from real client work.</p></div>
     </article>
     <aside class="article-aside">
