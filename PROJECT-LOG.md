@@ -73,7 +73,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
-| X | 4 Dec 00:47 IST (3 Dec 19:17 UTC) | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet and contextual internal links | PR #48, proposed release 2026-12-04.1 | PR open |
+| X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
 
 ---
 
@@ -517,18 +517,48 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** `python scripts/generate_site.py` generated 53 indexable pages; `git diff --check` passed; the target title, description, canonical, H1, FAQ, guide links, case-study link and JSON-LD were checked locally. PR #48 is open and mergeable; GitHub reports no branch checks. Search Console and enquiry attribution are not refreshed. Competitor figures remain first-party claims unless independently corroborated; the sample is not a controlled city-by-city ranking report.
 - **Open:** Complete the build and release, verify the live version and service-page metadata/content, then manually review Search Console after a complete reporting window. Strengthen independent entity evidence only with accurate owner-approved profiles, genuine reviews and client-authorized mentions.
 
+### X2. SEO release deployed and live page verified (PR #48, release 2026-12-04.1)
+
+- **What:** Merged PR #48 and published the SEO consultant-page changes to the Cloudflare Worker. The page now presents the India commercial H1, the evidence-led cross-sector offer, current entry price, case-study proof and consultant-selection guide links.
+- **Why:** Put the owner-approved commercial SEO improvements on the production site while preserving separate homepage and consulting-page intents.
+- **When:** PR #48 merged 3 Dec 2026, 19:19:41 UTC; Cloudflare production build became Ready at 100% on 3 Dec 2026, 19:23:35 UTC; live URLs verified at 19:26 UTC.
+- **Where:** `https://sreejithdigital.com/services/seo-consulting/`, `https://sreejithdigital.com/version.txt`, Cloudflare Workers → `sreejith-digital` → Production deployments; merge commit `15589b21ab18564229e86f0bf3146699354f078c`.
+- **How:** Workers Builds deployed the merged `main` commit. The Cloudflare deployment page showed commit `15589b21`, status Ready, and 100% traffic. Checked both public URLs returned HTTP 200 and confirmed the release file, page title, canonical, H1, price, FAQ, both buyer-guide links and Mindtech case-study link.
+- **Evidence:** `/version.txt` returns `release: 2026-12-04.1` with 53 indexable pages. The live page title remains “SEO Consultant in India | Senior-Led, With Pricing Guide”; its H1 is “SEO consultant in India.” The IndexNow workflow was triggered for the 53 changed indexable URLs and was still running at the time of this entry; acceptance by Bing or another search engine is not yet confirmed. Search Console and qualified enquiries were not refreshed.
+- **Open:** Manually review complete Search Console periods, indexing/canonical status and qualified enquiries. Check the IndexNow run's final result. Top rankings and enquiry growth remain unverified outcomes, not a promise.
+
+### X3. Manual Search Console baseline review
+
+- **What:** Reviewed the verified `sreejithdigital.com` property in Search Console's 28-day Web performance view and captured the domain totals, leading query rows and leading page rows.
+- **Why:** Ground follow-up commercial SEO work in actual query and landing-page visibility across Kerala and the wider India target, instead of assuming the new page has already gained rankings.
+- **When:** 4 Dec 2026, 19:34 UTC.
+- **Where:** Google Search Console → `sc-domain:sreejithdigital.com` → Performance → Search results; 28-day range. No settings or site data were changed.
+- **How:** Manually read the report totals and visible query/page tables. Totals were 280 impressions, 0 clicks, 0% CTR and average position 78.6. The chart displayed data from 26 Nov through 1 Dec, so this is not treated as a complete 28-day comparison or evidence of post-release impact.
+- **Evidence:** Visible commercial/local queries included “seo consultant in kerala” (9 impressions), “seo expert in kerala” (8), “seo expert in thrissur” (9), “best seo company in thrissur” (8), and “seo expert calicut” (7); all had 0 clicks. Leading pages were Calicut (64 impressions), Kerala hub (45), Thrissur (39), Trivandrum (25), homepage (20), and Kochi (16); all had 0 clicks. Search Console last updated 6.5 hours before review. Live release remains `2026-12-04.1`.
+- **Open:** Recheck a complete aligned period after Search Console data matures; compare home vs consulting-page queries and CTR; confirm URL indexing/canonicals; review qualified enquiries manually. The 0-click reading makes click-through and landing-page fit the next diagnostic, but the small and time-limited sample is not sufficient to justify another broad content expansion.
+
+### X4. IndexNow accepted the production URL update
+
+- **What:** The IndexNow submission for all 53 changed indexable URLs completed successfully after the production build was confirmed live.
+- **Why:** Notify IndexNow search engines about the updated site URLs so they can consider recrawling them; a successful submission does not guarantee crawling, indexing or rankings.
+- **When:** 3 Dec 2026, 19:35:08 UTC (GitHub Actions run completed at 19:35:11 UTC).
+- **Where:** GitHub Actions [IndexNow run 47183764884](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884); workflow `.github/workflows/indexnow.yml`; script `scripts/indexnow.py`.
+- **How:** The workflow waited until the changed build matched the live site, then submitted the changed sitemap URLs.
+- **Evidence:** Job completed with success; its log states `Live site matches this build.`, lists 53 URLs, and reports `IndexNow answered 200`.
+- **Open:** Check Bing Webmaster Tools later for receipt and indexing. Submission acceptance is not evidence that Bing or Google has indexed the pages.
+
 ---
 
-## Where things stand (4 Dec 2026; PR #48 pending release)
+## Where things stand (4 Dec 2026; release 2026-12-04.1 live; early Search Console baseline reviewed)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (production version last checked: 2026-12-03.1; PR #48 proposes 2026-12-04.1): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
+| Pages | 53 indexable pages (release 2026-12-04.1 live): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
-| Measurement | GSC + Bing verified; GA4 and Clarity behind analytics consent. Separate Ads consent and a delivered-enquiry conversion are prepared in W5, awaiting release and live verification. |
+| Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
 | Contact safeguards | Turnstile, email + mobile checks, signed single-use email link, daily cap 20, owner notified per reveal |
-| Search results | No Search Console refresh was made for this release. The latest documented performance sample is 26 Nov–1 Dec 2026, shorter than a complete 28-day window; do not treat it as current ranking evidence. The previous profile/referring-domain baseline is dated 29 Nov (`SEO-STRATEGY.md` §20). |
+| Search results | Manual GSC review on 4 Dec: the selected 28-day view reports 280 impressions and 0 clicks, with chart data shown only for 26 Nov–1 Dec; this is not a complete 28-day comparison or post-release result. Qualified enquiries and post-release attribution remain unverified. Previous profile/referring-domain baseline is dated 29 Nov (`SEO-STRATEGY.md` §20). |
 
 ## Decisions and rules adopted (for the case study)
 
@@ -553,9 +583,9 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 ## Open items and next milestones
 
 - **Phase W5:** Merge the site and Worker change together, test consent paths in GTM Preview, then publish the GTM draft and verify one labelled internal lead against its email reference. Do not count that test as an organic lead or paid win.
-- **Phase X1:** After the SEO release, manually compare complete Search Console windows for the homepage and SEO consultant page, confirm canonical/indexing, and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
+- **Phase X1:** After a complete Search Console window is available, compare homepage and SEO consultant page queries/CTR; confirm canonical/indexing and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
-- **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
+- **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
 - **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
