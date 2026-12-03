@@ -305,9 +305,31 @@
     return `SD-${date}-${random}`;
   };
 
+  // Cloudflare Turnstile is loaded once, for every form that shows a widget
+  // (the enquiry forms and the phone-reveal form). It is the bot gate for the
+  // forms; the field checks below catch the human spam sellers.
+  const ensureTurnstile = (host) => {
+    if (!host || !(host instanceof HTMLElement)) return;
+    const sitekey = host.getAttribute("data-turnstile-sitekey");
+    if (!sitekey) return;
+    const render = () => {
+      if (window.turnstile) window.turnstile.render(host, { sitekey });
+    };
+    if (window.turnstile) { render(); return; }
+    if (document.querySelector("script[data-turnstile]")) return;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async = true;
+    script.defer = true;
+    script.dataset.turnstile = "1";
+    script.onload = () => document.querySelectorAll("[data-turnstile-form], [data-turnstile-sitekey]").forEach(render);
+    document.head.appendChild(script);
+  };
+
   const fieldLabels = {
     name: "Name",
     email: "Business email",
+    phone: "Phone",
     website: "Website",
     service: "What do you need?",
     budget: "Monthly service fee budget",
@@ -321,6 +343,7 @@
     const status = form.querySelector("[data-form-status]");
     const startedAt = form.querySelector("[data-started-at]");
     const submitButton = form.querySelector('button[type="submit"]');
+    ensureTurnstile(form.querySelector("[data-turnstile-sitekey]"));
     if (startedAt instanceof HTMLInputElement) startedAt.value = String(Date.now());
 
     const setStatus = (text, state) => {
@@ -329,6 +352,23 @@
       if (state) status.dataset.state = state;
       else status.removeAttribute("data-state");
     };
+
+    // "I don't have a website yet" unlocks the website field, so the form
+    // works for a business that has not built a site.
+    const websiteField = form.querySelector('input[name="website"]');
+    const noWebsite = form.querySelector("[data-no-website]");
+    const syncWebsiteState = () => {
+      if (!(websiteField instanceof HTMLInputElement) || !(noWebsite instanceof HTMLInputElement)) return;
+      const none = noWebsite.checked;
+      websiteField.readOnly = none;
+      websiteField.required = !none;
+      if (none) websiteField.value = "";
+      websiteField.setAttribute("aria-disabled", String(none));
+    };
+    if (noWebsite instanceof HTMLInputElement) {
+      noWebsite.addEventListener("change", syncWebsiteState);
+      syncWebsiteState();
+    }
 
     let started = false;
     form.addEventListener("input", () => {
@@ -365,6 +405,8 @@
       const payload = { reference };
       data.forEach((value, key) => { payload[key] = String(value); });
       payload.page = window.location.pathname;
+      const turnstileToken = form.querySelector('[name="cf-turnstile-response"]');
+      if (turnstileToken instanceof HTMLInputElement) payload.turnstile_token = turnstileToken.value;
 
       if (submitButton) submitButton.disabled = true;
       setStatus("Sending…");
@@ -387,7 +429,22 @@
           window.location.href = `/thank-you/?ref=${encodeURIComponent(ref)}`;
           return;
         }
-        if (response.status === 422 && result && result.code === "vendor_pitch") {
+        if (response.status === 422 && result && result.message) {
+          if (window.turnstile) window.turnstile.reset();
+          setStatus(result.message, "error");
+          const focusField = { phone_invalid: "phone", website_invalid: "website", email_personal: "email" }[result.code];
+          if (focusField) {
+            const input = form.querySelector(`[name="${focusField}"]`);
+            if (input instanceof HTMLElement) input.focus();
+          }
+          return;
+        }
+        if (result && result.code === "challenge_failed") {
+          setStatus("Please complete the “Verify you are human” check above the button, then send again.", "error");
+          if (window.turnstile) window.turnstile.reset();
+          return;
+        }
+        if (response.status === 429 && result && result.message) {
           setStatus(result.message, "error");
           return;
         }
@@ -414,18 +471,7 @@
     const button = form.querySelector('button[type="submit"]');
     if (started instanceof HTMLInputElement) started.value = String(Date.now());
 
-    const turnstileHost = form.querySelector("[data-turnstile-sitekey]");
-    if (turnstileHost && !document.querySelector("script[data-turnstile]")) {
-      const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      script.async = true;
-      script.defer = true;
-      script.dataset.turnstile = "1";
-      script.onload = () => {
-        if (window.turnstile) window.turnstile.render(turnstileHost, { sitekey: turnstileHost.getAttribute("data-turnstile-sitekey") });
-      };
-      document.head.appendChild(script);
-    }
+    ensureTurnstile(form.querySelector("[data-turnstile-sitekey]"));
 
     const messages = {
       invalid_email: "Please enter a valid email address.",

@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_VERSION = "2026-12-01.2"
+SITE_VERSION = "2026-12-03.1"
 ASSET_VERSION = "2026-11-29.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -2933,11 +2933,21 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     </div>
     <div class="field">
       <label for="email">Business email{star}</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-note">
+      <p class="form-note" id="email-note">Please use a business address. Gmail, Yahoo and Outlook inboxes are not accepted.</p>
+    </div>
+    <div class="field">
+      <label for="phone">Phone{star}</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+91 90000 12345" required aria-describedby="phone-note">
+      <p class="form-note" id="phone-note">With country code. This is checked before the enquiry is sent.</p>
     </div>
     <div class="field">
       <label for="website">Website{star if website_required else ""}</label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300"{" required" if website_required else ""}>
+      <input id="website" name="website" type="text" inputmode="url" placeholder="example.com" autocomplete="url" maxlength="300">
+      <label class="checkbox-field checkbox-field--inline">
+        <input type="checkbox" name="no_website" value="yes" data-no-website>
+        <span>I don’t have a website yet</span>
+      </label>
     </div>
     <div class="field">
       <label for="service">What do you need?</label>
@@ -2959,6 +2969,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
       <textarea id="message" name="message" rows="5" maxlength="4000"{" required" if message_required else ""} placeholder="Your main goal, the cities or customers you want, and anything already tried."></textarea>
     </div>
   </div>
+  {f'<div class="cf-turnstile" data-turnstile-sitekey="{e(TURNSTILE_SITE_KEY)}" data-turnstile-form></div>' if TURNSTILE_SITE_KEY else ""}
   <label class="checkbox-field">
     <input type="checkbox" name="consent" value="yes" required>
     <span>I agree that {e(SITE_NAME)} may use these details to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>
@@ -4569,7 +4580,7 @@ def privacy_page() -> None:
       <h2>Who is responsible</h2>
       <p>{e(OWNER_NAME)}, trading as {e(SITE_NAME)}, Chennai, India, is responsible for personal data collected through this website. Contact: <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p>
       <h2>Information you send</h2>
-      <p>The enquiry and free-review forms ask for your name, email, website, the service you need and a service fee budget range. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
+      <p>The enquiry and free-review forms ask for your name, business email, phone number, website (or a note that you do not have one yet), the service you need and a service fee budget range. The phone number and website are checked before the enquiry is accepted, which is how automated sales pitches are filtered out; the phone number is never shown publicly. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
       <p>The contact page can show my phone number after you enter an email address. That address is checked for validity (including a DNS lookup of its domain), your number is checked for format, and a notice of the request, with your email address and number, is sent to my inbox so I can follow up. It is not used for marketing and is deleted with other enquiries.</p>
       <p>Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
       <h2>How long it is kept</h2>

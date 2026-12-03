@@ -1670,6 +1670,13 @@ ol {
   accent-color: var(--green);
 }
 
+/* "I don't have a website yet" sits under the website field, not full width */
+.checkbox-field--inline {
+  grid-template-columns: 16px 1fr;
+  margin-top: 10px;
+  font-size: 0.78rem;
+}
+
 .form-actions {
   display: flex;
   align-items: center;

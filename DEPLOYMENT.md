@@ -136,6 +136,26 @@ Without the binding or the secret the form still works: it opens the visitor's e
 - Conversions: add a **Google Ads Conversion Tracking** tag in `GTM-K4MJL3SM` (or finish it in Google Ads) on the `generate_lead` dataLayer event. The conversion label comes from Google Ads → Goals → Conversions and is not stored in this repository. Conversion tracking fires only for visitors who allowed advertising; others are covered by consent-mode modelling.
 - Tested in Node against the real `main.js`: no choice → 0 requests; `No` → 0; `Analytics only` → GTM only, ad signals denied; `Allow all` → GTM + `gtm.js?id=AW-18605691972`, all ad signals granted.
 
+### 2c. Enquiry form spam (release 2026-12-03.1)
+
+**Why:** between 29 Nov and 3 Dec 2026 the contact form received unsolicited seller pitches (SEO packages, `domainindex.pro`, domain brokers), all from Gmail or a look-alike domain, all with no website, and the existing filter caught only one of four.
+
+Every enquiry now has to pass, in this order:
+
+| Check | Rule | Refusal code |
+| --- | --- | --- |
+| Cloudflare Turnstile | Verified server-side when `TURNSTILE_SECRET` is set. The widget now appears on both enquiry forms. | `challenge_failed` |
+| Rate limit | 8 enquiries per IP per hour, per isolate | `rate_limited` |
+| Pitch filter | 2+ independent seller signals in message, service or name (26 patterns) | `vendor_pitch` |
+| Phone | Required. Indian mobile with or without `+91`, or international E.164. Dummy numbers (`9999999999`, `9876543210`, repeated digits, ascending runs) are refused. | `phone_invalid` |
+| Website | Required unless **“I don’t have a website yet”** is ticked. Must be a real hostname with a plausible TLD; `javascript:` and `.localhost` are refused. | `website_invalid` |
+| Email domain | Free mailboxes (Gmail, Yahoo, Outlook, Proton, Rediff, …) are refused | `email_personal` |
+
+- Every refusal logs one line: `enquiry_rejected {code, form, email_domain, phone_ok, website_ok, signals}` — no address, no message body, no secrets. Use it to add patterns.
+- Rejections are shown in the form with a field to fix, not silently dropped; the no-JS path gets an HTML page.
+- **Honest limits:** these are heuristic filters. A determined human seller can pass them by using a business domain and describing their pitch differently. Two things reduce that further: Turnstile (already available) and the fact that a phone number they must give is now visible to you and blocks nothing on their side — but a dedicated competitor can still submit. Turn on `TURNSTILE_SECRET` if it is not already set, and re-read the log weekly.
+- Cloudflare Email Routing also runs its own spam filtering on the delivered mail.
+
 ### 3. Search engines and crawlers
 
 **Status 27 Nov 2026:** Search Console, Bing Webmaster Tools and the `www` redirect are done (see the hardening table above). Still to do: request indexing for the key pages.

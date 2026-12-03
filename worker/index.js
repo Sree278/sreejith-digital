@@ -23,7 +23,7 @@ import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY_BYTES = 20000;
 const MIN_FILL_MS = 2500;
-const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, reference: 40 };
+const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, reference: 40, phone: 40, no_website: 6, country: 60 };
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 export default {
@@ -369,13 +369,126 @@ async function notifyOwnerOfReveal(env, email, visitorPhone) {
   }
 }
 
+/* ---------------------------------------------------------------------
+   Form spam rules, added 3 Dec 2026 after real pitches arrived through both
+   forms while "spam-proof" was claimed:
+     - a real phone number is required (Indian mobile or international E.164)
+     - a real, resolvable website is required unless the visitor ticks
+       "I don't have a website yet"
+     - free-mail domains are refused (every pitch used Gmail or a throwaway
+       look-alike domain), so the sender is reachable at a business address
+     - obvious seller pitch templates are refused, and every refusal is
+       logged so the pattern list can grow
+   A determined human can still pass these checks. Turnstile (TURNSTILE_SECRET)
+   is the proper bot gate and is documented in DEPLOYMENT.md.
+   --------------------------------------------------------------------- */
+
+const FREE_EMAIL_DOMAINS = new Set([
+  "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "hotmail.co.uk", "live.com", "live.in",
+  "msn.com", "yahoo.com", "yahoo.in", "yahoo.co.in", "yahoo.co.uk", "ymail.com", "rocketmail.com",
+  "aol.com", "icloud.com", "me.com", "mac.com", "gmx.com", "gmx.net", "mail.com", "mail.ru",
+  "yandex.com", "yandex.ru", "proton.me", "protonmail.com", "pm.me", "tutanota.com", "tuta.io",
+  "zoho.com", "zohomail.in", "rediffmail.com", "rediff.com", "sify.com", "indiatimes.com",
+  "fastmail.com", "hey.com", "hushmail.com", "inbox.com", "lycos.com", "aim.com", "web.de",
+  "naver.com", "qq.com", "163.com", "126.com", "sina.com", "daum.net", "hanmail.net",
+]);
+
+// Numbers that look like placeholders rather than a person.
+function phoneLooksFake(national) {
+  if (/^0+$/.test(national)) return true;
+  if (/(\d)\1{5,}/.test(national)) return true;                 // 9999999999, 0000000000
+  if (/^(?:0123456789|1234567890|9876543210|0987654321|1111111111|1122334455)$/.test(national)) return true;
+  // Strictly ascending run, e.g. 123456789 or 0123456789.
+  const digits = national.split("").map(Number);
+  if (digits.length > 5 && digits.every((d, i) => i === 0 || d === digits[i - 1] + 1)) return true;
+  return false;
+}
+
+// Accepts Indian mobiles with or without +91, or international numbers in
+// E.164. Returns a normalised +<digits> string, or null.
+function normaliseEnquiryPhone(value) {
+  const compact = String(value || "").trim().replace(/[\s().-]/g, "");
+  if (!/^\+?[0-9]{8,15}$/.test(compact)) return null;
+  let digits = compact.replace(/^\+/, "");
+  if (compact.startsWith("+")) {
+    if (digits.startsWith("91") && digits.length === 12) {
+      const national = digits.slice(2);
+      if (!/^[6-9][0-9]{9}$/.test(national) || phoneLooksFake(national)) return null;
+      return `+${digits}`;
+    }
+    if (digits.length < 9 || digits.startsWith("0")) return null;
+    if (phoneLooksFake(digits)) return null;
+    return `+${digits}`;
+  }
+  const national = digits.replace(/^(?:91|0)(?=[6-9][0-9]{9}$)/, "");
+  if (!/^[6-9][0-9]{9}$/.test(national) || phoneLooksFake(national)) return null;
+  return `+91${national}`;
+}
+
+// A website must be a real hostname with a dotted, plausible TLD.
+function normaliseEnquiryWebsite(value) {
+  let raw = String(value || "").trim();
+  if (!raw) return null;
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) raw = `https://${raw}`;
+  let url;
+  try {
+    url = new URL(raw);
+  } catch (error) {
+    return null;
+  }
+  if (!["http:", "https:"].includes(url.protocol)) return null;
+  const host = url.hostname.toLowerCase().replace(/\.$/, "");
+  if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host)) return null;
+  if (/\.(test|example|invalid|localhost|local|internal|arpa)$/.test(host)) return null;
+  const tld = host.split(".").pop();
+  if (!/^[a-z]{2,24}$/.test(tld)) return null;
+  return { host, href: url.href };
+}
+
+// Counts how many independent seller signals a message contains. Two or more
+// means a pitch, however it is worded. Kept deliberately about *offering*
+// services to the owner, so a customer describing their own goals is safe.
+const PITCH_SIGNALS = [
+  /\bwe (?:are|'re) (?:an? )?(?:seo|digital marketing|web (?:design|development)|marketing) (?:agency|company|firm)\b/,
+  /\b(?:seo|digital marketing|web design|web development) (?:agency|company) (?:here|in india|based in)\b/,
+  /\bwe (?:can |will )?(?:help|get|make) (?:you|your (?:website|business|site)) (?:to )?rank\b/,
+  /\b(?:help|get|make) (?:you|your (?:website|business|site)) (?:to )?rank (?:higher|#?1|first|on (?:google|page))\b/,
+  /\byour (?:website|site|ranking|rankings|seo) (?:is|are|looks|could be) (?:not |very |quite )?(?:poor|bad|weak|low|impressive but)\b/,
+  /\branking (?:is )?not (?:good|great|well)\b/,
+  /\bwould you like (?:me |us )?to (?:optimize|optimise|improve|audit|fix)\b/,
+  /\b(?:may|can|could) (?:i|we) send (?:you )?(?:a |our |the )?(?:quote|price ?list|proposal|packages?|strategies|details|offer)\b/,
+  /\b(?:i|we) (?:will|can|could) send (?:you )?(?:a |our )?(?:seo )?(?:packages?|proposal|quote|price ?list|strategies)\b/,
+  /\b(?:seo|digital marketing|link building|guest post|backlink) (?:packages?|services?|proposal|offer)\b/,
+  /\b(?:buy|purchase|acquire) (?:this )?domain\b|\bdomain (?:is )?for sale\b|\b(?:i|we) (?:buy|sell) (?:and sell )?domain/,
+  /\b(?:register|submit|index) (?:your |this |the )?(?:site|website|domain|url)\b.{0,80}\b(?:google|search (?:engine|index)|bing|directory)\b/,
+  /\b(?:first page|page ?1|top of google|number one|no\.? ?1) (?:of )?google (?:guaranteed|ranking|in \d+ (?:days|weeks))\b/,
+  /\bguaranteed? (?:rankings?|first page|page ?1|results|traffic|leads)\b/,
+  /\b(?:50|100|500|1000|10,000)[\s-]*(?:high (?:da|dr)|backlinks?|guest posts?)\b/,
+  /\b(?:increase|boost|grow) (?:your )?(?:traffic|sales|leads|revenue) (?:by|up to) ?\d+ ?%/,
+  /\bwe (?:have|offer) (?:a )?(?:free )?(?:seo )?audit (?:report )?(?:for|of) your (?:website|site)\b/,
+  /\b(?:we|i) (?:came across|found|noticed|checked) your (?:website|site)\b/,
+  /\b(?:dear|hello|hi)[ ,]+(?:sir|madam|owner|webmaster|admin|team)\b/,
+  /\bwhatsapp (?:me|us) (?:at|on)\b|\btelegram\b|\bskype\b/,
+  /\b(?:click|visit|go to) (?:here|this link)\b|https?:\/\/[^\s]+\s*$/,
+  /\b(?:register|submit|index|list) (?:your |this |the )?[\w.-]+\.[a-z]{2,}\b/,
+  /\b(?:in|on|into) (?:google'?s?|bing'?s?) (?:search )?index\b/,
+  /\b(?:i|we) (?:buy|sell|purchase) (?:and sell )?(?:premium )?domains?\b/,
+  /\bdomain (?:names? )?(?:is |are )?(?:available )?for (?:sale|purchase)\b/,
+  /\bis (?:this|the) domain (?:available|for sale)\b/,
+  /\bguest posts?\b|\blink building\b|\bbacklinks?\b/,
+  /\b(?:50|100|500|1000)[\s-]*(?:high (?:da|dr)|da|dr)\b/,
+  /\b(?:increase|boost|grow|improve) (?:your )?(?:traffic|sales|leads|revenue|visitors)\b/,
+  /\b(?:traffic|sales|leads|revenue|visitors) (?:by|up to) ?\d+ ?%/,
+  /\bdigital marketing (?:agency|company|services|expert)\b/,
+];
+
+function pitchSignals(message) {
+  const text = String(message || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
+  return PITCH_SIGNALS.reduce((count, pattern) => (pattern.test(text) ? count + 1 : count), 0);
+}
+
 function isVendorPitch(message) {
-  const text = message.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
-  const indexSolicitation = /\b(register|submit|add)\b.{0,100}\b(search index|google.s index|sreejithdigital\.com)\b/.test(text)
-    && /\bsiteindex\.pro\b/.test(text);
-  const rankingOffer = /\bwe (?:help|can help) (?:businesses|you) rank higher\b/.test(text)
-    && /\b(?:may|can) i send you (?:a |our )?(?:quote|price list)\b/.test(text);
-  return indexSolicitation || rankingOffer;
+  return pitchSignals(message) >= 2;
 }
 
 async function handleEnquiry(request, env) {
@@ -419,13 +532,74 @@ async function handleEnquiry(request, env) {
     return respond(wantsJson, { ok: false, code: "invalid" }, 422);
   }
 
-  if (isVendorPitch(clean.message)) {
-    const message = "This form is for customers seeking help with their website. If that’s you, describe your own project and try again.";
-    if (wantsJson) return json({ ok: false, code: "vendor_pitch", message }, 422);
-    return new Response(message, { status: 422, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const emailDomain = clean.email.split("@")[1].toLowerCase();
+  const reject = (code, message, status = 422) => {
+    console.warn("enquiry_rejected", JSON.stringify({
+      code, reference, form: clean.form_location, email_domain: emailDomain,
+      phone_ok: normaliseEnquiryPhone(fields.phone || clean.phone) !== null,
+      website_ok: normaliseEnquiryWebsite(clean.website) !== null,
+      signals: pitchSignals(`${clean.message} ${clean.service} ${clean.name}`),
+    }));
+    if (wantsJson) return json({ ok: false, code, message }, status);
+    const html = `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Enquiry not sent | Sreejith Digital</title></head><body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.6"><h1>Your enquiry wasn’t sent</h1><p>${message}</p><p><a href="/contact/">Back to the contact page</a></p></body></html>`;
+    return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  };
+
+  // Rate limit by IP before any mail is sent (best effort, per isolate).
+  if (tooManyRequests(`enquiry:${ip}`, 8, 60 * 60 * 1000)) {
+    return reject("rate_limited", "Too many enquiries from this connection. Please try again later, or email hello@sreejithdigital.com.", 429);
   }
 
-  const record = { ...clean, reference, received_at: new Date().toISOString() };
+  // Turnstile is the bot gate on the enquiry forms. Enabled by setting the
+  // TURNSTILE_SECRET secret; until then the field checks below still apply.
+  if (env.TURNSTILE_SECRET) {
+    const token = String(fields.turnstile_token || fields["cf-turnstile-response"] || "");
+    let passed = false;
+    if (token) {
+      try {
+        const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+        });
+        passed = Boolean((await verify.json()).success);
+      } catch (error) {
+        passed = false;
+      }
+    }
+    if (!passed) {
+      return reject("challenge_failed", "Please complete the “Verify you are human” check and send again.", 403);
+    }
+  }
+
+  // Buyer-side fields only. A pitch has to talk about the sender's services.
+  const signals = pitchSignals(`${clean.message} ${clean.service} ${clean.name}`);
+  if (signals >= 2) {
+    return reject("vendor_pitch", "This form is for businesses that need help with their own website. If that is you, describe your own project and try again.");
+  }
+
+  // A real phone number is mandatory.
+  const phone = normaliseEnquiryPhone(fields.phone || clean.phone);
+  if (!phone) {
+    return reject("phone_invalid", "Please add a real phone number with its country code (for example +91 90000 12345). Numbers that cannot exist are refused.");
+  }
+
+  // A real website is mandatory unless the visitor says they have none.
+  const noWebsite = ["yes", "on", "true", "1"].includes(String(fields.no_website || "").toLowerCase());
+  const site = normaliseEnquiryWebsite(clean.website);
+  if (!noWebsite && !site) {
+    return reject("website_invalid", "Please add your website address (for example example.com), or tick “I don’t have a website yet”.");
+  }
+  if (site) clean.website = site.href;
+
+  // Free mailboxes are where every pitch came from; a business enquiry has a
+  // business address. Refused with a way forward rather than silently dropped.
+  if (FREE_EMAIL_DOMAINS.has(emailDomain)) {
+    return reject("email_personal", "Please use your business email address. Gmail, Yahoo, Outlook and similar inboxes are not accepted on this form; if you do not have a business email, say so in your message from a domain address or write to hello@sreejithdigital.com.");
+  }
+
+  const record = { ...clean, phone, has_website: noWebsite ? "no website yet" : "yes", reference, received_at: new Date().toISOString() };
 
   if (env.ENQUIRIES && typeof env.ENQUIRIES.put === "function") {
     try {
@@ -461,7 +635,8 @@ function buildMessage(from, to, record) {
     "",
     `Name:      ${record.name}`,
     `Email:     ${record.email}`,
-    `Website:   ${record.website || "—"}`,
+    `Website:   ${record.website || "—"} (${record.has_website})`,
+    `Phone:     ${record.phone || "—"}`,
     `Service:   ${record.service || "—"}`,
     `Service fee budget: ${record.budget || "—"}`,
     "",

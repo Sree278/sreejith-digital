@@ -251,7 +251,7 @@
 }
   </script>
   <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": "", "ads": "AW-18605691972"};</script>
-  <script src="/assets/js/main.js?v=2026-12-01.2" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-03.1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -350,11 +350,21 @@
     </div>
     <div class="field">
       <label for="email">Business email <span aria-hidden="true">*</span></label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-note">
+      <p class="form-note" id="email-note">Please use a business address. Gmail, Yahoo and Outlook inboxes are not accepted.</p>
+    </div>
+    <div class="field">
+      <label for="phone">Phone <span aria-hidden="true">*</span></label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+91 90000 12345" required aria-describedby="phone-note">
+      <p class="form-note" id="phone-note">With country code. This is checked before the enquiry is sent.</p>
     </div>
     <div class="field">
       <label for="website">Website</label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300">
+      <input id="website" name="website" type="text" inputmode="url" placeholder="example.com" autocomplete="url" maxlength="300">
+      <label class="checkbox-field checkbox-field--inline">
+        <input type="checkbox" name="no_website" value="yes" data-no-website>
+        <span>I don’t have a website yet</span>
+      </label>
     </div>
     <div class="field">
       <label for="service">What do you need?</label>
@@ -376,6 +386,7 @@
       <textarea id="message" name="message" rows="5" maxlength="4000" required placeholder="Your main goal, the cities or customers you want, and anything already tried."></textarea>
     </div>
   </div>
+  <div class="cf-turnstile" data-turnstile-sitekey="0x4AAAAAAGW5sEQeVXFwtYXI" data-turnstile-form></div>
   <label class="checkbox-field">
     <input type="checkbox" name="consent" value="yes" required>
     <span>I agree that Sreejith Digital may use these details to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>

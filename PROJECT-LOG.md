@@ -539,6 +539,25 @@ RESULT: PASS
 
 ---
 
+### X3. Enquiry form hardened after real seller spam (release 2026-12-03.1)
+
+- **What:** the contact and free-review forms now require a real phone number and a real website (with an **“I don’t have a website yet”** checkbox for businesses that have none), refuse free-mail inboxes, run a 26-pattern seller-pitch filter, and carry a Cloudflare Turnstile widget that the Worker verifies when `TURNSTILE_SECRET` is set. Added `phone`, `no_website` handling, per-IP enquiry rate limiting, an `enquiry_rejected` log line, and phone/website lines in the notification email. `SITE_VERSION` is `2026-12-03.1`.
+- **Why:** the owner reported a lot of spam enquiries and asked for a spam-proof form with a mandatory genuine phone number and website. The inbox confirmed it: between 29 Nov and 3 Dec, four seller pitches arrived from Gmail or a look-alike domain (`domainindex.pro`, `search-sreejithdigital.com`, two domain brokers), none with a website. The old filter, which required an exact phrase, caught one of four. Turnstile existed but only on the phone-reveal form, so the enquiry forms had no bot challenge at all.
+- **When:** 3 Dec 2026. Proposed release `2026-12-03.1`; not deployed by the agent.
+- **Where:** `worker/index.js` (validators, pitch filter, Turnstile verification, rate limit, logging, email body), `scripts/generate_site.py` (phone field, no-website checkbox, Turnstile widget, privacy wording, `SITE_VERSION`), `public/assets/js/main.js` (shared Turnstile loader, no-website toggle, server rejection messages), `public/assets/css/styles.css`, `DEPLOYMENT.md` §2c, `PROJECT-LOG.md`.
+- **How:** extracted the real validators and ran them against the actual inbox spam and six genuine-buyer samples; ran the whole Worker through `fetch` with a stubbed email binding; ran the page audit.
+- **Evidence — validators (`41 passed, 0 failed`):**
+  - All four real pitches rejected: Radhika Sunar (SEO packages), Christel Dias (`domainindex.pro`), and the domain-broker template used by Glen, Lucy and Dinah.
+  - Also rejected: generic agency cold pitch, guaranteed first-page rankings, guest-post sellers, "increase your traffic by 300%".
+  - All six genuine enquiries accepted, including a SaaS founder with no website and a customer asking why competitors rank higher.
+  - Phones: `+91 98765 43211`, `9876543210`-style national, `+44 20 7946 0958` accepted; `9999999999`, `0000000000`, `1234567890` and the canonical dummy `9876543210` refused.
+- **Evidence — end-to-end (`18 passed, 0 failed`):** real spam rejected with the right code; MEP contractor, clinic with no website, and SaaS founder accepted and emailed; no phone, fake phone, Gmail address, missing website, junk website and missing consent all refused; honeypot still silently dropped. Turnstile: `3 passed` — with the secret set, a missing or bogus token is `challenge_failed` and nothing is emailed.
+- **Evidence — page audit:** `files: 55, sitemap urls: 53, redirect sources: 50` / `PROBLEMS: 0` / `RESULT: PASS`.
+- **Honest limit:** this is filtering, not proof of identity. A seller with a business domain who rewrites their pitch can still get through, and the phone number they type is not verified by callback. Turnstile plus the log line are the two levers that keep working as patterns change.
+- **Open (owner):** confirm `TURNSTILE_SECRET` is set on the Worker so the enquiry forms are challenged (the site key is already live). Decide whether to keep refusing Gmail — it blocks some genuine small businesses who only have Gmail, and the form tells them to email instead. Read `wrangler tails` or the Cloudflare log for `enquiry_rejected` weekly and add patterns as needed.
+
+---
+
 ## Where things stand (29 Nov 2026)
 
 | Area | State |
