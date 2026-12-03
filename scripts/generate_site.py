@@ -21,8 +21,8 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_UPDATED = "2026-12-02"
-SITE_VERSION = "2026-12-03.1"
+SITE_UPDATED = "2026-12-04"
+SITE_VERSION = "2026-12-04.1"
 ASSET_VERSION = "2026-12-03.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -162,13 +162,15 @@ SERVICES = [
     {
         "slug": "seo-consulting",
         "name": "SEO Consulting",
-        "short": "Senior-level direction for teams that already have execution capacity.",
-        "description": "SEO consultant in India for in-house teams: an audit, prioritised roadmap and implementation review. Get a written quote after a free review.",
+        "short": "Practical SEO advice and hands-on support for business owners and teams.",
+        "page_heading": "SEO consultant in India",
+        "description": "Need an SEO consultant in India? Get an evidence-led audit, a prioritised roadmap and practical support across sectors. Plans from ₹8,000 per month.",
         "intro": (
-            "An SEO consultant in India for teams that can ship the work but need "
-            "a sharper strategy, a second opinion, or a reliable decision framework."
+            "I help business owners and teams understand what is limiting search "
+            "visibility, which improvements matter first, and how to turn search "
+            "into relevant enquiries—with support matched to your capacity."
         ),
-        "audience": "In-house teams, founders, and agencies with developers or writers who need a clear SEO plan, a second opinion, or help reviewing changes.",
+        "audience": "Business owners, independent professionals and in-house teams across sectors who need a clear, evidence-led SEO plan and practical support matched to their capacity.",
         "included": [
             ("Strategy sessions", "Working sessions that turn ambiguous goals into a focused search plan."),
             ("Objective audit", "Review search performance, crawl and indexing issues, priority pages, and content gaps using the data available."),
@@ -192,6 +194,7 @@ SERVICES = [
             ("Is this a retainer?", "It can be. Advisory support is usually most useful as a recurring monthly or quarterly engagement."),
             ("Will you write every brief?", "The scope is flexible. Some teams want strategy only; others want briefs and implementation review too."),
             ("Who implements the recommendations?", "That is agreed before work starts. Your developers or writers can implement the recommendations while I provide direction and review; any hands-on work is specified in the scope."),
+            ("Do you work with businesses across sectors?", "Yes. The work starts with your business goals, customers, website and available search evidence—not a sector template. I scope recommendations around the opportunity and the delivery capacity you have."),
             ("What will an audit or roadmap show?", "An assessment can list the issue, supporting evidence, impact, recommended action and priority. A roadmap adds proposed ownership and dependencies, so your team can decide what to do first."),
             ("How much does an SEO consultant cost in India?", "My monthly SEO plans for one website start at ₹8,000 for up to 8 hours. One-off SEO support is ₹1,000 per hour. The work and who implements it are agreed in advance; extra work is quoted separately."),
             ("SEO consultant or SEO agency: which should I choose?", "Choose an agency if you need ads, social media, design and SEO delivered by one team. Choose a consultant if you want one accountable specialist to set the strategy, review the work and report results. The guide on consultant versus agency in India sets out the questions to ask either one."),
@@ -458,7 +461,7 @@ SERVICES.sort(key=lambda item: SERVICE_ORDER.index(item["slug"]))
 # Answer-first block shown at the top of each service page (40–60 words).
 SERVICE_ANSWERS = {
     "seo-services": "SEO services cover the whole programme: fixing what stops Google crawling and trusting your site, giving each page one clear search intent, improving content and internal links, and measuring enquiries rather than traffic. Expect first movement in two to four months; competitive terms take longer.",
-    "seo-consulting": "An SEO consultant in India gives your team senior direction without outsourcing the work: a senior-led audit, a prioritised roadmap, review before changes go live, and help when a decision is unclear. It suits teams that already have developers or writers but need someone accountable for search decisions.",
+    "seo-consulting": "An SEO consultant in India helps business owners and teams improve search visibility and attract relevant enquiries. I review your website and available Search Console data, prioritise technical, content, local and authority work, then provide a roadmap or implementation support matched to your capacity. Plans start at ₹8,000 per month; rankings are not guaranteed.",
     "local-seo": "Local SEO makes a business easy to find for searches in a specific place: a complete Google Business Profile if you meet customers in person, one genuinely useful page per real service area, consistent business details across listings, and a steady flow of honest reviews.",
     "technical-seo": "Technical SEO removes the reasons Google can’t crawl, render or confidently index your pages: broken internal links, duplicate URLs, wrong canonicals, slow templates, blocked resources and schema that doesn’t match the page. The output is a ranked fix list your developers can ship and verify.",
     "ai-search-optimization": "AI search optimisation helps Google AI Overviews, AI Mode, ChatGPT and Perplexity identify your business and cite it. Google says it is still SEO; the emphasis shifts to an unambiguous entity, direct answers on your pages, open crawl access for search bots and mentions in the sources AI answers draw on.",
@@ -3335,10 +3338,40 @@ def service_page(service: dict) -> None:
 <p>{e(service["audience"])}</p>
 <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>'''
     pricing = pricing_section("seo") if service["slug"] in {"seo-services", "seo-consulting"} else pricing_section("ads") if service["slug"] == "google-ads-management" else ""
+    related_resources_html = ""
+    if service["slug"] == "seo-consulting":
+        guide_cards = [
+            {
+                "tag": "Buyer guide",
+                "title": "How to Choose an SEO Consultant in India",
+                "text": "Compare goals, evidence, process, reporting and working fit before you commit.",
+                "href": "/resources/choose-seo-consultant-india/",
+                "link_label": "Read the guide",
+            },
+            {
+                "tag": "Buyer guide",
+                "title": "SEO Consultant vs SEO Agency in India",
+                "text": "Understand the differences in accountability, delivery capacity and scope.",
+                "href": "/resources/seo-consultant-vs-agency-india/",
+                "link_label": "Compare the options",
+            },
+        ]
+        related_resources_html = f'''<section class="section section--surface">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Helpful next steps</p>
+        <h2>Compare your options</h2>
+        <p class="section-intro">Use these guides to assess fit and decide what kind of SEO support your business needs.</p>
+      </div>
+    </div>
+    {card_grid(guide_cards, 2)}
+  </div>
+</section>'''
     main = f'''{page_hero(
         path=path,
         eyebrow="Service",
-        title=service["name"],
+        title=service.get("page_heading", service["name"]),
         lede=service["intro"],
         meta=["Focused scope", "Practical deliverables", "Clear handover"],
         aside=aside,
@@ -3360,6 +3393,7 @@ def service_page(service: dict) -> None:
 {proof_html}
 
 {pricing}
+{related_resources_html}
 
 <section class="section section--surface">
   <div class="container split-section split-section--reverse">

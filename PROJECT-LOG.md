@@ -73,6 +73,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
+| X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet and contextual internal links | Phase X1, proposed release 2026-12-04.1 | In progress |
 
 ---
 
@@ -506,18 +507,28 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** `python scripts/generate_site.py` generated 53 indexable pages; `node --check public/assets/js/main.js` and all 10 focused measurement tests pass, including one-time restoration of unfinished form fields. `git diff --check` passes. Ads and GTM settings were inspected in the account UI. No production tag or live conversion is claimed yet.
 - **Open:** Address PR review and the failing Cloudflare Workers Builds check, deploy site and Worker together, test all four consent combinations in GTM Preview, publish the GTM draft after the site release, and verify one labelled internal enquiry against its email reference. Google Ads conversion status may take time to update. Exclude test enquiries from business totals.
 
+### X1. Commercial SEO visibility and competitor gaps (PR pending, proposed release 2026-12-04.1)
+
+- **What:** Updated the SEO consultant page's buyer fit, H1, description, answer-first summary and cross-sector FAQ; added contextual links to the two existing consultant buyer guides. Kept the homepage mapped to “SEO expert in India” and the service URL to “SEO consultant in India.” Added a dated competitor and implementation record at `docs/briefs/2026-12-04-seo-commercial-visibility.md`.
+- **Why:** The previous page was framed around in-house teams with developers or writers, excluding owner-led buyers. Public competitor pages show strong local identity, direct consultant access and visible proof. The opportunity is a clear offer with evidence buyers can inspect, not unsupported ranking claims.
+- **When:** 4 Dec 2026 IST; PR and merge timestamps to be recorded after release.
+- **Where:** `scripts/generate_site.py`, generated `public/` pages, `public/version.txt`, and the dated SEO implementation record.
+- **How:** Sampled public consultant pages across India, Kerala, Delhi NCR, Jaipur and Bengaluru; checked the copy against current Google Search Central guidance; preserved existing location-page intent and dated Mindtech evidence; regenerated all static pages.
+- **Evidence:** Pending build and live verification. Search Console and enquiry attribution are not refreshed by this change. Competitor figures remain first-party claims unless independently corroborated; the sample is not a controlled city-by-city ranking report.
+- **Open:** Complete the build and release, verify the live version and service-page metadata/content, then manually review Search Console after a complete reporting window. Strengthen independent entity evidence only with accurate owner-approved profiles, genuine reviews and client-authorized mentions.
+
 ---
 
-## Where things stand (29 Nov 2026)
+## Where things stand (4 Dec 2026; SEO release pending)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (release 2026-11-29.2 live; Kerala follow-up in PR #39): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
+| Pages | 53 indexable pages (production version last checked: 2026-12-03.1; SEO update proposed as 2026-12-04.1): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; GA4 and Clarity behind analytics consent. Separate Ads consent and a delivered-enquiry conversion are prepared in W5, awaiting release and live verification. |
 | Contact safeguards | Turnstile, email + mobile checks, signed single-use email link, daily cap 20, owner notified per reveal |
-| Search results | Google: about 41 of 53 URLs indexed; ranks #1 for "sreejith digital" but the brand AI Overview describes other people; no organic queries yet. Bing: 0 pages indexed. 0 referring domains, 0 reviews, no profiles (29 Nov baseline, `SEO-STRATEGY.md` §20) |
+| Search results | No Search Console refresh was made for this release. The latest documented performance sample is 26 Nov–1 Dec 2026, shorter than a complete 28-day window; do not treat it as current ranking evidence. The previous profile/referring-domain baseline is dated 29 Nov (`SEO-STRATEGY.md` §20). |
 
 ## Decisions and rules adopted (for the case study)
 
@@ -542,6 +553,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 ## Open items and next milestones
 
 - **Phase W5:** Merge the site and Worker change together, test consent paths in GTM Preview, then publish the GTM draft and verify one labelled internal lead against its email reference. Do not count that test as an organic lead or paid win.
+- **Phase X1:** After the SEO release, manually compare complete Search Console windows for the homepage and SEO consultant page, confirm canonical/indexing, and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
 - **Now:** check Bing receipt after the [first IndexNow workflow run](https://github.com/Sree278/sreejith-digital/actions/runs/46249773168). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
