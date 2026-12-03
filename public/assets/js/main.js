@@ -99,41 +99,61 @@
       try { return window.localStorage.getItem(key); } catch (error) { return null; }
     },
     set(key, value) {
-      try { window.localStorage.setItem(key, value); } catch (error) { /* ignore */ }
+      try { window.localStorage.setItem(key, value); return window.localStorage.getItem(key) === value; } catch (error) { return false; }
     },
     sessionGet(key) {
       try { return window.sessionStorage.getItem(key); } catch (error) { return null; }
     },
     sessionSet(key, value) {
-      try { window.sessionStorage.setItem(key, value); } catch (error) { /* ignore */ }
+      try { window.sessionStorage.setItem(key, value); return window.sessionStorage.getItem(key) === value; } catch (error) { return false; }
+    },
+    sessionRemove(key) {
+      try { window.sessionStorage.removeItem(key); } catch (error) { /* ignore */ }
     },
   };
 
   /* ---------------------------------------------------------------------
-     Consent-gated analytics. Nothing loads unless IDs are configured in the
-     generator (window.SD_ANALYTICS) AND the visitor chooses "Allow".
+     Optional measurement loads only after the visitor's saved choice.
      --------------------------------------------------------------------- */
   const analyticsConfig = window.SD_ANALYTICS || null;
   const CONSENT_KEY = "sd-analytics-consent";
-  let analyticsLoaded = false;
+  const ADS_CONSENT_KEY = "sd-advertising-consent";
+  const readStoredChoice = (key) => store.sessionGet(`override-${key}`) || store.get(key);
+  const hasSavedChoice = (key) => ["granted", "denied"].includes(readStoredChoice(key));
+  const readChoice = (key) => readStoredChoice(key) === "granted" ? "granted" : "denied";
+  const saveChoice = (key, value) => {
+    const localSaved = store.set(key, value);
+    if (localSaved) {
+      store.sessionRemove(`override-${key}`);
+      return true;
+    }
+    // A session override prevents an older local grant from returning in this tab.
+    return store.sessionSet(`override-${key}`, value);
+  };
+  let choices = { analytics: readChoice(CONSENT_KEY), ads: readChoice(ADS_CONSENT_KEY) };
+  let tagsLoaded = false;
+  const hasMeasurementConsent = () => choices.analytics === "granted" || choices.ads === "granted";
+  const consentSignals = () => ({
+    analytics_storage: choices.analytics,
+    ad_storage: choices.ads,
+    ad_user_data: choices.ads,
+    // This site measures enquiries from ads; it does not use remarketing.
+    ad_personalization: "denied",
+    functionality_storage: "granted",
+    security_storage: "granted",
+  });
 
-  const loadAnalytics = () => {
-    if (!analyticsConfig || analyticsLoaded) return;
-    analyticsLoaded = true;
+  const loadMeasurement = () => {
+    if (!analyticsConfig || tagsLoaded || !hasMeasurementConsent()) return;
+    // Without GTM, the configured fallbacks are analytics products only.
+    if (!analyticsConfig.gtm && choices.analytics !== "granted") return;
+    tagsLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-    // Consent Mode v2: the visitor allowed analytics only. Advertising signals
-    // stay denied until the banner asks for advertising consent as well.
-    window.gtag("consent", "default", {
-      analytics_storage: "granted",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      functionality_storage: "granted",
-      security_storage: "granted",
-    });
+    // Consent Mode v2 must precede GTM so tags see the chosen state at launch.
+    window.gtag("consent", "default", consentSignals());
     if (analyticsConfig.gtm) {
-      // Google Tag Manager carries GA4, Clarity and future ad tags.
+      // GTM tags require their own analytics or advertising consent checks.
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       const gtm = document.createElement("script");
       gtm.async = true;
@@ -141,7 +161,7 @@
       document.head.appendChild(gtm);
       return;
     }
-    if (analyticsConfig.ga4) {
+    if (analyticsConfig.ga4 && choices.analytics === "granted") {
       const tag = document.createElement("script");
       tag.async = true;
       tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsConfig.ga4)}`;
@@ -151,7 +171,7 @@
       window.gtag("js", new Date());
       window.gtag("config", analyticsConfig.ga4, { anonymize_ip: true });
     }
-    if (analyticsConfig.clarity) {
+    if (analyticsConfig.clarity && choices.analytics === "granted") {
       (function clarityLoader(c, l, a, r, i) {
         c[a] = c[a] || function clarityQueue() { (c[a].q = c[a].q || []).push(arguments); };
         const t = l.createElement(r);
@@ -163,32 +183,44 @@
     }
   };
 
-  const trackEvent = (name, params) => {
+  const trackEvent = (name, params, purpose = "analytics") => {
+    if (purpose === "analytics" && choices.analytics !== "granted") return false;
+    if (purpose === "lead" && !hasMeasurementConsent()) return false;
     if (analyticsConfig && analyticsConfig.gtm) {
       // GTM reads these from the dataLayer (custom-event triggers).
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(Object.assign({ event: name }, params || {}));
-      return;
+      return true;
     }
-    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    if (choices.analytics === "granted" && typeof window.gtag === "function") {
+      window.gtag("event", name, params || {});
+      return true;
+    }
+    return false;
   };
 
   const banner = document.querySelector("[data-consent-banner]");
+  const analyticsCheckbox = banner && banner.querySelector("[data-consent-analytics]");
+  const adsCheckbox = banner && banner.querySelector("[data-consent-ads]");
   const setBannerOpen = (open) => {
     if (!banner) return;
+    if (open) {
+      if (analyticsCheckbox) analyticsCheckbox.checked = choices.analytics === "granted";
+      if (adsCheckbox) adsCheckbox.checked = choices.ads === "granted";
+    }
     banner.hidden = !open;
     document.body.classList.toggle("consent-open", open);
   };
 
   if (analyticsConfig) {
-    const choice = store.get(CONSENT_KEY);
-    if (choice === "granted") loadAnalytics();
-    if (!choice && banner) {
+    if (hasMeasurementConsent()) loadMeasurement();
+    const hasSavedChoices = hasSavedChoice(CONSENT_KEY) && hasSavedChoice(ADS_CONSENT_KEY);
+    if (!hasSavedChoices && banner) {
       // Ask quietly: only once the visitor has started reading (a scroll) or
       // after 10 seconds, never the moment the page opens.
       let asked = false;
       const ask = () => {
-        if (asked) return;
+        if (asked || (hasSavedChoice(CONSENT_KEY) && hasSavedChoice(ADS_CONSENT_KEY))) return;
         asked = true;
         window.removeEventListener("scroll", onScroll);
         window.clearTimeout(timer);
@@ -203,12 +235,38 @@
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    const choiceButton = target.closest("[data-consent]");
-    if (choiceButton) {
-      const value = choiceButton.getAttribute("data-consent") === "granted" ? "granted" : "denied";
-      store.set(CONSENT_KEY, value);
+    const saveButton = target.closest("[data-consent-save], [data-consent-reject]");
+    if (saveButton) {
+      const previous = choices;
+      const reject = saveButton.hasAttribute("data-consent-reject");
+      choices = {
+        analytics: !reject && analyticsCheckbox && analyticsCheckbox.checked ? "granted" : "denied",
+        ads: !reject && adsCheckbox && adsCheckbox.checked ? "granted" : "denied",
+      };
+      const analyticsSaved = saveChoice(CONSENT_KEY, choices.analytics);
+      const adsSaved = saveChoice(ADS_CONSENT_KEY, choices.ads);
       setBannerOpen(false);
-      if (value === "granted") loadAnalytics();
+      if (tagsLoaded) {
+        window.gtag("consent", "update", consentSignals());
+        if (choices.analytics === "denied" && typeof window.clarity === "function") window.clarity("consent", false);
+        // A loaded Clarity tag cannot be unloaded, and All Pages tags will not
+        // rerun after analytics is granted. Refresh on these changes.
+        if (previous.analytics !== choices.analytics || previous.ads !== choices.ads) {
+          if (analyticsSaved && adsSaved) window.location.reload();
+          else window.alert("Your cookie choice could not be saved in this browser. Please enable browser storage and save your choice again.");
+          return;
+        }
+      } else if (hasMeasurementConsent()) {
+        if (!analyticsSaved || !adsSaved) {
+          window.alert("Your cookie choice could not be saved in this browser. Please enable browser storage and save your choice again.");
+          return;
+        }
+        loadMeasurement();
+      } else if (!analyticsSaved || !adsSaved) {
+        window.alert("Your cookie choice could not be saved in this browser. Please enable browser storage and save your choice again.");
+        return;
+      }
+      recordConfirmedLead();
       return;
     }
     if (target.closest("[data-consent-open]")) setBannerOpen(true);
@@ -321,7 +379,7 @@
         try { result = await response.json(); } catch (error) { result = null; }
         if (response.ok && result && result.ok) {
           const ref = result.reference || reference;
-          store.sessionSet("sd-last-enquiry", ref);
+          store.sessionSet("sd-last-enquiry", result.delivered === true ? ref : "");
           window.location.href = `/thank-you/?ref=${encodeURIComponent(ref)}`;
           return;
         }
@@ -474,6 +532,23 @@
      Thank-you page: show the reference and record one lead per enquiry.
      --------------------------------------------------------------------- */
   const refHolder = document.querySelector("[data-enquiry-ref]");
+  function recordConfirmedLead() {
+    if (!refHolder || !hasMeasurementConsent()) return;
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get("ref") || "").replace(/[^A-Z0-9-]/gi, "").slice(0, 40);
+    if (!/^SD-[0-9]{8}-[A-Z0-9]{6}$/.test(ref) || store.sessionGet("sd-last-enquiry") !== ref) return;
+    const purposes = [
+      ["analytics", "generate_lead"],
+      ["ads", "ads_generate_lead"],
+    ];
+    purposes.forEach(([purpose, event]) => {
+      const trackedKey = `sd-lead-${purpose}-${ref}`;
+      if (choices[purpose] === "granted" && !store.sessionGet(trackedKey) &&
+          trackEvent(event, { reference: ref }, "lead")) {
+        store.sessionSet(trackedKey, "1");
+      }
+    });
+  }
   if (refHolder) {
     const params = new URLSearchParams(window.location.search);
     const ref = (params.get("ref") || "").replace(/[^A-Z0-9-]/gi, "").slice(0, 40);
@@ -481,11 +556,7 @@
       const strong = refHolder.querySelector("strong");
       if (strong) strong.textContent = ref;
       refHolder.hidden = false;
-      const trackedKey = `sd-lead-${ref}`;
-      if (!store.sessionGet(trackedKey)) {
-        store.sessionSet(trackedKey, "1");
-        trackEvent("generate_lead", { reference: ref });
-      }
+      recordConfirmedLead();
     }
   }
 })();

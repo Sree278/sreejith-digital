@@ -446,7 +446,9 @@ async function handleEnquiry(request, env) {
     return respond(wantsJson, { ok: false, code: "send_failed", reference }, 502);
   }
 
-  return respond(wantsJson, { ok: true, reference }, 200);
+  // Only a successfully delivered enquiry may be measured as a lead. The
+  // deliberate bot decoy above returns ok without this marker.
+  return respond(wantsJson, { ok: true, delivered: true, reference }, 200);
 }
 
 function buildMessage(from, to, record) {
