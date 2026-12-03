@@ -1,7 +1,7 @@
 # Commercial SEO visibility: competitor review and implementation
 
-**Prepared:** 4 December 2026  
-**Scope:** Commercial searches for an SEO consultant or SEO expert across sectors and India, with balanced consideration of North and South tier 1/2 cities and Kerala statewide.  
+**Prepared:** 4 December 2026
+**Scope:** Commercial searches for an SEO consultant or SEO expert across sectors and India, with balanced consideration of North and South tier 1/2 cities and Kerala statewide.
 **Status:** SEO implementation built locally; release evidence to be added after production verification.
 
 ## Search intent and page assignment
@@ -53,4 +53,3 @@ This is a public-page sample, not a controlled Google rank tracker. Search resul
 2. Review qualified enquiries and client outcomes; no impressions-only success claim.
 3. Strengthen independent entity evidence using accurate owner-approved professional profiles, genuine reviews and client-authorized mentions. Do not publish a client link or profile on another party's behalf without permission.
 4. Select any future local-page or paid-market test from current demand and lead evidence, giving North/South tier 1/2 cities equal research attention and Kerala statewide coverage.
-
