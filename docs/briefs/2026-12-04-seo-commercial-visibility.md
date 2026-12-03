@@ -2,7 +2,7 @@
 
 **Prepared:** 4 December 2026
 **Scope:** Commercial searches for an SEO consultant or SEO expert across sectors and India, with balanced consideration of North and South tier 1/2 cities and Kerala statewide.
-**Status:** SEO implementation built; PR #48 is open; release evidence to be added after production verification.
+**Status:** PR #48 merged; release `2026-12-04.1` is live and the page was verified.
 
 ## Search intent and page assignment
 
@@ -43,13 +43,15 @@ This is a public-page sample, not a controlled Google rank tracker. Search resul
 - Source: `scripts/generate_site.py`.
 - Generated output: `public/services/seo-consulting/index.html` and shared navigation snippets in `public/`.
 - Build result: `python scripts/generate_site.py` generated 53 indexable pages; `git diff --check` passed; the target page's canonical, metadata, intent H1, internal links, and JSON-LD were checked locally.
-- PR: [#48](https://github.com/Sree278/sreejith-digital/pull/48); proposed production version `2026-12-04.1`.
-- Live status/title/canonical/content checks: pending.
-- Search Console and qualified-enquiry outcome: not refreshed or attributed by this implementation. Review manually after the next complete reporting window; do not treat a release as proof of ranking improvement.
+- PR: [#48](https://github.com/Sree278/sreejith-digital/pull/48), merged at 19:19:41 UTC on 3 December 2026; production version `2026-12-04.1`.
+- Cloudflare Production deployment: commit `15589b21ab18564229e86f0bf3146699354f078c`, version ID `e56c0880`, Ready with 100% traffic at 19:23:35 UTC.
+- Live checks: `/version.txt` and `/services/seo-consulting/` returned HTTP 200; version file reports `2026-12-04.1` and 53 indexable pages. Confirmed live title, canonical URL, commercial H1, cross-sector copy/FAQ, ₹8,000 starting price, both buyer-guide links and Mindtech case-study proof.
+- GitHub Actions run [47183764884](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884) confirmed the changed build was live, submitted 53 URLs, and received HTTP 200 from IndexNow. This confirms endpoint acceptance only, not crawling, indexing or ranking.
+- Search Console was manually reviewed on 4 Dec. Its selected 28-day report showed 280 impressions, 0 clicks, 0% CTR and average position 78.6; the chart showed dates only from 26 Nov through 1 Dec. Leading visible queries included “seo consultant in kerala” (9 impressions), “seo expert in kerala” (8) and “seo expert in thrissur” (9), all with 0 clicks. This is an incomplete recent baseline and predates meaningful post-release measurement; no ranking gain or qualified-enquiry outcome is attributed to the release.
 
 ## Remaining evidence work
 
-1. Manually compare complete Search Console windows for the home and consultant pages, their queries, CTR and indexing/canonical status.
+1. After a complete Search Console window is available, compare home and consultant-page queries/CTR and confirm indexing/canonical status; the 4 Dec view is only a partial baseline.
 2. Review qualified enquiries and client outcomes; no impressions-only success claim.
 3. Strengthen independent entity evidence using accurate owner-approved professional profiles, genuine reviews and client-authorized mentions. Do not publish a client link or profile on another party's behalf without permission.
 4. Select any future local-page or paid-market test from current demand and lead evidence, giving North/South tier 1/2 cities equal research attention and Kerala statewide coverage.
