@@ -73,7 +73,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
-| X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted; SEO timeline guide | PR #48, release 2026-12-04.1; proposed release .2 | .1 live; .2 prepared |
+| X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted; SEO timeline guide | PRs #48 and #50; releases 2026-12-04.1 and proposed .2 | .1 live; .2 in review |
 
 ---
 
@@ -547,19 +547,19 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** Job completed with success; its log states `Live site matches this build.`, lists 53 URLs, and reports `IndexNow answered 200`.
 - **Open:** Check Bing Webmaster Tools later for receipt and indexing. Submission acceptance is not evidence that Bing or Google has indexed the pages.
 
-### X5. Publish a proof-backed SEO timeline guide (proposed release 2026-12-04.2)
+### X5. Publish a proof-backed SEO timeline guide (PR #50, proposed release 2026-12-04.2)
 
 - **What:** Added `/resources/how-long-does-seo-take-india/` to answer the timeline question with a staged measurement approach, one dated Mindtech case, clear limits and Google source links. Linked it from the commercial consulting page and added it to the resource navigation. The content implements the December guide in `SEO-STRATEGY.md` §12.
 - **Why:** Give commercial visitors a useful, evidence-led answer about SEO timing and create a relevant information path into the consultant offer without promising rankings or adding thin city/sector pages.
-- **When:** 3 Dec 2026, 19:54 UTC (4 Dec IST); implementation prepared, release proposed as `2026-12-04.2`.
+- **When:** 3 Dec 2026, 19:54 UTC (4 Dec IST); implementation prepared. PR #50 opened 3 Dec 2026, 19:56 UTC; release proposed as `2026-12-04.2`.
 - **Where:** `scripts/generate_site.py`; generated `public/resources/how-long-does-seo-take-india/`, resource navigation, SEO consulting page and sitemap.
 - **How:** Built the site generator output and manually audited metadata, canonicals, H1 counts, internal URL targets and JSON-LD across the generated sitemap.
 - **Evidence:** `python scripts/generate_site.py` generated 54 indexable pages. The new page has a unique title, meta description, one H1, canonical URL, `TechArticle` JSON-LD, and links to the published case study and official Google guidance. Across all 54 sitemap URLs: no missing metadata, duplicate titles/descriptions, invalid JSON-LD or missing internal targets. `git diff --check` passed.
-- **Open:** Open and merge the release PR; verify release `2026-12-04.2` and the live guide/links/sitemap, then submit changed URLs through the existing IndexNow workflow. Watch mature Search Console periods for query/page visibility; this content release alone does not establish ranking or enquiry results.
+- **Open:** Merge PR #50; verify release `2026-12-04.2` and the live guide/links/sitemap, then submit changed URLs through the existing IndexNow workflow. Watch mature Search Console periods for query/page visibility; this content release alone does not establish ranking or enquiry results.
 
 ---
 
-## Where things stand (4 Dec 2026; release 2026-12-04.1 live; proposed .2 prepared)
+## Where things stand (4 Dec 2026; release 2026-12-04.1 live; PR #50 proposes .2)
 
 | Area | State |
 | --- | --- |
