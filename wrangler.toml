@@ -4,7 +4,7 @@ name = "sreejith-digital"
 main = "worker/index.js"
 compatibility_date = "2026-11-26"
 workers_dev = true
-preview_urls = false
+preview_urls = true
 
 # Keep Worker logs so failed sends (e.g. Brevo) can be diagnosed.
 [observability]

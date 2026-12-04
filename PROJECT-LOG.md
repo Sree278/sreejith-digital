@@ -73,7 +73,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
-| X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
+| X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted; timeline guide; dated client proof surfaced in the consulting hero | PRs #48 and #50; releases 2026-12-04.1 and proposed .2 | .1 live; .2 in review |
 
 ---
 
@@ -547,13 +547,43 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** Job completed with success; its log states `Live site matches this build.`, lists 53 URLs, and reports `IndexNow answered 200`.
 - **Open:** Check Bing Webmaster Tools later for receipt and indexing. Submission acceptance is not evidence that Bing or Google has indexed the pages.
 
+### X5. Publish a proof-backed SEO timeline guide (PR #50, proposed release 2026-12-04.2)
+
+- **What:** Added `/resources/how-long-does-seo-take-india/` to answer the timeline question with a staged measurement approach, one dated Mindtech case, clear limits and Google source links. Linked it from the commercial consulting page and added it to the resource navigation. The content implements the December guide in `SEO-STRATEGY.md` §12.
+- **Why:** Give commercial visitors a useful, evidence-led answer about SEO timing and create a relevant information path into the consultant offer without promising rankings or adding thin city/sector pages.
+- **When:** 3 Dec 2026, 19:54 UTC (4 Dec IST); implementation prepared. PR #50 opened 3 Dec 2026, 19:56 UTC; release proposed as `2026-12-04.2`.
+- **Where:** `scripts/generate_site.py`; generated `public/resources/how-long-does-seo-take-india/`, resource navigation, SEO consulting page and sitemap.
+- **How:** Built the site generator output and manually audited metadata, canonicals, H1 counts, internal URL targets and JSON-LD across the generated sitemap.
+- **Evidence:** `python scripts/generate_site.py` generated 54 indexable pages. The new page has a unique title, meta description, one H1, canonical URL, `TechArticle` JSON-LD, and links to the published case study and official Google guidance. Across all 54 sitemap URLs: no missing metadata, duplicate titles/descriptions, invalid JSON-LD or missing internal targets. `git diff --check` passed.
+- **Open:** Owner to merge PR #50 after the failed Preview gate is resolved and required checks pass; verify release `2026-12-04.2` and the live guide/links/sitemap, then submit changed URLs through the existing IndexNow workflow. Watch mature Search Console periods for query/page visibility; this content release alone does not establish ranking or enquiry results.
+
+### X6. Surface dated proof in the SEO consulting hero (PR #50, proposed release 2026-12-04.2)
+
+- **What:** Added a concise, dated MEP case-result summary and direct case-study link to the SEO consulting hero, before the free-review CTA. Kept the full evidence section below for the method and detailed rankings; other service pages remain unchanged.
+- **Why:** A manual live-page review found that commercial visitors first saw the offer and CTA, while dated evidence appeared only after the answer and five service-coverage cards. Bringing a clearly labeled, limited case example into the hero lets visitors assess proof sooner without implying results across every sector.
+- **When:** 3 Dec 2026, 21:55 UTC (4 Dec IST); prepared on the existing PR #50 branch. Release proposed as `2026-12-04.2`.
+- **Where:** `scripts/generate_site.py`; generated `public/services/seo-consulting/`; Cloudflare Workers Builds branch Preview for `codex/seo-timeline-guide`.
+- **How:** Updated the generator for the SEO consulting page only, regenerated the site, and checked the generated copy and link order. Manually inspected the live page and Cloudflare Preview dashboard; did not change ad spend or Cloudflare settings.
+- **Evidence:** `python scripts/generate_site.py` generated 54 indexable pages. In the generated consulting page, the dated result appears after the “Best for” audience and before the free-review CTA and answer block; the existing detailed evidence section remains later. `git diff --check` passed. The live page served HTTP 200 before the change. The branch Preview dashboard displayed “No URLs enabled”; both listed branch deployments were Failed. The build log ended after the `npx wrangler preview` open-beta warning without an explicit error. Cloudflare documents that a Preview needs at least one enabled host to have a Preview URL ([Preview custom domains](https://developers.cloudflare.com/workers/previews/custom-domains/)).
+- **Open:** PR #50 still has a failed Workers Builds check. Owner must decide whether to enable a public `workers.dev` Preview URL or configure an Access-protected Preview host; public previews expose branch content. No Cloudflare host or security setting was changed. Per `AGENTS.md`, the owner merges after the Preview gate and required checks pass. After release, verify live content/version and submit changed URLs through IndexNow; rankings and enquiries still require later measurement.
+
+### X7. Prepare Access-protected workers.dev previews for PR #50
+
+- **What:** Set `preview_urls = true` in Wrangler and applied a Cloudflare Access allow policy for `sreejithcu2020@gmail.com` to the `sreejith-digital` Worker, scoped to **Previews only**.
+- **Why:** PR #50's failed Workers Builds gate needs an enabled `workers.dev` Preview host. Access must gate the branch Preview while leaving the public production site available.
+- **When:** 4 Dec 2026, 14:14 IST; Access policy applied. Wrangler change is prepared locally but not deployed.
+- **Where:** Cloudflare Workers & Pages → `sreejith-digital` → Access; reusable policy `PR #50 Preview — owner only`; `wrangler.toml` on `codex/seo-timeline-guide`.
+- **How:** Selected the Worker's **Previews only** scope, attached the single-email allow policy, and left the default 24-hour session duration. Did not enable account-wide Access or change production traffic settings.
+- **Evidence:** Cloudflare now displays “Worker Access Previews only”, “Require login on preview URLs. Production stays public”, and the single allowed email. The policy is scoped to `sreejith-digital`; the account-wide “Cloudflare Access” switch remains off. `workers_dev = true` and local `preview_urls = true`. No Preview URL has yet been published because the Wrangler change remains unpushed.
+- **Open:** Commit and push this PR change so Workers Builds can create the PR Preview, then verify the preview URL requires the allowed account and serves the expected branch. Confirm the failed Workers Builds check is resolved. The owner merges after review and required checks pass.
+
 ---
 
-## Where things stand (4 Dec 2026; release 2026-12-04.1 live; early Search Console baseline reviewed)
+## Where things stand (4 Dec 2026; release 2026-12-04.1 live; PR #50 proposes .2)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (release 2026-12-04.1 live): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
+| Pages | 53 indexable pages on production release 2026-12-04.1; PR #50 builds 54 with the SEO timeline guide and a dated proof summary in the SEO consulting hero: 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
@@ -585,7 +615,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase W5:** Merge the site and Worker change together, test consent paths in GTM Preview, then publish the GTM draft and verify one labelled internal lead against its email reference. Do not count that test as an organic lead or paid win.
 - **Phase X1:** After a complete Search Console window is available, compare homepage and SEO consultant page queries/CTR; confirm canonical/indexing and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
-- **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
+- **Now:** resolve PR #50's Cloudflare Preview gate: branch page reports “No URLs enabled” and the build log stops after `npx wrangler preview`'s warning. The owner must choose an enabled Preview host; a public `workers.dev` URL exposes branch content. Then owner merges after required checks pass, verifies release `.2`, and the changed pages are submitted through IndexNow. Also check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
 - **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
