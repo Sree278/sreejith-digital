@@ -567,6 +567,16 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** `python scripts/generate_site.py` generated 54 indexable pages. In the generated consulting page, the dated result appears after the “Best for” audience and before the free-review CTA and answer block; the existing detailed evidence section remains later. `git diff --check` passed. The live page served HTTP 200 before the change. The branch Preview dashboard displayed “No URLs enabled”; both listed branch deployments were Failed. The build log ended after the `npx wrangler preview` open-beta warning without an explicit error. Cloudflare documents that a Preview needs at least one enabled host to have a Preview URL ([Preview custom domains](https://developers.cloudflare.com/workers/previews/custom-domains/)).
 - **Open:** PR #50 still has a failed Workers Builds check. Owner must decide whether to enable a public `workers.dev` Preview URL or configure an Access-protected Preview host; public previews expose branch content. No Cloudflare host or security setting was changed. Per `AGENTS.md`, the owner merges after the Preview gate and required checks pass. After release, verify live content/version and submit changed URLs through IndexNow; rankings and enquiries still require later measurement.
 
+### X7. Prepare Access-protected workers.dev previews for PR #50
+
+- **What:** Set `preview_urls = true` in Wrangler and applied a Cloudflare Access allow policy for `sreejithcu2020@gmail.com` to the `sreejith-digital` Worker, scoped to **Previews only**.
+- **Why:** PR #50's failed Workers Builds gate needs an enabled `workers.dev` Preview host. Access must gate the branch Preview while leaving the public production site available.
+- **When:** 4 Dec 2026, 14:14 IST; Access policy applied. Wrangler change is prepared locally but not deployed.
+- **Where:** Cloudflare Workers & Pages → `sreejith-digital` → Access; reusable policy `PR #50 Preview — owner only`; `wrangler.toml` on `codex/seo-timeline-guide`.
+- **How:** Selected the Worker's **Previews only** scope, attached the single-email allow policy, and left the default 24-hour session duration. Did not enable account-wide Access or change production traffic settings.
+- **Evidence:** Cloudflare now displays “Worker Access Previews only”, “Require login on preview URLs. Production stays public”, and the single allowed email. The policy is scoped to `sreejith-digital`; the account-wide “Cloudflare Access” switch remains off. `workers_dev = true` and local `preview_urls = true`. No Preview URL has yet been published because the Wrangler change remains unpushed.
+- **Open:** Commit and push this PR change so Workers Builds can create the PR Preview, then verify the preview URL requires the allowed account and serves the expected branch. Confirm the failed Workers Builds check is resolved. The owner merges after review and required checks pass.
+
 ---
 
 ## Where things stand (4 Dec 2026; release 2026-12-04.1 live; PR #50 proposes .2)
