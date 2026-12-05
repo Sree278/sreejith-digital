@@ -75,7 +75,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
 | X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
 | X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Open; built locally; not live |
-| X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR pending, proposed release 2026-12-05.1 | Built locally; pending review |
+| X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, proposed release 2026-12-05.1 | Built locally; pending review |
 
 ---
 
@@ -559,7 +559,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** Build generated 53 indexable pages. All 10 measurement tests passed. Both generated pages have the exact requested titles and H1s, unique self-canonicals, meta descriptions under 155 characters (Kochi 144; Thrissur 122), and parseable JSON-LD with WebPage metadata derived from the updated title and description.
 - **Open:** PR review and owner merge are pending. After merge, verify the Cloudflare auto-build and both live pages; until then the changes are not live.
 
-### X6. Kerala internal links and entity profiles (PR pending, proposed release 2026-12-05.1)
+### X6. Kerala internal links and entity profiles (PR #52, proposed release 2026-12-05.1)
 
 - **What:** Added visible links to the eight Kerala city guides in the homepage's Kerala section, the footer, Local SEO and SEO Consulting. The homepage and both service sections also link to the Kerala hub. Added shared profile configuration for Person and ProfessionalService and kept their existing entity IDs and the public name Sreejith.
 - **Why:** The owner requested briefs B2 and B3 together. Each city needed more links from other pages, and confirmed profiles need one source across the schema and About page.
