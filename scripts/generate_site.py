@@ -572,6 +572,117 @@ INDUSTRIES = [
     },
 ]
 
+INDUSTRY_GUIDES = {
+    "b2b-saas": {
+        "sections": [
+            ("Help the whole buying team compare", [
+                "I work with B2B software and service teams that sell through demos, trials or conversations with sales. The person searching may be an operator trying to replace a spreadsheet. The manager wants to understand the rollout, and the person approving the purchase may need to see what is included and how support works. I use sales questions and product documentation to understand what each person needs before they can recommend the product.",
+                "A common problem is giving the feature page, use case and comparison article the same promise. Searchers land on pages that only partly answer the question, then have to piece together pricing, requirements and examples. Another problem is publishing for broad topics without giving a reader a direct route to the product that solves the problem. I look at the searches and the pages together before deciding what to rewrite or combine.",
+            ]),
+            ("Map search intent to the product", [
+                "I match queries to the page that can answer them. A product page explains what the software does. A use case shows a workflow, including who sets it up and where it stops. An integration page states prerequisites, supported actions and limitations. A comparison page needs a dated, factual basis that a buyer can check. I look for places to link documentation, setup guides and help articles from the pages that make the claims.",
+                "In the technical audit I check which pages search engines can discover and index, including important content loaded by JavaScript. I compare documentation, marketing and product URLs for overlap, then trace the links a first-time buyer can actually follow. For measurement I check whether a visitor can move from a relevant landing page to the demo or trial, and whether the team can distinguish a successful submission from a button click.",
+            ]),
+            ("What I hand over to product and marketing", [
+                "You get a query-to-page map, a technical backlog with owners and dependencies, and briefs that identify the product facts and examples each page needs. I include a conversion measurement plan so marketing knows which actions to report and sales can review whether enquiries fit the offer. Where consent or CRM access limits what we can measure, I record the gap in the baseline.",
+            ]),
+        ],
+        "plan_title": "A first quarter for a long buying cycle",
+        "plan": [
+            ("Days 1–30: listen to sales and map the site", "I review search data, the crawl and recurring sales questions. We choose a product area with a clear buyer and enough product evidence to improve the relevant pages."),
+            ("Days 31–60: make the evaluation path coherent", "I brief updates to the priority product or use-case pages and their supporting docs. I check the internal routes, technical changes and demo or trial flow as they ship."),
+            ("Days 61–90: review the queries and lead fit", "I compare landing pages and query groups with the baseline. If buyers find the product but fail to take the next step, I check the page and offer before expanding the topic list."),
+        ],
+        "faqs": [
+            ("Should every feature have a search landing page?", "I create a separate page when the feature answers a distinct buyer question and there is enough real product detail to support it. Otherwise I include it where the buyer is already evaluating the product."),
+            ("What if documentation gets most organic visits?", "I check which pages answer setup or troubleshooting questions and which ones help prospective customers evaluate the product. Useful links from the docs can help buyers reach the right product or integration page."),
+            ("How do I tell whether SEO brought suitable demo requests?", "Where tracking and sales data allow it, I look at landing pages and confirmed demo submissions, then ask sales to check fit. I keep later pipeline stages separate because buyers may return through other channels."),
+            ("Can I improve a comparison page without a large content team?", "Start with a comparison your sales team already explains. I use a short decision table and check the facts against public documentation. Someone needs to own updates when products or plans change."),
+        ],
+    },
+    "ecommerce": {
+        "sections": [
+            ("Which catalogue problems I can help with", [
+                "I work with online stores that have useful products and a catalogue customers find hard to navigate. That can mean a retailer adding brands every week, a manufacturer selling directly, or a store preparing to move platforms. I start by asking which categories matter commercially, which items are reliably available and what customers need to compare before they can buy.",
+                "The first problem I often look for is a store selling a clear range while search engines find endless versions of the same listing. Size, colour, sort order and tracking parameters can create overlapping URLs. The opposite problem also happens: important products sit behind a search box or a filter that normal links never reach. Product descriptions copied from suppliers give a buyer little reason to choose your page.",
+            ]),
+            ("Trace the path from category to checkout", [
+                "I sample categories, products, filters, variants and sold-out listings, then trace how customers and crawlers reach them. I check internal links, status codes, canonical tags and sitemap entries together. A category should have a clear place in the store hierarchy and a sensible set of links to its products. Before recommending crawl restrictions I make sure useful listings and product pages have a separate path to discovery.",
+                "I also compare the product page with the inventory feed and product markup. Price, availability and variant information should agree across the places a shopper sees them. Practical buying guidance can cover dimensions, fit, compatibility, delivery restrictions or the difference between similar models. I test the journey on mobile, including what happens when a variant is unavailable or the customer cannot get delivery.",
+            ]),
+            ("The handover for merchandising and development", [
+                "I provide a category priority map, URL rules for filters and variants, and an inventory policy for temporary stock gaps and discontinued items. The developer gets examples to check before rollout, while merchandising gets guidance for category copy and product facts. The reporting plan separates discovery and progression through the shop from confirmed orders, using consented data where available.",
+            ]),
+        ],
+        "plan_title": "Start with a catalogue segment you can maintain",
+        "plan": [
+            ("Days 1–30: sample the templates", "I record search visibility and how the store handles common catalogue states. We select a category where demand, stock and capacity make it possible to act on the findings."),
+            ("Days 31–60: release on a small set of URLs", "I check navigation, filter behaviour, canonical signals and product data on the pilot. I compare rendered pages before and after release and test whether buyers can still select variants and check out."),
+            ("Days 61–90: decide where to roll out", "I look at the category and product landing pages, catalogue coverage and available order data. If the rules work on the pilot, we extend them to similar categories and handle exceptions in the next batch."),
+        ],
+        "faqs": [
+            ("Which filtered pages should stay discoverable in search?", "I look for a lasting assortment and a clear shopping intent, such as a useful material or compatibility grouping. A temporary sort order or a combination with almost no stock rarely needs its own landing page."),
+            ("Do I need a separate landing page for every variant?", "I check whether the variant is meaningfully different for searchers and whether a shared product page can explain the choice. I then align URLs, canonicals and product data with how the catalogue actually works."),
+            ("What should I do when a product sells out?", "If it will return, I normally keep the page useful with accurate availability and relevant alternatives. For retired products I check for a genuine replacement before recommending a redirect or removal."),
+            ("Should category pages have buying guides?", "Yes, where they answer a real shopping question. A short explanation of fit, materials or compatibility can help people narrow the list, and a separate guide can cover decisions that need more detail."),
+        ],
+    },
+    "local-multi-location": {
+        "sections": [
+            ("Start with where the work actually happens", [
+                "I help businesses with genuine branches, practices that take appointments in several places, and teams that travel to customers across a service area. I ask where a customer can visit, where the team can reliably travel and who handles the enquiry in each market. The answers shape the site and any work on public business profiles. A town in the coverage area does not automatically need its own page.",
+                "Location pages often start as copies with the town name changed. A customer learns nothing about availability, appointment options or coverage, and may call the wrong branch. Other problems include old opening hours, a moved branch that still appears in directories, and service-area pages that imply a physical office. I look for discrepancies before recommending extra pages or listings.",
+            ]),
+            ("Audit the route from search to the right team", [
+                "I create a register of confirmed locations, services, hours and enquiry routes. I compare that with live pages and existing business profiles, then check eligibility before proposing a new profile. For a location page I look for details that are helpful there, such as directions, appointment arrangements, available services and locally relevant proof you have permission to share. If the facts fit better on a regional hub or a service page, I consolidate the information there.",
+                "I connect the hub, location pages and the services each team actually offers. I test a few typical journeys on mobile, from finding the relevant area to requesting an appointment or a quote. I also check how the team asks real customers for feedback and keeps hours and coverage current. Each location needs someone who can approve changes when its details change.",
+            ]),
+            ("What your locations get to keep", [
+                "I hand over the location register, a map of which pages cover which services and areas, and a fix list for incorrect or duplicated entries. I include briefs for pages that have enough local substance and a simple maintenance checklist. Reporting separates landing-page enquiries from available profile actions. When those sources cannot identify a booked job, I flag that limitation and use the branch's own records where appropriate.",
+            ]),
+        ],
+        "plan_title": "Fix one local journey before rolling out to the network",
+        "plan": [
+            ("Days 1–30: reconcile records", "I audit branch information, page coverage and enquiry routing with the people who manage each location. We agree which markets have the evidence and capacity for changes."),
+            ("Days 31–60: improve a priority location", "I update the relevant page and links, then check its directions or coverage details, enquiry route and public profile information where applicable. I resolve conflicting details before expanding."),
+            ("Days 61–90: compare locations and extend carefully", "I review search visibility and genuine enquiries by landing page or service area where data permits. We reuse the maintenance process across locations while writing each new page around its own facts."),
+        ],
+        "faqs": [
+            ("Should a service-area business make a page for every town?", "I would start with the areas where you can document real coverage and a distinct customer need. If towns share the same service and details, a useful regional page can cover them together."),
+            ("Can I create a Google Business Profile for each area I serve?", "I check the current eligibility rules against how and where staff serve customers. A service area by itself is not a branch, so I avoid creating extra profiles just to cover additional towns."),
+            ("What should a branch page include?", "Include services available at that branch, hours, directions or appointment details and a direct route to the right team. Add relevant photos or approved local work if they help someone decide where to go."),
+            ("How do I handle reviews across locations?", "Ask actual customers for honest feedback about the location that served them. Give each location a person to monitor and respond to reviews, and keep customer details out of public replies."),
+        ],
+    },
+    "professional-services": {
+        "sections": [
+            ("Make it easier for a client to decide if you fit", [
+                "I work with professional firms that sell judgement and specialist time. A legal, finance or advisory firm may get enquiries after prospects compare experience, discretion and how an engagement works. An agency or consultant may need to explain where the scope ends and when a different specialist would be a better fit. I start by asking what a suitable client brings to the first conversation and what usually makes an enquiry unsuitable.",
+                "The problem is often a service page that could belong to any firm. It lists capabilities without explaining when a client should call, who would handle the work, what the service covers or what to prepare. Firms can also have several pages competing for the same enquiry, detailed advice with no review owner, or a contact form that asks for sensitive information before the prospect knows what happens to it.",
+            ]),
+            ("Audit the offer and the evidence beside it", [
+                "I map the services you sell, the sectors where you have relevant experience and the problems clients actually describe. Each priority page gets one job. A service page explains the scope and process, a sector page addresses a genuine difference in the work, and a guide answers a decision a buyer can make before speaking to you. I work with the person responsible for the service to check what the page can substantiate.",
+                "I check crawl and indexing issues, internal links and the route from the page to an enquiry. Then I look at the claims, the qualifications that support them and who reviews advice when it changes. For confidential work, proof can come from a permitted description of the method or an example of a deliverable. I agree how to record qualified enquiries without collecting case details unnecessarily or treating every form interaction as a lead.",
+            ]),
+            ("What I leave with the people who own the work", [
+                "You get a service and intent map, a list of technical and content changes, and a brief for each priority page. I specify who should approve claims or sensitive advice and what evidence should accompany the copy. I also provide enquiry form recommendations and a reporting outline the team can use to distinguish relevant enquiries, follow-up conversations and engagements.",
+            ]),
+        ],
+        "plan_title": "A first quarter with time for expert review",
+        "plan": [
+            ("Days 1–30: agree the service and lead definition", "I review existing pages, search data and common intake questions. We agree what a suitable enquiry looks like and choose a service where the firm can approve useful copy and evidence."),
+            ("Days 31–60: publish one clear path from question to enquiry", "I brief the service page and its supporting guidance, then work through expert review and technical checks. I test the route to contact and check what can be measured after consent."),
+            ("Days 61–90: review enquiry quality with the firm", "I compare what visitors searched for with the enquiries the team can classify. If the wrong work is coming in, I refine the scope, fit and next-step wording before suggesting more pages."),
+        ],
+        "faqs": [
+            ("Can I show evidence without identifying clients?", "Yes. Use approved descriptions of the problem, method and deliverable where confidentiality permits. If disclosure is restricted, I would show how your process works and use public credentials you can substantiate."),
+            ("Should each partner get a profile page?", "I recommend a profile when it helps a client choose the right person and the firm can keep it accurate. Explain responsibilities, verified credentials and who reviews guidance in that practice."),
+            ("Should advisory content go through internal review?", "Yes. I agree who can approve advice and how the firm will update it when rules or services change. Search work does not substitute for the firm's professional judgement or review obligations."),
+            ("What do I ask for on the first enquiry form?", "Ask which service the prospect needs, for a short description and for a way to reply. Move confidential documents and sensitive details to your approved intake process."),
+        ],
+    },
+}
+
 INDUSTRIES.insert(
     0,
     {
@@ -3531,6 +3642,33 @@ def industries_hub() -> None:
     )
 
 
+def seo_guidance(guide: dict) -> str:
+    sections = "".join(
+        f"<h2>{e(title)}</h2>"
+        + "".join(f"<p>{e(paragraph)}</p>" for paragraph in paragraphs)
+        for title, paragraphs in guide["sections"]
+    )
+    return f'''<section class="section">
+  <div class="container narrow prose">
+    {sections}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container narrow">
+    <h2>{e(guide["plan_title"])}</h2>
+    {numbered_steps(guide["plan"])}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <h2>Common questions</h2>
+    {faq_html(guide["faqs"])}
+  </div>
+</section>'''
+
+
 def industry_page(industry: dict) -> None:
     path = f'/industries/{industry["slug"]}/'
     approach_cards = [
@@ -3548,6 +3686,7 @@ def industry_page(industry: dict) -> None:
         for slug in industry["services"]
     ]
     flagship = industry.get("flagship")
+    guide = INDUSTRY_GUIDES.get(industry["slug"])
     proof_html = ""
     if industry.get("proof") and flagship:
         proof_html = f'''<section class="section section--surface">
@@ -3682,6 +3821,19 @@ def industry_page(industry: dict) -> None:
             },
             faq_schema(flagship["faqs"]),
         ]
+    elif guide:
+        body = f'''{seo_guidance(guide)}
+
+{services_html}
+
+<section class="section section--tight">
+  <div class="container narrow prose">
+    <p>Working with customers in Kerala? See <a href="/locations/kerala/">how I approach SEO across Kerala</a> and find the guide for your city.</p>
+  </div>
+</section>
+
+{cta_section()}'''
+        schema_extra = [faq_schema(guide["faqs"])]
     else:
         body = f'''{constraints_html}
 
@@ -4285,10 +4437,33 @@ def case_studies_hub() -> None:
         }
         for study in CASE_STUDIES
     ]
-    experience_items = "".join(
-        f'''<li><span class="timeline__date">{e(item["period"])}</span><h3>{e(item["org"])}</h3><p><strong>{e(item["role"])}.</strong> {e(item["summary"])}</p></li>'''
-        for item in EXPERIENCE
-    )
+    guide = {
+        "sections": [
+            ("What I need before I publish a result", [
+                "I write case studies for business owners deciding what kind of SEO work to commission and for teams that want to see how I check a release or measure progress. I publish a case when I can explain the starting point, the changes made and what I observed afterwards. I also include the gaps, because they help you see where the work might apply to your own site and where you would need a different approach.",
+                "Results pages often leave out whether a search was branded, which page appeared or where the check was made. That makes it hard to compare a broad national search with a local enquiry. I use a dated baseline, note the pages and markets in scope, and keep a record of what was released. Where the available data does not let me verify an outcome, I describe the limitation.",
+            ]),
+            ("How I check visibility and enquiry evidence", [
+                "For a search result, I record the query, date, market and landing page so a reader can tell what the observation covers. I distinguish organic web results from ads, Maps and citations in a Google AI Overview. I use Search Console to see how a page or query group behaved over time where there is enough data. A later search may differ with location, timing or result layout, so I keep dated checks in context.",
+                "For enquiries, I look for a recorded submission and use consented measurement where available. A controlled form test can show whether the tracking and delivery work. I check lead quality and any later sale separately, using records the business can share. Search visibility can improve while suitable enquiries remain unchanged, and an enquiry may have several sources. I avoid assigning a sale to SEO without evidence that supports it.",
+            ]),
+            ("What I would deliver on your site", [
+                "I start with a written baseline and a short list of pages tied to buyer intent. I hand over an audit with priorities, a record of the changes agreed, and a way to check whether the pages and enquiry routes work after release. In reporting I show which queries or pages changed, which questions are still open and what I would review next. You should be able to ask for the observation behind each result.",
+            ]),
+        ],
+        "plan_title": "What I aim to establish in the first 90 days",
+        "plan": [
+            ("Days 1–30: establish what can be measured", "I check which priority pages are discoverable, what searches the site already appears for, and which enquiries the business can confirm. I document any missing history or tracking."),
+            ("Days 31–60: update a focused group of pages", "I work from the baseline to improve the pages and links that matter most. I check the published changes and record the date so we know which period to compare."),
+            ("Days 61–90: review outcomes alongside misses", "I compare what buyers could find and how the updated pages performed with the available baseline. We agree what to keep, what needs another check and what to address next."),
+        ],
+        "faqs": [
+            ("Can I reproduce a ranking shown in the case study today?", "You can repeat the query and check the linked page, but today’s results can differ. The date and market explain the original observation and give you a basis for comparison."),
+            ("Does an AI Overview citation prove that people visited the site?", "A citation shows that a link appeared in that answer during the check. Visits and enquiries need separate evidence, and the citation alone does not explain how Google chose its sources."),
+            ("Will my site see the same changes in 90 days?", "I use the first 90 days to establish a baseline, ship agreed changes and review the available evidence. Your starting point, competition and ability to publish will shape what we can assess by then."),
+            ("Why include searches that stayed outside page one?", "They show where the work was incomplete or the evidence was mixed. In the Mindtech study, the misses give you a clearer picture of which trades and markets still needed attention."),
+        ],
+    }
     main = f'''{page_hero(
         path="/case-studies/",
         eyebrow="Work",
@@ -4297,27 +4472,30 @@ def case_studies_hub() -> None:
         meta=["Dated results", "Method included", "Misses included"],
     )}
 
-<section class="section">
-  <div class="container">
-    {proof_strip()}
-  </div>
-</section>
-
 <section class="section section--surface">
   <div class="container">
-    {section_header("Case studies", "Detailed write-ups", "Each one covers the starting point, the work, the outcome and what I’d do differently.")}
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Published work</p>
+        <h2>Mindtech Solutions’ visibility across markets</h2>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Mindtech started with mostly branded Google visibility in August 2026. On {e(RESULTS_DATE)}, its pages appeared on page one for five commercial searches across Bengaluru and Delhi NCR. I recorded a national Google AI Overview citation on {e(AI_CITATION_DATE)}. The <a href="{CASE_STUDY_URL}">full Mindtech Solutions case study</a> shows the work, the exact searches and the terms that stayed outside page one.</p>
+    </div>
     {card_grid(cards, 2)}
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    {section_header("Work history", "Engagements", "Confirmed engagements only.", ("About me", "/about/"))}
-    <ol class="timeline">{experience_items}</ol>
+{seo_guidance(guide)}
+
+<section class="section section--tight">
+  <div class="container narrow prose">
+    <p>I’m <a href="/about/">Sreejith</a>. See how I scope <a href="/services/seo-consulting/">SEO consulting</a> and <a href="/services/analytics-reporting/">analytics and reporting</a>, or read how I work with <a href="/locations/kerala/">businesses across Kerala</a>.</p>
   </div>
 </section>
 
-{cta_section("Want results like these for your business?", "Send your website and your goal. You’ll get an honest first view, free.")}
+{cta_section("Want to see where I would start?", "Send your website and the change you want to make. I’ll explain what I would review first.")}
 '''
     write_page(
         path="/case-studies/",
@@ -4325,6 +4503,7 @@ def case_studies_hub() -> None:
         description="SEO case studies from a senior consultant in India: where I worked, what we did, how, and dated outcomes — including what hasn’t moved yet.",
         main=main,
         page_type="CollectionPage",
+        schema_extra=[faq_schema(guide["faqs"])],
     )
 
 
