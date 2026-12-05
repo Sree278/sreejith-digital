@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-05.3"
-ASSET_VERSION = "2026-12-05.3"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-05.4"
+ASSET_VERSION = "2026-12-05.4"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -2752,6 +2752,7 @@ def render_page(
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css?v={ASSET_VERSION}">
   <script type="application/ld+json">
 {structured_data}
@@ -2807,7 +2808,7 @@ def section_header(eyebrow: str, title: str, text: str = "", link: tuple[str, st
 </div>'''
 
 
-def card_grid(cards: list[dict], columns: int = 3) -> str:
+def card_grid(cards: list[dict], columns: int = 3, *, ruled: bool = False) -> str:
     items = []
     for card in cards:
         tag = ""
@@ -2829,7 +2830,8 @@ def card_grid(cards: list[dict], columns: int = 3) -> str:
   {link_html}
 </article>'''
         )
-    return f'<div class="card-grid card-grid--{columns}">{"".join(items)}</div>'
+    style = " card-grid--ruled" if ruled else ""
+    return f'<div class="card-grid card-grid--{columns}{style}">{"".join(items)}</div>'
 
 
 def pricing_section(service: str) -> str:
@@ -3044,6 +3046,7 @@ def service_cards(items: list[dict], columns: int = 3) -> str:
             for item in items
         ],
         columns,
+        ruled=True,
     )
 
 
@@ -3188,11 +3191,10 @@ def home_page() -> None:
         ("What is AI search optimisation, and do I need it?", "It is making sure Google’s AI Overviews and assistants like ChatGPT can identify your business and cite it. Google says it is still SEO; the extra emphasis is entity clarity and third-party mentions. If your buyers ask AI tools for shortlists, it matters."),
     ]
     results_rows = "".join(
-        f'<div><span>{e(row["term"])} · {e(row["city"])}</span><b>#{row["position"]}</b><i class="bar {"bar--high" if row["position"] <= 1 else "bar--mid" if row["position"] <= 4 else "bar--low"}" aria-hidden="true"></i></div>'
+        f'<tr><td>{e(row["term"])} · {e(row["city"])}</td><td class="num">#{row["position"]}</td></tr>'
         for row in CLIENT_RANKINGS
     )
     main = f'''<section class="hero">
-  <div class="hero__glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow eyebrow--pill">Senior SEO consultant · Chennai · Across India</p>
@@ -3203,29 +3205,22 @@ def home_page() -> None:
         <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
         <a class="btn btn--secondary" href="{CASE_STUDY_URL}">See the case study</a>
       </div>
-      <ul class="hero-proof">
-        <li><strong>#1 on Google</strong><span>Client page, retail fit-out, Bengaluru</span></li>
-        <li><strong>5 page-1 terms</strong><span>In about three months</span></li>
-        <li><strong>AI Overview</strong><span>Client cited nationally</span></li>
-      </ul>
     </div>
-    <div class="hero-visual" aria-label="Snapshot of client ranking results, {e(RESULTS_DATE)}">
-      <div class="visual-card">
-        <div class="visual-card__top">
-          <span class="status-dot" aria-hidden="true"></span>
-          <div><strong>Client results</strong><span>MEP contractor · Google India</span></div>
-          <span class="visual-badge">Dated</span>
-        </div>
-        <div class="visual-score">
-          <div><span>Page 1</span><strong>5 commercial terms</strong></div>
-          <div class="score-ring" aria-hidden="true"><span>#1</span></div>
-        </div>
-        <div class="visual-rows">{results_rows}</div>
-        <div class="visual-footer"><span>Recorded {e(RESULTS_DATE)}</span><span aria-hidden="true">↗</span></div>
-      </div>
-      <div class="floating-note"><span aria-hidden="true">✦</span><p><strong>Honest reporting.</strong><br>Every result has a date and a method.</p></div>
-    </div>
+    <aside class="hero-results" aria-label="Client results">
+      <p class="eyebrow">Client results · Google India · {e(RESULTS_DATE)}</p>
+      <table class="data-table hero-results__table">
+        <caption>Mindtech Solutions · MEP contractor</caption>
+        <thead><tr><th scope="col">Search term and market</th><th scope="col" class="num">Position</th></tr></thead>
+        <tbody>{results_rows}</tbody>
+      </table>
+      <p class="hero-results__note"><strong>Honest reporting.</strong> Every result has a date and a method.</p>
+    </aside>
   </div>
+  <ul class="container editorial-stats" aria-label="Case study summary">
+    <li><strong>5 commercial terms</strong><span>Page 1</span></li>
+    <li><strong>~3 months</strong><span>From brand-only visibility</span></li>
+    <li><strong>Verified</strong><span>{e(RESULTS_DATE)}</span></li>
+  </ul>
 </section>
 
 <section class="section">
@@ -3251,7 +3246,7 @@ def home_page() -> None:
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="section section--surface editorial-proof">
   <div class="container">
     {section_header("Recent work", "An MEP contractor, page 1 in about three months", "One detailed case study, with dates, the method and the misses.", ("Read the case study", CASE_STUDY_URL))}
     {case_study_cards()}

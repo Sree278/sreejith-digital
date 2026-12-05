@@ -79,6 +79,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR #53 | Merged and verified live |
 | X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR #54, proposed release 2026-12-05.2 | Open for review |
 | X9 | 5 Dec, 11:13 UTC | Free SEO review journey | Earlier review form, Kerala hero CTA and dedicated mobile dock | PR #55, proposed release 2026-12-05.3 | Open for review |
+| X10 | 5 Dec, 11:48 UTC | Warm paper and serif redesign | Shared templates, ruled services, dated home proof and regression gate | Proposed release 2026-12-05.4 | Local validation passed |
 
 ---
 
@@ -606,11 +607,23 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-## Where things stand (5 Dec 2026; PRs #51–#54 live; review journey pending)
+### X10. Rebuild the site in approved Direction B (proposed release 2026-12-05.4)
+
+- **What:** Applied warm paper, ink, deep green and self-hosted Fraunces across the shared templates. Replaced the home chart with the five published Mindtech results, added the stat strip, and restyled the service lists, review form, consent panel and mobile dock.
+- **Why:** The owner approved Direction B to improve readability and the path from service and case evidence to a free review.
+- **When:** 5 Dec 2026, 11:48 UTC. Proposed release 2026-12-05.4.
+- **Where:** `scripts/generate_site.py`, `public/assets/`, generated `public/`, `scripts/check_site_regression.py`, and `docs/ux/2026-12-05-design-overhaul.md` with screenshots and the gate report.
+- **How:** Audited the template families, defined accessible tokens, rebuilt the shared components, checked the content and SEO invariants against merged PR #55, ran the regression gate and measurement tests, compared both Playwright viewports, then bumped the stylesheet and site release marker. Prepared one PR for owner review.
+- **Evidence:** 55 HTML routes and 53 indexable URLs checked. All eight Kerala city pages retained 52 inlinks, all 10 measurement tests passed, and only home word count changed (−0.45%). Playwright measured no mobile overflow across the 55 routes, and the five sampled pages reached 1.55–1.93s mobile LCP and 0 CLS in the throttled local run.
+- **Open:** Owner review, merge and live verification. Check the visual sweep and field performance after release. Revert the PR to roll back the shared visual changes.
+
+---
+
+## Where things stand (5 Dec 2026; conversion journey merged; Direction B pending)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages. PR #54 merged and its asset version was observed live. The Kerala and free review journey update passed local checks. |
+| Pages | 53 indexable pages. PR #55 merged. Direction B is built and validated locally. |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
@@ -644,6 +657,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
 - **Phase X6:** Fill the public profile checklist as URLs are confirmed. The owner confirmed B2 and B3 live.
 - **Phase X9:** Review the free SEO review journey and verify both viewports after release. Review the optional measurement prompt proposal separately.
+- **Phase X10:** Review the Direction B PR and verify the shared redesign and field performance after release.
 - **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
