@@ -80,7 +80,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR #54, proposed release 2026-12-05.2 | Open for review |
 | X9 | 5 Dec, 11:13 UTC | Free SEO review journey | Earlier review form, Kerala hero CTA and dedicated mobile dock | PR #55, proposed release 2026-12-05.3 | Open for review |
 | X10 | 5 Dec, 11:48 UTC | Warm paper and serif redesign | Shared templates, ruled services, dated home proof and regression gate | PR #56, proposed release 2026-12-05.4 | Open for review |
-| X11 | 5 Dec, 12:22 UTC | Full tap target audit | 44px minimum for links and controls on 55 generated routes | Proposed release 2026-12-05.5 | Local validation passed |
+| X11 | 5 Dec, 12:22 UTC | Full tap target audit | 44px minimum for links and controls on 55 generated routes | PR #57, proposed release 2026-12-05.5 | Open for review |
 
 ---
 
@@ -620,11 +620,11 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-### X11. Size links and controls for touch (proposed release 2026-12-05.5)
+### X11. Size links and controls for touch (PR #57, proposed release 2026-12-05.5)
 
 - **What:** Sized shared link boxes and checkbox inputs to at least 44×44 CSS px. Rebalanced review page padding and gaps to retain its first-screen submit button on mobile.
 - **Why:** The owner requested a full rendered audit. The Direction B checks sampled selected controls, and the broader baseline found 650 undersized targets at each viewport.
-- **When:** 5 Dec 2026, 12:22 UTC. Proposed release 2026-12-05.5.
+- **When:** 5 Dec 2026, 12:22 UTC. PR #57, proposed release 2026-12-05.5.
 - **Where:** `public/assets/css/styles.css`, generator release constants, generated asset references and `public/version.txt`. Checkpoint counts by page type are in [the regression report](docs/ux/2026-12-05-design-regression.md#full-tap-target-audit).
 - **How:** Swept a fresh build of merged PR #56 in Playwright at 390×844 and 1366×900. Sized links first, enlarged checkbox hit areas, then adjusted review spacing and repeated the builds and checks.
 - **Evidence:** At each width, the checkpoint totals were 650 → 112 → 0 → 0, with no horizontal overflow on 55 routes. The generator, 10 measurement tests and regression gate passed. There were zero word-count differences. Checkbox pointer and keyboard checks passed, and mobile submit ended at y=832px.
