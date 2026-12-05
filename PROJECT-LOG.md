@@ -74,6 +74,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
 | X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
+| X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Open; built locally; not live |
 
 ---
 
@@ -547,13 +548,23 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** Job completed with success; its log states `Live site matches this build.`, lists 53 URLs, and reports `IndexNow answered 200`.
 - **Open:** Check Bing Webmaster Tools later for receipt and indexing. Submission acceptance is not evidence that Bing or Google has indexed the pages.
 
+### X5. Kochi and Thrissur titles and H1s aligned (PR #51; current live release 2026-12-04.1)
+
+- **What:** Applied brief B1 to the Kochi and Thrissur city records: exact requested SEO Expert titles and H1s, updated natural meta descriptions, and FAQ wording consistent with the page intent. Page metadata and FAQ structured data are generated from these records; stable city canonicals and the existing Service schema remain intact.
+- **Why:** The live pages were using different title and heading intent from the approved brief. Kochi and Thrissur need consistent, clear search-result and page headings without changing the other city pages.
+- **When:** 5 Dec 2026, 10:11 UTC (PR #51 open; not merged). Production remains on release 2026-12-04.1.
+- **Where:** `scripts/generate_site.py`, generated `public/locations/kerala/kochi/index.html` and `public/locations/kerala/thrissur/index.html`, and `docs/seo-briefs/2026-12-05-baseline-top5.md` (copied from commit `529e565`).
+- **How:** Built with `python scripts/generate_site.py`; ran `node --test tests/measurement.test.mjs`; checked generated page metadata and structured data.
+- **Evidence:** Build generated 53 indexable pages. All 10 measurement tests passed. Both generated pages have the exact requested titles and H1s, unique self-canonicals, meta descriptions under 155 characters (Kochi 144; Thrissur 122), and parseable JSON-LD with WebPage metadata derived from the updated title and description.
+- **Open:** PR review and owner merge are pending. After merge, verify the Cloudflare auto-build and both live pages; until then the changes are not live.
+
 ---
 
-## Where things stand (4 Dec 2026; release 2026-12-04.1 live; early Search Console baseline reviewed)
+## Where things stand (5 Dec 2026; release 2026-12-04.1 live; B1 in PR #51, not live)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (release 2026-12-04.1 live): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study |
+| Pages | 53 indexable pages (release 2026-12-04.1 live): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study. Kochi/Thrissur title and H1 update is in PR #51, not live. |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
@@ -585,6 +596,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase W5:** Merge the site and Worker change together, test consent paths in GTM Preview, then publish the GTM draft and verify one labelled internal lead against its email reference. Do not count that test as an organic lead or paid win.
 - **Phase X1:** After a complete Search Console window is available, compare homepage and SEO consultant page queries/CTR; confirm canonical/indexing and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
+- **Phase X5:** Review and merge [PR #51](https://github.com/Sree278/sreejith-digital/pull/51) for Kochi/Thrissur titles and H1s; verify both pages after Cloudflare auto-build.
 - **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
