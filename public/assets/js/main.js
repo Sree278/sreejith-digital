@@ -6,6 +6,9 @@
   const navToggle = document.querySelector("[data-nav-toggle]");
   const navGroups = Array.from(document.querySelectorAll(".nav-group"));
   const yearElements = document.querySelectorAll("[data-year]");
+  const keralaJourney = document.querySelector("body.kerala-review-journey");
+  const mobileDock = keralaJourney && window.matchMedia("(max-width: 560px)");
+  const pageScrollTop = () => mobileDock?.matches ? keralaJourney.scrollTop : window.scrollY;
 
   yearElements.forEach((element) => {
     element.textContent = String(new Date().getFullYear());
@@ -80,7 +83,7 @@
   });
 
   const updateHeader = () => {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (header) header.classList.toggle("is-scrolled", pageScrollTop() > 8);
   };
   const handleWindowScroll = () => {
     updateHeader();
@@ -90,6 +93,7 @@
   };
   updateHeader();
   window.addEventListener("scroll", handleWindowScroll, { passive: true });
+  keralaJourney?.addEventListener("scroll", handleWindowScroll, { passive: true });
 
   /* ---------------------------------------------------------------------
      Storage helpers — browser storage can be unavailable; never let it throw.
@@ -267,12 +271,14 @@
         if (asked || (hasSavedChoice(CONSENT_KEY) && hasSavedChoice(ADS_CONSENT_KEY))) return;
         asked = true;
         window.removeEventListener("scroll", onScroll);
+        keralaJourney?.removeEventListener("scroll", onScroll);
         window.clearTimeout(timer);
         setBannerOpen(true);
       };
-      const onScroll = () => { if (window.scrollY > 300) ask(); };
+      const onScroll = () => { if (pageScrollTop() > 300) ask(); };
       const timer = window.setTimeout(ask, 10000);
       window.addEventListener("scroll", onScroll, { passive: true });
+      keralaJourney?.addEventListener("scroll", onScroll, { passive: true });
     }
   }
 
@@ -325,7 +331,23 @@
      Sticky mobile CTA: hide it while a form or the footer is on screen.
      --------------------------------------------------------------------- */
   const mobileCta = document.querySelector("[data-mobile-cta]");
-  if (mobileCta && "IntersectionObserver" in window) {
+  const heroReview = keralaJourney?.querySelector("[data-hero-review]");
+  if (mobileCta && heroReview) {
+    const blockers = keralaJourney.querySelectorAll(".site-footer, .cta-section");
+    const updateDock = () => {
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+      const afterHero = heroReview.getBoundingClientRect().bottom <= headerBottom;
+      const otherActionVisible = Array.from(blockers).some((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.bottom > headerBottom && rect.top < window.innerHeight;
+      });
+      mobileCta.classList.toggle("is-active", mobileDock.matches && afterHero && !otherActionVisible);
+    };
+    keralaJourney.addEventListener("scroll", updateDock, { passive: true });
+    window.addEventListener("resize", updateDock);
+    window.addEventListener("pageshow", updateDock);
+    updateDock();
+  } else if (mobileCta && "IntersectionObserver" in window) {
     const blockers = document.querySelectorAll(".hero-actions, .site-footer, .cta-section, form");
     const visible = new Set();
     const observer = new IntersectionObserver((entries) => {
@@ -367,6 +389,18 @@
     const startedAt = form.querySelector("[data-started-at]");
     const submitButton = form.querySelector('button[type="submit"]');
     if (startedAt instanceof HTMLInputElement) startedAt.value = String(Date.now());
+
+    const details = form.querySelector("[data-review-details]");
+    if (details) {
+      const openSavedDetails = () => {
+        if (details.querySelector("textarea").value.trim()
+          || Array.from(details.querySelectorAll("select")).some((select) => select.selectedIndex > 0)) {
+          details.open = true;
+        }
+      };
+      openSavedDetails();
+      window.addEventListener("pageshow", openSavedDetails);
+    }
 
     const setStatus = (text, state) => {
       if (!status) return;

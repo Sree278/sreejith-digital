@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-05.1"
-ASSET_VERSION = "2026-12-05.2"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-05.3"
+ASSET_VERSION = "2026-12-05.3"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -2997,6 +2997,7 @@ def page_hero(
     meta: list[str] | None = None,
     aside: str = "",
     tag_html: str = "",
+    kerala_review: bool = False,
 ) -> str:
     meta_html = ""
     if meta:
@@ -3005,6 +3006,7 @@ def page_hero(
         ) + "</div>"
     grid_class = " page-hero__grid--aside" if aside else ""
     aside_html = f'<aside class="hero-aside">{aside}</aside>' if aside else ""
+    review_html = f"\n        {kerala_hero_review()}" if kerala_review else ""
     return f'''<section class="page-hero">
   <div class="container">
     {render_breadcrumbs(path)}
@@ -3013,13 +3015,20 @@ def page_hero(
         <p class="eyebrow">{e(eyebrow)}</p>
         {tag_html}
         <h1>{e(title)}</h1>
-        <p class="page-hero__lede">{e(lede)}</p>
+        <p class="page-hero__lede">{e(lede)}</p>{review_html}
         {meta_html}
       </div>
       {aside_html}
     </div>
   </div>
 </section>'''
+
+
+def kerala_hero_review() -> str:
+    return f"""<div class="kerala-hero-review">
+  <a class="btn btn--primary" data-hero-review href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
+  <p><a href="{CASE_STUDY_URL}">Mindtech Solutions reached Google India page 1 for five commercial terms ({e(RESULTS_DATE)}).</a></p>
+</div>"""
 
 
 def service_cards(items: list[dict], columns: int = 3) -> str:
@@ -3070,30 +3079,12 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
         f'<option value="{e(item["name"])}">{e(item["name"])}</option>' for item in SERVICES
     )
     budget_options = "".join(f'<option value="{e(value)}">{e(value)}</option>' for value in BUDGET_OPTIONS)
+    compact = form_location == "free-seo-review"
+    next_key = ' enterkeyhint="next"' if compact else ""
+    website_keys = ' inputmode="url" enterkeyhint="next"' if compact else ""
     star = ' <span aria-hidden="true">*</span>'
     message_label = "What would you like help with on your website?" + ("" if message_required else " (optional)")
-    return f'''<form class="contact-form" id="enquiry-form" data-enquiry-form data-contact-email="{e(CONTACT_EMAIL)}" action="{e(ENQUIRY_ENDPOINT)}" method="post">
-  <input type="hidden" name="offer" value="{e(offer)}">
-  <input type="hidden" name="form_location" value="{e(form_location)}">
-  <input type="hidden" name="started_at" value="" data-started-at>
-  <div class="form-trap" aria-hidden="true">
-    <label for="company_url">Leave this field empty</label>
-    <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off">
-  </div>
-  <div class="form-grid">
-    <div class="field">
-      <label for="name">Name{star}</label>
-      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
-    </div>
-    <div class="field">
-      <label for="email">Business email{star}</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
-    </div>
-    <div class="field">
-      <label for="website">Website{star if website_required else ""}</label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300"{" required" if website_required else ""}>
-    </div>
-    <div class="field">
+    optional_fields = f"""    <div class="field">
       <label for="service">What do you need?</label>
       <select id="service" name="service">
         <option value="Not sure yet">Not sure yet</option>
@@ -3111,8 +3102,34 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     <div class="field field--full">
       <label for="message">{e(message_label)}{star if message_required else ""}</label>
       <textarea id="message" name="message" rows="5" maxlength="4000"{" required" if message_required else ""} placeholder="Your main goal, the cities or customers you want, and anything already tried."></textarea>
-    </div>
+    </div>"""
+    fields_end = (
+        '\n  </div>\n  <details class="review-details" data-review-details>\n'
+        '    <summary>Add details (optional)</summary>\n'
+        f'    <div class="form-grid">\n{optional_fields}\n    </div>\n  </details>'
+        if compact else f'\n{optional_fields}\n  </div>'
+    )
+    return f'''<form class="contact-form" id="enquiry-form" data-enquiry-form data-contact-email="{e(CONTACT_EMAIL)}" action="{e(ENQUIRY_ENDPOINT)}" method="post">
+  <input type="hidden" name="offer" value="{e(offer)}">
+  <input type="hidden" name="form_location" value="{e(form_location)}">
+  <input type="hidden" name="started_at" value="" data-started-at>
+  <div class="form-trap" aria-hidden="true">
+    <label for="company_url">Leave this field empty</label>
+    <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off">
   </div>
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">Name{star}</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="100"{next_key} required>
+    </div>
+    <div class="field">
+      <label for="email">Business email{star}</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200"{next_key} required>
+    </div>
+    <div class="field">
+      <label for="website">Website{star if website_required else ""}</label>
+      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300"{website_keys}{" required" if website_required else ""}>
+    </div>{fields_end}
   <label class="checkbox-field">
     <input type="checkbox" name="consent" value="yes" required>
     <span>I agree that {e(SITE_NAME)} may use these details to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>
@@ -3955,6 +3972,7 @@ def locations_hub() -> None:
 
 def location_page(location: dict) -> None:
     path = f'/locations/{location["slug"]}/'
+    kerala_review = location["slug"] == "kerala"
     results = [row for row in CLIENT_RANKINGS if location.get("results_city") and row["city"] == location["results_city"]]
     service_schema = {
         "@type": "Service",
@@ -4019,7 +4037,6 @@ def location_page(location: dict) -> None:
         offer_panel = f'''<h2>SEO consulting for small businesses</h2>
 <p>Get help with a specific issue at {SEO_HOURLY_FEE} per hour, or ongoing support for one website from {SEO_STARTER_FEE} per month for up to {SEO_STARTER_HOURS} hours.</p>
 <p>Send your website and goal for a free written review with the three changes I’d make first.</p>
-<a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
 <p><a class="text-link" href="/services/seo-consulting/#pricing">See SEO consulting plans <span aria-hidden="true">→</span></a></p>'''
         review_panel = ""
         work_layout = ""
@@ -4028,7 +4045,9 @@ def location_page(location: dict) -> None:
         eyebrow=f'Location · {location["name"]}',
         title=location["h1"],
         lede=location["lede"],
-        meta=[location["status"], location["delivery"], "Dated, honest reporting"],
+        meta=([location["delivery"]] if kerala_review
+              else [location["status"], location["delivery"], "Dated, honest reporting"]),
+        kerala_review=kerala_review,
         aside=offer_panel,
         tag_html=status_tag(location["status_key"], location["status"]),
     )}
@@ -4089,6 +4108,7 @@ def location_page(location: dict) -> None:
         description=location["description"],
         main=main,
         schema_extra=[service_schema, faq_schema(location["faqs"])],
+        body_class="kerala-review-journey" if kerala_review else "",
     )
 
 
@@ -4128,6 +4148,7 @@ def state_city_answer(state_slug: str, city: dict) -> str:
 
 def state_city_page(state_slug: str, city: dict) -> None:
     path = f'/locations/{state_slug}/{city["slug"]}/'
+    kerala_review = state_slug == "kerala"
     label = city_label(city)
     state_label = STATE_CITY_STATE_NAMES[state_slug]
     other_names = [name for name in [city["name"], *city.get("alt_names", [])] if name != label]
@@ -4193,7 +4214,9 @@ def state_city_page(state_slug: str, city: dict) -> None:
         eyebrow=f"{state_label} · {label}{aka}",
         title=city["h1"],
         lede=city["lede"],
-        meta=[f'{city["district"]} district', "Remote from Chennai" if state_slug == "kerala" else "Chennai, same state", "Dated, honest reporting"],
+        meta=([f'{city["district"]} district'] if kerala_review
+              else [f'{city["district"]} district', "Chennai, same state", "Dated, honest reporting"]),
+        kerala_review=kerala_review,
         tag_html=status_tag("home", city.get("status_label", "Home state")),
     )}
 
@@ -4279,6 +4302,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
         description=city["description"],
         main=main,
         schema_extra=[service_schema, faq_schema(city["faqs"])],
+        body_class="kerala-review-journey" if kerala_review else "",
     )
 
 
@@ -4641,31 +4665,25 @@ def free_review_page() -> None:
         ("Do you guarantee rankings?", "No. I’ll show you dated results from real work and tell you what is realistic in your market."),
         ("How quickly will I hear back?", "I read every enquiry myself and usually reply within one business day."),
     ]
+    benefits = card_grid([
+        {"tag": "01", "title": "The three biggest blockers", "text": "What is most likely holding your site back in Google right now — technical, content or structure."},
+        {"tag": "02", "title": "A channel reality check", "text": "Whether SEO, local search, AI search or paid ads is the right place to start for your market."},
+        {"tag": "03", "title": "A clear next step", "text": "What I’d do in the first month, so you can act on it with me or without me."},
+    ], 3)
+    benefits = "\n".join(line.rstrip() for line in benefits.splitlines())
     main = f'''{page_hero(
         path="/free-seo-review/",
         eyebrow="Free SEO review",
         title="Get a free SEO review of your website",
-        lede="Send your website and your goal. I’ll reply with the three changes I’d make first and an honest view on whether SEO is the right channel for you right now.",
+        lede="Send your website for a short written review.",
         meta=["Free, no obligation", "Reviewed by me, not a tool", "Reply usually within one business day"],
     )}
 
-<section class="section section--tight">
-  <div class="container">
-    {card_grid([
-        {"tag": "01", "title": "The three biggest blockers", "text": "What is most likely holding your site back in Google right now — technical, content or structure."},
-        {"tag": "02", "title": "A channel reality check", "text": "Whether SEO, local search, AI search or paid ads is the right place to start for your market."},
-        {"tag": "03", "title": "A clear next step", "text": "What I’d do in the first month, so you can act on it with me or without me."},
-    ], 3)}
-  </div>
-</section>
-
-<section class="section">
+<section class="section review-form-section">
   <div class="container contact-layout">
     <div class="contact-form-wrap">
       <div class="contact-form-head">
-        <p class="eyebrow">Request your review</p>
         <h2>Tell me about the site</h2>
-        <p>Website and email are enough. The rest helps me make the review specific.</p>
       </div>
       {enquiry_form(offer="Free SEO review", form_location="free-seo-review", message_required=False, website_required=True, submit_label="Request my free review")}
     </div>
@@ -4689,6 +4707,13 @@ def free_review_page() -> None:
   </div>
 </section>
 
+<section class="section section--tight">
+  <div class="container">
+    <p>Send your website and your goal. I’ll reply with the three changes I’d make first and an honest view on whether SEO is the right channel for you right now.</p>
+    {benefits}
+  </div>
+</section>
+
 <section class="section section--surface">
   <div class="container">
     {section_header("Questions", "Before you send it")}
@@ -4703,6 +4728,7 @@ def free_review_page() -> None:
         main=main,
         schema_extra=[faq_schema(faqs)],
         show_mobile_cta=False,
+        body_class="free-review-page",
     )
 
 
