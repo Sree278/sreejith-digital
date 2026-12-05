@@ -76,7 +76,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
 | X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Open; built locally; not live |
 | X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, proposed release 2026-12-05.1 | Built locally; pending review |
-| X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR pending | Built locally |
+| X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR #53 | Open for review |
 
 ---
 
@@ -570,7 +570,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** The generator produced 53 indexable pages and all 10 measurement tests passed. JSON-LD parsed on all 55 changed HTML pages with one Person and one ProfessionalService using stable IDs. The header navigation was unchanged. Inlinks rose from 7, 10, 6, 5, 4, 7, 4 and 5 to 52 each for Kochi, Thrissur, Calicut, Trivandrum, Kollam, Malappuram, Kannur and Palakkad, respectively.
 - **Open:** Owner review and merge. After Cloudflare builds release 2026-12-05.1, verify it and the live links. Fill the B3 checklist as each public profile is confirmed.
 
-### X7. Expand five industry and case-study pages (PR pending)
+### X7. Expand five industry and case-study pages (PR #53)
 
 - **What:** Expanded B2B and SaaS, ecommerce, local and multi-location, professional services, and the case-studies hub. Each page explains who it helps, what can go wrong, how I audit the site, what I deliver and how I would use the first 90 days. Added four FAQs per page and matching JSON-LD. The hub links to the published Mindtech Solutions case study and explains how I distinguish dated visibility observations from enquiries and sales.
 - **Why:** The owner asked for B5 so visitors could judge fit, understand what the work involves and see how any outcomes would be checked.
