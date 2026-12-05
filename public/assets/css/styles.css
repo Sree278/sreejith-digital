@@ -1792,6 +1792,25 @@ ol {
   list-style: none;
 }
 
+.footer-kerala {
+  padding-bottom: 24px;
+}
+
+.kerala-city-links,
+.footer-column ul.kerala-city-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kerala-city-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .footer-bottom {
   display: flex;
   align-items: center;
