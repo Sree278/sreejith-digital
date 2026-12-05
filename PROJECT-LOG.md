@@ -78,7 +78,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, release 2026-12-05.1 | Merged and verified live |
 | X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR #53 | Merged and verified live |
 | X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR #54, proposed release 2026-12-05.2 | Open for review |
-| X9 | 5 Dec, 11:13 UTC | Free SEO review journey | Earlier review form, Kerala hero CTA and dedicated mobile dock | Proposed release 2026-12-05.3 | Local validation passed |
+| X9 | 5 Dec, 11:13 UTC | Free SEO review journey | Earlier review form, Kerala hero CTA and dedicated mobile dock | PR #55, proposed release 2026-12-05.3 | Open for review |
 
 ---
 
@@ -594,11 +594,11 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-### X9. Bring the free SEO review forward (proposed release 2026-12-05.3)
+### X9. Bring the free SEO review forward (PR #55, proposed release 2026-12-05.3)
 
 - **What:** Moved the free review form ahead of the benefit cards and grouped optional fields in a disclosure. Added a first-screen review action and dated Mindtech proof to the Kerala hub and eight city pages. The mobile button gets its own strip after the hero action scrolls away. Recorded the separate consent banner proposal.
 - **Why:** The owner commissioned a mobile conversion pass after the UX review found a form nearly two screens down and a fixed button obscuring pricing copy on the Kerala ad landing page.
-- **When:** 5 Dec 2026, 11:13 UTC. Proposed release 2026-12-05.3.
+- **When:** 5 Dec 2026, 11:13 UTC. PR #55, proposed release 2026-12-05.3.
 - **Where:** `scripts/generate_site.py`, generated `public/` pages, shared CSS and JS, and `docs/ux/2026-12-05-conversion-journey.md`.
 - **How:** Built from updated `origin/main`, measured live and loopback at 390×844 and 1366×900, and exercised the real Worker handler with a local test email binding.
 - **Evidence:** Form top moved from 1,659px to 427px on mobile and 1,225px to 538px on desktop. The Kerala hero actions fit in the first screen at both sizes and the dock cleared the content. Keyboard order, labels, draft restoration and the delivered test enquiry’s thank-you reference passed. Generator built 53 indexable pages and 10 measurement tests passed.
