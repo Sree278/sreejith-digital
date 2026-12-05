@@ -82,4 +82,4 @@ Cold Chromium contexts at 390×844, 150ms latency, 1.6Mbps download and 4× CPU 
 
 ## 8. Review and rollback
 
-The feature branch is `ux/2026-12-05-design-overhaul` from `origin/main` at `b429122`. Shared CSS affects every page family, so the release has a wider visual blast radius. After owner review and release, check the five live pages and monitor field performance. Roll back by reverting this PR as a unit.
+The feature branch is `ux/2026-12-05-design-overhaul` from `origin/main` at `b429122`. Shared CSS affects every page family, so the release has a wider visual blast radius. After owner review and release, check the five live pages and monitor field performance. Roll back by reverting this PR as a unit. [PR #56](https://github.com/Sree278/sreejith-digital/pull/56)
