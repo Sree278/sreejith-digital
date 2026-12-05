@@ -77,7 +77,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Merged and verified live |
 | X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, release 2026-12-05.1 | Merged and verified live |
 | X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR #53 | Merged and verified live |
-| X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR pending, proposed release 2026-12-05.2 | Ready for review |
+| X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR #54, proposed release 2026-12-05.2 | Open for review |
 
 ---
 
@@ -581,7 +581,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** The generator built 53 indexable pages and all 10 measurement tests passed. The five updated pages retain their canonicals and one H1 each. Their FAQ text matches the structured data and all internal links in their main content resolve locally. Main-content word counts went from 286 to 830 for B2B and SaaS, 270 to 793 for ecommerce, 266 to 796 for local and multi-location, 268 to 816 for professional services, and 213 to 873 for the case-studies hub.
 - **Open:** Owner review and merge. After Cloudflare builds from `main`, confirm the build commit and check the five live pages.
 
-### X8. Improve Kerala city-link tap targets (PR pending)
+### X8. Improve Kerala city-link tap targets (PR #54, proposed release 2026-12-05.2)
 
 - **What:** Raised the Kerala city links to a 44px minimum tap height. At viewports up to 640px the lists use a two-column grid; desktop retains the existing wrapping flex layout and link appearance. Bumped `ASSET_VERSION` so the shared stylesheet cache refreshes.
 - **Why:** Playwright measurement on the live homepage at 390px found 16–21px link boxes, too small to tap; the owner requested consistent mobile wrapping.
