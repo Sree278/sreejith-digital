@@ -26,6 +26,7 @@
   --ink-on-green: var(--bg);
   --danger: #9a3026;
   --focus: #0b5a37;
+  --tap-target: 44px;
   --radius-sm: 4px;
   --radius: 6px;
   --radius-lg: 10px;
@@ -73,6 +74,12 @@ svg {
 }
 
 a {
+  display: inline-block;
+  min-inline-size: var(--tap-target);
+  min-block-size: var(--tap-target);
+  max-inline-size: 100%;
+  align-content: center;
+  overflow-wrap: anywhere;
   color: inherit;
   text-decoration: none;
 }
@@ -1403,21 +1410,14 @@ ol {
 
 .checkbox-field {
   display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 11px;
+  grid-template-columns: var(--tap-target) minmax(0, 1fr);
+  gap: 5px;
   align-items: start;
   margin-top: 22px;
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.5;
   cursor: pointer;
-}
-
-.checkbox-field input {
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  accent-color: var(--green);
 }
 
 .form-actions {
@@ -2213,12 +2213,52 @@ ol {
   cursor: pointer;
 }
 
-.consent-option input {
-  width: 18px;
-  height: 18px;
-  margin: 2px 0 0;
-  flex: 0 0 auto;
-  accent-color: var(--green);
+.checkbox-field input[type="checkbox"],
+.consent-option input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--tap-target);
+  block-size: var(--tap-target);
+  margin: 0;
+  flex: 0 0 var(--tap-target);
+  cursor: pointer;
+}
+
+/* The native input owns the full hit area. Its mark stays the size of the label text. */
+:is(.checkbox-field, .consent-option) input[type="checkbox"]::before,
+:is(.checkbox-field, .consent-option) input[type="checkbox"]::after {
+  grid-area: 1 / 1;
+}
+
+:is(.checkbox-field, .consent-option) input[type="checkbox"]::before {
+  content: "";
+  inline-size: 18px;
+  block-size: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+:is(.checkbox-field, .consent-option) input[type="checkbox"]:checked::before {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+:is(.checkbox-field, .consent-option) input[type="checkbox"]:checked::after {
+  content: "";
+  inline-size: 5px;
+  block-size: 10px;
+  border: solid var(--ink-on-green);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+@media (forced-colors: active) {
+  :is(.checkbox-field, .consent-option) input[type="checkbox"] {
+    appearance: auto;
+    display: inline-block;
+  }
 }
 
 .consent-option strong,
@@ -2678,6 +2718,16 @@ h2 { font-size: var(--type-section); }
   .hero-copy h1 { font-size: clamp(2.65rem, 11.5vw, 3.6rem); }
   .page-hero h1 { font-size: clamp(2.35rem, 10.5vw, 3.4rem); }
   .free-review-page .page-hero h1 { font-size: clamp(2rem, 9vw, 2.55rem); }
+
+  /* The larger breadcrumb and privacy links use space from the surrounding gaps. */
+  .free-review-page .page-hero { padding-block: 12px; }
+  .free-review-page .breadcrumbs { margin-bottom: 8px; }
+  .free-review-page .review-form-section { padding-top: 12px; }
+  .free-review-page .contact-form-wrap { padding-top: 12px; }
+  .review-form-section .form-grid { gap: 8px; }
+  .review-details { margin-top: 4px; }
+  .review-form-section .form-actions { margin-top: 10px; }
+
   .consent-banner { gap: 6px; padding: 10px 12px; }
   .consent-options { gap: 4px; }
   .consent-actions { gap: var(--space-1); }
