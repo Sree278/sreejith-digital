@@ -74,9 +74,10 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
 | X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
-| X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Open; built locally; not live |
-| X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, proposed release 2026-12-05.1 | Built locally; pending review |
-| X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR #53 | Open for review |
+| X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Merged and verified live |
+| X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, release 2026-12-05.1 | Merged and verified live |
+| X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR #53 | Merged and verified live |
+| X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR #54, proposed release 2026-12-05.2 | Open for review |
 
 ---
 
@@ -580,13 +581,23 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** The generator built 53 indexable pages and all 10 measurement tests passed. The five updated pages retain their canonicals and one H1 each. Their FAQ text matches the structured data and all internal links in their main content resolve locally. Main-content word counts went from 286 to 830 for B2B and SaaS, 270 to 793 for ecommerce, 266 to 796 for local and multi-location, 268 to 816 for professional services, and 213 to 873 for the case-studies hub.
 - **Open:** Owner review and merge. After Cloudflare builds from `main`, confirm the build commit and check the five live pages.
 
+### X8. Improve Kerala city-link tap targets (PR #54, proposed release 2026-12-05.2)
+
+- **What:** Raised the Kerala city links to a 44px minimum tap height. At viewports up to 640px the lists use a two-column grid; desktop retains the existing wrapping flex layout and link appearance. Bumped `ASSET_VERSION` so the shared stylesheet cache refreshes.
+- **Why:** Playwright measurement on the live homepage at 390px found 16–21px link boxes, too small to tap; the owner requested consistent mobile wrapping.
+- **When:** 5 Dec 2026, 10:55 UTC. Proposed release 2026-12-05.2.
+- **Where:** `public/assets/css/styles.css`, `scripts/generate_site.py`, generated `public/` asset references, this log.
+- **How:** Added scoped link hit-area styles and a mobile grid breakpoint; regenerated the static site; checked live and generated pages in Playwright at 390px and 1366px.
+- **Evidence:** The generator produced 53 indexable pages and all 10 measurement tests passed. Live link heights were 18–21px at both widths. Locally, all links measured at least 44px at both widths; the Kerala lists used two columns at 390px and wrapping flex at 1366px. Document width matched viewport width at both sizes. Screenshot captures at both widths were visually reviewed; desktop inline wrapping and link styling matched the live page.
+- **Open:** Owner review and merge. After Cloudflare builds from `main`, verify the cache-busted stylesheet and both viewports live.
+
 ---
 
-## Where things stand (5 Dec 2026; PR #52 live; B5 pending review)
+## Where things stand (5 Dec 2026; PRs #51–#53 live; tap-target fix pending review)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages. The owner confirmed PRs #51 and #52 live. B5 is built locally and ready for review. |
+| Pages | 53 indexable pages. The owner confirmed PRs #51–#53 live. Kerala city-link tap-target update is ready for review. |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
@@ -619,7 +630,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase X1:** After a complete Search Console window is available, compare homepage and SEO consultant page queries/CTR; confirm canonical/indexing and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
 - **Phase X6:** Fill the public profile checklist as URLs are confirmed. The owner confirmed B2 and B3 live.
-- **Phase X7:** Review the B5 PR and verify the five pages after release.
+- **Phase X8:** Review the Kerala city-link tap-target PR and verify both viewports after release.
 - **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
