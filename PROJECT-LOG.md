@@ -80,6 +80,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR #54, proposed release 2026-12-05.2 | Open for review |
 | X9 | 5 Dec, 11:13 UTC | Free SEO review journey | Earlier review form, Kerala hero CTA and dedicated mobile dock | PR #55, proposed release 2026-12-05.3 | Open for review |
 | X10 | 5 Dec, 11:48 UTC | Warm paper and serif redesign | Shared templates, ruled services, dated home proof and regression gate | PR #56, proposed release 2026-12-05.4 | Open for review |
+| X11 | 5 Dec, 12:22 UTC | Full tap target audit | 44px minimum for links and controls on 55 generated routes | Proposed release 2026-12-05.5 | Local validation passed |
 
 ---
 
@@ -619,11 +620,23 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-## Where things stand (5 Dec 2026; conversion journey merged; Direction B pending)
+### X11. Size links and controls for touch (proposed release 2026-12-05.5)
+
+- **What:** Sized shared link boxes and checkbox inputs to at least 44×44 CSS px. Rebalanced review page padding and gaps to retain its first-screen submit button on mobile.
+- **Why:** The owner requested a full rendered audit. The Direction B checks sampled selected controls, and the broader baseline found 650 undersized targets at each viewport.
+- **When:** 5 Dec 2026, 12:22 UTC. Proposed release 2026-12-05.5.
+- **Where:** `public/assets/css/styles.css`, generator release constants, generated asset references and `public/version.txt`. Checkpoint counts by page type are in [the regression report](docs/ux/2026-12-05-design-regression.md#full-tap-target-audit).
+- **How:** Swept a fresh build of merged PR #56 in Playwright at 390×844 and 1366×900. Sized links first, enlarged checkbox hit areas, then adjusted review spacing and repeated the builds and checks.
+- **Evidence:** At each width, the checkpoint totals were 650 → 112 → 0 → 0, with no horizontal overflow on 55 routes. The generator, 10 measurement tests and regression gate passed. There were zero word-count differences. Checkbox pointer and keyboard checks passed, and mobile submit ended at y=832px.
+- **Open:** Owner review and production verification after release. The browser evidence covers Chromium.
+
+---
+
+## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages. PR #55 merged. Direction B is built and validated locally. |
+| Pages | 53 indexable pages. PR #56 merged. The touch sizing update passed local checks on all 55 generated routes. |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
@@ -658,6 +671,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase X6:** Fill the public profile checklist as URLs are confirmed. The owner confirmed B2 and B3 live.
 - **Phase X9:** Review the free SEO review journey and verify both viewports after release. Review the optional measurement prompt proposal separately.
 - **Phase X10:** Review the Direction B PR and verify the shared redesign and field performance after release.
+- **Phase X11:** Review the tap target PR and verify the live layouts after release.
 - **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
