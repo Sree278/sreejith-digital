@@ -2538,6 +2538,102 @@ ol {
   .consent-banner { animation: none; }
 }
 
+.free-review-page .page-hero {
+  padding-block: 24px;
+}
+
+.free-review-page .page-hero .eyebrow {
+  display: none;
+}
+
+.free-review-page .breadcrumbs {
+  margin-bottom: 16px;
+}
+
+.free-review-page .page-hero h1 {
+  margin-bottom: 8px;
+}
+
+.free-review-page .page-hero__lede {
+  line-height: 1.5;
+}
+
+.free-review-page .page-hero__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.free-review-page .page-hero__meta span {
+  display: grid;
+  place-items: center;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.free-review-page .review-form-section {
+  padding-top: 20px;
+}
+
+.review-form-section .contact-form-head h2 {
+  margin-bottom: 14px;
+}
+
+.review-form-section .form-grid {
+  gap: 12px;
+}
+
+.review-form-section .field {
+  gap: 4px;
+}
+
+.review-form-section .field input,
+.review-form-section .field select {
+  min-height: 44px;
+}
+
+.review-details {
+  margin-top: 8px;
+}
+
+.review-details summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  color: var(--green-soft);
+}
+
+.review-details[open] .form-grid {
+  margin-top: 8px;
+}
+
+.review-form-section .checkbox-field {
+  min-height: 44px;
+  margin-top: 6px;
+}
+
+.review-form-section .form-actions {
+  margin-top: 14px;
+}
+
+.kerala-hero-review {
+  margin-top: 18px;
+}
+
+.kerala-hero-review p {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+}
+
+.kerala-hero-review p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Sticky mobile call to action */
 .mobile-cta {
   display: none;
@@ -2575,6 +2671,53 @@ ol {
 
   body.has-mobile-cta {
     padding-bottom: 84px;
+  }
+
+  .free-review-page .contact-form-wrap {
+    padding: 16px;
+  }
+
+  .free-review-page .page-hero h1 {
+    font-size: clamp(2rem, 9vw, 2.55rem);
+  }
+
+  .review-form-section .field input,
+  .review-form-section .field select {
+    padding-block: 9px;
+  }
+
+  .kerala-review-journey .page-hero {
+    padding-top: 24px;
+  }
+
+  .kerala-review-journey .breadcrumbs {
+    margin-bottom: 18px;
+  }
+
+  /* Reserve a viewport strip for the fixed action so text can scroll clear of it. */
+  html:has(body.kerala-review-journey) {
+    overflow: hidden;
+  }
+
+  body.kerala-review-journey {
+    --review-dock-space: 0px;
+    height: calc(100dvh - var(--review-dock-space));
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 0;
+    scroll-padding-block: 76px 12px;
+  }
+
+  body.kerala-review-journey:has(.mobile-cta.is-active) {
+    --review-dock-space: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .kerala-review-journey .mobile-cta {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .kerala-review-journey .mobile-cta:not(.is-active) {
+    display: none;
   }
 
   /* Sit just above the sticky call to action instead of covering it. */

@@ -78,6 +78,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, release 2026-12-05.1 | Merged and verified live |
 | X7 | 5 Dec, 10:33 UTC | Industry and case-study pages | B5 sector guidance, audit steps, deliverables, 90-day plans and FAQs | PR #53 | Merged and verified live |
 | X8 | 5 Dec, 10:55 UTC | Kerala city-link tap targets | 44px targets; mobile two-column grid; asset cache bust | PR #54, proposed release 2026-12-05.2 | Open for review |
+| X9 | 5 Dec, 11:13 UTC | Free SEO review journey | Earlier review form, Kerala hero CTA and dedicated mobile dock | Proposed release 2026-12-05.3 | Local validation passed |
 
 ---
 
@@ -593,11 +594,23 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-## Where things stand (5 Dec 2026; PRs #51–#53 live; tap-target fix pending review)
+### X9. Bring the free SEO review forward (proposed release 2026-12-05.3)
+
+- **What:** Moved the free review form ahead of the benefit cards and grouped optional fields in a disclosure. Added a first-screen review action and dated Mindtech proof to the Kerala hub and eight city pages. The mobile button gets its own strip after the hero action scrolls away. Recorded the separate consent banner proposal.
+- **Why:** The owner commissioned a mobile conversion pass after the UX review found a form nearly two screens down and a fixed button obscuring pricing copy on the Kerala ad landing page.
+- **When:** 5 Dec 2026, 11:13 UTC. Proposed release 2026-12-05.3.
+- **Where:** `scripts/generate_site.py`, generated `public/` pages, shared CSS and JS, and `docs/ux/2026-12-05-conversion-journey.md`.
+- **How:** Built from updated `origin/main`, measured live and loopback at 390×844 and 1366×900, and exercised the real Worker handler with a local test email binding.
+- **Evidence:** Form top moved from 1,659px to 427px on mobile and 1,225px to 538px on desktop. The Kerala hero actions fit in the first screen at both sizes and the dock cleared the content. Keyboard order, labels, draft restoration and the delivered test enquiry’s thank-you reference passed. Generator built 53 indexable pages and 10 measurement tests passed.
+- **Open:** Owner review, release and live verification. Compare delivered enquiries over comparable traffic periods. Evaluate the consent proposal separately.
+
+---
+
+## Where things stand (5 Dec 2026; PRs #51–#54 live; review journey pending)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages. The owner confirmed PRs #51–#53 live. Kerala city-link tap-target update is ready for review. |
+| Pages | 53 indexable pages. PR #54 merged and its asset version was observed live. The Kerala and free review journey update passed local checks. |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
@@ -630,7 +643,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase X1:** After a complete Search Console window is available, compare homepage and SEO consultant page queries/CTR; confirm canonical/indexing and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
 - **Phase X6:** Fill the public profile checklist as URLs are confirmed. The owner confirmed B2 and B3 live.
-- **Phase X8:** Review the Kerala city-link tap-target PR and verify both viewports after release.
+- **Phase X9:** Review the free SEO review journey and verify both viewports after release. Review the optional measurement prompt proposal separately.
 - **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.

@@ -27,7 +27,7 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-05.2">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-05.3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -288,9 +288,9 @@
 }
   </script>
   <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": ""};</script>
-  <script src="/assets/js/main.js?v=2026-12-05.1" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-05.3" defer></script>
 </head>
-<body>
+<body class="free-review-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="container header-inner">
@@ -356,7 +356,7 @@
         <p class="eyebrow">Free SEO review</p>
         
         <h1>Get a free SEO review of your website</h1>
-        <p class="page-hero__lede">Send your website and your goal. I’ll reply with the three changes I’d make first and an honest view on whether SEO is the right channel for you right now.</p>
+        <p class="page-hero__lede">Send your website for a short written review.</p>
         <div class="page-hero__meta"><span>Free, no obligation</span><span>Reviewed by me, not a tool</span><span>Reply usually within one business day</span></div>
       </div>
       
@@ -364,34 +364,11 @@
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="container">
-    <div class="card-grid card-grid--3"><article class="card">
-  <span class="card__tag">01</span>
-  <h3>The three biggest blockers</h3>
-  <p>What is most likely holding your site back in Google right now — technical, content or structure.</p>
-  
-</article><article class="card">
-  <span class="card__tag">02</span>
-  <h3>A channel reality check</h3>
-  <p>Whether SEO, local search, AI search or paid ads is the right place to start for your market.</p>
-  
-</article><article class="card">
-  <span class="card__tag">03</span>
-  <h3>A clear next step</h3>
-  <p>What I’d do in the first month, so you can act on it with me or without me.</p>
-  
-</article></div>
-  </div>
-</section>
-
-<section class="section">
+<section class="section review-form-section">
   <div class="container contact-layout">
     <div class="contact-form-wrap">
       <div class="contact-form-head">
-        <p class="eyebrow">Request your review</p>
         <h2>Tell me about the site</h2>
-        <p>Website and email are enough. The rest helps me make the review specific.</p>
       </div>
       <form class="contact-form" id="enquiry-form" data-enquiry-form data-contact-email="hello@sreejithdigital.com" action="/api/enquiry" method="post">
   <input type="hidden" name="offer" value="Free SEO review">
@@ -404,16 +381,20 @@
   <div class="form-grid">
     <div class="field">
       <label for="name">Name <span aria-hidden="true">*</span></label>
-      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" enterkeyhint="next" required>
     </div>
     <div class="field">
       <label for="email">Business email <span aria-hidden="true">*</span></label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" enterkeyhint="next" required>
     </div>
     <div class="field">
       <label for="website">Website <span aria-hidden="true">*</span></label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300" required>
+      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300" inputmode="url" enterkeyhint="next" required>
     </div>
+  </div>
+  <details class="review-details" data-review-details>
+    <summary>Add details (optional)</summary>
+    <div class="form-grid">
     <div class="field">
       <label for="service">What do you need?</label>
       <select id="service" name="service">
@@ -433,7 +414,8 @@
       <label for="message">What would you like help with on your website? (optional)</label>
       <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="Your main goal, the cities or customers you want, and anything already tried."></textarea>
     </div>
-  </div>
+    </div>
+  </details>
   <label class="checkbox-field">
     <input type="checkbox" name="consent" value="yes" required>
     <span>I agree that Sreejith Digital may use these details to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>
@@ -463,6 +445,28 @@
         </ol>
       </div>
     </aside>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <p>Send your website and your goal. I’ll reply with the three changes I’d make first and an honest view on whether SEO is the right channel for you right now.</p>
+    <div class="card-grid card-grid--3"><article class="card">
+  <span class="card__tag">01</span>
+  <h3>The three biggest blockers</h3>
+  <p>What is most likely holding your site back in Google right now — technical, content or structure.</p>
+
+</article><article class="card">
+  <span class="card__tag">02</span>
+  <h3>A channel reality check</h3>
+  <p>Whether SEO, local search, AI search or paid ads is the right place to start for your market.</p>
+
+</article><article class="card">
+  <span class="card__tag">03</span>
+  <h3>A clear next step</h3>
+  <p>What I’d do in the first month, so you can act on it with me or without me.</p>
+
+</article></div>
   </div>
 </section>
 
