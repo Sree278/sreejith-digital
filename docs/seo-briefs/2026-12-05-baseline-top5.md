@@ -32,6 +32,17 @@ Prepared 5 December 2026. Scope for Arena implementation; this document does not
 
 **Acceptance check:** Parse JSON-LD from every generated page; verify exactly one consistent Person and business `@id`, matching cross-references, and identical `sameAs` values. Empty profile fields produce no empty strings or placeholder URLs.
 
+**TODO — verify public profiles before adding URLs to `OWNER_PROFILES`:**
+
+- [ ] Google Business Profile
+- [ ] LinkedIn (the strategy notes contain a proposed slug, pending verification)
+- [ ] Clutch
+- [ ] GoodFirms
+- [ ] DesignRush
+- [ ] Sortlist
+- [ ] ProvenExpert
+- [ ] about.me
+
 ## B4 — Reusable, empty-safe testimonials
 
 **Goal:** Support genuine first-party testimonials without empty UI or ineligible review markup.

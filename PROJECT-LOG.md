@@ -75,6 +75,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
 | X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
 | X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Open; built locally; not live |
+| X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR pending, proposed release 2026-12-05.1 | Built locally; pending review |
 
 ---
 
@@ -558,13 +559,23 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** Build generated 53 indexable pages. All 10 measurement tests passed. Both generated pages have the exact requested titles and H1s, unique self-canonicals, meta descriptions under 155 characters (Kochi 144; Thrissur 122), and parseable JSON-LD with WebPage metadata derived from the updated title and description.
 - **Open:** PR review and owner merge are pending. After merge, verify the Cloudflare auto-build and both live pages; until then the changes are not live.
 
+### X6. Kerala internal links and entity profiles (PR pending, proposed release 2026-12-05.1)
+
+- **What:** Added visible links to the eight Kerala city guides in the homepage's Kerala section, the footer, Local SEO and SEO Consulting. The homepage and both service sections also link to the Kerala hub. Added shared profile configuration for Person and ProfessionalService and kept their existing entity IDs and the public name Sreejith.
+- **Why:** The owner requested briefs B2 and B3 together. Each city needed more links from other pages, and confirmed profiles need one source across the schema and About page.
+- **When:** 5 Dec 2026, 10:22 UTC. Proposed release 2026-12-05.1.
+- **Where:** `scripts/generate_site.py`, the generated HTML and version marker under `public/`, `public/assets/css/styles.css`, and the B3 checklist in `docs/seo-briefs/2026-12-05-baseline-top5.md`.
+- **How:** Built from `origin/main` after PR #51 merged. Counted distinct indexable linking pages, excluding self-links. Reviewed the profile references already in the repository. The proposed LinkedIn slug was unverified and no other public profile URLs were confirmed.
+- **Evidence:** The generator produced 53 indexable pages and all 10 measurement tests passed. JSON-LD parsed on all 55 changed HTML pages with one Person and one ProfessionalService using stable IDs. The header navigation was unchanged. Inlinks rose from 7, 10, 6, 5, 4, 7, 4 and 5 to 52 each for Kochi, Thrissur, Calicut, Trivandrum, Kollam, Malappuram, Kannur and Palakkad, respectively.
+- **Open:** Owner review and merge. After Cloudflare builds release 2026-12-05.1, verify it and the live links. Fill the B3 checklist as each public profile is confirmed.
+
 ---
 
-## Where things stand (5 Dec 2026; release 2026-12-04.1 live; B1 in PR #51, not live)
+## Where things stand (5 Dec 2026; PR #51 live; B2 and B3 pending review)
 
 | Area | State |
 | --- | --- |
-| Pages | 53 indexable pages (release 2026-12-04.1 live): 6 location pages, 8 Kerala and 3 Tamil Nadu city pages, services, industries, resources, case study. Kochi/Thrissur title and H1 update is in PR #51, not live. |
+| Pages | 53 indexable pages. The owner confirmed the PR #51 Kochi and Thrissur titles and headings live. B2 and B3 are prepared for review as release 2026-12-05.1. |
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
@@ -596,7 +607,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase W5:** Merge the site and Worker change together, test consent paths in GTM Preview, then publish the GTM draft and verify one labelled internal lead against its email reference. Do not count that test as an organic lead or paid win.
 - **Phase X1:** After a complete Search Console window is available, compare homepage and SEO consultant page queries/CTR; confirm canonical/indexing and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
 - **Phase U:** Review Kerala PR #39 and verify the live page after release. Review its performance weekly in Search Console and recheck Kochi indexing.
-- **Phase X5:** Review and merge [PR #51](https://github.com/Sree278/sreejith-digital/pull/51) for Kochi/Thrissur titles and H1s; verify both pages after Cloudflare auto-build.
+- **Phase X6:** Review the B2 and B3 PR, verify the links after release, and fill the public profile checklist as URLs are confirmed.
 - **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.

@@ -21,9 +21,10 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-SITE_UPDATED = "2026-12-04"
-SITE_VERSION = "2026-12-04.1"
-ASSET_VERSION = "2026-12-03.1"  # Update when the shared stylesheet or script changes.
+PRIVACY_UPDATED = "2026-12-04"
+SITE_UPDATED = "2026-12-05"
+SITE_VERSION = "2026-12-05.1"
+ASSET_VERSION = "2026-12-05.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -46,7 +47,17 @@ OWNER_POSTAL_CODE = "600063"  # area-level address only: no street or flat is pu
 TURNSTILE_SITE_KEY = "0x4AAAAAAGW5sEQeVXFwtYXI"  # Cloudflare Turnstile site key (public). Leave empty until the owner creates one.
 OWNER_ORIGIN = "Thrissur, Kerala"  # owner-confirmed home town, 27 Nov 2026
 OWNER_PHOTO = ""  # e.g. "/assets/img/sreejith.jpg" once a real headshot is added
-OWNER_PROFILES: list[str] = []  # verified profile URLs, e.g. LinkedIn — feeds schema sameAs + About page
+OWNER_PROFILES: dict[str, str] = {
+    # Fill only with verified public profiles. See the B3 checklist in docs/seo-briefs/.
+    "Google Business Profile": "",
+    "LinkedIn": "",
+    "Clutch": "",
+    "GoodFirms": "",
+    "DesignRush": "",
+    "Sortlist": "",
+    "ProvenExpert": "",
+    "about.me": "",
+}
 OWNER_LANGUAGES: list[str] = ["English", "Malayalam"]  # owner-confirmed 27 Nov 2026
 OWNER_KNOWS_ABOUT = [
     "Search engine optimization",
@@ -2308,6 +2319,23 @@ def analytics_enabled() -> bool:
     return bool(GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or CLARITY_PROJECT_ID)
 
 
+def kerala_city_links(label: str) -> str:
+    links = "".join(
+        f'<li><a href="/locations/kerala/{e(city["slug"])}/">{e(label.format(city=city_label(city)))}</a></li>'
+        for city in KERALA_CITIES
+    )
+    return f'<ul class="kerala-city-links">{links}</ul>'
+
+
+def kerala_city_section(title: str, description: str) -> str:
+    return f'''<section class="section section--surface">
+  <div class="container">
+    {section_header("Kerala", title, description, ("Kerala SEO overview", "/locations/kerala/"))}
+    {kerala_city_links("SEO expert in {city}")}
+  </div>
+</section>'''
+
+
 def render_footer() -> str:
     service_links = "".join(
         f'<li><a href="/services/{e(item["slug"])}/">{e(item["name"])}</a></li>'
@@ -2356,6 +2384,10 @@ def render_footer() -> str:
         {cookie_link}
       </ul>
     </div>
+  </div>
+  <div class="container footer-column footer-kerala">
+    <h2>Kerala SEO guides</h2>
+    {kerala_city_links("{city} SEO guide")}
   </div>
   <div class="container footer-bottom">
     <p>© <span data-year>2026</span> {e(SITE_NAME)} · Designed, developed, maintained &amp; optimized by {e(OWNER_NAME)}</p>
@@ -2407,6 +2439,10 @@ def render_breadcrumbs(path: str) -> str:
     return f'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
 
 
+def verified_profile_urls() -> list[str]:
+    return list(dict.fromkeys(url.strip() for url in OWNER_PROFILES.values() if url.strip()))
+
+
 def person_node() -> dict:
     person = {
         "@type": "Person",
@@ -2421,8 +2457,6 @@ def person_node() -> dict:
     }
     if OWNER_PHOTO:
         person["image"] = BASE_URL + OWNER_PHOTO
-    if OWNER_PROFILES:
-        person["sameAs"] = OWNER_PROFILES
     if OWNER_LANGUAGES:
         person["knowsLanguage"] = OWNER_LANGUAGES
     return person
@@ -2490,7 +2524,12 @@ def base_schema(path: str, title: str, description: str, page_type: str, about_i
     }
     if page_type == "ProfilePage":
         web_page["mainEntity"] = {"@id": PERSON_ID}
-    graph = [business_node(), person_node(), web_site, web_page]
+    business, person = business_node(), person_node()
+    profiles = verified_profile_urls()
+    if profiles:
+        business["sameAs"] = profiles
+        person["sameAs"] = profiles
+    graph = [business, person, web_site, web_page]
     if path != "/" and not path.endswith(".html"):
         crumbs = breadcrumb_schema(path)
         web_page["breadcrumb"] = {"@id": crumbs["@id"]}
@@ -3102,10 +3141,11 @@ def home_page() -> None:
   <div class="container">
     {section_header("Where I work", "Six markets, each with an honest status", "Client results, work in progress or home ground — every location page says which. I work remotely with businesses anywhere in India.", ("All locations", "/locations/"))}
     {location_cards(LOCATIONS, 3)}
-    <p class="section-intro">SEO expert in Kerala, city by city: {" · ".join(f'<a href="/locations/kerala/{city["slug"]}/">{e(city_label(city))}</a>' for city in KERALA_CITIES)}</p>
     <p class="section-intro">SEO company intent in Tamil Nadu, city by city: {" · ".join(f'<a href="/locations/tamil-nadu/{city["slug"]}/">{e(city_label(city))}</a>' for city in STATE_CITIES["tamil-nadu"])}</p>
   </div>
 </section>
+
+{kerala_city_section("SEO across Kerala", "Choose a city to see how its customers search and where I would start.")}
 
 <section class="section">
   <div class="container">
@@ -3172,9 +3212,10 @@ def about_page() -> None:
         for item in EXPERIENCE
     )
     profiles_html = ""
-    if OWNER_PROFILES:
+    profiles = verified_profile_urls()
+    if profiles:
         profiles_html = '<p class="profile-links">Also on: ' + " · ".join(
-            f'<a href="{e(url)}" rel="me">{e(url.split("//")[-1].split("/")[0])}</a>' for url in OWNER_PROFILES
+            f'<a href="{e(url)}" rel="me">{e(url.split("//")[-1].split("/")[0])}</a>' for url in profiles
         ) + "</p>"
     glance = [
         f"From {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}",
@@ -3339,6 +3380,11 @@ def service_page(service: dict) -> None:
 <p>{e(service["audience"])}</p>
 <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>'''
     pricing = pricing_section("seo") if service["slug"] in {"seo-services", "seo-consulting"} else pricing_section("ads") if service["slug"] == "google-ads-management" else ""
+    kerala_guides = {
+        "local-seo": ("Local SEO across Kerala", "Find guidance on local searches and the areas customers look for in each city."),
+        "seo-consulting": ("SEO consulting across Kerala", "See how I would prioritise SEO for a business in your city."),
+    }
+    kerala_html = kerala_city_section(*kerala_guides[service["slug"]]) if service["slug"] in kerala_guides else ""
     related_resources_html = ""
     if service["slug"] == "seo-consulting":
         guide_cards = [
@@ -3394,7 +3440,7 @@ def service_page(service: dict) -> None:
 {proof_html}
 
 {pricing}
-{related_resources_html}
+{related_resources_html}{kerala_html}
 
 <section class="section section--surface">
   <div class="container split-section split-section--reverse">
@@ -4594,7 +4640,7 @@ def privacy_page() -> None:
         eyebrow="Legal",
         title="Privacy Policy",
         lede="What this website collects, why, and the choices you have.",
-        meta=[f"Last updated {SITE_UPDATED}"],
+        meta=[f"Last updated {PRIVACY_UPDATED}"],
     )}
 
 <section class="section">
