@@ -630,7 +630,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** At each width, the checkpoint totals were 650 → 112 → 0 → 0, with no horizontal overflow on 55 routes. The generator, 10 measurement tests and regression gate passed. There were zero word-count differences. Checkbox pointer and keyboard checks passed, and mobile submit ended at y=832px.
 - **Open:** Owner review and production verification after release. The browser evidence covers Chromium.
 
-### X12. Compact optional-measurement prompt (PR pending, proposed release 2026-12-06.1)
+### X12. Compact optional-measurement prompt (PR #58, proposed release 2026-12-06.1)
 
 - **What:** Replaced the consent card's first layer with one line ("Optional analytics and Google Ads measurement are off unless you turn them on." + Details link) and one row: **Choose** (disclosure, `aria-expanded`), **Reject optional**, **Save choices**. The two purpose checkboxes moved behind Choose and stay unticked by default. Reject and Save have identical size, colour and border. Save stores only explicit ticks, so Save with nothing ticked stores denied. Reopening from the footer with a choice on shows the ticked boxes so it can be withdrawn. Copy, defaults and consent logic otherwise unchanged; no tag loads before consent.
 - **Why:** The X9 proposal (`docs/ux/2026-12-05-conversion-journey.md`, "Consent banner proposal"). First Google Ads clicks on 5 Dec landed on /locations/kerala/ and produced no enquiry; the card covered about 28% of the first mobile screen. The owner approved the change for production on 6 Dec 2026.
