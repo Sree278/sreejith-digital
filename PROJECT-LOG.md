@@ -642,6 +642,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X13. Answer-first blocks and two AI-search resource pages (PR #59, proposed release 2026-12-06.2)
+
+- **What:** Added a short "In short" answer block at the top of the Kerala hub and every resource page (11 of them, including the two new ones). Added two resources: "How to Choose an SEO Expert in Kerala" and "GEO and AEO for Small Businesses in India: What to Expect". The Kerala offer panel and the related-resource lists link to the new Kerala guide. Home and the non-Kerala location pages were not given answer blocks.
+- **Why:** The GEO audit of 6 Dec 2026 (Project doc `geo-ai-visibility-plan`) found that "best SEO expert in Kerala" results are self-declared pages, agency lists and directories, and that a plain, extractable answer near the top of a page is the stable part of the advice. The owner approved publishing on 6 Dec 2026 ("add it in production live").
+- **When:** 6 Dec 2026. Proposed release 2026-12-06.2.
+- **Where:** `scripts/generate_site.py` (`RESOURCE_ANSWERS`, `RESOURCE_RELATED`, `KERALA_HUB_ANSWER`, two new `RESOURCES` entries, `RESOURCE_SERVICE_LINKS`, `resource_page()`, `location_page()`), regenerated `public/` (nav panel, sitemap, two new pages), `SITE_VERSION`.
+- **How:** Generated the site, ran `node --test tests/measurement.test.mjs` (10 of 10 passed) and the regression gate against `origin/main`. Wording avoids guarantees and says plainly that no Kerala client result is published yet. The GEO page states only what Google's AI features documentation and OpenAI's crawler documentation say, as read on 6 Dec 2026.
+- **Evidence:** The regression gate reported only intended changes: two added routes, the new nav links on every page, +5% to +11% main-copy words on the pages that gained an answer block, and the sitemap. Titles, canonicals, JSON-LD, forms and tracking scripts showed no failures. Cloudflare was checked the same day: no AI crawler blocked, Bot Fight Mode and AI Labyrinth off, AI Crawl Control policies for search, training and agents all set to Allow (no change made).
+- **Open:** The 12-prompt manual AI audit, Google Business Profile, directory profiles and `sameAs`, and the pre-consent GTM fix remain with the owner. Re-run the audit prompts in about 4 weeks; no AI mention is guaranteed.
+
+---
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |
