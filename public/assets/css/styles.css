@@ -2206,6 +2206,10 @@ ol {
   gap: 7px;
 }
 
+.consent-options[hidden] {
+  display: none;
+}
+
 .consent-option {
   display: flex;
   align-items: flex-start;
@@ -2697,6 +2701,25 @@ h2 { font-size: var(--type-section); }
 }
 
 .consent-banner .consent-actions .btn:hover { background: var(--surface-2); }
+/* Compact first layer: "Choose" is a quieter disclosure; Reject and Save stay equal. */
+.consent-banner .consent-actions .consent-choose {
+  flex: 0 0 auto;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.consent-banner .consent-actions .consent-choose::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-start: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.consent-banner .consent-actions .consent-choose[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+.consent-banner .consent-actions .btn { padding-inline: 10px; white-space: nowrap; }
 .mobile-cta.is-hidden { visibility: hidden; }
 .mobile-cta .btn { box-shadow: var(--shadow); }
 

@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-05.5"
-ASSET_VERSION = "2026-12-05.5"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-06.1"
+ASSET_VERSION = "2026-12-06.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -2673,14 +2673,15 @@ def consent_banner() -> str:
     if not analytics_enabled():
         return ""
     return '''<div class="consent-banner" data-consent-banner hidden role="region" aria-label="Optional measurement choices">
-  <p>Choose optional measurement. Both are off until you choose. <a href="/privacy/">Details</a></p>
-  <div class="consent-options">
+  <p>Optional analytics and Google Ads measurement are off unless you turn them on. <a href="/privacy/">Details</a></p>
+  <div class="consent-options" id="consent-options" data-consent-options hidden>
     <label class="consent-option"><input type="checkbox" data-consent-analytics><span><strong>Analytics</strong><small>Google Analytics and Clarity help improve this site.</small></span></label>
     <label class="consent-option"><input type="checkbox" data-consent-ads><span><strong>Google Ads measurement</strong><small>Measure enquiries from ads. No remarketing.</small></span></label>
   </div>
   <div class="consent-actions">
-    <button class="btn btn--small btn--primary" type="button" data-consent-save>Save choices</button>
+    <button class="btn btn--small btn--secondary consent-choose" type="button" data-consent-choose aria-expanded="false" aria-controls="consent-options">Choose</button>
     <button class="btn btn--small btn--secondary" type="button" data-consent-reject>Reject optional</button>
+    <button class="btn btn--small btn--secondary" type="button" data-consent-save>Save choices</button>
   </div>
 </div>'''
 

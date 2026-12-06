@@ -250,11 +250,21 @@
   const banner = document.querySelector("[data-consent-banner]");
   const analyticsCheckbox = banner && banner.querySelector("[data-consent-analytics]");
   const adsCheckbox = banner && banner.querySelector("[data-consent-ads]");
+  const consentOptions = banner && banner.querySelector("[data-consent-options]");
+  const chooseButton = banner && banner.querySelector("[data-consent-choose]");
+  // The two optional purposes sit behind "Choose" so the first layer stays one
+  // line plus equal Reject/Save buttons. Both boxes stay unticked by default.
+  const setOptionsOpen = (open) => {
+    if (consentOptions) consentOptions.hidden = !open;
+    if (chooseButton && chooseButton.setAttribute) chooseButton.setAttribute("aria-expanded", open ? "true" : "false");
+  };
   const setBannerOpen = (open) => {
     if (!banner) return;
     if (open) {
       if (analyticsCheckbox) analyticsCheckbox.checked = choices.analytics === "granted";
       if (adsCheckbox) adsCheckbox.checked = choices.ads === "granted";
+      // Reopened from the footer with a choice on: show it so it can be withdrawn.
+      setOptionsOpen(choices.analytics === "granted" || choices.ads === "granted");
     }
     banner.hidden = !open;
     document.body.classList.toggle("consent-open", open);
@@ -285,6 +295,10 @@
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    if (target.closest("[data-consent-choose]")) {
+      setOptionsOpen(Boolean(consentOptions && consentOptions.hidden));
+      return;
+    }
     const saveButton = target.closest("[data-consent-save], [data-consent-reject]");
     if (saveButton) {
       const previous = choices;
