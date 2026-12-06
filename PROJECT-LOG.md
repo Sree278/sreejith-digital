@@ -654,6 +654,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X14. Company/agency intent copy, Calicut ecommerce and AI-SEO, longer Local SEO page (proposed release 2026-12-06.3)
+
+- **What:** On the Thrissur, Calicut and Trivandrum pages: kept the "SEO expert" title and H1, added the line "I'm an independent SEO consultant, not an agency." to the intro, changed the market subheading to "SEO services ... businesses need from search", and added an FAQ "Are you an SEO company or an agency in ...?". Calicut also gained two market cards (ecommerce sellers; AI search and answer engines) and two FAQs. `/services/local-seo/` grew from about 550 to about 1,180 words (five sections, two FAQs).
+- **Why:** The 26 Nov to 4 Dec Search Console export (about 9 days, 421 impressions, 1 click) showed 55 to 72 percent of Calicut, Thrissur and Trivandrum impressions were for company, agency or services wording, and Calicut had ecommerce and AI-SEO queries with no matching copy. Directional only: most impressions sit at positions 75 to 115.
+- **When:** 7 Dec 2026 (UTC 6 Dec). Proposed release 2026-12-06.3.
+- **Where:** `scripts/generate_site.py` (Thrissur, Calicut and Trivandrum city dicts; `local-seo` service entry with a new optional `sections` key; `md_links()` helper; city card grid uses 3 columns when there are 6 cards), regenerated `public/`.
+- **How:** Honest framing only: no agency claim, no invented results, no new city pages (no Kottayam or Alappuzha). The AI-SEO copy says no mention can be guaranteed.
+- **Evidence:** `node --test` 10 of 10. The regression gate failed only on intended items: headings, FAQ JSON-LD and word counts on the four pages (Calicut +28.5%, Thrissur +6.1%, Trivandrum +6.3%, local-seo +116%). Titles, H1s, canonicals, sitemap, forms and tracking were unchanged.
+- **Open:** Re-export Search Console on 12 to 19 Dec and compare impressions for company and agency queries. The design-critique fixes (answer block position, sticky bar, breadcrumb, hero CTA) are a separate PR.
+
+---
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |

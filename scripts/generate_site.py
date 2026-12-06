@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-06.2"
+SITE_VERSION = "2026-12-06.3"
 ASSET_VERSION = "2026-12-06.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -221,6 +221,43 @@ SERVICES = [
             "business profiles, and well-structured location pages."
         ),
         "audience": "Businesses that serve defined cities, regions, or a network of physical locations.",
+        "sections": [
+            (
+                "What local SEO covers",
+                [
+                    "Local SEO makes a business easy to find, check and contact for searches tied to a place. For a shop, clinic or office that people visit, that starts with a complete Google Business Profile. For a service-area business, it means pages that describe each service in each city you really serve, and proof that you operate there.",
+                    "It is a different job from national SEO. Map results lean on profile accuracy, reviews and distance, while organic results lean on useful pages. Most local work fixes the basics first, then adds pages and trust signals where real demand exists.",
+                ],
+            ),
+            (
+                "What I check first",
+                [
+                    "I start with the facts every other signal depends on: the business name as it appears on the signboard, the primary and secondary categories, services, hours, phone number and website link on the profile, and whether the same details appear on your site and on the listings that matter in your market.",
+                    "Then I look at the website itself: whether each service has its own page, whether city pages exist for places you serve, and whether titles, headings and structured data say the same thing as the profile. Review volume, recency and your replies come next, with a process that stays inside each platform's rules. You get a prioritised list, not a long audit nobody reads.",
+                ],
+            ),
+            (
+                "City pages that are not doorway pages",
+                [
+                    "A city page is worth publishing only if it stops being true when you swap in another city's name. If a page would still read correctly after that swap, it is a template, and Google can treat a set of them as doorway pages. A useful one names the local industries, the neighbourhoods you serve, how customers there search and what you can really offer in that place.",
+                    "For businesses with several locations I plan the page set before anyone writes a word: which cities earn a page, which share one, and which get none yet. Read the longer guide on [location pages without doorway risk](/resources/location-pages-without-doorway-risk/), or see how a finished city page looks in my [Kerala city guides](/locations/kerala/).",
+                ],
+            ),
+            (
+                "Local SEO in Kerala and other Indian cities",
+                [
+                    "Indian local search has its own habits: people search in English, Malayalam, Tamil or a mix, spelling varies (Trivandrum or Thiruvananthapuram, Calicut or Kozhikode), and many buyers search from the Gulf for services back home. I write for the name your customers type, and keep the official name in your address and profile.",
+                    "I work remotely from Chennai and I am from Thrissur. For examples of how this applies to a city, see [Thrissur](/locations/kerala/thrissur/), [Calicut](/locations/kerala/calicut/) and [Trivandrum](/locations/kerala/trivandrum/). I do not claim an office in any of them.",
+                ],
+            ),
+            (
+                "How progress is measured",
+                [
+                    "Local results are reported by location, not as one blended number: profile views and actions such as calls and direction requests, Search Console clicks and impressions for each city and service page, and enquiries that your team confirms came through search. Each report carries dates and says what changed, what did not and what I would do next.",
+                    "I do not promise rankings. Profile fixes can show quickly; competitive map and organic positions usually take months, and the baseline tells us what is realistic for your market.",
+                ],
+            ),
+        ],
         "included": [
             ("Profile review", "Improve category, service, content, and conversion details on business profiles."),
             ("Location architecture", "Design useful city and service-area pages instead of thin duplicated templates."),
@@ -243,6 +280,8 @@ SERVICES = [
         "faq": [
             ("Do you need a physical office in each city?", "No. Service-area businesses can build useful location relevance without pretending to have offices they do not operate."),
             ("Can one page target every city?", "Usually not. Distinct, genuinely useful pages perform better than a single page with a list of swapped city names."),
+            ("Are you a local SEO company or an independent consultant?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is local SEO services: profiles, location pages, citations, reviews and reporting. If you also need ads, design and social media run together, an agency may fit better."),
+            ("How long does local SEO take to show results?", "Profile and consistency fixes can show within weeks. Competitive map and organic positions usually take months, depending on competition and how established the business already is. The baseline review sets out what is realistic before you commit."),
         ],
     },
     {
@@ -1075,9 +1114,9 @@ STATE_CITIES = {
         "title": "SEO Expert in Trivandrum (Thiruvananthapuram)",
         "description": "SEO for Trivandrum businesses: Technopark firms, hospitals, coaching institutes and Kovalam and Varkala stays. Remote, with dated results, no promises.",
         "h1": "SEO expert in Trivandrum",
-        "lede": "Buyers in Thiruvananthapuram compare carefully: students choosing institutes, patients choosing hospitals, Technopark firms choosing vendors. I help Trivandrum businesses earn that trust in search, with clear service pages, credentials beside every claim and Google profiles that match.",
+        "lede": "Buyers in Thiruvananthapuram compare carefully: students choosing institutes, patients choosing hospitals, Technopark firms choosing vendors. I help Trivandrum businesses earn that trust in search, with clear service pages, credentials beside every claim and Google profiles that match. I'm an independent SEO consultant, not an agency.",
         "short": "The capital: Technopark, healthcare, coaching and coastal tourism.",
-        "economy_heading": "What Trivandrum businesses need from search",
+        "economy_heading": "SEO services Trivandrum businesses need from search",
         "economy": [
             ("Technopark firms", "Technopark in Kazhakkoottam, one of India’s first IT parks, houses companies that sell to clients worldwide. Their search work is national and international B2B content, not local listings."),
             ("Healthcare and medical travel", "The city’s large hospitals and specialist centres draw patients from across south Kerala and abroad. Google holds health pages to a higher standard, so doctor credentials, reviewed content and honest claims come first."),
@@ -1094,6 +1133,7 @@ STATE_CITIES = {
             ("Do hospitals and clinics in Trivandrum need a different approach?", "Yes. Health pages are held to a higher standard. Show who wrote and reviewed each page, list doctors’ qualifications, avoid outcome promises, and keep department and doctor pages consistent with your Google Business Profile."),
             ("Is an SEO company in Trivandrum better than a dedicated SEO expert?", "It depends on what you need. Agencies bundle SEO with ads, social media and design; a dedicated expert gives you one specialist who owns the strategy and leads the work. Ask either for dated results and who will actually work on your site."),
             ("When should a coaching centre start SEO?", "At least three to four months before admissions open. Course pages need time to be crawled and ranked, and results pages from earlier batches need dates and specifics to be believed."),
+            ("Are you an SEO company or an agency in Trivandrum?", "I'm an independent SEO consultant, not an agency. You deal directly with the person doing the work, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, an agency may suit you better."),
             ("Do you have an office in Trivandrum?", "No. I’m from Thrissur and based in Chennai. I work with Trivandrum businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
         ],
         "nearby": ["kollam", "kochi", "thrissur"],
@@ -1109,14 +1149,16 @@ STATE_CITIES = {
         "title": "SEO Expert in Calicut (Kozhikode) | Sreejith Digital",
         "description": "SEO for Calicut (Kozhikode) businesses: hospitals, traders, food brands and Cyberpark firms, many selling to the Gulf. Remote, with dated, honest reporting.",
         "h1": "SEO expert in Calicut",
-        "lede": "Calicut businesses often sell to two audiences at once: customers in Kozhikode and Malayalis working in the Gulf. I help Kozhikode hospitals, traders, food brands and Cyberpark firms rank for both — on Google Maps locally and in search further afield — with dated reporting.",
+        "lede": "Calicut businesses often sell to two audiences at once: customers in Kozhikode and Malayalis working in the Gulf. I help Kozhikode hospitals, traders, food brands and Cyberpark firms rank for both — on Google Maps locally and in search further afield — with dated reporting. I'm an independent SEO consultant, not an agency.",
         "short": "Trade, food, hospitals and Cyberpark — with a large Gulf audience.",
-        "economy_heading": "What Calicut businesses need from search",
+        "economy_heading": "SEO services Calicut businesses need from search",
         "economy": [
             ("Trade and retail", "SM Street, the wholesale markets and the textile and timber trade still run largely on reputation and referrals. A complete Google Business Profile, category pages and WhatsApp-friendly enquiry paths turn that reputation into searches."),
             ("Hospitals", "Kozhikode’s private hospitals serve the whole of north Kerala and families in the Gulf who arrange treatment for relatives. Doctor and department pages, and booking that works across time zones, are what those searchers need."),
             ("Food brands", "Kozhikode’s halwa, banana chips and biryani have a following far beyond the city — and the city is a UNESCO City of Literature. Brands that ship need product pages that can rank nationally, not just a listing on a marketplace."),
             ("Education and IT", "IIM Kozhikode, NIT Calicut and the Cyberpark campuses bring B2B firms and training providers whose buyers are outside Kerala. Their search work is national content, not local listings."),
+            ("Ecommerce and online sellers", "Calicut food brands, textile and timber traders and Gulf-facing shops that sell online need category and product pages that can rank on their own, with clear delivery, returns and pricing, not only a marketplace listing. The work is page structure, product data and reviews, measured by orders and enquiries."),
+            ("AI search and answer engines", "Buyers now ask Google's AI Overviews and chat assistants for suppliers, hospitals and services. Pages that answer the question first, state facts consistently and stay open to search crawlers give those systems something accurate to use. Nothing guarantees a mention, so I track and date what appears."),
         ],
         "search": [
             "In English searches, people type “Calicut” far more often than “Kozhikode”. Titles and headings should use the name customers type; your address and Google Business Profile should use the official name, Kozhikode.",
@@ -1128,6 +1170,9 @@ STATE_CITIES = {
             ("Most of my customers’ decision-makers are in the Gulf. Can SEO reach them?", "Yes. Build pages that answer questions asked from abroad, make enquiry and payment easy across time zones, and report enquiries by country so you can see what the Gulf audience is worth."),
             ("Do I need an SEO company in Calicut, or will one expert do?", "For SEO alone, one experienced expert is usually enough for a Calicut business, and you deal directly with the person doing the work. If you also need ads, social media and design run together, a company with a team may suit you better."),
             ("Does a Calicut shop need a Google Business Profile?", "If customers visit you or you visit them, yes — it is usually the fastest local win. Keep the name exactly as it appears on your signboard; adding keywords to the name breaks Google’s guidelines and can get the profile suspended."),
+            ("Are you an SEO company or an agency in Calicut?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, a company with a team may suit you better."),
+            ("Do you do ecommerce SEO for Calicut sellers?", "Yes, for stores and brands that sell online: category and product page structure, product data, speed, reviews and enquiry paths, measured by orders or enquiries and not rankings alone. Results depend on the catalogue, the competition and how established the site is, so I report on dated evidence and make no promises."),
+            ("Can SEO help my Calicut business appear in AI answers?", "It can improve the odds, but nobody can guarantee a mention. The work is practical: put the direct answer at the top of key pages, keep business facts consistent across your site and Google profile, mark up pages correctly and make sure search crawlers are not blocked. I track which questions you appear for and report it by date."),
             ("Do you have an office in Calicut?", "No. I’m from Thrissur and based in Chennai. I work with Calicut businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
         ],
         "nearby": ["malappuram", "kannur", "thrissur"],
@@ -1142,10 +1187,10 @@ STATE_CITIES = {
         "title": "SEO Expert in Thrissur | Sreejith Digital",
         "description": "SEO expert from Thrissur for local businesses. Get a written review, clear priorities and support in Malayalam or English.",
         "h1": "SEO expert in Thrissur",
-        "lede": "Thrissur is my home town — and home to some of India’s best-known jewellery and banking brands, so local businesses compete with big names and big budgets. I help Thrissur firms win where size doesn’t decide: specific product and service pages, Google Maps and the trust signals buyers check.",
+        "lede": "Thrissur is my home town — and home to some of India’s best-known jewellery and banking brands, so local businesses compete with big names and big budgets. I help Thrissur firms win where size doesn’t decide: specific product and service pages, Google Maps and the trust signals buyers check. I'm an independent SEO consultant, not an agency.",
         "status_label": "Home town",
         "short": "My home town: jewellery, banking, hospitals and temple towns.",
-        "economy_heading": "What Thrissur businesses need from search",
+        "economy_heading": "SEO services Thrissur businesses need from search",
         "economy": [
             ("Gold and jewellery", "Thrissur is a jewellery-making centre and the headquarters of national chains. A smaller jeweller won’t outrank them for “jewellery”, but can win specific searches — bridal sets, temple jewellery, a landmark — with detailed product pages and hallmark information."),
             ("Banking and finance", "South Indian Bank, CSB Bank, Dhanlaxmi Bank, ESAF Small Finance Bank and KSFE are all headquartered in Thrissur, alongside many gold-loan and chit-fund firms. Financial pages are held to a higher standard: clear terms, regulator details and consistent branch information."),
@@ -1162,6 +1207,7 @@ STATE_CITIES = {
             ("How can an SEO expert help my Thrissur business?", "I start with a written baseline, identify technical and content priorities, and report progress in plain language. I work remotely from Chennai in Malayalam or English, and Thrissur is my home town."),
             ("Is SEO different for banks and finance companies?", "Yes. Google treats financial pages as high-stakes, so they need clear terms, named authors or reviewers, regulator details and consistent branch information. Every claim should be checked by compliance before it goes live."),
             ("When should Guruvayur hotels and wedding services start?", "Several months before the main wedding dates. Pages need time to rank, and the useful ones answer specific questions — packages, capacity, distance from the temple — rather than describing the town."),
+            ("Are you an SEO company or an agency in Thrissur?", "I'm an independent SEO consultant, not an agency. You deal directly with the person doing the work, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together under one roof, an agency may suit you better."),
             ("Do you have an office in Thrissur?", "No office — Thrissur is my home town. I’m now based in Chennai, work with Thrissur businesses remotely in Malayalam or English, and meet in person when I’m back in Kerala. I won’t list an address I don’t have."),
         ],
         "nearby": ["kochi", "palakkad", "malappuram"],
@@ -3632,9 +3678,26 @@ def services_hub() -> None:
     )
 
 
+def md_links(text: str) -> str:
+    """Escape text, then turn [label](/path/) into an internal link."""
+    import re as _re
+    return _re.sub(r'\[([^\]]+)\]\((/[^)\s]+)\)', r'<a href="\2">\1</a>', e(text))
+
+
 def service_page(service: dict) -> None:
     path = f'/services/{service["slug"]}/'
     related = [item for item in SERVICES if item["slug"] != service["slug"]][:3]
+    extra_html = ""
+    if service.get("sections"):
+        extra_blocks = "".join(
+            f"<h2>{e(heading)}</h2>" + "".join(f"<p>{md_links(p)}</p>" for p in paras)
+            for heading, paras in service["sections"]
+        )
+        extra_html = (
+            '<section class="section section--surface"><div class="container"><div class="prose">'
+            + extra_blocks
+            + "</div></div></section>"
+        )
     included_cards = [
         {"tag": f"{index:02d}", "title": title, "text": text}
         for index, (title, text) in enumerate(service["included"], start=1)
@@ -3735,6 +3798,7 @@ def service_page(service: dict) -> None:
   </div>
 </section>
 
+{extra_html}
 {proof_html}
 
 {pricing}
@@ -4409,7 +4473,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
 <section class="section">
   <div class="container">
     {section_header("Local market", city["economy_heading"], f"The search work that pays off depends on how {label} businesses sell — and to whom.")}
-    {card_grid(economy_cards, 4)}
+    {card_grid(economy_cards, 3 if len(economy_cards) == 6 else 4)}
   </div>
 </section>
 
