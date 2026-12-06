@@ -666,6 +666,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X15. Design-critique fixes: location hero CTA, dock timing, breadcrumbs, services guide, duplicate chips (proposed release 2026-12-07.1)
+
+- **What:** (1) Every location page, including Bengaluru, Chennai, Delhi NCR, Hyderabad and the Tamil Nadu pages, now has the hero "Get a free SEO review" button and the Mindtech proof line. (2) On the Kerala journey pages the sticky mobile button now appears only after the "In short" answer has scrolled past, not just the hero button. (3) Breadcrumbs stay on one line on small screens and scroll sideways if a trail is long. (4) `/services/` gained a "Which service fits?" table that maps eight common situations to a service. (5) Removed hero chips that repeated the status tag ("Client results", "Home base", "Chennai, same state").
+- **Why:** The 6 Dec design critiques found no hero action on non-Kerala location pages, a sticky bar that appeared before the answer was read, wrapping breadcrumbs, no guidance on the services hub and repeated chips.
+- **When:** 7 Dec 2026. Proposed release 2026-12-07.1 (asset version bumped for the CSS and JS change).
+- **Where:** `scripts/generate_site.py` (`page_hero` `hero_cta`, `location_page`, `state_city_page`, `SERVICES_GUIDE`, `services_guide_table`, `services_hub`), `public/assets/js/main.js` (`updateDock`), `public/assets/css/styles.css` (breadcrumb rule), regenerated `public/`.
+- **How:** No new claims; the services table only links existing pages and the AI row says no mention can be guaranteed. Not changed: the Kerala answer block already comes before the contents panel in the page order, so it was left as is.
+- **Evidence:** `node --test` 10 of 10. The regression gate failed only on intended items: word counts on four location pages (+2.1% to +2.5%) and the services page (+60%), and services headings. Playwright at 390 and 1366: no overflow, no script errors, breadcrumbs on one row on seven checked pages, hero button present on all location pages checked. Dock check on `/locations/kerala/` at 390: inactive at the top and after the hero button, active only after the answer block.
+- **Open:** Real-device phone check, and whether to add a hero button to the services hub. The GSC re-export on 12 to 19 Dec is unchanged.
+
+---
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |

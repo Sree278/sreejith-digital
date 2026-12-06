@@ -2763,3 +2763,21 @@ h2 { font-size: var(--type-section); }
     transition-duration: .01ms !important;
   }
 }
+
+/* Breadcrumbs: one line on small screens, scroll sideways instead of wrapping. */
+@media (max-width: 560px) {
+  .breadcrumbs ol {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .breadcrumbs ol::-webkit-scrollbar {
+    display: none;
+  }
+
+  .breadcrumbs li {
+    flex: 0 0 auto;
+  }
+}

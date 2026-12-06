@@ -346,16 +346,18 @@
      --------------------------------------------------------------------- */
   const mobileCta = document.querySelector("[data-mobile-cta]");
   const heroReview = keralaJourney?.querySelector("[data-hero-review]");
+  const answerBlock = keralaJourney?.querySelector(".answer-block");
   if (mobileCta && heroReview) {
     const blockers = keralaJourney.querySelectorAll(".site-footer, .cta-section");
     const updateDock = () => {
       const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
       const afterHero = heroReview.getBoundingClientRect().bottom <= headerBottom;
+      const afterAnswer = !answerBlock || answerBlock.getBoundingClientRect().bottom <= headerBottom;
       const otherActionVisible = Array.from(blockers).some((element) => {
         const rect = element.getBoundingClientRect();
         return rect.bottom > headerBottom && rect.top < window.innerHeight;
       });
-      mobileCta.classList.toggle("is-active", mobileDock.matches && afterHero && !otherActionVisible);
+      mobileCta.classList.toggle("is-active", mobileDock.matches && afterHero && afterAnswer && !otherActionVisible);
     };
     keralaJourney.addEventListener("scroll", updateDock, { passive: true });
     window.addEventListener("resize", updateDock);
