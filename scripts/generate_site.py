@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-06.3"
-ASSET_VERSION = "2026-12-06.1"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-07.1"
+ASSET_VERSION = "2026-12-07.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -3221,6 +3221,7 @@ def page_hero(
     aside: str = "",
     tag_html: str = "",
     kerala_review: bool = False,
+    hero_cta: bool = False,
 ) -> str:
     meta_html = ""
     if meta:
@@ -3229,7 +3230,7 @@ def page_hero(
         ) + "</div>"
     grid_class = " page-hero__grid--aside" if aside else ""
     aside_html = f'<aside class="hero-aside">{aside}</aside>' if aside else ""
-    review_html = f"\n        {kerala_hero_review()}" if kerala_review else ""
+    review_html = f"\n        {kerala_hero_review()}" if (kerala_review or hero_cta) else ""
     return f'''<section class="page-hero">
   <div class="container">
     {render_breadcrumbs(path)}
@@ -3631,6 +3632,32 @@ def about_page() -> None:
     )
 
 
+SERVICES_GUIDE = [
+    ("I am not sure what is wrong or where to start", "seo-consulting", "SEO consulting", "A written baseline and a short list of priorities, with a free review as the first step."),
+    ("Pages are indexed but rankings are flat, or the site is slow", "technical-seo", "Technical SEO", "Fixes the crawl, speed and structure problems that hold good pages back."),
+    ("My customers search for a city or area", "local-seo", "Local SEO", "Google Business Profile, consistent business details and useful city pages."),
+    ("I want to appear in AI answers and summaries", "ai-search-optimization", "AI search optimisation", "Answer-first pages, consistent facts and open crawler access. No mention can be guaranteed."),
+    ("I publish content but without a plan", "content-strategy", "Content strategy", "Maps each search intent to one page with a clear job."),
+    ("I cannot tell what is working", "analytics-reporting", "Analytics and reporting", "Measurement you can trust and plain, dated monthly reports."),
+    ("I need enquiries now while organic builds", "google-ads-management", "Google Ads management", "Search campaigns tied to a clear offer and reliable conversion tracking."),
+    ("My site is new, slow to change or hard to use", "website-design", "Website design", "A fast, clear site built so search and enquiries work from day one."),
+]
+
+
+def services_guide_table() -> str:
+    rows = "".join(
+        f'<tr><td>{e(situation)}</td><td><a href="/services/{slug}/">{e(name)}</a></td><td>{e(why)}</td></tr>'
+        for situation, slug, name, why in SERVICES_GUIDE
+    )
+    return f'''<div class="table-wrap">
+  <table class="data-table">
+    <caption class="visually-hidden">Which service fits which situation</caption>
+    <thead><tr><th scope="col">If this sounds like you</th><th scope="col">Start with</th><th scope="col">What it does</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table>
+</div>'''
+
+
 def services_hub() -> None:
     main = f'''{page_hero(
         path="/services/",
@@ -3641,6 +3668,13 @@ def services_hub() -> None:
     )}
 
 <section class="section">
+  <div class="container">
+    {section_header("Which service fits?", "Start from your situation", "Match what you are seeing to the service that usually addresses it. If two apply, start with the first and add the second later.")}
+    {services_guide_table()}
+  </div>
+</section>
+
+<section class="section section--surface">
   <div class="container">
     {section_header("Explore services", "Choose the work you need now", "Each page explains what is covered, who it suits, deliverables, process and common questions.")}
     {service_cards(SERVICES, 3)}
@@ -4288,8 +4322,9 @@ def location_page(location: dict) -> None:
         title=location["h1"],
         lede=location["lede"],
         meta=([location["delivery"]] if kerala_review
-              else [location["status"], location["delivery"], "Dated, honest reporting"]),
+              else [location["delivery"], "Dated, honest reporting"]),
         kerala_review=kerala_review,
+        hero_cta=True,
         aside=offer_panel,
         tag_html=status_tag(location["status_key"], location["status"]),
     )}
@@ -4459,8 +4494,9 @@ def state_city_page(state_slug: str, city: dict) -> None:
         title=city["h1"],
         lede=city["lede"],
         meta=([f'{city["district"]} district'] if kerala_review
-              else [f'{city["district"]} district', "Chennai, same state", "Dated, honest reporting"]),
+              else [f'{city["district"]} district', "Dated, honest reporting"]),
         kerala_review=kerala_review,
+        hero_cta=True,
         tag_html=status_tag("home", city.get("status_label", "Home state")),
     )}
 
