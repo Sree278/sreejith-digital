@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-06.1"
+SITE_VERSION = "2026-12-06.2"
 ASSET_VERSION = "2026-12-06.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -2182,7 +2182,152 @@ RESOURCES.append(
     }
 )
 
+RESOURCES.extend(
+[
+    {
+        "slug": "choose-seo-expert-kerala",
+        "name": "How to Choose an SEO Expert in Kerala",
+        "short": "What to check before hiring an SEO expert or company in Kerala, from “best” claims and proof to language, city focus and NRI search.",
+        "description": "How to choose an SEO expert in Kerala: how to check “best SEO expert” claims, what proof to ask for, and what matters locally, from Malayalam support to NRI search and Google Business Profile rules.",
+        "category": "SEO Strategy",
+        "reading": "6 min read",
+        "intro": "Search for the best SEO expert in Kerala and almost every page says it is theirs. This guide is about telling the difference with checks you can run yourself. The general framework is in the India-wide guide to choosing an SEO consultant; this one covers what is specific to Kerala.",
+        "sections": [
+            {
+                "heading": "Treat “best SEO expert in Kerala” lists as a starting point",
+                "paragraphs": [
+                    "There is no official ranking of SEO experts, in Kerala or anywhere else. Many pages that claim the top spot are written by the people or companies listed on them, and lists produced by AI assistants are assembled from those same web pages and profiles. Read them as a list of names to investigate, not as verification.",
+                ],
+                "bullets": [
+                    "Check who published the list and whether the author is also on it.",
+                    "Look for the method: criteria, dates and what was actually checked.",
+                    "Search the person’s name and the company name separately and see what independent sources say.",
+                ],
+            },
+            {
+                "heading": "Ask for results you can check",
+                "paragraphs": [
+                    "A credible result names the search term, the page that ranked, the date it was recorded and the starting point. A screenshot without a date is weak evidence. Ask what did not work as well; an honest answer tells you more than a polished case study.",
+                ],
+                "bullets": [
+                    "Can you search the term yourself and find the page?",
+                    "Is the result tied to enquiries or sales, not only rankings?",
+                    "Does the expert say what the client did and what the consultant did?",
+                    "Is any client named with permission?",
+                ],
+            },
+            {
+                "heading": "Check that the experience fits a Kerala business",
+                "paragraphs": [
+                    "Many Kerala businesses sell to people who are searching from outside the state: Malayalis in the Gulf looking at property, schools or jewellery back home, and travellers planning stays weeks ahead. Ask how the expert would handle those searches and how reporting would separate in-state enquiries from NRI and visitor enquiries.",
+                    "Language matters too. Confirm whether calls, documents and reports are in Malayalam, English or both, and who you will actually speak to week to week.",
+                ],
+                "bullets": [
+                    "Which Kerala cities and industries has the expert worked in, and what is the evidence?",
+                    "How will local searches be separated from searches made abroad?",
+                    "Is the work done by the person you meet, or passed to someone else?",
+                ],
+            },
+            {
+                "heading": "Look at the Google Business Profile before you trust a listing",
+                "paragraphs": [
+                    "For local searches the Google Business Profile matters as much as the website. Google’s guidelines do not allow keywords to be stuffed into a business name, so a Maps listing named like a search phrase is a reason to look closer. Check that the address and service area are real and that the reviews come from real customers.",
+                ],
+                "bullets": [
+                    "Be wary of anyone who promises a Maps position or a number of reviews.",
+                    "Make sure the profile belongs to your business and that you are an owner of it.",
+                ],
+            },
+            {
+                "heading": "Decide between an agency and a dedicated expert",
+                "paragraphs": [
+                    "If you need ads, design, social media and SEO from one team, an agency may suit you. If you want one accountable specialist who leads the strategy and the hands-on work, a dedicated expert may suit you. The guide to consultants versus agencies covers cost and accountability in more detail.",
+                ],
+                "bullets": [],
+            },
+            {
+                "heading": "A short checklist before you sign",
+                "paragraphs": [
+                    "I am an SEO consultant myself, so weigh this guide accordingly and apply the same checks to me.",
+                ],
+                "bullets": [
+                    "A written scope and plan before any work starts.",
+                    "Dated results you can verify, and an honest account of what did not work.",
+                    "Clarity on who does the work and who implements the changes.",
+                    "No ranking guarantees, and a realistic timeline.",
+                    "Reporting tied to enquiries, not only to rankings.",
+                ],
+                "callout": "If a claim cannot be checked, treat it as a claim, not as evidence, including mine.",
+            },
+        ],
+    },
+    {
+        "slug": "geo-aeo-what-to-expect",
+        "name": "GEO and AEO for Small Businesses in India: What to Expect",
+        "short": "What generative and answer engine optimisation can and cannot do, what actually helps, and how to measure it honestly.",
+        "description": "What GEO and AEO can and cannot do for a small business in India: how AI answers pick sources, what helps, what to measure, and why nobody can guarantee a mention.",
+        "category": "AI Search",
+        "reading": "6 min read",
+        "intro": "GEO (generative engine optimisation) and AEO (answer engine optimisation) are names for the work of being cited when people ask AI tools and answer boxes for a recommendation. The honest version is less dramatic than most sales pitches.",
+        "sections": [
+            {
+                "heading": "What GEO and AEO actually mean",
+                "paragraphs": [
+                    "Both terms describe making your business easy for AI assistants and answer features to find, understand and cite. They sit on top of ordinary SEO; they do not replace it.",
+                    "Google’s documentation on its AI features says no special markup or AI-specific files are needed, and that it does not use llms.txt files. A page has to be indexed and eligible to appear in Search with a snippet, and the usual fundamentals apply: helpful, accurate, up-to-date content on crawlable pages.",
+                ],
+                "bullets": [],
+                "callout": "Platforms change their behaviour. The statements here about Google and OpenAI reflect their published documentation as checked on 6 December 2026.",
+            },
+            {
+                "heading": "How AI tools choose what to mention",
+                "paragraphs": [
+                    "AI answers are built from search results and web pages. For questions about services and local businesses they tend to draw on third-party sources as well as company websites: directories, review sites, comparison lists and community discussions. That is why what other sites say about you can matter as much as your own pages.",
+                    "Different tools behave differently, so a change that helps in one may do nothing in another. Treat any claim of a universal formula with suspicion.",
+                ],
+                "bullets": [],
+            },
+            {
+                "heading": "What helps, in a sensible order",
+                "paragraphs": [
+                    "Most of the useful work is unglamorous and overlaps with good SEO.",
+                ],
+                "bullets": [
+                    "Let AI search crawlers in. OpenAI says its search crawler, OAI-SearchBot, must be allowed for a site to appear in ChatGPT search answers, so check robots.txt and any security or bot-protection settings.",
+                    "Be easy to identify: one consistent business name, description and contact details across your site, your Google Business Profile and any directories.",
+                    "Put a clear, plain-language answer near the top of key pages, with the facts a buyer asks about.",
+                    "Earn genuine mentions: real customer reviews, honest directory profiles and inclusion in independent lists on merit.",
+                    "Keep pages accurate and up to date, and remove claims you cannot support.",
+                ],
+            },
+            {
+                "heading": "How to measure it honestly",
+                "paragraphs": [
+                    "You cannot see inside an AI tool, so there is no reliable “share of AI voice” number. What you can do is ask a fixed set of real buyer questions in each tool on a regular schedule and record whether you are named, how you are described and which sources are cited.",
+                    "Also look for visits that arrive from AI tools in your analytics, and keep tracking ordinary search impressions and clicks. Expect a delay of weeks before changes show, and judge progress over a quarter rather than a week.",
+                ],
+                "bullets": [],
+            },
+            {
+                "heading": "What not to buy",
+                "paragraphs": [
+                    "The easiest way to waste money is to pay for a promise nobody controls.",
+                ],
+                "bullets": [
+                    "Guaranteed mentions or “rank number one in ChatGPT”.",
+                    "Fake reviews, paid mentions presented as independent, or mass-posting in forums.",
+                    "AI-written pages published in bulk to look busy.",
+                ],
+                "callout": "Anyone promising a mention in ChatGPT, Gemini or Google AI Overviews is promising something nobody controls.",
+            },
+        ],
+    },
+]
+)
+
 RESOURCE_SERVICE_LINKS = {
+    "choose-seo-expert-kerala": ["seo-consulting", "local-seo", "analytics-reporting"],
+    "geo-aeo-what-to-expect": ["seo-consulting", "content-strategy", "technical-seo"],
     "location-pages-without-doorway-risk": ["local-seo", "content-strategy", "seo-consulting"],
     "technical-seo-audit-checklist": ["technical-seo", "seo-services", "analytics-reporting"],
     "choosing-seo-keywords-that-convert": ["content-strategy", "seo-consulting", "analytics-reporting"],
@@ -2194,6 +2339,35 @@ RESOURCE_SERVICE_LINKS = {
     "local-seo-indian-businesses": ["local-seo", "website-design", "analytics-reporting"],
     "seo-vs-google-ads-india": ["google-ads-management", "seo-services", "analytics-reporting"],
 }
+
+RESOURCE_ANSWERS = {
+    "location-pages-without-doorway-risk": "A city page is ready only if it becomes false when you swap in another city’s name. If the swap leaves it true, it is a template, not a city page: merge it into a regional page or redirect it instead of letting similar pages compete.",
+    "technical-seo-audit-checklist": "A technical audit is useful when it ends in prioritised, evidence-backed fixes, each with an owner and a way to verify it after release. Check crawlability and indexation together, group root-cause fixes first, and recrawl to confirm the change.",
+    "choosing-seo-keywords-that-convert": "Choose a keyword only when its search intent, your offer and one specific page line up. Read the live results as evidence, give each keyword a single owning URL, and treat search volume as one input, not the goal.",
+    "local-seo-foundation-checklist": "Local SEO rests on one consistent source of business data, location pages with real substance, a repeatable way to earn reviews and separate measurement of local actions. Avoid publishing near-identical city pages.",
+    "practical-seo-measurement": "Agree what a good outcome is before choosing metrics, check that the data can be trusted, give decision-makers one focused view, and say plainly where attribution is uncertain.",
+    "seo-cost-india": "SEO quotes with the same monthly fee can describe very different work. Compare the written scope, who does the work, how results are reported and what you keep afterwards, not the headline price.",
+    "choose-seo-consultant-india": "Choose an SEO consultant by checking how they diagnose problems, what evidence they can show and how they will work with you. Treat a ranking guarantee as a warning sign, not as proof.",
+    "local-seo-indian-businesses": "Local SEO works when a business is easy to verify, understand and contact: consistent business details, genuinely useful location pages, a repeatable review process and local actions measured separately.",
+    "seo-vs-google-ads-india": "SEO and Google Ads do different jobs. Ads give you quicker, more controllable visibility; SEO builds visibility more gradually. The right mix depends on timing, margins and how reliably you can measure conversions.",
+    "seo-consultant-vs-agency-india": "An agency fits when you need several services handled by a team; a dedicated consultant fits when you want one accountable specialist and a closer view of the work. Either way, ask to see the process and dated results.",
+    "choose-seo-expert-kerala": "Choose an SEO expert in Kerala by checking dated results you can verify, a written plan before work starts, who actually does the work and honest timelines. Lists of the “best SEO experts in Kerala” are not verified rankings, and nobody can guarantee a position.",
+    "geo-aeo-what-to-expect": "GEO and AEO mean working to be cited in AI answers and answer boxes. For a small business that is mostly good SEO, clear and accurate information about who you are, and genuine mentions on the sites AI tools draw from. Nobody can guarantee a mention in ChatGPT, Gemini or Google AI Overviews.",
+}
+
+RESOURCE_RELATED = {
+    "choose-seo-expert-kerala": ["choose-seo-consultant-india", "seo-consultant-vs-agency-india", "seo-cost-india"],
+    "geo-aeo-what-to-expect": ["practical-seo-measurement", "local-seo-indian-businesses", "choose-seo-consultant-india"],
+    "choose-seo-consultant-india": ["choose-seo-expert-kerala", "seo-consultant-vs-agency-india", "seo-cost-india"],
+}
+
+KERALA_HUB_ANSWER = (
+    f"{OWNER_NAME} is an independent SEO consultant from Thrissur, Kerala, based in Chennai, who works with Kerala "
+    f"businesses remotely, in Malayalam or English. One-off SEO support is {SEO_HOURLY_FEE} per hour, and monthly plans "
+    f"for one website start at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. There is no published Kerala client "
+    f"result yet; the method comes from a case study in which an MEP contractor reached #1 on Google India in Bengaluru "
+    f"({RESULTS_DATE})."
+)
 
 STATIC_LABELS = {
     "about": "About",
@@ -4033,9 +4207,17 @@ def location_page(location: dict) -> None:
         offer_panel = f'''<h2>SEO consulting for small businesses</h2>
 <p>Get help with a specific issue at {SEO_HOURLY_FEE} per hour, or ongoing support for one website from {SEO_STARTER_FEE} per month for up to {SEO_STARTER_HOURS} hours.</p>
 <p>Send your website and goal for a free written review with the three changes I’d make first.</p>
-<p><a class="text-link" href="/services/seo-consulting/#pricing">See SEO consulting plans <span aria-hidden="true">→</span></a></p>'''
+<p><a class="text-link" href="/services/seo-consulting/#pricing">See SEO consulting plans <span aria-hidden="true">→</span></a></p>
+<p><a class="text-link" href="/resources/choose-seo-expert-kerala/">How to choose an SEO expert in Kerala <span aria-hidden="true">→</span></a></p>'''
         review_panel = ""
         work_layout = ""
+    answer_section = ""
+    if kerala_review:
+        answer_section = f'''<section class="section section--tight">
+  <div class="container">
+    {answer_block(KERALA_HUB_ANSWER)}
+  </div>
+</section>'''
     main = f'''{page_hero(
         path=path,
         eyebrow=f'Location · {location["name"]}',
@@ -4047,6 +4229,8 @@ def location_page(location: dict) -> None:
         aside=offer_panel,
         tag_html=status_tag(location["status_key"], location["status"]),
     )}
+
+{answer_section}
 
 <section class="section">
   <div class="container split-section">
@@ -4361,7 +4545,9 @@ def resource_page(resource: dict) -> None:
   {callout}
 </section>'''
         )
-    related = [item for item in RESOURCES if item["slug"] != resource["slug"]][:3]
+    related = [RESOURCE_BY_SLUG[slug] for slug in RESOURCE_RELATED.get(resource["slug"], [])] or [
+        item for item in RESOURCES if item["slug"] != resource["slug"]
+    ][:3]
     related_cards = [
         {
             "tag": item["category"],
@@ -4406,6 +4592,7 @@ def resource_page(resource: dict) -> None:
   <div class="container article-layout">
     <article class="prose article-prose">
       <p class="byline">By <a href="/about/">{e(OWNER_NAME)}</a>, SEO consultant</p>
+      {answer_block(RESOURCE_ANSWERS[resource["slug"]])}
       {''.join(sections)}
       <div class="article-end"><span aria-hidden="true">✦</span><p>Written by <a href="/about/"><strong>{e(OWNER_NAME)}</strong></a> · Practical SEO guidance from real client work.</p></div>
     </article>
