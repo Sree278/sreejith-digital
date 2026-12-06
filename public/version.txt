@@ -1,4 +1,4 @@
-release: 2026-12-06.2
+release: 2026-12-06.3
 updated: 2026-12-05
 indexable-pages: 55
 homepage-title: SEO Expert in India | Sreejith Digital
