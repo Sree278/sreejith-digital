@@ -630,6 +630,16 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** At each width, the checkpoint totals were 650 → 112 → 0 → 0, with no horizontal overflow on 55 routes. The generator, 10 measurement tests and regression gate passed. There were zero word-count differences. Checkbox pointer and keyboard checks passed, and mobile submit ended at y=832px.
 - **Open:** Owner review and production verification after release. The browser evidence covers Chromium.
 
+### X12. Compact optional-measurement prompt (PR pending, proposed release 2026-12-06.1)
+
+- **What:** Replaced the consent card's first layer with one line ("Optional analytics and Google Ads measurement are off unless you turn them on." + Details link) and one row: **Choose** (disclosure, `aria-expanded`), **Reject optional**, **Save choices**. The two purpose checkboxes moved behind Choose and stay unticked by default. Reject and Save have identical size, colour and border. Save stores only explicit ticks, so Save with nothing ticked stores denied. Reopening from the footer with a choice on shows the ticked boxes so it can be withdrawn. Copy, defaults and consent logic otherwise unchanged; no tag loads before consent.
+- **Why:** The X9 proposal (`docs/ux/2026-12-05-conversion-journey.md`, "Consent banner proposal"). First Google Ads clicks on 5 Dec landed on /locations/kerala/ and produced no enquiry; the card covered about 28% of the first mobile screen. The owner approved the change for production on 6 Dec 2026.
+- **When:** 6 Dec 2026. Proposed release 2026-12-06.1.
+- **Where:** `scripts/generate_site.py` (`consent_banner()`, release constants), `public/assets/js/main.js` (Choose toggle, reopen state), `public/assets/css/styles.css` (hidden options, Choose style), regenerated HTML, `public/version.txt`.
+- **How:** Generated the site twice (identical output), `node --check`, measurement tests, regression gate against `origin/main` (aa199f1), and a Python Playwright check at 390×844 and 1366×900 on /locations/kerala/ and / for both builds.
+- **Evidence:** Banner height 233 → 135 px at 390 (27.6% → 16.0% of the screen) and 248 → 143 px at 1366. Reject and Save both 118×44 (390) / 141×44 (1366), same colours. Boxes unticked on open; Choose opens by click and closes by Enter; Save with no ticks stored `denied`/`denied`; footer reopen with both granted showed both ticked. No horizontal overflow, no page errors. Tests 10/10 pass. Regression gate: titles, meta, H1/H2, canonicals, JSON-LD, links, forms, tracking, sitemap, robots and word counts unchanged; only `main.js` flagged (intended). Kerala city pages keep 52 inlinks.
+- **Open:** Legal review of the wording remains the owner's call. Safari/real devices unverified. Compare consent rate and enquiries from paid visits once more clicks arrive.
+
 ---
 
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
