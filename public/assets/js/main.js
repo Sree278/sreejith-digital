@@ -116,6 +116,35 @@
     },
   };
 
+  /* ---------------------------------------------------------------------
+     Arrival: the first page of this visit, the site that sent the visitor
+     and any campaign tags. Kept in this tab only and sent only with an
+     enquiry, so each email shows which search or link led to it.
+     --------------------------------------------------------------------- */
+  const ARRIVAL_KEY = "sd-arrival";
+  const readArrival = () => {
+    try { return JSON.parse(store.sessionGet(ARRIVAL_KEY) || "null") || {}; } catch (error) { return {}; }
+  };
+  if (!store.sessionGet(ARRIVAL_KEY)) {
+    let params = null;
+    try { params = new URLSearchParams(window.location.search || ""); } catch (error) { params = null; }
+    const tag = (key) => String((params && params.get(key)) || "").replace(/[^\w .:/+-]/g, "").slice(0, 60);
+    let arrivedFrom = "direct";
+    try {
+      if (document.referrer) {
+        const from = new URL(document.referrer);
+        arrivedFrom = from.origin === window.location.origin ? "this site (new tab)" : from.hostname;
+      }
+    } catch (error) { arrivedFrom = "unknown"; }
+    const tags = [tag("utm_source"), tag("utm_medium"), tag("utm_campaign"), tag("utm_term")].filter(Boolean).join(" / ");
+    const adsClick = params && (params.has("gclid") || params.has("gbraid") || params.has("wbraid")) ? "Google Ads click" : "";
+    store.sessionSet(ARRIVAL_KEY, JSON.stringify({
+      landing_page: String(window.location.pathname || "").slice(0, 200),
+      arrived_from: arrivedFrom.slice(0, 120),
+      campaign: [tags, adsClick].filter(Boolean).join(" · ").slice(0, 200),
+    }));
+  }
+
   const PENDING_FORM_STATE_KEY = "sd-pending-form-state";
   const restorePendingFormState = () => {
     const raw = store.sessionGet(PENDING_FORM_STATE_KEY);
@@ -246,6 +275,53 @@
     }
     return false;
   };
+
+  /* ---------------------------------------------------------------------
+     Engagement (analytics consent only): calls to action, scroll depth and
+     FAQ answers opened. trackEvent drops these without analytics consent.
+     --------------------------------------------------------------------- */
+  const CTA_PATHS = /^\/(contact|free-seo-review|hire-freelance-seo-consultant|thank-you)\//;
+  document.addEventListener("click", (event) => {
+    const link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    let ctaUrl = "";
+    if (href.startsWith("mailto:")) ctaUrl = "email";
+    else {
+      try {
+        const url = new URL(href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        const isButton = /(^|\s)btn(\s|$)/.test(link.className || "");
+        if (!isButton && !CTA_PATHS.test(url.pathname) && !url.hash.startsWith("#enquiry")) return;
+        ctaUrl = (url.pathname + url.hash).slice(0, 120);
+      } catch (error) { return; }
+    }
+    trackEvent("cta_click", {
+      cta_text: String(link.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+      cta_url: ctaUrl,
+    });
+  });
+
+  const scrollMarks = [25, 50, 75];
+  const reportScrollDepth = () => {
+    if (!scrollMarks.length) return;
+    const box = mobileDock && mobileDock.matches ? keralaJourney : document.documentElement;
+    if (!box || !box.scrollHeight) return;
+    const viewport = box === keralaJourney ? box.clientHeight : window.innerHeight;
+    const percent = ((pageScrollTop() + viewport) / box.scrollHeight) * 100;
+    while (scrollMarks.length && percent >= scrollMarks[0]) {
+      trackEvent("scroll_depth", { percent_scrolled: scrollMarks.shift() });
+    }
+  };
+  window.addEventListener("scroll", reportScrollDepth, { passive: true });
+  keralaJourney?.addEventListener("scroll", reportScrollDepth, { passive: true });
+
+  document.addEventListener("toggle", (event) => {
+    const item = event.target;
+    if (!item || !item.open || !item.classList || !item.classList.contains("faq-item")) return;
+    const summary = item.querySelector("summary");
+    trackEvent("faq_open", { faq_question: String((summary && summary.textContent) || "").trim().slice(0, 100) });
+  }, true);
 
   const banner = document.querySelector("[data-consent-banner]");
   const analyticsCheckbox = banner && banner.querySelector("[data-consent-analytics]");
@@ -474,6 +550,10 @@
       data.forEach((value, key) => { payload[key] = String(value); });
       payload.page = window.location.pathname;
       payload.came_from = cameFrom();
+      const arrival = readArrival();
+      payload.landing_page = String(arrival.landing_page || "");
+      payload.arrived_from = String(arrival.arrived_from || "");
+      payload.campaign = String(arrival.campaign || "");
 
       if (submitButton) submitButton.disabled = true;
       setStatus("Sending…");
