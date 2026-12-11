@@ -714,6 +714,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X19. Hire landing page, review form on city and consulting pages, freelance wording on six more locations (release 2026-12-11.4)
+
+- **What:** (1) New page `/hire-freelance-seo-consultant/` ("Hire a freelance SEO consultant in India"): published fees, five hiring steps, the SEO price plans, a general freelancer vs agency vs marketplace table, dated proof, good fit / not a fit, the free-review form on the page and six FAQs; Service and FAQ schema, self canonical, in the sitemap, breadcrumb label and a footer link on every page. (2) The closing call to action on every location page, every state city page and `/services/seo-consulting/` is now the short free-review form itself (`inline_review_section`, compact layout) with a "what happens next" panel and real trust facts (published fees, dated results, independent, no guarantees). `form_location` values: `location-<slug>`, `city-<slug>`, `service-seo-consulting`, `hire-page`. (3) "Freelance" wording (title, H1, meta, lede) on Kerala, Malappuram, Palakkad, Coimbatore, Delhi NCR and Hyderabad; "freelancer or agency" and "cost" FAQs added to Delhi NCR, Hyderabad, Malappuram and Palakkad; Kerala and Coimbatore company-vs-expert FAQs now say "freelance SEO expert". (4) Links to the hire page from the home hero ("freelance SEO consultant"), the consulting page guide cards and three guides (cost, consultant vs agency, choosing a consultant). (5) `main.js`: on Kerala pages the mobile call-to-action dock also hides while an inline form is on screen. `ASSET_VERSION` bumped so every page loads the current `main.js`.
+- **Why:** Owner approved on 11 Dec 2026 ("Yes, build and go live") dedicated landing pages and a clearer enquiry path. The hire page owns the hiring-intent phrases ("hire freelance SEO consultant", "SEO freelancer charges"), distinct from home ("freelance SEO expert India") and consulting ("independent SEO consultant"), so the pages do not compete. A form on the page removes one click for visitors ready to ask.
+- **When:** 11 Dec 2026. Release 2026-12-11.4.
+- **Where:** `scripts/generate_site.py` (`SITE_VERSION`, `ASSET_VERSION`, `HIRE_URL`, `STATIC_LABELS`, footer, `enquiry_form(compact=)`, `inline_review_section`, `hire_page`, location/state-city/service page closers, six location entries, `RESOURCE_HIRE_LINKS`, home hero, consulting guide cards, `main()`), `public/assets/js/main.js`, regenerated `public/`.
+- **How:** No new CSS; the form section reuses the free-review page markup. No phone number or WhatsApp link (SEO-STRATEGY §7: needs a separate business number, the owner's decision). No invented clients, reviews or numbers; the comparison table is general and says so. Rollback: revert this PR.
+- **Evidence:** `node --test tests/measurement.test.mjs` pass; `node --check` on `main.js`. Regression gate against `origin/main` flagged only the intended changes: the new page, closing sections on location, city and consulting pages (forms, headings, words +15% to +46%), six titles and metas, link sets from the new footer link, sitemap and `main.js`. Titles 51 to 59 characters, metas 136 to 157. No duplicate element ids. Live check in the PR.
+- **Open:** Owner: request indexing for the hire page in Search Console; decide on a separate business number if a WhatsApp or call option is wanted. Check Search Console late Dec for hire-intent queries.
+
+---
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |

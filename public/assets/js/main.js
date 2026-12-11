@@ -348,7 +348,7 @@
   const heroReview = keralaJourney?.querySelector("[data-hero-review]");
   const answerBlock = keralaJourney?.querySelector(".answer-block");
   if (mobileCta && heroReview) {
-    const blockers = keralaJourney.querySelectorAll(".site-footer, .cta-section");
+    const blockers = keralaJourney.querySelectorAll(".site-footer, .cta-section, [data-enquiry-form]");
     const updateDock = () => {
       const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
       const afterHero = heroReview.getBoundingClientRect().bottom <= headerBottom;

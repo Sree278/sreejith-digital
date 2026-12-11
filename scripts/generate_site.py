@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.3"
-ASSET_VERSION = "2026-12-07.1"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-11.4"
+ASSET_VERSION = "2026-12-11.4"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -109,6 +109,7 @@ PERSON_ID = BASE_URL + "/about/#person"
 BUSINESS_ID = BASE_URL + "/#business"
 WEBSITE_ID = BASE_URL + "/#website"
 CASE_STUDY_URL = "/case-studies/mindtech-solutions-mep-seo/"
+HIRE_URL = "/hire-freelance-seo-consultant/"
 RESULTS_DATE = "6 November 2026"
 AI_CITATION_DATE = "25 November 2026"
 
@@ -849,10 +850,10 @@ LOCATIONS = [
         "name": "Delhi NCR",
         "status": "Client results",
         "status_key": "results",
-        "title": "SEO Expert in Delhi NCR — Delhi, Gurugram, Noida",
-        "description": "SEO for Delhi NCR businesses with one regional strategy for Delhi, Gurugram and Noida. A client MEP page reached #4 on Google for its main NCR term (Nov 2026).",
-        "h1": "SEO expert in Delhi NCR",
-        "lede": "Delhi NCR is a region, not a city: Delhi, Gurugram and Noida sit in three different states. My client’s Delhi NCR page reached #4 on Google for its main term with one regional page — not three thin city pages.",
+        "title": "Freelance SEO Expert in Delhi NCR — Delhi, Gurugram, Noida",
+        "description": "Freelance SEO expert for Delhi NCR: one regional plan for Delhi, Gurugram and Noida. A client MEP page reached #4 on Google for its main NCR term (Nov 2026).",
+        "h1": "Freelance SEO expert in Delhi NCR",
+        "lede": "Delhi NCR is a region, not a city: Delhi, Gurugram and Noida sit in three different states. My client’s Delhi NCR page reached #4 on Google for its main term with one regional page — not three thin city pages. I’m an independent SEO consultant, not an agency.",
         "short": "One regional page, #4 on Google for the client’s main NCR term.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "Delhi NCR",
@@ -874,6 +875,8 @@ LOCATIONS = [
             "Remote delivery with scheduled calls",
         ],
         "faqs": [
+            ("Are you a freelance SEO consultant or an agency in Delhi NCR?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, an agency may suit you better."),
+            ("How much does a freelance SEO expert cost in Delhi NCR?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("One NCR page, or separate Delhi, Gurugram and Noida pages?", "Start with one regional page. Split a city out only when it has its own demand in Search Console, content that would be false for the other cities, and proof to show. Three near-identical pages is the classic doorway pattern."),
             ("Gurgaon or Gurugram?", "Use both naturally: the official name and the one people still type. Your own query data should decide which leads in the title."),
             ("Do I need a Delhi office to rank in NCR?", "No. You need to be honest about where you work and useful to people searching there. A fake local address puts your Google Business Profile and your credibility at risk."),
@@ -886,10 +889,10 @@ LOCATIONS = [
         "name": "Hyderabad",
         "status": "In progress",
         "status_key": "progress",
-        "title": "SEO Expert in Hyderabad | Sreejith Digital",
-        "description": "Remote SEO consulting for Hyderabad and Secunderabad businesses: technical SEO, B2B search and honest, dated reporting on work in progress.",
-        "h1": "SEO expert in Hyderabad",
-        "lede": "Hyderabad is active in my client work right now: a dedicated page built on the client’s Telangana projects. On 30 November 2026 it appeared on page one for “MEP contractors in Hyderabad” on one of two Google India checks from Kerala.",
+        "title": "Freelance SEO Expert in Hyderabad | Sreejith Digital",
+        "description": "Freelance SEO expert for Hyderabad and Secunderabad businesses: technical SEO, B2B search and honest, dated reporting from an independent consultant.",
+        "h1": "Freelance SEO expert in Hyderabad",
+        "lede": "Hyderabad is active in my client work right now: a dedicated page built on the client’s Telangana projects. On 30 November 2026 it appeared on page one for “MEP contractors in Hyderabad” on one of two Google India checks from Kerala. I’m an independent SEO consultant, not an agency.",
         "short": "Dated search results for a contractor serving Telangana.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "",
@@ -911,6 +914,8 @@ LOCATIONS = [
             "Dated progress reporting, including what hasn’t moved yet",
         ],
         "faqs": [
+            ("Are you a freelance SEO consultant or an agency in Hyderabad?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, an agency may suit you better."),
+            ("How much does a freelance SEO expert cost in Hyderabad?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("Why list a city where results aren’t in yet?", "Because it is true and it is useful. You can see the method working in other cities and judge the Hyderabad stage honestly."),
             ("Should I target Hyderabad and Secunderabad separately?", "Usually not. Cover both on one strong page unless Search Console shows separate demand and you have genuinely different things to say about each."),
             ("Is Telugu content worth creating?", "For commercial B2B services, English still dominates search. For consumer and local services it can help — check your query data before translating anything."),
@@ -962,10 +967,10 @@ LOCATIONS = [
         "name": "Kerala",
         "status": "Home state",
         "status_key": "home",
-        "title": "SEO Expert in Kerala — Kochi, Trivandrum, Calicut",
-        "description": "SEO consulting for small businesses in Kerala, with one-off and monthly options. Work directly with Sreejith in Malayalam or English.",
-        "h1": "SEO expert in Kerala",
-        "lede": "I help small businesses in Kerala get found for the services they sell. I’m from Thrissur, based in Chennai and available for consulting calls in Malayalam or English.",
+        "title": "Freelance SEO Expert in Kerala — Kochi, Trivandrum, Calicut",
+        "description": "Freelance SEO expert for Kerala small businesses, with one-off and monthly options. Work directly with Sreejith, not an agency, in Malayalam or English.",
+        "h1": "Freelance SEO expert in Kerala",
+        "lede": "I help small businesses in Kerala get found for the services they sell. I’m from Thrissur, based in Chennai and available for consulting calls in Malayalam or English. I’m an independent SEO consultant, not an agency.",
         "short": "Where I’m from: a Kerala hub with pages for eight cities.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "",
@@ -994,7 +999,7 @@ LOCATIONS = [
                 f"{SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, including a progress update. "
                 "We agree the work and who will implement it before starting.",
             ),
-            ("Should I hire an SEO company in Kerala or a dedicated SEO expert?", "An agency suits you if you need many services at once — ads, social media, design and SEO — handled by a team. A dedicated SEO expert suits you if you want one accountable specialist leading the strategy and the hands-on work. That is how I work: you deal with me directly, from audit to release."),
+            ("Should I hire an SEO company in Kerala or a freelance SEO expert?", "An agency suits you if you need many services at once — ads, social media, design and SEO — handled by a team. A freelance SEO expert suits you if you want one accountable specialist leading the strategy and the hands-on work. That is how I work: you deal with me directly, from audit to release."),
             ("What should I look for when hiring an SEO expert in Kerala?", "Dated results you can check — the search term, the page that ranked and the date — a written plan before any work starts, clarity on who does the work, honest timelines without ranking guarantees, and reporting tied to enquiries. Be wary of unverified “No. 1” claims and of Google Maps listings with keywords stuffed into the business name, which Google’s guidelines prohibit."),
             ("Can you improve my local Google rankings in Kerala?", "Local rankings depend mostly on your Google Business Profile, your reviews, your relevance and how close you are to the searcher. I fix the profile, build pages for the places you really serve and clean up listings elsewhere, then report Maps and organic positions separately. Nobody can promise a position; reviews from real customers matter most in the map pack."),
             ("Do you work with ecommerce businesses in Kerala?", "Yes. Kerala stores selling spices, handloom, Ayurveda products, snacks or jewellery usually need national rather than local SEO: category and product pages that can rank across India, product structured data, and fixing the crawl waste that filters and duplicate product URLs create."),
@@ -1232,9 +1237,9 @@ STATE_CITIES = {
         "alt_names": [],
         "wiki": "Malappuram",
         "district": "Malappuram",
-        "title": "SEO Expert in Malappuram | Sreejith Digital",
-        "description": "SEO for Malappuram businesses: education, Ayurveda, hospitals and trade, with customers at home and in the Gulf. Remote from Chennai, with dated reporting.",
-        "h1": "SEO expert in Malappuram",
+        "title": "Freelance SEO Expert in Malappuram | Sreejith Digital",
+        "description": "Freelance SEO expert for Malappuram businesses: education, Ayurveda, hospitals and trade, with customers at home and in the Gulf. Dated reporting.",
+        "h1": "Freelance SEO expert in Malappuram",
         "lede": "Kerala’s migration surveys have repeatedly found more emigrants from Malappuram than from any other district, so many customers here search from Dubai, Riyadh or Doha. I help Malappuram institutes, hospitals, Ayurveda brands and traders reach both the family at home and the earner abroad.",
         "short": "Education, Ayurveda, hospitals and a large Gulf audience.",
         "economy_heading": "What Malappuram businesses need from search",
@@ -1250,6 +1255,8 @@ STATE_CITIES = {
         ],
         "areas": ["Malappuram town", "Manjeri", "Tirur", "Perinthalmanna", "Kottakkal", "Kondotty", "Nilambur", "Ponnani", "Valanchery", "Tirurangadi"],
         "faqs": [
+            ("Are you a freelance SEO consultant or an agency in Malappuram?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, a company with a team may suit you better."),
+            ("How much does a freelance SEO expert cost in Malappuram?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("My customers’ families decide from the Gulf. What should the website do?", "Answer their questions without a phone call: prices or fee ranges, documents, timelines and how payment works from abroad. Then track enquiries by country, so you can see how much of your business the Gulf audience drives."),
             ("Is Malayalam content worth it in Malappuram?", "Check your Search Console queries first. If people search in Malayalam or Manglish for your services, a few well-written Malayalam pages can work; translating the whole site rarely pays off."),
             ("Do you work with businesses in Tirur, Manjeri and Perinthalmanna?", "Yes. I work with businesses anywhere in Malappuram district, remotely. If you serve several towns, your site should cover each one where you genuinely operate, with details that are specific to that town."),
@@ -1328,9 +1335,9 @@ STATE_CITIES = {
         "alt_names": ["Palghat"],
         "wiki": "Palakkad",
         "district": "Palakkad",
-        "title": "SEO Expert in Palakkad | Sreejith Digital",
-        "description": "SEO for Palakkad businesses: Kanjikode manufacturers, rice and agri brands, hospitals and institutes, with Coimbatore next door. Remote, with dated reporting.",
-        "h1": "SEO expert in Palakkad",
+        "title": "Freelance SEO Expert in Palakkad | Sreejith Digital",
+        "description": "Freelance SEO expert for Palakkad businesses: Kanjikode manufacturers, agri brands, hospitals and institutes, with Coimbatore next door.",
+        "h1": "Freelance SEO expert in Palakkad",
         "lede": "Palakkad sits on the Palakkad Gap, the main road and rail route between Kerala and Tamil Nadu, and its businesses often sell into Coimbatore as much as Kochi. I help Palakkad manufacturers, agri brands, hospitals and institutes rank across that corridor.",
         "short": "Manufacturing, agri brands and the Coimbatore corridor.",
         "economy_heading": "What Palakkad businesses need from search",
@@ -1346,6 +1353,8 @@ STATE_CITIES = {
         ],
         "areas": ["Palakkad town", "Kanjikode", "Ottapalam", "Shoranur", "Chittur", "Mannarkkad", "Alathur", "Pattambi", "Kalpathy", "Walayar"],
         "faqs": [
+            ("Are you a freelance SEO consultant or an agency in Palakkad?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, a company with a team may suit you better."),
+            ("How much does a freelance SEO expert cost in Palakkad?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("Should a Palakkad manufacturer target Coimbatore too?", "If you sell there, yes. Name the areas you really supply on your service and product pages, and make sure the specifications Coimbatore buyers compare are on the page, not only in a brochure."),
             ("Is Tamil content useful in Palakkad?", "Sometimes. Parts of the district are bilingual and some buyers search in Tamil. Check your Search Console queries first and add Tamil pages only where people are searching that way."),
             ("Can a rice or agri brand sell online through search?", "Yes, with proper product pages: origin, variety, packing sizes, shipping and certifications. Product structured data helps search engines understand prices and availability."),
@@ -1361,10 +1370,10 @@ STATE_CITIES = {
           'wiki': 'Coimbatore',
           'district': 'Coimbatore',
           'status_label': 'Same state',
-          'title': 'SEO Expert in Coimbatore | Sreejith Digital',
-          'description': 'SEO expert in Coimbatore for textile, pump, foundry, IT park and hospital firms: pages '
+          'title': 'Freelance SEO Expert in Coimbatore | Sreejith Digital',
+          'description': 'Freelance SEO expert in Coimbatore for textile, pump, foundry, IT park and hospital firms: pages '
                          'that answer buyers’ checks and reporting tied to enquiries.',
-          'h1': 'SEO expert in Coimbatore',
+          'h1': 'Freelance SEO expert in Coimbatore',
           'lede': 'Coimbatore’s buyers range from textile-mill procurement teams and pump exporters to TIDEL Park '
                   'software firms and hospital departments. I help those businesses build pages around the questions '
                   'their buyers actually ask, from Chennai in the same state.',
@@ -1404,10 +1413,10 @@ STATE_CITIES = {
                     'Kalapatti',
                     'Ganapathy',
                     'Saibaba Colony'],
-          'faqs': [('Should I hire an SEO company in Coimbatore or a dedicated expert?',
+          'faqs': [('Should I hire an SEO company in Coimbatore or a freelance SEO expert?',
                     'If a textile machinery exporter needs a new website, ads, social media and SEO coordinated by '
                     'one team, a company can fit. If a pump manufacturer wants one person to audit specification '
-                    'pages, fix indexation and report enquiries, a dedicated expert fits. I lead the work '
+                    'pages, fix indexation and report enquiries, a freelance SEO expert fits. I lead the work '
                     'from Chennai.'),
                    ('Can a TIDEL Park software firm target buyers outside Coimbatore?',
                     'Yes, and that is usually the right goal. Buyers in Chennai, Bengaluru or overseas rarely search '
@@ -2407,12 +2416,12 @@ RESOURCE_HIRE_LINKS = {
     "choosing-seo-keywords-that-convert": "Hiring searches show the pattern well: a person to hire plus a place. You can see the pages I built for two of them, [freelance SEO expert in Kochi](/locations/kerala/kochi/) and [freelance SEO expert in Thrissur](/locations/kerala/thrissur/).",
     "local-seo-foundation-checklist": "If you run a business in Kerala and want this foundation set up for you, see how I work as a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
     "practical-seo-measurement": "This is the same setup I use with clients, whether they find me as an [independent SEO consultant](/services/seo-consulting/) or as a [freelance SEO expert in Bengaluru](/locations/bengaluru/).",
-    "seo-cost-india": "For what one consultant charges, see my [independent SEO consultant](/services/seo-consulting/) page. The pages for a [freelance SEO expert in Chennai](/locations/chennai/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) answer the cost question for those cities too.",
-    "choose-seo-consultant-india": "If you are weighing up an [independent SEO consultant](/services/seo-consulting/), the same questions apply city by city. Here is how I answer them as a [freelance SEO expert in Chennai](/locations/chennai/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/).",
+    "seo-cost-india": "For what one consultant charges, see how to [hire a freelance SEO consultant](/hire-freelance-seo-consultant/) and my [independent SEO consultant](/services/seo-consulting/) page. The pages for a [freelance SEO expert in Chennai](/locations/chennai/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) answer the cost question for those cities too.",
+    "choose-seo-consultant-india": "If you are weighing up an [independent SEO consultant](/services/seo-consulting/), see how [hiring me works](/hire-freelance-seo-consultant/). The same questions apply city by city. Here is how I answer them as a [freelance SEO expert in Chennai](/locations/chennai/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/).",
     "local-seo-indian-businesses": "For Kerala businesses, the pages for a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/) show how this strategy is applied locally.",
     "seo-vs-google-ads-india": "If SEO turns out to be the better fit and you want one person to run it, see how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/).",
     "location-pages-without-doorway-risk": "My own city pages are built to this test. Compare the pages for a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/) and a [freelance SEO expert in Chennai](/locations/chennai/).",
-    "seo-consultant-vs-agency-india": "If a consultant suits you better, my [independent SEO consultant](/services/seo-consulting/) page sets out the scope and prices, and the pages for a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) cover those cities.",
+    "seo-consultant-vs-agency-india": "If a consultant suits you better, see how to [hire a freelance SEO consultant](/hire-freelance-seo-consultant/). My [independent SEO consultant](/services/seo-consulting/) page sets out the scope and prices, and the pages for a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) cover those cities.",
     "choose-seo-expert-kerala": "If you are in Kerala, these pages explain how I work as a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/), a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
     "geo-aeo-what-to-expect": "If you want help with this as a small business, see how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
 }
@@ -2454,6 +2463,7 @@ STATIC_LABELS = {
     "resources": "Resources",
     "case-studies": "Case studies",
     "free-seo-review": "Free SEO review",
+    "hire-freelance-seo-consultant": "Hire a freelance SEO consultant",
     "contact": "Contact",
     "thank-you": "Thank you",
     "privacy": "Privacy Policy",
@@ -2711,6 +2721,7 @@ def render_footer() -> str:
             ("Industries", "/industries/"),
             ("Locations", "/locations/"),
             ("Resources", "/resources/"),
+            ("Hire a freelance SEO consultant", HIRE_URL),
             ("Free SEO review", "/free-seo-review/"),
             ("Contact", "/contact/"),
         ]
@@ -3297,6 +3308,39 @@ def kerala_hero_review() -> str:
 </div>"""
 
 
+def inline_review_section(*, form_location: str, title: str, text: str) -> str:
+    """The short free-review form on the landing page itself, so a visitor can ask without changing page."""
+    return f'''<section class="section review-form-section inline-review" id="review-form">
+  <div class="container contact-layout">
+    <div class="contact-form-wrap">
+      <div class="contact-form-head">
+        <p class="eyebrow">Free SEO review</p>
+        <h2>{e(title)}</h2>
+        <p>{e(text)}</p>
+      </div>
+      {enquiry_form(offer="Free SEO review", form_location=form_location, message_required=False, website_required=True, submit_label="Request my free review", compact=True)}
+    </div>
+    <aside class="contact-aside">
+      <div class="aside-panel">
+        <p class="eyebrow">What happens next</p>
+        <h3>Three steps, no obligation</h3>
+        <ol class="mini-steps">
+          <li><span>01</span><p><strong>Send</strong><br>Your website and goal. Three fields are required.</p></li>
+          <li><span>02</span><p><strong>Review</strong><br>I read the site, the search results and your competitors myself.</p></li>
+          <li><span>03</span><p><strong>Decide</strong><br>You get the three changes I’d make first, usually within one business day.</p></li>
+        </ol>
+      </div>
+      <div class="aside-panel">
+        <p class="eyebrow">Before you hire</p>
+        <h3>What you can check</h3>
+        {check_list([f"Published fees: from {SEO_STARTER_FEE} a month or {SEO_HOURLY_FEE} an hour", f"Dated client results, recorded {RESULTS_DATE}", "One independent consultant, not an agency", "No ranking guarantees"])}
+        <a class="btn btn--secondary btn--full" href="{HIRE_URL}">How hiring me works <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </div>
+</section>'''
+
+
 def service_cards(items: list[dict], columns: int = 3) -> str:
     return card_grid(
         [
@@ -3341,12 +3385,13 @@ BUDGET_OPTIONS = [
 ]
 
 
-def enquiry_form(*, offer: str, form_location: str, message_required: bool, website_required: bool, submit_label: str) -> str:
+def enquiry_form(*, offer: str, form_location: str, message_required: bool, website_required: bool, submit_label: str, compact: bool | None = None) -> str:
     service_options = "".join(
         f'<option value="{e(item["name"])}">{e(item["name"])}</option>' for item in SERVICES
     )
     budget_options = "".join(f'<option value="{e(value)}">{e(value)}</option>' for value in BUDGET_OPTIONS)
-    compact = form_location == "free-seo-review"
+    if compact is None:
+        compact = form_location == "free-seo-review"
     next_key = ' enterkeyhint="next"' if compact else ""
     website_keys = ' inputmode="url" enterkeyhint="next"' if compact else ""
     star = ' <span aria-hidden="true">*</span>'
@@ -3465,7 +3510,7 @@ def home_page() -> None:
       <p class="eyebrow eyebrow--pill">Independent SEO consultant · Chennai · Across India</p>
       <h1>Freelance SEO expert in India</h1>
       <p class="hero-tagline">For businesses that need enquiries, not just traffic.</p>
-      <p class="hero-lede">I’m {e(OWNER_NAME)}, a freelance SEO consultant — originally from Thrissur, Kerala, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
+      <p class="hero-lede">I’m {e(OWNER_NAME)}, a <a href="{HIRE_URL}">freelance SEO consultant</a> — originally from Thrissur, Kerala, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
         <a class="btn btn--secondary" href="{CASE_STUDY_URL}">See the case study</a>
@@ -3840,6 +3885,13 @@ def service_page(service: dict) -> None:
                 "href": "/resources/seo-consultant-vs-agency-india/",
                 "link_label": "Compare the options",
             },
+            {
+                "tag": "Next step",
+                "title": "Hire a freelance SEO consultant",
+                "text": "How hiring me works: published fees, a free written review and a written scope before work starts.",
+                "href": HIRE_URL,
+                "link_label": "See how hiring works",
+            },
         ]
         related_resources_html = f'''<section class="section section--surface">
   <div class="container">
@@ -3850,7 +3902,7 @@ def service_page(service: dict) -> None:
         <p class="section-intro">Use these guides to assess fit and decide what kind of SEO support your business needs.</p>
       </div>
     </div>
-    {card_grid(guide_cards, 2)}
+    {card_grid(guide_cards, 3)}
   </div>
 </section>'''
     main = f'''{page_hero(
@@ -3909,7 +3961,7 @@ def service_page(service: dict) -> None:
   </div>
 </section>
 
-{cta_section("Want this scoped for your site?", "Send your website and goal. The free review will tell you whether this service is the right place to start.")}
+{inline_review_section(form_location="service-seo-consulting", title="Want an independent view of your site?", text="Send your website and goal. The free review tells you the three changes I’d make first and whether consulting is the right place to start.") if service["slug"] == "seo-consulting" else cta_section("Want this scoped for your site?", "Send your website and goal. The free review will tell you whether this service is the right place to start.")}
 '''
     write_page(
         path=path,
@@ -4422,7 +4474,7 @@ def location_page(location: dict) -> None:
   </div>
 </section>
 
-{cta_section(f'Growing in {location["name"]}?', "Send your website and the cities you serve. You’ll get the three changes I’d make first.")}
+{inline_review_section(form_location=f'location-{location["slug"]}', title=f'Growing in {location["name"]}? Send your website', text="Tell me the cities you serve. You’ll get the three changes I’d make first, in writing.")}
 '''
     write_page(
         path=path,
@@ -4617,7 +4669,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
   </div>
 </section>
 
-{cta_section(f"Growing in {label}?", "Send your website and the areas you serve. You’ll get the three changes I’d make first.")}
+{inline_review_section(form_location=f'city-{city["slug"]}', title=f"Growing in {label}? Send your website", text="Tell me the areas you serve. You’ll get the three changes I’d make first, in writing.")}
 '''
     write_page(
         path=path,
@@ -4982,6 +5034,128 @@ def case_study_page(study: dict) -> None:
         main=main,
         schema_extra=[article_schema],
         og_type="article",
+    )
+
+
+def hire_page() -> None:
+    path = HIRE_URL
+    faqs = [
+        ("How much does it cost to hire you as a freelance SEO consultant?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, and larger plans give more time and wider scope. The free review comes first, so you know what the work would involve before you pay anything."),
+        ("Who does the work: you or a team?", "I do. You deal with one independent consultant, not an account manager. Your developers or writers can implement the recommendations while I provide direction and review; any hands-on work is agreed in the written scope."),
+        ("Do you work with businesses outside Chennai?", "Yes. I’m based in Chennai and work remotely with businesses across India. Calls are in English or Malayalam."),
+        ("Do you guarantee page-one rankings?", "No. Nobody controls Google’s results. I publish dated client results and tell you what is realistic in your market before we start."),
+        ("What access do you need?", "Read-only access to Google Search Console and Google Analytics is usually enough to start. I never ask for your passwords."),
+        ("How do we start?", "Send your website through the form on this page. I reply with the three changes I’d make first, usually within one business day. Work begins only when we both agree a defined scope in writing."),
+    ]
+    hero_aside = f'''<div class="aside-panel">
+  <p class="eyebrow">Published fees</p>
+  <h3>Know the cost before you ask</h3>
+  {check_list([f"One-off consulting: {SEO_HOURLY_FEE} an hour", f"Monthly SEO: from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours", "Free written review first", "No ranking guarantees"])}
+  <a class="btn btn--primary btn--full" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>
+</div>'''
+    steps = numbered_steps([
+        ("Send your website", "Three required fields: your name, email and website. Add your goal if you like."),
+        ("Get a written reply", "I review the site, the search results and your competitors myself, and reply with the three changes I’d make first, usually within one business day."),
+        ("Agree the scope", "If working together makes sense, we agree in writing what I do, who implements it and how many hours it takes."),
+        ("Share read-only access", "Search Console and Analytics with read-only access. No passwords."),
+        ("Work and report", "I do the agreed work within the stated hours and send a dated update, including what didn’t move."),
+    ])
+    rows = [
+        ("Who you deal with", "The consultant who does the work", "An account manager and a team", "Whoever takes the job"),
+        ("Pricing", "Usually hourly or a monthly retainer", "Usually monthly packages", "Usually per gig or task"),
+        ("Best for", "Strategy, audits and senior judgement", "Several services run by one team, such as ads, design and SEO", "Small, clearly defined tasks"),
+        ("Check before hiring", "Dated results and a written scope", "Who will actually work on your site", "Reviews and what the gig includes"),
+    ]
+    table_rows = "".join(
+        f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>" for a, b, c, d in rows
+    )
+    service_schema = {
+        "@type": "Service",
+        "@id": BASE_URL + path + "#service",
+        "name": "Freelance SEO consulting",
+        "serviceType": "SEO consulting",
+        "description": "Hire Sreejith, an independent SEO consultant in India: published fees, a free written review first and a written scope before work starts.",
+        "provider": {"@id": BUSINESS_ID},
+        "areaServed": {"@type": "Country", "name": "India"},
+        "url": BASE_URL + path,
+    }
+    main = f'''{page_hero(
+        path=path,
+        eyebrow="Hire a freelance SEO consultant",
+        title="Hire a freelance SEO consultant in India",
+        lede=f"I’m {OWNER_NAME}, an independent SEO consultant based in {OWNER_BASE_CITY}, working on SEO since {OWNER_SEO_SINCE}. You work with me directly, the fees are published and you get a free written review before you decide.",
+        meta=["One consultant, not an agency", "Remote across India", "English or Malayalam"],
+        aside=hero_aside,
+    )}
+
+<section class="section section--tight">
+  <div class="container">
+    {answer_block(f"To hire me, send your website through the form below. You get a free written review first. Monthly SEO starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, one-off consulting is {SEO_HOURLY_FEE} an hour, and work starts only after we agree the scope in writing.")}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {section_header("How hiring works", "Five steps from enquiry to first report")}
+    {steps}
+  </div>
+</section>
+
+{pricing_section("seo")}
+
+<section class="section section--surface">
+  <div class="container">
+    {section_header("Compare your options", "Freelancer, agency or marketplace?", "Each can be the right choice. This is how they usually differ, so you can pick for your situation.")}
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption>How the three ways to hire SEO help usually differ</caption>
+        <thead><tr><th scope="col">Question</th><th scope="col">Independent consultant</th><th scope="col">SEO agency</th><th scope="col">Freelance marketplace</th></tr></thead>
+        <tbody>{table_rows}</tbody>
+      </table>
+    </div>
+    <p class="table-note">General patterns, not rules. Read the <a href="/resources/seo-consultant-vs-agency-india/">consultant vs agency guide</a> and the <a href="/resources/seo-cost-india/">SEO cost guide</a> for more detail.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      {section_header("Before you hire", "What you can check today", "Dated client results, the method behind them and what didn’t work.", ("Read the case study", CASE_STUDY_URL))}
+    </div>
+    <div>
+      {proof_strip()}
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container split-section">
+    <div>
+      <h2>A good fit if</h2>
+      {check_list(["You want senior judgement on what to fix first", "You have someone to make site changes, or want hands-on help scoped in", "You prefer plain, dated reporting over dashboards"])}
+    </div>
+    <div>
+      <h2>Not a fit if</h2>
+      {check_list(["You need guaranteed page-one rankings", "You want bulk links or mass-produced content", "You need a large team working full time"])}
+    </div>
+  </div>
+</section>
+
+{inline_review_section(form_location="hire-page", title="Send your website for a free review", text="You’ll get the three changes I’d make first and an honest view on whether hiring a consultant makes sense for you now.")}
+
+<section class="section">
+  <div class="container">
+    {section_header("Questions", "Hiring a freelance SEO consultant")}
+    {faq_html(faqs)}
+  </div>
+</section>
+'''
+    write_page(
+        path=path,
+        title="Hire a Freelance SEO Consultant in India | Sreejith Digital",
+        description=f"Hire an independent SEO consultant in India. Published fees from {SEO_STARTER_FEE} a month or {SEO_HOURLY_FEE} an hour, a free written review first and a written scope.",
+        main=main,
+        schema_extra=[service_schema, faq_schema(faqs)],
     )
 
 
@@ -5372,6 +5546,7 @@ def main() -> None:
     case_studies_hub()
     for study in CASE_STUDIES:
         case_study_page(study)
+    hire_page()
     free_review_page()
     contact_page()
     thank_you_page()
