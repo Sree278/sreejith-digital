@@ -329,6 +329,12 @@ test("enquiry email carries one paste-ready row for the lead sheet", () => {
   const cells = row.split("\t");
   assert.equal(cells.length, 13);
   assert.deepEqual(cells, ["2026-12-11", "SD-20261211-ABC123", "Asha K", "/contact/", "/seo-consultant-kochi/", "google.com", "", "Local SEO", "Open", "", "", "", ""]);
+
+  const risky = context.leadSheetRow({ name: "=HYPERLINK(\"x\")", service: "+1", campaign: "-2", device: "@SUM(1)" }).split("\t");
+  assert.equal(risky[2], "'=HYPERLINK(\"x\")");
+  assert.equal(risky[6], "'-2");
+  assert.equal(risky[7], "'+1");
+  assert.equal(risky[10], "'@SUM(1)");
 });
 
 test("a visit story is kept only with analytics consent and records pages and actions", () => {
