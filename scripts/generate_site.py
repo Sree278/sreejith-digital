@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-07.1"
+SITE_VERSION = "2026-12-11.1"
 ASSET_VERSION = "2026-12-07.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -31,6 +31,11 @@ SEO_HOURLY_FEE = "₹1,000"
 DEFAULT_DESCRIPTION = (
     "SEO expert in India, based in Chennai. SEO services for technical, "
     "local and AI search — with dated client results, not ranking promises."
+)
+HOME_TITLE = "Freelance SEO Expert in India | Sreejith Digital"
+HOME_DESCRIPTION = (
+    "Freelance SEO expert and independent consultant in India, based in Chennai. "
+    "Technical, local and AI search SEO, with dated results, not ranking promises."
 )
 
 # ---------------------------------------------------------------------------
@@ -1077,10 +1082,10 @@ STATE_CITIES = {
         "alt_names": ["Cochin", "Ernakulam"],
         "wiki": "Kochi",
         "district": "Ernakulam",
-        "title": "SEO Expert in Kochi (Ernakulam) | Sreejith Digital",
-        "description": "SEO expert for Kochi and Ernakulam businesses: technical audits for Kakkanad firms, contractors and service providers. Request a written review.",
-        "h1": "SEO expert in Kochi",
-        "lede": "If you run an MEP or fit-out business in Kalamassery, I can help buyers find the trades you handle, see your completed projects and request a quote. For a Kakkanad technology firm, I start with a technical audit of the service pages prospective clients use to shortlist suppliers.",
+        "title": "Freelance SEO Expert in Kochi (Ernakulam) | Sreejith Digital",
+        "description": "Freelance SEO expert for Kochi and Ernakulam businesses: technical audits for Kakkanad firms, contractors and service providers. Request a written review.",
+        "h1": "Freelance SEO expert in Kochi",
+        "lede": "If you run an MEP or fit-out business in Kalamassery, I can help buyers find the trades you handle, see your completed projects and request a quote. For a Kakkanad technology firm, I start with a technical audit of the service pages prospective clients use to shortlist suppliers. I'm an independent SEO consultant, not an agency.",
         "short": "Kerala’s commercial centre: Infopark, the port, retail and tourism.",
         "economy_heading": "What Kochi businesses need from search",
         "economy": [
@@ -1096,7 +1101,8 @@ STATE_CITIES = {
         "areas": ["Kakkanad", "Edappally", "Vyttila", "Palarivattom", "Kaloor", "MG Road", "Fort Kochi", "Kalamassery", "Aluva", "Tripunithura"],
         "faqs": [
             ("Should my Kochi business target “Kochi”, “Cochin” or “Ernakulam”?", "All three are searched. Lead with the name your customers use (check your Search Console queries), mention the others once where it reads naturally, and use locality names like Kakkanad or Edappally where you actually serve. Don’t build a separate page for each name; that is duplication."),
-            ("Should I choose an SEO company or an SEO expert for my Kochi business?", "If you want ads, social media, design and SEO run by one team, an agency fits. If you want one accountable person doing the strategy and hands-on SEO, an expert fits. I lead every engagement myself and work with Kochi businesses remotely."),
+            ("Should I choose an SEO company or a freelance SEO expert for my Kochi business?", "If you want ads, social media, design and SEO run by one team, an agency fits. If you want one accountable person doing the strategy and hands-on SEO, an expert fits. I lead every engagement myself and work with Kochi businesses remotely."),
+            ("How much does a freelance SEO expert cost in Kochi?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("Can an Infopark company rank outside Kerala?", "Yes, and that is usually the right goal. Product and service firms in Kochi rarely need the city in their keywords. They need pages built around what buyers in Bengaluru, the Gulf or overseas type, plus proof those buyers trust."),
             ("How long does SEO take for a Kochi business?", "There is no reliable fixed timeline: the site's starting point, competition, indexing and how quickly changes are implemented all matter. In my published case study, five commercial terms reached page 1 in about three months in other markets; that is one dated result, not a forecast for Kochi."),
             ("Do you have an office in Kochi?", "No. I’m from Thrissur and based in Chennai. I work with Kochi businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
@@ -1146,9 +1152,9 @@ STATE_CITIES = {
         "alt_names": ["Calicut"],
         "wiki": "Kozhikode",
         "district": "Kozhikode",
-        "title": "SEO Expert in Calicut (Kozhikode) | Sreejith Digital",
-        "description": "SEO for Calicut (Kozhikode) businesses: hospitals, traders, food brands and Cyberpark firms, many selling to the Gulf. Remote, with dated, honest reporting.",
-        "h1": "SEO expert in Calicut",
+        "title": "Freelance SEO Expert in Calicut (Kozhikode) | Sreejith Digital",
+        "description": "Freelance SEO expert for Calicut (Kozhikode): hospitals, traders, food brands and Cyberpark firms, many selling to the Gulf. Dated, honest reporting.",
+        "h1": "Freelance SEO expert in Calicut",
         "lede": "Calicut businesses often sell to two audiences at once: customers in Kozhikode and Malayalis working in the Gulf. I help Kozhikode hospitals, traders, food brands and Cyberpark firms rank for both — on Google Maps locally and in search further afield — with dated reporting. I'm an independent SEO consultant, not an agency.",
         "short": "Trade, food, hospitals and Cyberpark — with a large Gulf audience.",
         "economy_heading": "SEO services Calicut businesses need from search",
@@ -1168,9 +1174,10 @@ STATE_CITIES = {
         "faqs": [
             ("Should my site say Calicut or Kozhikode?", "Both, in different places. Searchers mostly type “Calicut”, so use it in titles and headings where it reads naturally. Use “Kozhikode” in your address, Google Business Profile and structured data, which follow the official name."),
             ("Most of my customers’ decision-makers are in the Gulf. Can SEO reach them?", "Yes. Build pages that answer questions asked from abroad, make enquiry and payment easy across time zones, and report enquiries by country so you can see what the Gulf audience is worth."),
-            ("Do I need an SEO company in Calicut, or will one expert do?", "For SEO alone, one experienced expert is usually enough for a Calicut business, and you deal directly with the person doing the work. If you also need ads, social media and design run together, a company with a team may suit you better."),
+            ("Do I need an SEO company in Calicut, or will one freelance expert do?", "For SEO alone, one experienced freelance expert is usually enough for a Calicut business, and you deal directly with the person doing the work. If you also need ads, social media and design run together, a company with a team may suit you better."),
             ("Does a Calicut shop need a Google Business Profile?", "If customers visit you or you visit them, yes — it is usually the fastest local win. Keep the name exactly as it appears on your signboard; adding keywords to the name breaks Google’s guidelines and can get the profile suspended."),
-            ("Are you an SEO company or an agency in Calicut?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, a company with a team may suit you better."),
+            ("Are you a freelance SEO consultant or an agency in Calicut?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, a company with a team may suit you better."),
+            ("How much does a freelance SEO expert cost in Calicut?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("Do you do ecommerce SEO for Calicut sellers?", "Yes, for stores and brands that sell online: category and product page structure, product data, speed, reviews and enquiry paths, measured by orders or enquiries and not rankings alone. Results depend on the catalogue, the competition and how established the site is, so I report on dated evidence and make no promises."),
             ("Can SEO help my Calicut business appear in AI answers?", "It can improve the odds, but nobody can guarantee a mention. The work is practical: put the direct answer at the top of key pages, keep business facts consistent across your site and Google profile, mark up pages correctly and make sure search crawlers are not blocked. I track which questions you appear for and report it by date."),
             ("Do you have an office in Calicut?", "No. I’m from Thrissur and based in Chennai. I work with Calicut businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
@@ -1184,9 +1191,9 @@ STATE_CITIES = {
         "alt_names": ["Trichur"],
         "wiki": "Thrissur",
         "district": "Thrissur",
-        "title": "SEO Expert in Thrissur | Sreejith Digital",
-        "description": "SEO expert from Thrissur for local businesses. Get a written review, clear priorities and support in Malayalam or English.",
-        "h1": "SEO expert in Thrissur",
+        "title": "Freelance SEO Expert in Thrissur | Sreejith Digital",
+        "description": "Freelance SEO expert from Thrissur for local businesses. Work directly with an independent consultant, in Malayalam or English.",
+        "h1": "Freelance SEO expert in Thrissur",
         "lede": "Thrissur is my home town — and home to some of India’s best-known jewellery and banking brands, so local businesses compete with big names and big budgets. I help Thrissur firms win where size doesn’t decide: specific product and service pages, Google Maps and the trust signals buyers check. I'm an independent SEO consultant, not an agency.",
         "status_label": "Home town",
         "short": "My home town: jewellery, banking, hospitals and temple towns.",
@@ -1204,10 +1211,11 @@ STATE_CITIES = {
         "areas": ["Swaraj Round", "Punkunnam", "Ayyanthole", "Poonkunnam", "Guruvayur", "Kunnamkulam", "Irinjalakuda", "Chalakudy", "Kodungallur", "Wadakkanchery"],
         "faqs": [
             ("Can a small Thrissur jeweller compete with the national chains?", "Not for “jewellery”, but yes for specific searches: product types, bridal collections, hallmark questions and your locality. Detailed product pages, real photos and a strong Google profile can beat a chain’s generic page."),
-            ("How can an SEO expert help my Thrissur business?", "I start with a written baseline, identify technical and content priorities, and report progress in plain language. I work remotely from Chennai in Malayalam or English, and Thrissur is my home town."),
+            ("How can a freelance SEO expert help my Thrissur business?", "I start with a written baseline, identify technical and content priorities, and report progress in plain language. I work remotely from Chennai in Malayalam or English, and Thrissur is my home town."),
             ("Is SEO different for banks and finance companies?", "Yes. Google treats financial pages as high-stakes, so they need clear terms, named authors or reviewers, regulator details and consistent branch information. Every claim should be checked by compliance before it goes live."),
             ("When should Guruvayur hotels and wedding services start?", "Several months before the main wedding dates. Pages need time to rank, and the useful ones answer specific questions — packages, capacity, distance from the temple — rather than describing the town."),
-            ("Are you an SEO company or an agency in Thrissur?", "I'm an independent SEO consultant, not an agency. You deal directly with the person doing the work, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together under one roof, an agency may suit you better."),
+            ("Are you a freelance SEO consultant or an agency in Thrissur?", "I'm an independent SEO consultant, not an agency. You deal directly with the person doing the work, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together under one roof, an agency may suit you better."),
+            ("How much does a freelance SEO expert cost in Thrissur?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("Do you have an office in Thrissur?", "No office — Thrissur is my home town. I’m now based in Chennai, work with Thrissur businesses remotely in Malayalam or English, and meet in person when I’m back in Kerala. I won’t list an address I don’t have."),
         ],
         "nearby": ["kochi", "palakkad", "malappuram"],
@@ -3408,6 +3416,7 @@ def home_page() -> None:
     homepage_faqs = [
         ("What does an SEO consultant do?", "An SEO consultant finds what is stopping a website from being found and trusted, sets priorities, and helps ship the fixes — technical, content and local — then measures the effect on enquiries. You deal with one accountable specialist rather than an account manager."),
         ("Do you work with businesses outside Chennai?", "Yes. I’m based in Chennai and work remotely with businesses across India. I have pages for Bengaluru, Delhi NCR, Hyderabad, Chennai, Kerala and Tamil Nadu — plus eight Kerala cities and Coimbatore, Madurai and Salem — each with an honest status."),
+        ("How much does a freelance SEO consultant cost?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
         ("Do you guarantee rankings?", "No. Nobody controls Google’s rankings. What I show instead is dated client results — including the terms that haven’t reached page 1 yet — and the method behind them."),
         ("How long does SEO take for a business like mine?", "Brand searches and niche long-tail terms can move within weeks to a few months; competitive city terms usually take six months or more. The case study shows one client reaching page 1 for five terms in about three months, but every market is different."),
         ("What is AI search optimisation, and do I need it?", "It is making sure Google’s AI Overviews and assistants like ChatGPT can identify your business and cite it. Google says it is still SEO; the extra emphasis is entity clarity and third-party mentions. If your buyers ask AI tools for shortlists, it matters."),
@@ -3419,10 +3428,10 @@ def home_page() -> None:
     main = f'''<section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow eyebrow--pill">Senior SEO consultant · Chennai · Across India</p>
-      <h1>SEO expert in India</h1>
+      <p class="eyebrow eyebrow--pill">Independent SEO consultant · Chennai · Across India</p>
+      <h1>Freelance SEO expert in India</h1>
       <p class="hero-tagline">For businesses that need enquiries, not just traffic.</p>
-      <p class="hero-lede">I’m {e(OWNER_NAME)} — originally from Thrissur, Kerala, based in Chennai. I combine SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
+      <p class="hero-lede">I’m {e(OWNER_NAME)}, a freelance SEO consultant — originally from Thrissur, Kerala, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
         <a class="btn btn--secondary" href="{CASE_STUDY_URL}">See the case study</a>
@@ -3532,8 +3541,8 @@ def home_page() -> None:
 '''
     write_page(
         path="/",
-        title="SEO Expert in India | Sreejith Digital",
-        description=DEFAULT_DESCRIPTION,
+        title=HOME_TITLE,
+        description=HOME_DESCRIPTION,
         main=main,
         body_class="page-home",
         schema_extra=[faq_schema(homepage_faqs)],
@@ -5280,7 +5289,7 @@ def write_version_marker() -> None:
         f"release: {SITE_VERSION}",
         f"updated: {SITE_UPDATED}",
         f"indexable-pages: {len(sitemap_paths())}",
-        "homepage-title: SEO Expert in India | Sreejith Digital",
+        f"homepage-title: {HOME_TITLE}",
         f"locations: {', '.join(item['name'] for item in LOCATIONS)}",
         f"kerala-cities: {', '.join(city_label(item) for item in KERALA_CITIES)}",
         f"tamil-nadu-cities: {', '.join(city_label(item) for item in STATE_CITIES['tamil-nadu'])}",

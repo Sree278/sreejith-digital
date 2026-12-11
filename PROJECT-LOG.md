@@ -678,6 +678,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X16. Freelance SEO consultant wording on home, Thrissur, Kochi and Calicut (release 2026-12-11.1)
+
+- **What:** Titles and H1s now start with "Freelance": home "Freelance SEO Expert in India | Sreejith Digital" (was "SEO Expert in India | Sreejith Digital"), Thrissur, Kochi (Ernakulam) and Calicut (Kozhikode) the same way. New meta descriptions say "freelance SEO expert" and, on home and Thrissur, "independent consultant". Home eyebrow "Senior SEO consultant" → "Independent SEO consultant"; home intro adds "a freelance SEO consultant … I work independently". Kochi intro adds "I'm an independent SEO consultant, not an agency." (already on Thrissur and Calicut since X14). The company-or-agency FAQs now say "freelance". Each of the four pages gains one FAQ, "How much does a freelance SEO expert cost …?", answered only with the published fees (`SEO_HOURLY_FEE`, `SEO_STARTER_FEE`, `SEO_STARTER_HOURS`). `version.txt` homepage title follows a new `HOME_TITLE` constant.
+- **Why:** Owner decision on 11 Dec 2026: "when ever someone searching for an Freelancer or independant consultant for SEO My website link should appear in Google Serps." This reverses the Phase F positioning ("senior specialist, not a solo freelancer") and overrides the SEO-STRATEGY §19 caution on the homepage title. The owner asked for it to go live in production, not as a draft. Google India autocomplete (Keyword Tool free, 11 Dec, no volumes) showed "freelance seo expert in thrissur", "freelance seo expert in kochi", "freelance seo expert in calicut" and "freelance seo consultant india". The old exact phrases ("SEO Expert in Thrissur" and so on) are kept inside the new titles to limit ranking risk.
+- **When:** 11 Dec 2026. Release 2026-12-11.1 (asset version unchanged).
+- **Where:** `scripts/generate_site.py` (`SITE_VERSION`, `HOME_TITLE`, `HOME_DESCRIPTION`, Kochi, Calicut and Thrissur entries in `STATE_CITIES`, `home_page`, `write_version_marker`), regenerated `public/` (four pages, `version.txt`, `main.js` query string on two pages).
+- **How:** `DEFAULT_DESCRIPTION` left unchanged because other schema uses it. No new clients, reviews, prices or offices. Canonicals, schema types and internal links unchanged; FAQPage gains one question per page. Rollback: revert this PR; the previous values are in the "was" text above and in git.
+- **Evidence:** `node --test` 10 of 10. The regression gate against `origin/main` flagged only the four intended routes (title, meta, headings, FAQ schema, word count +3.8% to +4.7%); sitemap, robots, `main.js`, canonicals, links and forms unchanged; Kerala city pages keep 54 inlinks each. Live check and IndexNow result are recorded in the PR.
+- **Open:** Search Console URL inspection and recrawl requests for the four URLs (owner). GSC query check for "freelance" terms after 2 to 4 weeks; revert the home title if impressions for "seo expert in india" fall without a gain in freelance queries. Chennai and Bengaluru freelance wording is the next step in the owner's city order.
+
+---
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |
@@ -698,6 +710,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Free tools only** for research, measurement and email.
 - **One canonical host:** `https://sreejithdigital.com`.
 - **Every change through a PR**, merged by the owner; secrets live only in Cloudflare.
+- **Freelance and independent positioning (11 Dec 2026, owner):** sreejithdigital.com targets freelance and independent SEO consultant searches; this replaces the 27 Nov "not a solo freelancer" positioning.
 
 ## Lessons learned
 
