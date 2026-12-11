@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.11"
-ASSET_VERSION = "2026-12-11.11"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-11.12"
+ASSET_VERSION = "2026-12-11.12"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -55,7 +55,7 @@ OWNER_PHOTO = ""  # e.g. "/assets/img/sreejith.jpg" once a real headshot is adde
 OWNER_PROFILES: dict[str, str] = {
     # Fill only with verified public profiles. See the B3 checklist in docs/seo-briefs/.
     "Google Business Profile": "",
-    "LinkedIn": "",
+    "LinkedIn": "https://www.linkedin.com/in/freelance-seo-consultant-india/",  # owner's own profile, checked 11 Dec 2026
     "Clutch": "",
     "GoodFirms": "",
     "DesignRush": "",
@@ -970,8 +970,8 @@ LOCATIONS = [
         "name": "Kerala",
         "status": "Home state",
         "status_key": "home",
-        "title": "Freelance SEO Expert in Kerala — Kochi, Trivandrum, Calicut",
-        "description": "Freelance SEO expert for Kerala small businesses, with one-off and monthly options. Work directly with Sreejith, not an agency, in Malayalam or English.",
+        "title": "SEO Expert in Kerala | Freelance SEO Consultant from Thrissur",
+        "description": f"SEO expert in Kerala for small businesses: work directly with {OWNER_NAME}, an independent consultant from Thrissur, in Malayalam or English. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month.",
         "h1": "Freelance SEO expert in Kerala",
         "lede": "I help small businesses in Kerala get found for the services they sell. I’m from Thrissur, based in Chennai and available for consulting calls in Malayalam or English. I’m an independent SEO consultant, not an agency.",
         "short": "Where I’m from: a Kerala hub with pages for eight cities.",
@@ -997,10 +997,17 @@ LOCATIONS = [
         "faqs": [
             ("Who is the best SEO expert in Kerala?", "There is no official ranking, and lists in AI answers are assembled from websites and profiles, not verified results. Judge any SEO expert — including me — by dated results you can check: the page that ranked, the date it was recorded and what didn’t work."),
             (
-                "How much does SEO consulting cost for a Kerala business?",
+                "How much does an SEO expert cost in Kerala?",
                 f"My one-off SEO support is {SEO_HOURLY_FEE} per hour. Monthly plans for one website start at "
                 f"{SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, including a progress update. "
                 "We agree the work and who will implement it before starting.",
+            ),
+            (
+                "What does SEO service cost in Kerala, and what changes the price?",
+                "The price depends on how much work your site needs, not on the city: the number of pages and services, "
+                "how strong the competing sites are, whether you need a Google Business Profile set up, and whether you or "
+                "the SEO expert makes the changes. Ask for a written scope and a fixed hourly or monthly fee before you pay. "
+                f"Mine are published: {SEO_HOURLY_FEE} per hour, or from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours.",
             ),
             ("Should I hire an SEO company in Kerala or a freelance SEO expert?", "An agency suits you if you need many services at once — ads, social media, design and SEO — handled by a team. A freelance SEO expert suits you if you want one accountable specialist leading the strategy and the hands-on work. That is how I work: you deal with me directly, from audit to release."),
             ("What should I look for when hiring an SEO expert in Kerala?", "Dated results you can check — the search term, the page that ranked and the date — a written plan before any work starts, clarity on who does the work, honest timelines without ranking guarantees, and reporting tied to enquiries. Be wary of unverified “No. 1” claims and of Google Maps listings with keywords stuffed into the business name, which Google’s guidelines prohibit."),
@@ -2819,6 +2826,14 @@ def verified_profile_urls() -> list[str]:
     return list(dict.fromkeys(url.strip() for url in OWNER_PROFILES.values() if url.strip()))
 
 
+def profile_links_html() -> str:
+    """Visible links to the owner's verified public profiles, named by site."""
+    return " · ".join(
+        f'<a href="{e(url.strip())}" rel="me noopener">{e(name)}</a>'
+        for name, url in OWNER_PROFILES.items() if url.strip()
+    )
+
+
 def person_node() -> dict:
     person = {
         "@type": "Person",
@@ -3317,7 +3332,7 @@ def page_hero(
 
 def kerala_hero_review() -> str:
     return f"""<div class="kerala-hero-review">
-  <a class="btn btn--primary" data-hero-review href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
+  <a class="btn btn--primary" data-hero-review href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>
   <p><a href="{CASE_STUDY_URL}">Mindtech Solutions reached Google India page 1 for five commercial terms ({e(RESULTS_DATE)}).</a></p>
 </div>"""
 
@@ -3343,6 +3358,7 @@ def inline_review_section(*, form_location: str, title: str, text: str) -> str:
           <li><span>02</span><p><strong>Review</strong><br>I read the site, the search results and your competitors myself.</p></li>
           <li><span>03</span><p><strong>Decide</strong><br>You get the three changes I’d make first, usually within one business day.</p></li>
         </ol>
+        <p><a class="text-link" href="/contact/#phone">Prefer WhatsApp or a call? Get my number <span aria-hidden="true">→</span></a></p>
       </div>
       <div class="aside-panel">
         <p class="eyebrow">Before you hire</p>
@@ -3524,9 +3540,9 @@ def home_page() -> None:
       <p class="eyebrow eyebrow--pill">Independent SEO consultant · Chennai · Across India</p>
       <h1>Freelance SEO expert in India</h1>
       <p class="hero-tagline">For businesses that need enquiries, not just traffic.</p>
-      <p class="hero-lede">I’m {e(OWNER_NAME)}, a <a href="{HIRE_URL}">freelance SEO consultant</a> — originally from Thrissur, Kerala, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
+      <p class="hero-lede">I’m {e(OWNER_NAME)}, a <a href="{HIRE_URL}">freelance SEO consultant</a> — originally from <a href="/locations/kerala/thrissur/">Thrissur</a>, <a href="/locations/kerala/">Kerala</a>, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
       <div class="hero-actions">
-        <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>
         <a class="btn btn--secondary" href="{CASE_STUDY_URL}">See the case study</a>
       </div>
     </div>
@@ -3546,6 +3562,8 @@ def home_page() -> None:
     <li><strong>Verified</strong><span>{e(RESULTS_DATE)}</span></li>
   </ul>
 </section>
+
+{inline_review_section(form_location="home", title="Send your website for a free SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing.")}
 
 <section class="section">
   <div class="container prose-layout">
@@ -3661,9 +3679,7 @@ def about_page() -> None:
     profiles_html = ""
     profiles = verified_profile_urls()
     if profiles:
-        profiles_html = '<p class="profile-links">Also on: ' + " · ".join(
-            f'<a href="{e(url)}" rel="me">{e(url.split("//")[-1].split("/")[0])}</a>' for url in profiles
-        ) + "</p>"
+        profiles_html = '<p class="profile-links">Also on: ' + profile_links_html() + "</p>"
     glance = [
         f"From {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}",
         "Works remotely with businesses across India",
@@ -4347,6 +4363,28 @@ def locations_hub() -> None:
     )
 
 
+def kerala_quick_facts() -> str:
+    """Plain facts about the consultant, for readers and for AI answers (all owner-confirmed site facts)."""
+    facts = [
+        ("Who", f"{OWNER_NAME}, independent SEO consultant (not an agency)"),
+        ("From", f'{OWNER_ORIGIN}; <a href="/locations/kerala/thrissur/">Thrissur page</a>'),
+        ("Based in", f"{OWNER_BASE_CITY}; works with Kerala businesses remotely"),
+        ("Languages", ", ".join(OWNER_LANGUAGES)),
+        ("Working in SEO since", str(OWNER_SEO_SINCE)),
+        ("Fees", f"{SEO_HOURLY_FEE} per hour, or from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours"),
+        ("Proof", f'<a href="{CASE_STUDY_URL}">MEP contractor case study</a>, #1 on Google India in Bengaluru ({e(RESULTS_DATE)}); no published Kerala result yet'),
+        *([("Profile", profile_links_html())] if verified_profile_urls() else []),
+        ("Kerala cities", '<a href="/locations/kerala/thrissur/">Thrissur</a>, <a href="/locations/kerala/kochi/">Kochi</a>, <a href="/locations/kerala/calicut/">Calicut</a>, <a href="/locations/kerala/trivandrum/">Trivandrum</a> and four more below'),
+    ]
+    rows = "".join(
+        f"<div><dt>{e(label)}</dt><dd>{value if '<a ' in value else e(value)}</dd></div>" for label, value in facts
+    )
+    return f'''<div class="quick-facts">
+      <h2 class="quick-facts__title">SEO expert in Kerala: quick facts</h2>
+      <dl>{rows}</dl>
+    </div>'''
+
+
 def location_page(location: dict) -> None:
     path = f'/locations/{location["slug"]}/'
     kerala_review = location["slug"] == "kerala"
@@ -4419,12 +4457,17 @@ def location_page(location: dict) -> None:
         review_panel = ""
         work_layout = ""
     answer_section = ""
+    top_form = ""
+    bottom_form = inline_review_section(form_location=f'location-{location["slug"]}', title=f'Growing in {location["name"]}? Send your website', text="Tell me the cities you serve. You’ll get the three changes I’d make first, in writing.")
     if kerala_review:
         answer_section = f'''<section class="section section--tight">
   <div class="container">
     {answer_block(KERALA_HUB_ANSWER)}
+    {kerala_quick_facts()}
   </div>
 </section>'''
+        top_form = inline_review_section(form_location="location-kerala", title="Send your website for a free Kerala SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing, in Malayalam or English.")
+        bottom_form = ""
     main = f'''{page_hero(
         path=path,
         eyebrow=f'Location · {location["name"]}',
@@ -4439,6 +4482,7 @@ def location_page(location: dict) -> None:
     )}
 
 {answer_section}
+{top_form}
 
 <section class="section">
   <div class="container split-section">
@@ -4488,7 +4532,7 @@ def location_page(location: dict) -> None:
   </div>
 </section>
 
-{inline_review_section(form_location=f'location-{location["slug"]}', title=f'Growing in {location["name"]}? Send your website', text="Tell me the cities you serve. You’ll get the three changes I’d make first, in writing.")}
+{bottom_form}
 '''
     write_page(
         path=path,
@@ -4591,12 +4635,20 @@ def state_city_page(state_slug: str, city: dict) -> None:
                      "A Thrissur jeweller may want more bridal appointments. A technology consultancy in Koratty may want project enquiries from outside Kerala. Send me your website and the kind of enquiry you want. I’ll suggest three changes in writing, in Malayalam or English."),
     }
     offer_html = ""
+    thrissur_links = ""
+    if state_slug == "kerala" and city["slug"] == "thrissur":
+        thrissur_links = (
+            "\n    <p>Thrissur is my home town, and calls can be in Malayalam. For how I work across the state, see "
+            '<a href="/locations/kerala/">SEO expert in Kerala</a>; before you hire anyone, read '
+            '<a href="/resources/choose-seo-expert-kerala/">how to choose an SEO expert in Kerala</a>. '
+            f'Nearby: <a href="/locations/kerala/kochi/">Kochi</a> and <a href="/locations/kerala/palakkad/">Palakkad</a>.</p>'
+        )
     if state_slug == "kerala" and city["slug"] in city_offers:
         heading, description = city_offers[city["slug"]]
         offer_html = f'''<div class="prose"><h2>{e(heading)}</h2><p>{e(description)}</p>
     <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
-    <p><a href="/free-seo-review/">Get a free written SEO review →</a></p>
-    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” respectively in a Google India check from Kerala. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p></div>'''
+    <p><a href="#review-form">Get a free written SEO review →</a></p>
+    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” respectively in a Google India check from Kerala. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
     main = f'''{page_hero(
         path=path,
         eyebrow=f"{state_label} · {label}{aka}",
@@ -5266,8 +5318,13 @@ def contact_page() -> None:
         <h3>Write directly</h3>
         <a class="contact-email-lg" href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>
         <p>Include your website and one sentence about the goal. That is enough to start.</p>
-      </div>
-      <div class="aside-panel" data-phone-panel>
+      </div>{f'''
+      <div class="aside-panel">
+        <p class="eyebrow">Check my background</p>
+        <h3>Also on</h3>
+        <p class="profile-links">{profile_links_html()}</p>
+      </div>''' if verified_profile_urls() else ""}
+      <div class="aside-panel" id="phone" data-phone-panel>
         <p class="eyebrow">Prefer to call?</p>
         <h3>Get my phone and WhatsApp</h3>
         <p>To keep the number away from spam and scrapers, enter your email address and your own mobile number and I will show mine here. Temporary and relay emails and made-up numbers are not accepted.</p>
@@ -5533,6 +5590,38 @@ def remove_stale_pages() -> None:
                 print(f"Removed stale page: /{index_file.parent.relative_to(SITE_ROOT)}/")
 
 
+def write_llms_txt() -> None:
+    """A plain-text summary of the site for AI tools (llms.txt). Harmless; not a ranking factor."""
+    lines = [
+        f"# {SITE_NAME}",
+        "",
+        f"> {OWNER_NAME} is an independent SEO consultant (not an agency) from {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}, India, "
+        f"working in SEO since {OWNER_SEO_SINCE}. Works with businesses across India, remotely, in {' and '.join(OWNER_LANGUAGES)}.",
+        "",
+        f"- Fees: one-off consulting {SEO_HOURLY_FEE} per hour; monthly SEO for one website from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.",
+        f"- Proof: an MEP contractor reached #1 on Google India in Bengaluru ({RESULTS_DATE}); no published Kerala client result yet.",
+        "- No ranking guarantees. A free written review comes before any paid work.",
+        *[f"- {name}: {url.strip()}" for name, url in OWNER_PROFILES.items() if url.strip()],
+        "",
+        "## Key pages",
+        "",
+        f"- [Freelance SEO expert in India]({BASE_URL}/): home page and free review form",
+        f"- [SEO expert in Kerala]({BASE_URL}/locations/kerala/): Kerala hub, fees, FAQs and city pages",
+        f"- [SEO expert in Thrissur]({BASE_URL}/locations/kerala/thrissur/): home town page",
+        f"- [SEO expert in Kochi]({BASE_URL}/locations/kerala/kochi/)",
+        f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
+        f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
+        f"- [SEO consulting]({BASE_URL}/services/seo-consulting/): plans and pricing",
+        f"- [Case study: MEP contractor]({BASE_URL}{CASE_STUDY_URL}): dated results",
+        f"- [How to choose an SEO expert in Kerala]({BASE_URL}/resources/choose-seo-expert-kerala/)",
+        f"- [SEO cost in India]({BASE_URL}/resources/seo-cost-india/)",
+        f"- [About]({BASE_URL}/about/)",
+        f"- [Contact]({BASE_URL}/contact/)",
+        "",
+    ]
+    write_text(SITE_ROOT / "llms.txt", "\n".join(lines))
+
+
 def main() -> None:
     home_page()
     about_page()
@@ -5564,6 +5653,7 @@ def main() -> None:
     remove_stale_pages()
     write_sitemap()
     write_version_marker()
+    write_llms_txt()
     print(f"Generated {len(sitemap_paths())} indexable pages plus thank-you, 404.html, sitemap.xml and version.txt")
 
 
