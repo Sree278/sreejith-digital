@@ -323,6 +323,29 @@
     trackEvent("faq_open", { faq_question: String((summary && summary.textContent) || "").trim().slice(0, 100) });
   }, true);
 
+  // Real-visitor page speed (Core Web Vitals), analytics consent only. The
+  // web-vitals library is self-hosted and loads only after that consent.
+  let vitalsStarted = false;
+  const startWebVitals = () => {
+    if (vitalsStarted || !analyticsConfig || choices.analytics !== "granted") return;
+    vitalsStarted = true;
+    const send = (metric) => trackEvent("web_vitals", {
+      metric_name: metric.name,
+      // Milliseconds, except CLS, which is unitless and sent x1000.
+      metric_value: Math.round(metric.name === "CLS" ? metric.value * 1000 : metric.value),
+      metric_rating: metric.rating,
+    });
+    const script = document.createElement("script");
+    script.src = "/assets/js/vendor/web-vitals-6.2.3.js";
+    script.async = true;
+    script.onload = () => {
+      const wv = window.webVitals;
+      if (!wv) return;
+      ["onLCP", "onINP", "onCLS", "onTTFB"].forEach((fn) => { if (typeof wv[fn] === "function") wv[fn](send); });
+    };
+    document.head.appendChild(script);
+  };
+
   const banner = document.querySelector("[data-consent-banner]");
   const analyticsCheckbox = banner && banner.querySelector("[data-consent-analytics]");
   const adsCheckbox = banner && banner.querySelector("[data-consent-ads]");
@@ -348,6 +371,7 @@
 
   if (analyticsConfig) {
     if (hasMeasurementConsent()) loadMeasurement();
+    startWebVitals();
     const hasSavedChoices = hasSavedChoice(CONSENT_KEY) && hasSavedChoice(ADS_CONSENT_KEY);
     if (!hasSavedChoices && banner) {
       // Ask quietly: only once the visitor has started reading (a scroll) or
@@ -407,6 +431,7 @@
           return;
         }
         loadMeasurement();
+        startWebVitals();
       } else if (!analyticsSaved || !adsSaved) {
         window.alert("Your cookie choice could not be saved in this browser. Please enable browser storage and save your choice again.");
         return;
@@ -502,12 +527,36 @@
     };
 
     let started = false;
-    form.addEventListener("input", () => {
+    let sent = false;
+    let abandonReported = false;
+    let lastField = "";
+    const formLocation = () => form.querySelector('[name="form_location"]')?.value || "";
+    // Only the visible questions are named; never their values.
+    const TRACKED_FIELDS = ["name", "email", "website", "service", "budget", "message", "consent"];
+    const noteField = (event) => {
+      const name = event.target && event.target.name;
+      if (TRACKED_FIELDS.includes(name)) lastField = name;
+    };
+    form.addEventListener("focusin", noteField);
+    form.addEventListener("input", (event) => {
+      noteField(event);
       setStatus("");
       if (!started) {
         started = true;
-        trackEvent("form_start", { form_location: form.querySelector('[name="form_location"]')?.value || "" });
+        trackEvent("form_start", { form_location: formLocation() });
       }
+    });
+    // Started but left without sending: which form, the last question
+    // touched and how many were filled in (a count, not the answers).
+    window.addEventListener("pagehide", () => {
+      if (!started || sent || abandonReported) return;
+      abandonReported = true;
+      const filled = TRACKED_FIELDS.filter((name) => {
+        const field = form.elements.namedItem(name);
+        if (!field || !("value" in field)) return false;
+        return field.type === "checkbox" ? field.checked : String(field.value).trim() !== "";
+      }).length;
+      trackEvent("form_abandon", { form_location: formLocation(), form_field: lastField || "none", fields_filled: filled });
     });
 
     // The page the visitor read just before this form (same site), or the
@@ -524,6 +573,7 @@
     };
 
     const fallbackToEmail = (data, reference) => {
+      sent = true;
       const recipient = form.dataset.contactEmail || "hello@sreejithdigital.com";
       const name = String(data.get("name") || "").trim();
       const subject = `${String(data.get("offer") || "Enquiry")} — ${name || "sreejithdigital.com"} [${reference}]`;
@@ -571,6 +621,7 @@
         let result = null;
         try { result = await response.json(); } catch (error) { result = null; }
         if (response.ok && result && result.ok) {
+          sent = true;
           const ref = result.reference || reference;
           store.sessionSet("sd-last-enquiry", result.delivered === true ? ref : "");
           store.sessionSet("sd-last-enquiry-source", JSON.stringify({

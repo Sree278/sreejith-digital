@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.6"
-ASSET_VERSION = "2026-12-11.6"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-11.7"
+ASSET_VERSION = "2026-12-11.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -5356,7 +5356,7 @@ def privacy_page() -> None:
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
-      <p>Optional measurement is off by default. You can choose analytics and Google Ads measurement separately. If you allow analytics, Google Tag Manager loads Google Analytics 4 and Microsoft Clarity to measure visits and how pages are used, including which buttons and links you choose, how far you scroll and which questions you open. Clarity can also record page sessions and heatmaps that show how pages are used. If you allow Google Ads measurement, Tag Manager can use advertising cookies and an enquiry reference to measure whether an ad led to a submitted enquiry. The Ads tag does not receive your form name, email or message. Ad personalisation and remarketing remain off. You can change both choices at any time with “Cookie settings” in the footer. The site’s own scripts store your choices in your browser.</p>
+      <p>Optional measurement is off by default. You can choose analytics and Google Ads measurement separately. If you allow analytics, Google Tag Manager loads Google Analytics 4 and Microsoft Clarity to measure visits and how pages are used, including which buttons and links you choose, how far you scroll and which questions you open. It also records how quickly pages load for you, and, if you start an enquiry form and leave without sending it, which form it was, the last question you were on and how many questions were filled in, never what you typed. Clarity can also record page sessions and heatmaps that show how pages are used. If you allow Google Ads measurement, Tag Manager can use advertising cookies and an enquiry reference to measure whether an ad led to a submitted enquiry. The Ads tag does not receive your form name, email or message. Ad personalisation and remarketing remain off. You can change both choices at any time with “Cookie settings” in the footer. The site’s own scripts store your choices in your browser.</p>
       <h2>Technical information</h2>
       <p>The hosting provider may process routine technical data such as IP addresses, request times and requested URLs to deliver the site, keep it secure and prevent abuse. This data is not used for advertising.</p>
       <p>Cloudflare Web Analytics counts page visits for the site as a whole. Cloudflare states that it does not collect or use visitors’ personal data, and it is not used for advertising, so it runs without the optional choices above.</p>

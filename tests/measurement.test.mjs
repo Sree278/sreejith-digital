@@ -16,6 +16,14 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   if (ads !== null) local.set("sd-advertising-consent", ads);
   if (confirmed) session.set("sd-last-enquiry", ref);
   const listeners = new Map();
+  const formListeners = new Map();
+  const windowListeners = new Map();
+  const formFields = {
+    name: { name: "name", type: "text", value: "" },
+    email: { name: "email", type: "email", value: "" },
+    message: { name: "message", type: "textarea", value: "" },
+    company_url: { name: "company_url", type: "text", value: "" },
+  };
   const scripts = [];
   const analyticsCheckbox = { checked: false };
   const adsCheckbox = { checked: false };
@@ -32,8 +40,13 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   };
   const enquiryForm = Object.assign(Object.create(HTMLFormElement.prototype), {
     dataset: {},
-    addEventListener() {},
-    querySelector: () => null,
+    elements: { namedItem: (name) => formFields[name] || null },
+    addEventListener(name, fn) {
+      const group = formListeners.get(name) || [];
+      group.push(fn);
+      formListeners.set(name, group);
+    },
+    querySelector: (selector) => selector === '[name="form_location"]' ? { value: "contact" } : null,
     querySelectorAll: () => formValues,
   });
   const refHolder = { hidden: true, querySelector: () => strong };
@@ -64,7 +77,11 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
     sessionStorage: { getItem: (key) => session.get(key) ?? null, setItem: (key, value) => session.set(key, value), removeItem: (key) => session.delete(key) },
     location: { search: `?ref=${ref}`, pathname: "/thank-you/", origin: "https://sreejithdigital.com", href: "https://sreejithdigital.com/thank-you/", reload() { window.reloads++; } },
     reloads: 0,
-    addEventListener() {},
+    addEventListener(name, fn) {
+      const group = windowListeners.get(name) || [];
+      group.push(fn);
+      windowListeners.set(name, group);
+    },
     removeEventListener() {},
     setTimeout: () => 1,
     clearTimeout() {},
@@ -81,7 +98,10 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   const defaults = () => (window.dataLayer || []).filter((item) => item[0] === "consent" && item[1] === "default");
   const fire = (name, event) => { for (const fn of listeners.get(name) || []) fn(event); };
   const events = (name) => (window.dataLayer || []).filter((item) => item.event === name);
-  return { fire, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
+  const fireForm = (name, event) => { for (const fn of formListeners.get(name) || []) fn(event); };
+  const fireWindow = (name, event) => { for (const fn of windowListeners.get(name) || []) fn(event); };
+  const tagScripts = () => scripts.filter((script) => !String(script.src || "").includes("web-vitals"));
+  return { fire, fireForm, fireWindow, formFields, tagScripts, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
 }
 
 test("no optional consent sends no tags or lead event", () => {
@@ -164,7 +184,7 @@ test("both choices emit one reference per destination across reloads", () => {
 
 test("a forged thank-you URL cannot emit a lead", () => {
   const current = page({ analytics: "granted", ads: "denied" });
-  assert.equal(current.scripts.length, 1);
+  assert.equal(current.tagScripts().length, 1);
   assert.equal(current.leads().length, 0);
 });
 
@@ -177,7 +197,7 @@ test("analytics only choice does not grant advertising signals", () => {
 
 test("rejecting a previous grant refreshes into a page with no tags", () => {
   const current = page({ analytics: "granted", ads: "denied" });
-  assert.equal(current.scripts.length, 1);
+  assert.equal(current.tagScripts().length, 1);
   current.click("data-consent-reject");
   assert.equal(current.window.reloads, 1);
   assert.equal(current.local.get("sd-analytics-consent"), "denied");
@@ -264,4 +284,49 @@ test("opening an FAQ answer is recorded with its question", () => {
   const opens = current.events("faq_open");
   assert.equal(opens.length, 1);
   assert.equal(opens[0].faq_question, "How much does SEO cost?");
+});
+
+test("page speed library loads only with analytics consent, from this site", () => {
+  const vitals = (current) => current.scripts.filter((script) => String(script.src || "").includes("web-vitals"));
+  assert.equal(vitals(page({})).length, 0);
+  assert.equal(vitals(page({ ads: "granted" })).length, 0);
+  const granted = vitals(page({ analytics: "granted" }));
+  assert.equal(granted.length, 1);
+  assert.equal(granted[0].src, "/assets/js/vendor/web-vitals-6.2.3.js");
+});
+
+test("a started form left unsent reports the last question, never the answers", () => {
+  const current = page({ analytics: "granted" });
+  current.formFields.name.value = "Private Name";
+  current.fireForm("focusin", { target: current.formFields.company_url });
+  current.fireForm("input", { target: current.formFields.name });
+  current.fireForm("focusin", { target: current.formFields.email });
+  current.fireWindow("pagehide", {});
+  current.fireWindow("pagehide", {});
+  const left = current.events("form_abandon");
+  assert.equal(left.length, 1);
+  assert.equal(left[0].form_location, "contact");
+  assert.equal(left[0].form_field, "email");
+  assert.equal(left[0].fields_filled, 1);
+  assert.equal(JSON.stringify(left).includes("Private Name"), false);
+  const untouched = page({ analytics: "granted" });
+  untouched.fireWindow("pagehide", {});
+  assert.equal(untouched.events("form_abandon").length, 0);
+  const denied = page({});
+  denied.fireForm("input", { target: denied.formFields.name });
+  denied.fireWindow("pagehide", {});
+  assert.equal(denied.events("form_abandon").length, 0);
+});
+
+test("enquiry email carries one paste-ready row for the lead sheet", () => {
+  const context = { Request, Response, URL, TextEncoder, Uint8Array, crypto: globalThis.crypto, btoa, atob, EmailMessage: class {} };
+  runInNewContext(workerScript, context);
+  const row = context.leadSheetRow({
+    received_at: "2026-12-11T12:00:00.000Z", reference: "SD-20261211-ABC123", name: "Asha\tK",
+    page: "/contact/", landing_page: "/seo-consultant-kochi/", arrived_from: "google.com",
+    campaign: "", service: "Local SEO",
+  });
+  const cells = row.split("\t");
+  assert.equal(cells.length, 9);
+  assert.deepEqual(cells, ["2026-12-11", "SD-20261211-ABC123", "Asha K", "/contact/", "/seo-consultant-kochi/", "google.com", "", "Local SEO", "Open"]);
 });

@@ -451,6 +451,24 @@ async function handleEnquiry(request, env) {
   return respond(wantsJson, { ok: true, delivered: true, reference }, 200);
 }
 
+// One tab-separated line matching the columns of the "Enquiry to client"
+// sheet: Date, Reference, Name, Form page, Landed on, Arrived from,
+// Campaign, Service, Status. Pasted into column A it fills one row.
+function leadSheetRow(record) {
+  const cell = (value) => String(value || "").replace(/[\t\r\n]+/g, " ").trim();
+  return [
+    cell(String(record.received_at || "").slice(0, 10)),
+    cell(record.reference),
+    cell(record.name),
+    cell(record.page),
+    cell(record.landing_page),
+    cell(record.arrived_from),
+    cell(record.campaign),
+    cell(record.service),
+    "Open",
+  ].join("\t");
+}
+
 function buildMessage(from, to, record) {
   const subject = `${record.offer || "Enquiry"} — ${record.name} [${record.reference}]`;
   const body = [
@@ -475,6 +493,9 @@ function buildMessage(from, to, record) {
     record.message || "—",
     "",
     "Reply directly to this email to answer the enquiry.",
+    "",
+    "Lead sheet row (copy the line below into the next empty row, column A):",
+    leadSheetRow(record),
   ].join("\r\n");
 
   const domain = String(from).split("@")[1] || "sreejithdigital.com";

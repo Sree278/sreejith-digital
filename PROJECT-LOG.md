@@ -746,6 +746,14 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - Evidence: measurement tests 13/13; live check after deploy.
 - Open: Cloudflare Web Analytics needs the owner's sign-in.
 
+### X22. Form drop-off, real page speed and a lead sheet row (release 2026-12-11.7)
+
+- What: (1) form_abandon (form_location, form_field = last question touched, fields_filled count) on pagehide when a form was started and not sent; never field values. (2) Core Web Vitals from real visitors: web_vitals events (metric_name LCP/INP/CLS/TTFB, metric_value in ms or CLS x1000, metric_rating) using web-vitals 6.2.3, self-hosted in public/assets/js/vendor (Apache-2.0, tarball checked against the npm shasum), loaded only after analytics consent. (3) Every enquiry email ends with one tab-separated row for the "Enquiry to client" Google Sheet (Date, Reference, Name, Form page, Landed on, Arrived from, Campaign, Service, Status).
+- Why: owner said "Yes, do all 5" to the next tracking steps. Advanced Consent Mode (pings before consent) was held back: GA4 models declined visitors only with about 1,000 consented daily users and 1,000 denied events a day for 7 days, far above this site's traffic, so it would send data from visitors who said no with no report gain. Cloudflare Web Analytics (cookieless, all visits) is the free way to count them; it waits on the owner's sign-in.
+- When: 11 December 2026.
+- Where: public/assets/js/main.js, public/assets/js/vendor/, worker/index.js, privacy page text in scripts/generate_site.py, tests/measurement.test.mjs; GTM engagement trigger and GA4 definitions; Search Console linked to GA4.
+- Evidence: measurement tests 16/16; live check after deploy.
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |
