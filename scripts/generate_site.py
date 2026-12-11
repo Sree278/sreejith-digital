@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.4"
-ASSET_VERSION = "2026-12-11.4"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-11.5"
+ASSET_VERSION = "2026-12-11.5"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -5047,12 +5047,10 @@ def hire_page() -> None:
         ("What access do you need?", "Read-only access to Google Search Console and Google Analytics is usually enough to start. I never ask for your passwords."),
         ("How do we start?", "Send your website through the form on this page. I reply with the three changes I’d make first, usually within one business day. Work begins only when we both agree a defined scope in writing."),
     ]
-    hero_aside = f'''<div class="aside-panel">
-  <p class="eyebrow">Published fees</p>
+    hero_aside = f'''<p class="eyebrow">Published fees</p>
   <h3>Know the cost before you ask</h3>
   {check_list([f"One-off consulting: {SEO_HOURLY_FEE} an hour", f"Monthly SEO: from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours", "Free written review first", "No ranking guarantees"])}
-  <a class="btn btn--primary btn--full" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>
-</div>'''
+  <a class="btn btn--primary btn--full" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>'''
     steps = numbered_steps([
         ("Send your website", "Three required fields: your name, email and website. Add your goal if you like."),
         ("Get a written reply", "I review the site, the search results and your competitors myself, and reply with the three changes I’d make first, usually within one business day."),
@@ -5118,13 +5116,9 @@ def hire_page() -> None:
 </section>
 
 <section class="section">
-  <div class="container split-section">
-    <div>
-      {section_header("Before you hire", "What you can check today", "Dated client results, the method behind them and what didn’t work.", ("Read the case study", CASE_STUDY_URL))}
-    </div>
-    <div>
-      {proof_strip()}
-    </div>
+  <div class="container">
+    {section_header("Before you hire", "What you can check today", "Dated client results, the method behind them and what didn’t work.", ("Read the case study", CASE_STUDY_URL))}
+    {proof_strip()}
   </div>
 </section>
 

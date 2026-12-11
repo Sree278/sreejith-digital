@@ -726,6 +726,16 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X20. Hire page layout fix (release 2026-12-11.5)
+
+- What: removed the extra panel box inside the hire page hero aside; moved the three result stats below the "What you can check today" header, full width.
+- Why: the live page at 1280px showed a double border in the hero aside and the stats squeezed into half a column with a horizontal scrollbar.
+- When: 11 December 2026.
+- Where: `hire_page()` in scripts/generate_site.py; public/hire-freelance-seo-consultant/.
+- How: layout markup only. No copy, title, meta, schema or form change.
+- Evidence: generator 56 pages; measurement tests 10/10; live check after deploy.
+- Open: none.
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |
