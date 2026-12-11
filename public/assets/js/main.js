@@ -194,7 +194,11 @@
   restorePendingFormState();
 
   /* ---------------------------------------------------------------------
-     Optional measurement loads only after the visitor's saved choice.
+     Measurement uses Google Consent Mode v2 in advanced mode: Tag Manager
+     loads on every visit with analytics and ads set to "denied" until the
+     visitor saves a choice. While denied, Google tags send cookieless pings
+     only (no cookies, no identifiers, ad click IDs redacted). Clarity, the
+     visit story and engagement events still wait for analytics consent.
      --------------------------------------------------------------------- */
   const analyticsConfig = window.SD_ANALYTICS || null;
   const CONSENT_KEY = "sd-analytics-consent";
@@ -225,16 +229,20 @@
   });
 
   const loadMeasurement = () => {
-    if (!analyticsConfig || tagsLoaded || !hasMeasurementConsent()) return;
-    // Without GTM, the configured fallbacks are analytics products only.
+    if (!analyticsConfig || tagsLoaded) return;
+    // Advanced consent mode applies to GTM only. Without GTM, the configured
+    // fallbacks are analytics products and still wait for analytics consent.
     if (!analyticsConfig.gtm && choices.analytics !== "granted") return;
     tagsLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
     // Consent Mode v2 must precede GTM so tags see the chosen state at launch.
     window.gtag("consent", "default", consentSignals());
+    // Without ads consent, strip ad click identifiers from Google requests.
+    window.gtag("set", "ads_data_redaction", choices.ads !== "granted");
     if (analyticsConfig.gtm) {
-      // GTM tags require their own analytics or advertising consent checks.
+      // In GTM, the GA4 tag and generate_lead send cookieless pings while
+      // analytics is denied; Clarity and the other tags still require consent.
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       const gtm = document.createElement("script");
       gtm.async = true;
@@ -267,6 +275,8 @@
   const trackEvent = (name, params, purpose = "analytics") => {
     if (purpose === "analytics" && choices.analytics !== "granted") return false;
     if (purpose === "lead" && !hasMeasurementConsent()) return false;
+    // A cookieless conversion ping needs GTM loaded under advanced consent mode.
+    if (purpose === "cookieless" && !(tagsLoaded && analyticsConfig && analyticsConfig.gtm)) return false;
     if (purpose === "analytics") noteJourneyAction(name, params);
     if (analyticsConfig && analyticsConfig.gtm) {
       // GTM reads these from the dataLayer (custom-event triggers).
@@ -485,7 +495,7 @@
   };
 
   if (analyticsConfig) {
-    if (hasMeasurementConsent()) loadMeasurement();
+    loadMeasurement();
     startJourney();
     startWebVitals();
     const hasSavedChoices = hasSavedChoice(CONSENT_KEY) && hasSavedChoice(ADS_CONSENT_KEY);
@@ -909,7 +919,7 @@
      --------------------------------------------------------------------- */
   const refHolder = document.querySelector("[data-enquiry-ref]");
   function recordConfirmedLead() {
-    if (!refHolder || !hasMeasurementConsent()) return;
+    if (!refHolder) return;
     const params = new URLSearchParams(window.location.search);
     const ref = (params.get("ref") || "").replace(/[^A-Z0-9-]/gi, "").slice(0, 40);
     if (!/^SD-[0-9]{8}-[A-Z0-9]{6}$/.test(ref) || store.sessionGet("sd-last-enquiry") !== ref) return;
@@ -926,9 +936,17 @@
     ];
     purposes.forEach(([purpose, event]) => {
       const trackedKey = `sd-lead-${purpose}-${ref}`;
-      if (choices[purpose] === "granted" && !store.sessionGet(trackedKey) &&
-          trackEvent(event, leadParams, "lead")) {
-        store.sessionSet(trackedKey, "1");
+      if (store.sessionGet(trackedKey)) return;
+      if (choices[purpose] === "granted") {
+        if (trackEvent(event, leadParams, "lead")) store.sessionSet(trackedKey, "1");
+        return;
+      }
+      // Advanced consent mode: without analytics consent GA4 still gets one
+      // cookieless generate_lead, without the enquiry reference. Ads
+      // conversions keep waiting for Google Ads consent.
+      if (purpose === "analytics") {
+        const anonymous = Object.assign({}, leadParams, { reference: undefined });
+        if (trackEvent(event, anonymous, "cookieless")) store.sessionSet(trackedKey, "1");
       }
     });
   }

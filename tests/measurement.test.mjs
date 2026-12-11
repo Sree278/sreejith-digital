@@ -104,30 +104,50 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   return { fire, fireForm, fireWindow, formFields, tagScripts, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
 }
 
-test("no optional consent sends no tags or lead event", () => {
+test("no optional consent loads GTM denied and sends only one anonymous lead ping", () => {
   const current = page({ confirmed: true });
-  assert.equal(current.scripts.length, 0);
-  assert.equal(current.leads().length, 0);
+  assert.equal(current.tagScripts().length, 1);
+  assert.match(current.scripts[0].src, /gtm\.js\?id=GTM-K4MJL3SM/);
+  const consent = current.defaults()[0][2];
+  assert.equal(consent.analytics_storage, "denied");
+  assert.equal(consent.ad_storage, "denied");
+  assert.equal(consent.ad_user_data, "denied");
+  assert.equal(consent.ad_personalization, "denied");
+  const redaction = current.window.dataLayer.find((item) => item[0] === "set" && item[1] === "ads_data_redaction");
+  assert.equal(redaction[2], true);
+  // GA4 gets one cookieless generate_lead, never the enquiry reference.
+  assert.equal(current.leads().length, 1);
+  assert.equal(current.leads()[0].reference, undefined);
+  assert.equal(current.adsLeads().length, 0);
   assert.equal(current.strong.textContent, reference);
   current.click("data-consent-reject");
-  assert.equal(current.scripts.length, 0);
-  assert.equal(current.leads().length, 0);
+  assert.equal(current.window.reloads, 0);
+  assert.equal(current.tagScripts().length, 1);
+  assert.equal(current.leads().length, 1);
+  assert.equal(current.adsLeads().length, 0);
+  const next = page({ analytics: "denied", ads: "denied", previousSession: current.session });
+  assert.equal(next.leads().length, 0);
 });
 
-test("ad only choice loads GTM with analytics denied and records one confirmed lead", () => {
+test("ad only choice updates consent, refreshes and records one confirmed Ads lead", () => {
   const current = page({ confirmed: true });
   current.adsCheckbox.checked = true;
   current.click("data-consent-save");
-  assert.match(current.scripts[0].src, /gtm\.js\?id=GTM-K4MJL3SM/);
-  assert.equal(current.defaults()[0][2].analytics_storage, "denied");
-  assert.equal(current.defaults()[0][2].ad_storage, "granted");
-  assert.equal(current.defaults()[0][2].ad_user_data, "granted");
-  assert.equal(current.defaults()[0][2].ad_personalization, "denied");
-  assert.equal(current.leads().length, 0);
-  assert.equal(current.adsLeads().length, 1);
-  assert.equal(current.adsLeads()[0].reference, reference);
-  current.click("data-consent-save");
-  assert.equal(current.adsLeads().length, 1);
+  const update = current.window.dataLayer.find((item) => item[0] === "consent" && item[1] === "update");
+  assert.equal(update[2].analytics_storage, "denied");
+  assert.equal(update[2].ad_storage, "granted");
+  assert.equal(current.window.reloads, 1);
+  assert.equal(current.adsLeads().length, 0);
+  const next = page({ analytics: "denied", ads: "granted", previousSession: current.session });
+  assert.equal(next.defaults()[0][2].analytics_storage, "denied");
+  assert.equal(next.defaults()[0][2].ad_storage, "granted");
+  assert.equal(next.defaults()[0][2].ad_user_data, "granted");
+  assert.equal(next.defaults()[0][2].ad_personalization, "denied");
+  assert.equal(next.leads().length, 0);
+  assert.equal(next.adsLeads().length, 1);
+  assert.equal(next.adsLeads()[0].reference, reference);
+  next.click("data-consent-save");
+  assert.equal(next.adsLeads().length, 1);
 });
 
 test("granting Ads after analytics preserves an unfinished enquiry and records only the new event", () => {
@@ -162,12 +182,15 @@ test("granting Ads after analytics preserves an unfinished enquiry and records o
 test("granting analytics after Ads records only the newly permitted event", () => {
   const first = page({ analytics: "denied", ads: "granted", confirmed: true });
   assert.equal(first.adsLeads().length, 1);
+  // The cookieless GA4 ping already counted this enquiry, without its reference.
+  assert.equal(first.leads().length, 1);
+  assert.equal(first.leads()[0].reference, undefined);
   first.analyticsCheckbox.checked = true;
   first.adsCheckbox.checked = true;
   first.click("data-consent-save");
   assert.equal(first.window.reloads, 1);
   const next = page({ analytics: "granted", ads: "granted", previousSession: first.session });
-  assert.equal(next.leads().length, 1);
+  assert.equal(next.leads().length, 0);
   assert.equal(next.adsLeads().length, 0);
 });
 
@@ -195,7 +218,7 @@ test("analytics only choice does not grant advertising signals", () => {
   assert.equal(current.leads().length, 1);
 });
 
-test("rejecting a previous grant refreshes into a page with no tags", () => {
+test("rejecting a previous grant refreshes into a page with every signal denied", () => {
   const current = page({ analytics: "granted", ads: "denied" });
   assert.equal(current.tagScripts().length, 1);
   current.click("data-consent-reject");
@@ -205,7 +228,9 @@ test("rejecting a previous grant refreshes into a page with no tags", () => {
     analytics: current.local.get("sd-analytics-consent"),
     ads: current.local.get("sd-advertising-consent"),
   });
-  assert.equal(refreshed.scripts.length, 0);
+  assert.equal(refreshed.tagScripts().length, 1);
+  assert.equal(refreshed.defaults()[0][2].analytics_storage, "denied");
+  assert.equal(refreshed.defaults()[0][2].ad_storage, "denied");
   assert.equal(refreshed.leads().length, 0);
 });
 
@@ -214,7 +239,9 @@ test("revocation survives local storage write failure in the current tab", () =>
   current.click("data-consent-reject");
   assert.equal(current.window.reloads, 1);
   const refreshed = page({ analytics: "granted", ads: "granted", previousSession: current.session });
-  assert.equal(refreshed.scripts.length, 0);
+  assert.equal(refreshed.defaults()[0][2].analytics_storage, "denied");
+  assert.equal(refreshed.defaults()[0][2].ad_storage, "denied");
+  assert.equal(refreshed.events("cta_click").length, 0);
 });
 
 test("Worker confirms delivery only for an emailed enquiry, not its bot decoy", async () => {
