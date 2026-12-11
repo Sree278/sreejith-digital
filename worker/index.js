@@ -464,7 +464,12 @@ function approximateLocation(request) {
 // Campaign, Service, Status, Visit no., Device, Location, Path.
 // Pasted into column A it fills one row.
 function leadSheetRow(record) {
-  const cell = (value) => String(value || "").replace(/[\t\r\n]+/g, " ").trim();
+  // A cell that starts with = + - or @ would run as a formula when the row is
+  // pasted into a spreadsheet, so a leading apostrophe keeps it as plain text.
+  const cell = (value) => {
+    const text = String(value || "").replace(/[\t\r\n]+/g, " ").trim();
+    return /^[=+\-@]/.test(text) ? `'${text}` : text;
+  };
   return [
     cell(String(record.received_at || "").slice(0, 10)),
     cell(record.reference),

@@ -806,3 +806,6 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - Sent only inside an enquiry. Worker adds approximate city/region/country from `request.cf` (IP never stored), a "Visit story" section, and a Clarity filter line (custom tag `enquiry_ref`). Lead sheet row gains Visit no., Device, Location, Path.
 - "Why" is inferred from landing page, campaign and referrer. Google does not pass the search words for a single visit; Search Console gives them per page, in aggregate.
 - Rollback: revert the PR.
+
+## X24 Lead row formula guard (Dec 11)
+- Cells in the paste-ready lead row that start with = + - or @ now get a leading apostrophe, so a visitor's text can't run as a formula in the Enquiry to client sheet. Found by the automated review on #68.
