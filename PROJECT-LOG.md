@@ -690,6 +690,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X17. Freelance SEO consultant wording on Chennai and Bengaluru (release 2026-12-11.2)
+
+- **What:** Chennai title "SEO Expert in Chennai | Sreejith Digital" → "Freelance SEO Expert in Chennai | Sreejith Digital"; H1 "SEO expert in Chennai" → "Freelance SEO expert in Chennai"; meta now says "an independent consultant" instead of "a senior specialist"; intro "I’m a freelance SEO consultant based in south Chennai"; company-or-expert FAQ says "freelance SEO expert"; new cost FAQ. Bengaluru title "SEO Expert in Bengaluru | Sreejith Digital" → "Freelance SEO Expert in Bengaluru (Bangalore) | Sreejith Digital"; H1 "Freelance SEO expert in Bengaluru"; meta starts "Freelance SEO consultant"; intro adds "I'm an independent SEO consultant, not an agency."; two new FAQs (freelancer or agency, and cost in Bangalore). Cost answers use only the published fee constants.
+- **Why:** Owner asked on 11 Dec 2026 to "Do Chennai and Bangalore" next, under the X16 decision to target freelance and independent SEO consultant searches. "Bangalore" is added in brackets because the owner and many buyers use that name; Google India autocomplete showed "freelance seo expert in bangalore" and "seo freelancer in chennai".
+- **When:** 11 Dec 2026. Release 2026-12-11.2 (asset version unchanged).
+- **Where:** `scripts/generate_site.py` (`SITE_VERSION`, `LOCATIONS` entries for Bengaluru and Chennai), regenerated `public/` (two pages, `version.txt`, `main.js` query string on two pages).
+- **How:** No new clients, results, prices or offices; the Bengaluru results stay as dated in Nov 2026. Canonicals, schema types and internal links unchanged; FAQPage gains one (Chennai) or two (Bengaluru) questions. Rollback: revert this PR.
+- **Evidence:** `node --test` 10 of 10. Regression gate against `origin/main` flagged only `/locations/chennai/` and `/locations/bengaluru/` (title, meta, headings, FAQ schema, word count +6.2% and +13.6%); everything else unchanged. Live check and IndexNow result are in the PR.
+- **Open:** The Bengaluru title is 64 characters, so Google may shorten the brand part. Owner to request indexing in Search Console. Check "freelance" queries in GSC after 2 to 4 weeks.
+
+---
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |
