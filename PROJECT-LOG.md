@@ -736,6 +736,16 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - Evidence: generator 56 pages; measurement tests 10/10; live check after deploy.
 - Open: none.
 
+### X21. Arrival source on enquiries and engagement events (release 2026-12-11.6)
+
+- What: (1) the first page of a visit, the site that sent the visitor and any UTM or Google Ads click tags are kept in sessionStorage and added to every enquiry email ("Landed on", "Arrived from", "Campaign"); (2) with analytics consent only, dataLayer events cta_click (cta_text, cta_url), scroll_depth (25/50/75) and faq_open (faq_question); phone_reveal already existed.
+- Why: owner asked for the best tracking from the moment a visitor arrives, free tools only, inside consent. GA4 Enhanced Measurement already covers page views, 90% scroll, outbound clicks; Clarity covers recordings and heatmaps after consent; Cloudflare Web Analytics (cookieless) is the only layer that counts every arrival before consent and still needs the owner's Cloudflare sign-in.
+- When: 11 December 2026.
+- Where: public/assets/js/main.js, worker/index.js, privacy page text in scripts/generate_site.py, tests/measurement.test.mjs; GTM tag for the new events.
+- How: no third-party script added; arrival data leaves the browser only inside an enquiry the visitor sends. Privacy page updated before release.
+- Evidence: measurement tests 13/13; live check after deploy.
+- Open: Cloudflare Web Analytics needs the owner's sign-in.
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |

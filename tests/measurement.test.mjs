@@ -62,7 +62,7 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
     SD_ANALYTICS: { gtm: "GTM-K4MJL3SM", ga4: "", clarity: "" },
     localStorage: { getItem: (key) => local.get(key) ?? null, setItem: (key, value) => { if (failLocalWrite) throw new Error("storage full"); local.set(key, value); } },
     sessionStorage: { getItem: (key) => session.get(key) ?? null, setItem: (key, value) => session.set(key, value), removeItem: (key) => session.delete(key) },
-    location: { search: `?ref=${ref}`, pathname: "/thank-you/", reload() { window.reloads++; } },
+    location: { search: `?ref=${ref}`, pathname: "/thank-you/", origin: "https://sreejithdigital.com", href: "https://sreejithdigital.com/thank-you/", reload() { window.reloads++; } },
     reloads: 0,
     addEventListener() {},
     removeEventListener() {},
@@ -72,14 +72,16 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
     innerWidth: 1280,
     scrollY: 0,
   };
-  runInNewContext(siteScript, { window, document, Element, HTMLFormElement, HTMLInputElement, URLSearchParams, Date, Math, Set });
+  runInNewContext(siteScript, { window, document, Element, HTMLFormElement, HTMLInputElement, URLSearchParams, URL, Date, Math, Set });
   const click = (attribute) => {
     for (const fn of listeners.get("click") || []) fn({ target: new Element(attribute) });
   };
   const leads = () => (window.dataLayer || []).filter((item) => item.event === "generate_lead");
   const adsLeads = () => (window.dataLayer || []).filter((item) => item.event === "ads_generate_lead");
   const defaults = () => (window.dataLayer || []).filter((item) => item[0] === "consent" && item[1] === "default");
-  return { window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
+  const fire = (name, event) => { for (const fn of listeners.get(name) || []) fn(event); };
+  const events = (name) => (window.dataLayer || []).filter((item) => item.event === name);
+  return { fire, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
 }
 
 test("no optional consent sends no tags or lead event", () => {
@@ -226,4 +228,40 @@ test("Worker confirms delivery only for an emailed enquiry, not its bot decoy", 
   assert.equal(deliveredBody.delivered, true);
   assert.equal(deliveredBody.reference, reference);
   assert.equal(sent, 1);
+});
+
+const ctaLink = (href, className = "btn btn--primary", text = "  Book a free review ") => ({
+  closest: (selector) => selector === "a[href]" ? { getAttribute: () => href, className, textContent: text } : null,
+});
+
+test("the first page of a visit is kept in the tab for the enquiry", () => {
+  const current = page({ analytics: "granted" });
+  const arrival = JSON.parse(current.session.get("sd-arrival"));
+  assert.equal(arrival.landing_page, "/thank-you/");
+  assert.equal(arrival.arrived_from, "direct");
+  assert.equal(arrival.campaign, "");
+});
+
+test("call to action clicks reach the dataLayer only with analytics consent", () => {
+  const denied = page({});
+  denied.fire("click", { target: ctaLink("/free-seo-review/") });
+  assert.equal(denied.events("cta_click").length, 0);
+  const granted = page({ analytics: "granted" });
+  granted.fire("click", { target: ctaLink("/free-seo-review/#form") });
+  granted.fire("click", { target: ctaLink("/about/", "nav-link", "About") });
+  granted.fire("click", { target: ctaLink("https://example.com/", "btn") });
+  const clicks = granted.events("cta_click");
+  assert.equal(clicks.length, 1);
+  assert.equal(clicks[0].cta_text, "Book a free review");
+  assert.equal(clicks[0].cta_url, "/free-seo-review/#form");
+});
+
+test("opening an FAQ answer is recorded with its question", () => {
+  const current = page({ analytics: "granted" });
+  const summary = { textContent: " How much does SEO cost? " };
+  current.fire("toggle", { target: { open: true, classList: { contains: (name) => name === "faq-item" }, querySelector: () => summary } });
+  current.fire("toggle", { target: { open: false, classList: { contains: () => true }, querySelector: () => summary } });
+  const opens = current.events("faq_open");
+  assert.equal(opens.length, 1);
+  assert.equal(opens[0].faq_question, "How much does SEO cost?");
 });

@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.5"
-ASSET_VERSION = "2026-12-11.5"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-11.6"
+ASSET_VERSION = "2026-12-11.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -5352,11 +5352,11 @@ def privacy_page() -> None:
       <h2>Information you send</h2>
       <p>The enquiry and free-review forms ask for your name, email, website, the service you need and a service fee budget range. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
       <p>The contact page can show my phone number after you enter an email address. That address is checked for validity (including a DNS lookup of its domain), your number is checked for format, and a notice of the request, with your email address and number, is sent to my inbox so I can follow up. It is not used for marketing and is deleted with other enquiries.</p>
-      <p>With each form, the site also sends the page you sent it from and the page or website you came from (for example, a city page or a search engine’s name), so I know which page led to your enquiry. Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
+      <p>With each form, the site also sends the page you sent it from, the page or website you came from, the first page you opened on this visit, the website that sent you there (for example, a search engine’s name) and any campaign name in that link, so I know which search or link led to your enquiry. Until you send a form, these details stay in your browser tab and are not sent anywhere. Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
-      <p>Optional measurement is off by default. You can choose analytics and Google Ads measurement separately. If you allow analytics, Google Tag Manager loads Google Analytics 4 and Microsoft Clarity to measure visits and how pages are used. If you allow Google Ads measurement, Tag Manager can use advertising cookies and an enquiry reference to measure whether an ad led to a submitted enquiry. The Ads tag does not receive your form name, email or message. Ad personalisation and remarketing remain off. You can change both choices at any time with “Cookie settings” in the footer. The site’s own scripts store your choices in your browser.</p>
+      <p>Optional measurement is off by default. You can choose analytics and Google Ads measurement separately. If you allow analytics, Google Tag Manager loads Google Analytics 4 and Microsoft Clarity to measure visits and how pages are used, including which buttons and links you choose, how far you scroll and which questions you open. Clarity can also record page sessions and heatmaps that show how pages are used. If you allow Google Ads measurement, Tag Manager can use advertising cookies and an enquiry reference to measure whether an ad led to a submitted enquiry. The Ads tag does not receive your form name, email or message. Ad personalisation and remarketing remain off. You can change both choices at any time with “Cookie settings” in the footer. The site’s own scripts store your choices in your browser.</p>
       <h2>Technical information</h2>
       <p>The hosting provider may process routine technical data such as IP addresses, request times and requested URLs to deliver the site, keep it secure and prevent abuse. This data is not used for advertising.</p>
       <p>Cloudflare Web Analytics counts page visits for the site as a whole. Cloudflare states that it does not collect or use visitors’ personal data, and it is not used for advertising, so it runs without the optional choices above.</p>
