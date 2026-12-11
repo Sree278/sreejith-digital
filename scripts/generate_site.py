@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-04"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.1"
+SITE_VERSION = "2026-12-11.2"
 ASSET_VERSION = "2026-12-07.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -808,10 +808,10 @@ LOCATIONS = [
         "name": "Bengaluru",
         "status": "Client results",
         "status_key": "results",
-        "title": "SEO Expert in Bengaluru | Sreejith Digital",
-        "description": "SEO consultant with page-1 client results in Bengaluru: an MEP contractor reached #1, #3, #5 and #8 on Google for commercial terms (Nov 2026).",
-        "h1": "SEO expert in Bengaluru",
-        "lede": "Bengaluru is where my client results are strongest. An MEP contractor’s Bengaluru pages reached Google’s first page for four commercial terms within about three months of the recorded baseline.",
+        "title": "Freelance SEO Expert in Bengaluru (Bangalore) | Sreejith Digital",
+        "description": "Freelance SEO consultant with page-1 client results in Bengaluru: an MEP contractor reached #1, #3, #5 and #8 on Google for commercial terms (Nov 2026).",
+        "h1": "Freelance SEO expert in Bengaluru",
+        "lede": "Bengaluru is where my client results are strongest. An MEP contractor’s Bengaluru pages reached Google’s first page for four commercial terms within about three months of the recorded baseline. I'm an independent SEO consultant, not an agency.",
         "short": "Where my client results are strongest: four page-1 positions, including #1.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "Bengaluru",
@@ -836,6 +836,8 @@ LOCATIONS = [
             ("Should my pages say Bangalore or Bengaluru?", "Use both naturally: the official name and the one many buyers still type. Let your Search Console queries decide which one leads in the title. For the client in the case study, “Bangalore” leads because that is how their buyers search."),
             ("How did the client reach page 1 that quickly?", "No shortcuts: technical foundations first, one page per service intent, approved project proof next to the claims, contextual internal links and careful releases. The full sequence, with dates, is in the case study."),
             ("Do you have an office in Bengaluru?", "No. I’m based in Chennai and work with Bengaluru businesses remotely. I won’t list a local address I don’t operate — it is a trust risk and a Google Business Profile risk."),
+            ("Are you a freelance SEO consultant or an agency in Bengaluru?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, an agency may suit you better."),
+            ("How much does a freelance SEO expert cost in Bangalore?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
         ],
         "services": ["local-seo", "technical-seo", "seo-consulting"],
         "industries": ["construction-mep-contractors", "b2b-saas"],
@@ -919,10 +921,10 @@ LOCATIONS = [
         "name": "Chennai",
         "status": "Home base",
         "status_key": "home",
-        "title": "SEO Expert in Chennai | Sreejith Digital",
-        "description": "SEO expert in Chennai for local, B2B and manufacturing firms: a senior specialist you work with directly, not an agency team, and easy to meet in person.",
-        "h1": "SEO expert in Chennai",
-        "lede": "I’m based in south Chennai, on the GST Road side of the city. Chennai clients get the same method as everyone else — plus a consultant in the same city.",
+        "title": "Freelance SEO Expert in Chennai | Sreejith Digital",
+        "description": "Freelance SEO expert in Chennai for local, B2B and manufacturing firms: an independent consultant you work with directly, not an agency team.",
+        "h1": "Freelance SEO expert in Chennai",
+        "lede": "I’m a freelance SEO consultant based in south Chennai, on the GST Road side of the city. Chennai clients get the same method as everyone else — plus a consultant in the same city.",
         "short": "My home base, with meetings possible when a project needs one.",
         "delivery": "Based in Chennai",
         "results_city": "",
@@ -944,7 +946,8 @@ LOCATIONS = [
             "Close to Tambaram, Perungalathur, Vandalur and Guduvanchery on GST Road",
         ],
         "faqs": [
-            ("Should I hire an SEO company in Chennai or a dedicated SEO expert?", "Chennai has many SEO companies, and an agency suits you if you want ads, social media, design and SEO handled by one team. A dedicated expert suits you if you want one accountable specialist leading the strategy and the hands-on SEO services. I’m based in south Chennai, and I lead the work myself."),
+            ("Should I hire an SEO company in Chennai or a freelance SEO expert?", "Chennai has many SEO companies, and an agency suits you if you want ads, social media, design and SEO handled by one team. A dedicated expert suits you if you want one accountable specialist leading the strategy and the hands-on SEO services. I’m based in south Chennai, and I lead the work myself."),
+            ("How much does a freelance SEO expert cost in Chennai?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("Do you meet Chennai clients in person?", "Most work happens remotely because it is faster, but I’m based in Chennai, so a meeting is easy to arrange when a workshop, a site walk-through or a kick-off would help."),
             ("Does my Chennai business need a Google Business Profile?", "If you meet customers in person — at your premises or theirs — yes, and it is usually the fastest local win. If you only work online, Google’s guidelines make you ineligible, so the effort goes into your website and directories instead."),
             ("Should my site have Tamil pages?", "Not by default. Commercial service searches in Chennai are still mostly in English or Romanised Tamil, so check your Search Console queries first. Google’s AI Mode has supported Tamil since October 2025, so conversational Tamil questions are worth watching."),
