@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-07.1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-11.4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -335,7 +335,7 @@
 }
   </script>
   <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": ""};</script>
-  <script src="/assets/js/main.js?v=2026-12-07.1" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-11.4" defer></script>
 </head>
 <body class="kerala-review-journey has-mobile-cta">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -579,17 +579,89 @@
   </div>
 </section>
 
-<section class="section cta-section">
-  <div class="container cta-panel">
-    <div>
-      <p class="eyebrow">Next step</p>
-      <h2>Growing in Kannur?</h2>
-      <p>Send your website and the areas you serve. You’ll get the three changes I’d make first.</p>
+<section class="section review-form-section inline-review" id="review-form">
+  <div class="container contact-layout">
+    <div class="contact-form-wrap">
+      <div class="contact-form-head">
+        <p class="eyebrow">Free SEO review</p>
+        <h2>Growing in Kannur? Send your website</h2>
+        <p>Tell me the areas you serve. You’ll get the three changes I’d make first, in writing.</p>
+      </div>
+      <form class="contact-form" id="enquiry-form" data-enquiry-form data-contact-email="hello@sreejithdigital.com" action="/api/enquiry" method="post">
+  <input type="hidden" name="offer" value="Free SEO review">
+  <input type="hidden" name="form_location" value="city-kannur">
+  <input type="hidden" name="started_at" value="" data-started-at>
+  <div class="form-trap" aria-hidden="true">
+    <label for="company_url">Leave this field empty</label>
+    <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">Name <span aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" enterkeyhint="next" required>
     </div>
-    <div class="cta-actions">
-      <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
-      <a class="btn btn--secondary" href="/case-studies/mindtech-solutions-mep-seo/">See the case study</a>
+    <div class="field">
+      <label for="email">Business email <span aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" enterkeyhint="next" required>
     </div>
+    <div class="field">
+      <label for="website">Website <span aria-hidden="true">*</span></label>
+      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300" inputmode="url" enterkeyhint="next" required>
+    </div>
+  </div>
+  <details class="review-details" data-review-details>
+    <summary>Add details (optional)</summary>
+    <div class="form-grid">
+    <div class="field">
+      <label for="service">What do you need?</label>
+      <select id="service" name="service">
+        <option value="Not sure yet">Not sure yet</option>
+        <option value="SEO Consulting">SEO Consulting</option><option value="Technical SEO">Technical SEO</option><option value="Local SEO">Local SEO</option><option value="AI Search Optimisation (AEO &amp; GEO)">AI Search Optimisation (AEO &amp; GEO)</option><option value="SEO Services">SEO Services</option><option value="Content Strategy">Content Strategy</option><option value="Analytics &amp; Reporting">Analytics &amp; Reporting</option><option value="Google Ads Management">Google Ads Management</option><option value="Website Design">Website Design</option>
+        <option value="Something else">Something else</option>
+      </select>
+    </div>
+    <div class="field field--full">
+      <label for="budget">Monthly service fee budget</label>
+      <p class="form-note">For Google Ads, this excludes the advertising spend paid to Google. If known, include that amount in your message.</p>
+      <select id="budget" name="budget">
+        <option value="Not sure yet">Not sure yet</option><option value="Under ₹15,000 per month">Under ₹15,000 per month</option><option value="₹15,000 – ₹40,000 per month">₹15,000 – ₹40,000 per month</option><option value="₹40,000 – ₹1,00,000 per month">₹40,000 – ₹1,00,000 per month</option><option value="Above ₹1,00,000 per month">Above ₹1,00,000 per month</option><option value="One-off project or audit">One-off project or audit</option>
+      </select>
+    </div>
+    <div class="field field--full">
+      <label for="message">What would you like help with on your website? (optional)</label>
+      <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="Your main goal, the cities or customers you want, and anything already tried."></textarea>
+    </div>
+    </div>
+  </details>
+  <label class="checkbox-field">
+    <input type="checkbox" name="consent" value="yes" required>
+    <span>I agree that Sreejith Digital may use these details to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>
+  </label>
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit">Request my free review <span aria-hidden="true">→</span></button>
+    <p class="form-note">I read every enquiry myself and usually reply within one business day.</p>
+  </div>
+  <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+</form>
+<noscript><p class="form-note">If the form does not send, email <a href="mailto:hello@sreejithdigital.com">hello@sreejithdigital.com</a> with your website and goal.</p></noscript>
+    </div>
+    <aside class="contact-aside">
+      <div class="aside-panel">
+        <p class="eyebrow">What happens next</p>
+        <h3>Three steps, no obligation</h3>
+        <ol class="mini-steps">
+          <li><span>01</span><p><strong>Send</strong><br>Your website and goal. Three fields are required.</p></li>
+          <li><span>02</span><p><strong>Review</strong><br>I read the site, the search results and your competitors myself.</p></li>
+          <li><span>03</span><p><strong>Decide</strong><br>You get the three changes I’d make first, usually within one business day.</p></li>
+        </ol>
+      </div>
+      <div class="aside-panel">
+        <p class="eyebrow">Before you hire</p>
+        <h3>What you can check</h3>
+        <ul class="check-list"><li><span aria-hidden="true">✓</span><span>Published fees: from ₹8,000 a month or ₹1,000 an hour</span></li><li><span aria-hidden="true">✓</span><span>Dated client results, recorded 6 November 2026</span></li><li><span aria-hidden="true">✓</span><span>One independent consultant, not an agency</span></li><li><span aria-hidden="true">✓</span><span>No ranking guarantees</span></li></ul>
+        <a class="btn btn--secondary btn--full" href="/hire-freelance-seo-consultant/">How hiring me works <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -610,7 +682,7 @@
     </div>
     <div class="footer-column">
       <h2>Explore</h2>
-      <ul><li><a href="/about/">About</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/industries/">Industries</a></li><li><a href="/locations/">Locations</a></li><li><a href="/resources/">Resources</a></li><li><a href="/free-seo-review/">Free SEO review</a></li><li><a href="/contact/">Contact</a></li></ul>
+      <ul><li><a href="/about/">About</a></li><li><a href="/case-studies/">Case studies</a></li><li><a href="/industries/">Industries</a></li><li><a href="/locations/">Locations</a></li><li><a href="/resources/">Resources</a></li><li><a href="/hire-freelance-seo-consultant/">Hire a freelance SEO consultant</a></li><li><a href="/free-seo-review/">Free SEO review</a></li><li><a href="/contact/">Contact</a></li></ul>
     </div>
     <div class="footer-column">
       <h2>Company</h2>
