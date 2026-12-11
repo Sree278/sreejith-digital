@@ -55,7 +55,7 @@ OWNER_PHOTO = ""  # e.g. "/assets/img/sreejith.jpg" once a real headshot is adde
 OWNER_PROFILES: dict[str, str] = {
     # Fill only with verified public profiles. See the B3 checklist in docs/seo-briefs/.
     "Google Business Profile": "",
-    "LinkedIn": "",
+    "LinkedIn": "https://www.linkedin.com/in/sreejith-top-digital-consultant-expert-seo-expert-from-kerala-chennai-bengaluru-pan-india-consulting/",  # owner's own profile, checked 11 Dec 2026
     "Clutch": "",
     "GoodFirms": "",
     "DesignRush": "",
@@ -2826,6 +2826,14 @@ def verified_profile_urls() -> list[str]:
     return list(dict.fromkeys(url.strip() for url in OWNER_PROFILES.values() if url.strip()))
 
 
+def profile_links_html() -> str:
+    """Visible links to the owner's verified public profiles, named by site."""
+    return " · ".join(
+        f'<a href="{e(url.strip())}" rel="me noopener">{e(name)}</a>'
+        for name, url in OWNER_PROFILES.items() if url.strip()
+    )
+
+
 def person_node() -> dict:
     person = {
         "@type": "Person",
@@ -3350,6 +3358,7 @@ def inline_review_section(*, form_location: str, title: str, text: str) -> str:
           <li><span>02</span><p><strong>Review</strong><br>I read the site, the search results and your competitors myself.</p></li>
           <li><span>03</span><p><strong>Decide</strong><br>You get the three changes I’d make first, usually within one business day.</p></li>
         </ol>
+        <p><a class="text-link" href="/contact/#phone">Prefer WhatsApp or a call? Get my number <span aria-hidden="true">→</span></a></p>
       </div>
       <div class="aside-panel">
         <p class="eyebrow">Before you hire</p>
@@ -3670,9 +3679,7 @@ def about_page() -> None:
     profiles_html = ""
     profiles = verified_profile_urls()
     if profiles:
-        profiles_html = '<p class="profile-links">Also on: ' + " · ".join(
-            f'<a href="{e(url)}" rel="me">{e(url.split("//")[-1].split("/")[0])}</a>' for url in profiles
-        ) + "</p>"
+        profiles_html = '<p class="profile-links">Also on: ' + profile_links_html() + "</p>"
     glance = [
         f"From {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}",
         "Works remotely with businesses across India",
@@ -4366,6 +4373,7 @@ def kerala_quick_facts() -> str:
         ("Working in SEO since", str(OWNER_SEO_SINCE)),
         ("Fees", f"{SEO_HOURLY_FEE} per hour, or from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours"),
         ("Proof", f'<a href="{CASE_STUDY_URL}">MEP contractor case study</a>, #1 on Google India in Bengaluru ({e(RESULTS_DATE)}); no published Kerala result yet'),
+        *([("Profile", profile_links_html())] if verified_profile_urls() else []),
         ("Kerala cities", '<a href="/locations/kerala/thrissur/">Thrissur</a>, <a href="/locations/kerala/kochi/">Kochi</a>, <a href="/locations/kerala/calicut/">Calicut</a>, <a href="/locations/kerala/trivandrum/">Trivandrum</a> and four more below'),
     ]
     rows = "".join(
@@ -5310,8 +5318,13 @@ def contact_page() -> None:
         <h3>Write directly</h3>
         <a class="contact-email-lg" href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>
         <p>Include your website and one sentence about the goal. That is enough to start.</p>
-      </div>
-      <div class="aside-panel" data-phone-panel>
+      </div>{f'''
+      <div class="aside-panel">
+        <p class="eyebrow">Check my background</p>
+        <h3>Also on</h3>
+        <p class="profile-links">{profile_links_html()}</p>
+      </div>''' if verified_profile_urls() else ""}
+      <div class="aside-panel" id="phone" data-phone-panel>
         <p class="eyebrow">Prefer to call?</p>
         <h3>Get my phone and WhatsApp</h3>
         <p>To keep the number away from spam and scrapers, enter your email address and your own mobile number and I will show mine here. Temporary and relay emails and made-up numbers are not accepted.</p>
@@ -5588,6 +5601,7 @@ def write_llms_txt() -> None:
         f"- Fees: one-off consulting {SEO_HOURLY_FEE} per hour; monthly SEO for one website from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.",
         f"- Proof: an MEP contractor reached #1 on Google India in Bengaluru ({RESULTS_DATE}); no published Kerala client result yet.",
         "- No ranking guarantees. A free written review comes before any paid work.",
+        *[f"- {name}: {url.strip()}" for name, url in OWNER_PROFILES.items() if url.strip()],
         "",
         "## Key pages",
         "",
