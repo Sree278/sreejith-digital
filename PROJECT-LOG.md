@@ -818,3 +818,4 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - Still behind consent: Microsoft Clarity, the visit story, cta_click / scroll_depth / faq_open / form drop-off / page speed events, and both Google Ads tags.
 - GTM: "tag – GA4 G-EP5M7JTRXK" and "GA4 event – generate_lead" set to "No additional consent required" (Version 9). Other tags unchanged.
 - Rollback: revert this PR, and in GTM re-publish Version 8 (or set those two tags back to require analytics_storage).
+- Live check found Cloudflare's Google tag gateway injecting the GTM snippet (loaded from /ug4r/) at the top of every page, before the site's consent default, so tags fired for every visitor and the container loaded twice. Release 2026-12-11.10: main.js no longer loads GTM again when the gateway already injected it (window.google_tags_first_party). Real fix pending the owner's yes: turn off the gateway's automatic tag injection in Cloudflare so main.js is the only loader.
