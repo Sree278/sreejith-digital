@@ -9,7 +9,7 @@ const workerScript = readFileSync(new URL("../worker/index.js", import.meta.url)
   .replace("export default {", "const worker = {") + "\nglobalThis.worker = worker;\n";
 const reference = "SD-20261202-ABC123";
 
-function page({ analytics = null, ads = null, confirmed = false, ref = reference, previousSession = [], failLocalWrite = false, formValues = [] } = {}) {
+function page({ analytics = null, ads = null, confirmed = false, ref = reference, previousSession = [], failLocalWrite = false, formValues = [], firstPartyTags = undefined } = {}) {
   const local = new Map();
   const session = new Map(previousSession);
   if (analytics !== null) local.set("sd-analytics-consent", analytics);
@@ -73,6 +73,7 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   };
   const window = {
     SD_ANALYTICS: { gtm: "GTM-K4MJL3SM", ga4: "", clarity: "" },
+    google_tags_first_party: firstPartyTags,
     localStorage: { getItem: (key) => local.get(key) ?? null, setItem: (key, value) => { if (failLocalWrite) throw new Error("storage full"); local.set(key, value); } },
     sessionStorage: { getItem: (key) => session.get(key) ?? null, setItem: (key, value) => session.set(key, value), removeItem: (key) => session.delete(key) },
     location: { search: `?ref=${ref}`, pathname: "/thank-you/", origin: "https://sreejithdigital.com", href: "https://sreejithdigital.com/thank-you/", reload() { window.reloads++; } },
@@ -407,4 +408,12 @@ test("enquiry email tells the visit story with an approximate place, never the I
   await send({});
   assert.equal(sentMessages[1].includes("Visit story"), false);
   assert.equal(sentMessages[1].includes("Kochi"), false);
+});
+
+test("a container already injected by Cloudflare's tag gateway is not loaded twice", () => {
+  const current = page({ firstPartyTags: ["GTM-K4MJL3SM"], confirmed: true });
+  assert.equal(current.tagScripts().length, 0);
+  assert.equal(current.defaults()[0][2].analytics_storage, "denied");
+  assert.equal(current.leads().length, 1);
+  assert.equal(current.leads()[0].reference, undefined);
 });
