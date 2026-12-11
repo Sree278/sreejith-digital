@@ -434,6 +434,19 @@
       }
     });
 
+    // The page the visitor read just before this form (same site), or the
+    // site they arrived from. Sent with the enquiry so each email names it.
+    const cameFrom = () => {
+      try {
+        if (!document.referrer) return "direct";
+        const from = new URL(document.referrer);
+        if (from.origin === window.location.origin) return from.pathname.slice(0, 200);
+        return `external: ${from.hostname}`.slice(0, 200);
+      } catch (error) {
+        return "";
+      }
+    };
+
     const fallbackToEmail = (data, reference) => {
       const recipient = form.dataset.contactEmail || "hello@sreejithdigital.com";
       const name = String(data.get("name") || "").trim();
@@ -460,6 +473,7 @@
       const payload = { reference };
       data.forEach((value, key) => { payload[key] = String(value); });
       payload.page = window.location.pathname;
+      payload.came_from = cameFrom();
 
       if (submitButton) submitButton.disabled = true;
       setStatus("Sending…");
@@ -479,6 +493,11 @@
         if (response.ok && result && result.ok) {
           const ref = result.reference || reference;
           store.sessionSet("sd-last-enquiry", result.delivered === true ? ref : "");
+          store.sessionSet("sd-last-enquiry-source", JSON.stringify({
+            form_location: payload.form_location || "",
+            lead_page: payload.page,
+            came_from: payload.came_from,
+          }));
           window.location.href = `/thank-you/?ref=${encodeURIComponent(ref)}`;
           return;
         }
@@ -636,6 +655,13 @@
     const params = new URLSearchParams(window.location.search);
     const ref = (params.get("ref") || "").replace(/[^A-Z0-9-]/gi, "").slice(0, 40);
     if (!/^SD-[0-9]{8}-[A-Z0-9]{6}$/.test(ref) || store.sessionGet("sd-last-enquiry") !== ref) return;
+    // Which page and form the enquiry came from, so GA4 can report leads by page.
+    let source = {};
+    try { source = JSON.parse(store.sessionGet("sd-last-enquiry-source") || "{}") || {}; } catch (error) { source = {}; }
+    const leadParams = { reference: ref };
+    ["form_location", "lead_page", "came_from"].forEach((key) => {
+      if (typeof source[key] === "string" && source[key]) leadParams[key] = source[key].slice(0, 100);
+    });
     const purposes = [
       ["analytics", "generate_lead"],
       ["ads", "ads_generate_lead"],
@@ -643,7 +669,7 @@
     purposes.forEach(([purpose, event]) => {
       const trackedKey = `sd-lead-${purpose}-${ref}`;
       if (choices[purpose] === "granted" && !store.sessionGet(trackedKey) &&
-          trackEvent(event, { reference: ref }, "lead")) {
+          trackEvent(event, leadParams, "lead")) {
         store.sessionSet(trackedKey, "1");
       }
     });
