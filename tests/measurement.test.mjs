@@ -417,3 +417,22 @@ test("a container already injected by Cloudflare's tag gateway is not loaded twi
   assert.equal(current.leads().length, 1);
   assert.equal(current.leads()[0].reference, undefined);
 });
+
+test("with Cloudflare's gateway loading the container, the site starts it once after the consent default", () => {
+  const current = page({ firstPartyTags: ["GTM-K4MJL3SM"] });
+  const layer = current.window.dataLayer;
+  const startAt = layer.findIndex((item) => item && item.event === "gtm.js");
+  const defaultAt = layer.findIndex((item) => item[0] === "consent" && item[1] === "default");
+  assert.equal(current.events("gtm.js").length, 1);
+  assert.ok(defaultAt !== -1 && defaultAt < startAt);
+  assert.equal(current.tagScripts().length, 0);
+});
+
+test("the site's own start event also comes after the consent default", () => {
+  const current = page({});
+  const layer = current.window.dataLayer;
+  const startAt = layer.findIndex((item) => item && item.event === "gtm.js");
+  const defaultAt = layer.findIndex((item) => item[0] === "consent" && item[1] === "default");
+  assert.equal(current.events("gtm.js").length, 1);
+  assert.ok(defaultAt !== -1 && defaultAt < startAt);
+});
