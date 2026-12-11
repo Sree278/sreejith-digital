@@ -55,7 +55,7 @@ OWNER_PHOTO = ""  # e.g. "/assets/img/sreejith.jpg" once a real headshot is adde
 OWNER_PROFILES: dict[str, str] = {
     # Fill only with verified public profiles. See the B3 checklist in docs/seo-briefs/.
     "Google Business Profile": "",
-    "LinkedIn": "https://www.linkedin.com/in/sreejith-top-digital-consultant-expert-seo-expert-from-kerala-chennai-bengaluru-pan-india-consulting/",  # owner's own profile, checked 11 Dec 2026
+    "LinkedIn": "https://www.linkedin.com/in/freelance-seo-consultant-india/",  # owner's own profile, checked 11 Dec 2026
     "Clutch": "",
     "GoodFirms": "",
     "DesignRush": "",
