@@ -809,3 +809,6 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ## X24 Lead row formula guard (Dec 11)
 - Cells in the paste-ready lead row that start with = + - or @ now get a leading apostrophe, so a visitor's text can't run as a formula in the Enquiry to client sheet. Found by the automated review on #68.
+
+## X25 Cloudflare Web Analytics (Dec 11)
+- Cloudflare Web Analytics site tag added to every page (release 2026-12-11.8). It counts all visits, including visitors who decline optional measurement, with no cookies or local storage. Privacy page updated. Site added in the Cloudflare dashboard (Web Analytics). Rollback = revert this PR.

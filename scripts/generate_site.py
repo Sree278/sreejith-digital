@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.7"
+SITE_VERSION = "2026-12-11.8"
 ASSET_VERSION = "2026-12-11.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -2928,7 +2928,18 @@ def analytics_head() -> str:
     if not analytics_enabled():
         return ""
     config = json.dumps({"gtm": GTM_CONTAINER_ID, "ga4": GA4_MEASUREMENT_ID, "clarity": CLARITY_PROJECT_ID})
-    return f"  <script>window.SD_ANALYTICS = {config};</script>\n"
+    return f"  <script>window.SD_ANALYTICS = {config};</script>\n" + cloudflare_web_analytics()
+
+
+# Cloudflare Web Analytics counts every visit, including visitors who decline the
+# optional measurement, without cookies, local storage or personal data. The token
+# is the public site tag shown in the Cloudflare dashboard, not a secret.
+CLOUDFLARE_WEB_ANALYTICS_TOKEN = "a3ab2544655a412491cae82757d58c37"
+
+
+def cloudflare_web_analytics() -> str:
+    beacon = json.dumps({"token": CLOUDFLARE_WEB_ANALYTICS_TOKEN})
+    return f"  <script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{beacon}'></script>\n"
 
 
 def consent_banner() -> str:
@@ -5356,7 +5367,7 @@ def privacy_page() -> None:
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
-      <p>Optional measurement is off by default. You can choose analytics and Google Ads measurement separately. If you allow analytics, Google Tag Manager loads Google Analytics 4 and Microsoft Clarity to measure visits and how pages are used, including which buttons and links you choose, how far you scroll and which questions you open. It also records how quickly pages load for you, and, if you start an enquiry form and leave without sending it, which form it was, the last question you were on and how many questions were filled in, never what you typed. With analytics allowed, your browser also keeps a short note of this visit (the pages you open in order, the time on each, the actions above, your device type and browser, your time zone and how many times this browser has visited). It stays in your browser and is sent to me only if you send an enquiry, together with an approximate town and region worked out from your network. Your IP address is not stored. Clarity can also record page sessions and heatmaps that show how pages are used, and an enquiry you send tags that recording with its reference so I can find it. If you allow Google Ads measurement, Tag Manager can use advertising cookies and an enquiry reference to measure whether an ad led to a submitted enquiry. The Ads tag does not receive your form name, email or message. Ad personalisation and remarketing remain off. You can change both choices at any time with “Cookie settings” in the footer. The site’s own scripts store your choices in your browser.</p>
+      <p>Optional measurement is off by default. You can choose analytics and Google Ads measurement separately. If you allow analytics, Google Tag Manager loads Google Analytics 4 and Microsoft Clarity to measure visits and how pages are used, including which buttons and links you choose, how far you scroll and which questions you open. It also records how quickly pages load for you, and, if you start an enquiry form and leave without sending it, which form it was, the last question you were on and how many questions were filled in, never what you typed. With analytics allowed, your browser also keeps a short note of this visit (the pages you open in order, the time on each, the actions above, your device type and browser, your time zone and how many times this browser has visited). It stays in your browser and is sent to me only if you send an enquiry, together with an approximate town and region worked out from your network. Your IP address is not stored. Clarity can also record page sessions and heatmaps that show how pages are used, and an enquiry you send tags that recording with its reference so I can find it. If you allow Google Ads measurement, Tag Manager can use advertising cookies and an enquiry reference to measure whether an ad led to a submitted enquiry. The Ads tag does not receive your form name, email or message. Ad personalisation and remarketing remain off. You can change both choices at any time with “Cookie settings” in the footer. The site’s own scripts store your choices in your browser. Separately, Cloudflare Web Analytics counts every page view, whatever you choose, so I can see overall visits and page speed. It sets no cookies, uses no local storage, does not identify or follow you across sites and does not see what you type into forms.</p>
       <h2>Technical information</h2>
       <p>The hosting provider may process routine technical data such as IP addresses, request times and requested URLs to deliver the site, keep it secure and prevent abuse. This data is not used for advertising.</p>
       <p>Cloudflare Web Analytics counts page visits for the site as a whole. Cloudflare states that it does not collect or use visitors’ personal data, and it is not used for advertising, so it runs without the optional choices above.</p>
