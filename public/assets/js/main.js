@@ -111,6 +111,9 @@
     sessionSet(key, value) {
       try { window.sessionStorage.setItem(key, value); return window.sessionStorage.getItem(key) === value; } catch (error) { return false; }
     },
+    remove(key) {
+      try { window.localStorage.removeItem(key); } catch (error) { /* ignore */ }
+    },
     sessionRemove(key) {
       try { window.sessionStorage.removeItem(key); } catch (error) { /* ignore */ }
     },
@@ -140,6 +143,7 @@
     const adsClick = params && (params.has("gclid") || params.has("gbraid") || params.has("wbraid")) ? "Google Ads click" : "";
     store.sessionSet(ARRIVAL_KEY, JSON.stringify({
       landing_page: String(window.location.pathname || "").slice(0, 200),
+      arrived_at: new Date().toISOString(),
       arrived_from: arrivedFrom.slice(0, 120),
       campaign: [tags, adsClick].filter(Boolean).join(" · ").slice(0, 200),
     }));
@@ -263,6 +267,7 @@
   const trackEvent = (name, params, purpose = "analytics") => {
     if (purpose === "analytics" && choices.analytics !== "granted") return false;
     if (purpose === "lead" && !hasMeasurementConsent()) return false;
+    if (purpose === "analytics") noteJourneyAction(name, params);
     if (analyticsConfig && analyticsConfig.gtm) {
       // GTM reads these from the dataLayer (custom-event triggers).
       window.dataLayer = window.dataLayer || [];
@@ -274,6 +279,116 @@
       return true;
     }
     return false;
+  };
+
+  /* ---------------------------------------------------------------------
+     Visit story (analytics consent only): the pages of this visit in order
+     with time on each, the actions taken on them, device and browser family,
+     and whether this browser has visited before. Kept in this browser and
+     sent only inside an enquiry the visitor chooses to send. Without
+     analytics consent nothing is kept, and any earlier record is removed.
+     --------------------------------------------------------------------- */
+  const JOURNEY_KEY = "sd-journey";
+  const VISITS_KEY = "sd-visits";
+  const MAX_STEPS = 60;
+  const journeyAllowed = () => Boolean(analyticsConfig) && choices.analytics === "granted";
+  const readJson = (raw) => { try { return JSON.parse(raw || "null"); } catch (error) { return null; } };
+  const readJourney = () => readJson(store.sessionGet(JOURNEY_KEY));
+  const saveJourney = (journey) => {
+    if (journey.steps.length > MAX_STEPS) journey.steps = journey.steps.slice(-MAX_STEPS);
+    store.sessionSet(JOURNEY_KEY, JSON.stringify(journey));
+  };
+  const deviceSummary = () => {
+    const ua = String((window.navigator && window.navigator.userAgent) || "");
+    const browser = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /SamsungBrowser/.test(ua) ? "Samsung Internet"
+      : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Other browser";
+    const os = /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Windows/.test(ua) ? "Windows"
+      : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Other system";
+    const kind = /Mobi|iPhone|Android.+Mobile/.test(ua) ? "Phone" : /iPad|Tablet|Android/.test(ua) ? "Tablet" : "Computer";
+    return `${kind} · ${browser} · ${os}`;
+  };
+  const visitorTimeZone = () => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (error) { return ""; }
+  };
+  const startJourney = () => {
+    if (!journeyAllowed()) {
+      store.sessionRemove(JOURNEY_KEY);
+      store.remove(VISITS_KEY);
+      return;
+    }
+    let journey = readJourney();
+    if (!journey || !Array.isArray(journey.steps)) {
+      const visits = readJson(store.get(VISITS_KEY)) || {};
+      const count = (Number(visits.count) || 0) + 1;
+      const today = new Date().toISOString().slice(0, 10);
+      const firstSeen = String(visits.first || today).slice(0, 10);
+      store.set(VISITS_KEY, JSON.stringify({ first: firstSeen, last: today, count }));
+      journey = { started: Date.now(), visit: count, first_seen: firstSeen, previous: String(visits.last || ""),
+        device: deviceSummary(), time_zone: visitorTimeZone(), steps: [] };
+    }
+    journey.steps.push({ k: "page", p: String(window.location.pathname || "").slice(0, 120), at: Date.now() });
+    saveJourney(journey);
+  };
+  const noteJourneyAction = (name, params) => {
+    if (!journeyAllowed()) return;
+    const journey = readJourney();
+    if (!journey || !Array.isArray(journey.steps)) return;
+    const p = params || {};
+    const label = {
+      cta_click: () => `clicked "${p.cta_text || p.cta_url || "button"}"`,
+      scroll_depth: () => `scrolled ${p.percent_scrolled}%`,
+      faq_open: () => `opened FAQ "${p.faq_question || ""}"`,
+      form_start: () => "started the form",
+      form_abandon: () => `left the form at ${p.form_field || "?"}`,
+      phone_reveal: () => "asked for the phone number",
+    }[name];
+    if (!label) return;
+    journey.steps.push({ k: "act", d: String(label()).slice(0, 90) });
+    saveJourney(journey);
+  };
+  const formatDuration = (ms) => {
+    const seconds = Math.max(0, Math.round(ms / 1000));
+    if (seconds < 60) return `${seconds}s`;
+    const minutes = Math.floor(seconds / 60);
+    return minutes < 60 ? `${minutes}m ${seconds % 60}s` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+  };
+  // The story of this visit for the enquiry email: a short path and the
+  // full steps. Empty without analytics consent.
+  const journeyStory = () => {
+    if (!journeyAllowed()) return null;
+    const journey = readJourney();
+    if (!journey || !Array.isArray(journey.steps) || !journey.steps.length) return null;
+    const pages = journey.steps.filter((step) => step.k === "page");
+    const now = Date.now();
+    const lines = [];
+    const path = [];
+    journey.steps.forEach((step, index) => {
+      if (step.k === "page") {
+        const next = pages[pages.indexOf(step) + 1];
+        const spent = formatDuration((next ? next.at : now) - step.at);
+        lines.push(`${path.length + 1}. ${step.p} (${spent})`);
+        path.push(`${step.p} (${spent})`);
+      } else if (lines.length) {
+        lines.push(`   - ${step.d}`);
+      }
+    });
+    const visit = Number(journey.visit) || 1;
+    const visitLine = visit > 1
+      ? `Visit ${visit} from this browser (first seen ${journey.first_seen}, previous visit ${journey.previous || "?"})`
+      : "First visit from this browser";
+    return {
+      text: [
+        visitLine,
+        `Device:    ${journey.device || "?"}`,
+        `Time zone: ${journey.time_zone || "?"}`,
+        `Time on site before sending: ${formatDuration(now - Number(journey.started || now))}`,
+        "Pages and actions, in order:",
+        ...lines,
+      ].join("\n").slice(0, 2400),
+      path: path.join(" > ").slice(0, 400),
+      visit: String(visit),
+      device: String(journey.device || ""),
+    };
   };
 
   /* ---------------------------------------------------------------------
@@ -371,6 +486,7 @@
 
   if (analyticsConfig) {
     if (hasMeasurementConsent()) loadMeasurement();
+    startJourney();
     startWebVitals();
     const hasSavedChoices = hasSavedChoice(CONSENT_KEY) && hasSavedChoice(ADS_CONSENT_KEY);
     if (!hasSavedChoices && banner) {
@@ -431,6 +547,7 @@
           return;
         }
         loadMeasurement();
+        startJourney();
         startWebVitals();
       } else if (!analyticsSaved || !adsSaved) {
         window.alert("Your cookie choice could not be saved in this browser. Please enable browser storage and save your choice again.");
@@ -604,6 +721,16 @@
       payload.landing_page = String(arrival.landing_page || "");
       payload.arrived_from = String(arrival.arrived_from || "");
       payload.campaign = String(arrival.campaign || "");
+      payload.arrived_at = String(arrival.arrived_at || "");
+      const story = journeyStory();
+      if (story) {
+        payload.journey = story.text;
+        payload.journey_path = story.path;
+        payload.visit_number = story.visit;
+        payload.device = story.device;
+        // Tag this visit's Clarity recording with the enquiry reference.
+        if (typeof window.clarity === "function") window.clarity("set", "enquiry_ref", reference);
+      }
 
       if (submitButton) submitButton.disabled = true;
       setStatus("Sending…");

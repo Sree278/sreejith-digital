@@ -800,3 +800,9 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
 - **Owner:** star `generate_lead` in GA4; internal-traffic filter; LinkedIn, headshot and other profiles (`sameAs`); written Mindtech permission; "from" prices; whether he meets Chennai clients in person (Google Business Profile eligibility); DotMiracle's role.
 - **Milestones:** M1 measurement live (due 4 Dec 2026, mostly done); M2 indexed + entity (26 Dec 2026); M3 first traction (25 Jan 2027) — see `SEO-STRATEGY.md` §10.
+
+## X23 Visit story attached to each enquiry (release 2026-12-11.7)
+- With analytics consent only: sessionStorage `sd-journey` keeps pages in order with time on each, key actions (CTA, scroll, FAQ, form start/abandon, phone), device/browser family, time zone; localStorage `sd-visits` keeps visit count and first/last date. Both cleared when analytics is not granted.
+- Sent only inside an enquiry. Worker adds approximate city/region/country from `request.cf` (IP never stored), a "Visit story" section, and a Clarity filter line (custom tag `enquiry_ref`). Lead sheet row gains Visit no., Device, Location, Path.
+- "Why" is inferred from landing page, campaign and referrer. Google does not pass the search words for a single visit; Search Console gives them per page, in aggregate.
+- Rollback: revert the PR.

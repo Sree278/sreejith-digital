@@ -23,7 +23,7 @@ import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY_BYTES = 20000;
 const MIN_FILL_MS = 2500;
-const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40 };
+const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 export default {
@@ -426,6 +426,9 @@ async function handleEnquiry(request, env) {
   }
 
   const record = { ...clean, reference, received_at: new Date().toISOString() };
+  // Approximate place from the network, only for visitors whose browser sent
+  // a visit story (analytics consent). The IP address itself is never kept.
+  if (record.journey) record.location = approximateLocation(request);
 
   if (env.ENQUIRIES && typeof env.ENQUIRIES.put === "function") {
     try {
@@ -451,9 +454,15 @@ async function handleEnquiry(request, env) {
   return respond(wantsJson, { ok: true, delivered: true, reference }, 200);
 }
 
+function approximateLocation(request) {
+  const cf = (request && request.cf) || {};
+  return [cf.city, cf.region, cf.country].map((part) => String(part || "").replace(/[\t\r\n]+/g, " ").trim().slice(0, 60)).filter(Boolean).join(", ");
+}
+
 // One tab-separated line matching the columns of the "Enquiry to client"
 // sheet: Date, Reference, Name, Form page, Landed on, Arrived from,
-// Campaign, Service, Status. Pasted into column A it fills one row.
+// Campaign, Service, Status, Visit no., Device, Location, Path.
+// Pasted into column A it fills one row.
 function leadSheetRow(record) {
   const cell = (value) => String(value || "").replace(/[\t\r\n]+/g, " ").trim();
   return [
@@ -466,7 +475,25 @@ function leadSheetRow(record) {
     cell(record.campaign),
     cell(record.service),
     "Open",
+    cell(record.visit_number),
+    cell(record.device),
+    cell(record.location),
+    cell(record.journey_path),
   ].join("\t");
+}
+
+// The visit story the visitor's browser sent (analytics consent only), with
+// the approximate place and a way to find the matching Clarity recording.
+function visitStory(record) {
+  if (!record.journey) return [];
+  return [
+    "Visit story (how this person arrived and what they did before writing):",
+    `Arrived:   ${record.arrived_at || "—"}`,
+    `Location:  ${record.location || "—"} (approximate, from their network)`,
+    ...String(record.journey).split("\n"),
+    `Recording: in Microsoft Clarity, filter Custom tags > enquiry_ref = ${record.reference}`,
+    "",
+  ];
 }
 
 function buildMessage(from, to, record) {
@@ -494,6 +521,7 @@ function buildMessage(from, to, record) {
     "",
     "Reply directly to this email to answer the enquiry.",
     "",
+    ...visitStory(record),
     "Lead sheet row (copy the line below into the next empty row, column A):",
     leadSheetRow(record),
   ].join("\r\n");

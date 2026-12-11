@@ -327,6 +327,51 @@ test("enquiry email carries one paste-ready row for the lead sheet", () => {
     campaign: "", service: "Local SEO",
   });
   const cells = row.split("\t");
-  assert.equal(cells.length, 9);
-  assert.deepEqual(cells, ["2026-12-11", "SD-20261211-ABC123", "Asha K", "/contact/", "/seo-consultant-kochi/", "google.com", "", "Local SEO", "Open"]);
+  assert.equal(cells.length, 13);
+  assert.deepEqual(cells, ["2026-12-11", "SD-20261211-ABC123", "Asha K", "/contact/", "/seo-consultant-kochi/", "google.com", "", "Local SEO", "Open", "", "", "", ""]);
+});
+
+test("a visit story is kept only with analytics consent and records pages and actions", () => {
+  const denied = page({ previousSession: [["sd-journey", "{\"steps\":[]}"]] });
+  assert.equal(denied.session.has("sd-journey"), false);
+  assert.equal(denied.local.has("sd-visits"), false);
+  const granted = page({ analytics: "granted" });
+  granted.fire("click", { target: ctaLink("/free-seo-review/#form") });
+  const journey = JSON.parse(granted.session.get("sd-journey"));
+  assert.equal(journey.visit, 1);
+  assert.equal(journey.steps[0].k, "page");
+  assert.equal(journey.steps[0].p, "/thank-you/");
+  assert.equal(journey.steps[1].d, 'clicked "Book a free review"');
+  const visits = JSON.parse(granted.local.get("sd-visits"));
+  assert.equal(visits.count, 1);
+});
+
+test("enquiry email tells the visit story with an approximate place, never the IP", async () => {
+  const sentMessages = [];
+  const context = { Request, Response, URL, TextEncoder, Uint8Array, crypto: globalThis.crypto, btoa, atob,
+    EmailMessage: class { constructor(from, to, raw) {
+      const [, encoded] = String(raw).split("\r\n\r\n");
+      sentMessages.push(Buffer.from(encoded.replace(/\s+/g, ""), "base64").toString("utf8"));
+    } } };
+  runInNewContext(workerScript, context);
+  const env = { ENQUIRY_EMAIL: { async send() {} }, ENQUIRY_TO: "owner@example.com", ENQUIRY_FROM: "site@example.com" };
+  const send = async (extra) => {
+    const request = new Request("https://sreejithdigital.com/api/enquiry", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", "CF-Connecting-IP": "203.0.113.9" },
+      body: JSON.stringify({ name: "Example Buyer", email: "buyer@example.com", consent: "yes", started_at: Date.now() - 5000,
+        reference, message: "Please review our company website", ...extra }),
+    });
+    Object.defineProperty(request, "cf", { value: { city: "Kochi", region: "Kerala", country: "IN" } });
+    return context.worker.fetch(request, env, {});
+  };
+  await send({ journey: "First visit from this browser\n1. /seo-consultant-kochi/ (40s)\n   - scrolled 50%", journey_path: "/seo-consultant-kochi/ (40s)", visit_number: "1", device: "Phone · Chrome · Android" });
+  const told = sentMessages[0];
+  assert.ok(told.includes("Visit story"));
+  assert.ok(told.includes("Kochi, Kerala, IN"));
+  assert.ok(told.includes("   - scrolled 50%"));
+  assert.ok(told.includes(`enquiry_ref = ${reference}`));
+  assert.equal(told.includes("203.0.113.9"), false);
+  await send({});
+  assert.equal(sentMessages[1].includes("Visit story"), false);
+  assert.equal(sentMessages[1].includes("Kochi"), false);
 });
