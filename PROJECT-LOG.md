@@ -812,3 +812,9 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ## X25 Cloudflare Web Analytics (Dec 11)
 - Cloudflare Web Analytics site tag added to every page (release 2026-12-11.8). It counts all visits, including visitors who decline optional measurement, with no cookies or local storage. Privacy page updated. Site added in the Cloudflare dashboard (Web Analytics). Rollback = revert this PR.
+
+## X26 GA4 advanced consent mode (Dec 11)
+- Owner chose to turn on Google Consent Mode v2 advanced mode now (release 2026-12-11.9). GTM loads on every visit with analytics_storage, ad_storage and ad_user_data "denied" until a choice is saved, plus ads_data_redaction while ads are denied. GA4 sends cookieless pings while denied; one generate_lead ping per enquiry goes without the enquiry reference.
+- Still behind consent: Microsoft Clarity, the visit story, cta_click / scroll_depth / faq_open / form drop-off / page speed events, and both Google Ads tags.
+- GTM: "tag – GA4 G-EP5M7JTRXK" and "GA4 event – generate_lead" set to "No additional consent required" (Version 9). Other tags unchanged.
+- Rollback: revert this PR, and in GTM re-publish Version 8 (or set those two tags back to require analytics_storage).
