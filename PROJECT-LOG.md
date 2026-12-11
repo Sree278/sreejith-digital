@@ -702,6 +702,18 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
+### X18. Enquiry-path fixes: per-page lead source, independent consultant page, guide links (release 2026-12-11.3)
+
+- **What:** (1) Each enquiry now records where it came from: the form sends `came_from` (the same-site page the visitor read before the form, `external: <hostname>` for another site, or `direct`); the Worker adds a "Came from" line to the owner email; the thank-you page's `generate_lead` / `ads_generate_lead` events carry `form_location`, `lead_page` and `came_from` (consent rules unchanged). (2) `/services/seo-consulting/` retitled "SEO Consultant in India | Senior-Led, With Pricing Guide" → "Independent SEO Consultant in India | Sreejith Digital"; H1 "SEO consultant in India" → "Independent SEO consultant in India"; new meta; intro and short answer say "independent"; new FAQ "Are you a freelance SEO consultant or an agency?". (3) Each of the 12 guides gets one in-body paragraph (`RESOURCE_HIRE_LINKS`) linking to the consulting page and city pages with descriptive anchors ("freelance SEO expert in Kochi", "independent SEO consultant"). (4) Privacy page (updated 2026-12-11) describes the page and source sent with forms and Cloudflare Web Analytics; lead line now says "cookie-based analytics".
+- **Why:** Owner approved on 11 Dec 2026 ("Yes, put all 3 live") the top three fixes from the search-to-enquiry maps: measure enquiries per page, one page per search phrase ("independent SEO consultant" → consulting page; "freelance SEO expert in <city>" → city pages), and in-body links so Google sees which page is the main one for each phrase (menu and footer links are the same on every page).
+- **When:** 11 Dec 2026. Release 2026-12-11.3.
+- **Where:** `public/assets/js/main.js`, `worker/index.js` (`LIMITS.came_from`, `buildMessage`), `scripts/generate_site.py` (`SITE_VERSION`, `PRIVACY_UPDATED`, seo-consulting entry, `SERVICE_SEO_TITLES`, `SERVICE_ANSWERS`, `RESOURCE_HIRE_LINKS`, `inline_links`, `resource_page`, privacy copy), regenerated `public/`.
+- **How:** No tracking loads before consent; `came_from` holds a path or hostname only (Referrer-Policy keeps external referrers to the origin). Cloudflare Web Analytics is not added in code: the owner turns it on in the Cloudflare dashboard (Web Analytics, Add a site, automatic setup), which injects the beacon without a site token in the repo. Canonicals, schema types and sitemap unchanged. Rollback: revert this PR.
+- **Evidence:** `node --test tests/measurement.test.mjs` 10 of 10; `node --check` on both JS files. Regression gate against `origin/main` flagged only the intended changes: consulting page (title, meta, headings, schema, words +7.8%), privacy (+15%), the 12 guides (words +2.9% to +6.0%) and `main.js`. All guide links resolve to built pages. Live check in the PR.
+- **Open:** Owner: enable Cloudflare Web Analytics; in GTM add `lead_page`, `form_location` and `came_from` (Data Layer Variables) as event parameters on the GA4 `generate_lead` tag, then in GA4 mark `generate_lead` as a key event and register the three as event-scoped custom dimensions; request indexing for the consulting page in Search Console.
+
+---
+
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
 | Area | State |

@@ -21,9 +21,9 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-PRIVACY_UPDATED = "2026-12-04"
+PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.2"
+SITE_VERSION = "2026-12-11.3"
 ASSET_VERSION = "2026-12-07.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -179,12 +179,13 @@ SERVICES = [
         "slug": "seo-consulting",
         "name": "SEO Consulting",
         "short": "Practical SEO advice and hands-on support for business owners and teams.",
-        "page_heading": "SEO consultant in India",
-        "description": "Need an SEO consultant in India? Get an evidence-led audit, a prioritised roadmap and practical support across sectors. Plans from ₹8,000 per month.",
+        "page_heading": "Independent SEO consultant in India",
+        "description": "Independent SEO consultant in India: one senior consultant, no agency layers. Evidence-led audit, prioritised roadmap and hands-on help. From ₹8,000 a month.",
         "intro": (
-            "I help business owners and teams understand what is limiting search "
-            "visibility, which improvements matter first, and how to turn search "
-            "into relevant enquiries—with support matched to your capacity."
+            "I work as an independent SEO consultant: you deal with me directly, "
+            "not an account manager. I help business owners and teams understand what "
+            "is limiting search visibility, which improvements matter first, and how "
+            "to turn search into relevant enquiries—with support matched to your capacity."
         ),
         "audience": "Business owners, independent professionals and in-house teams across sectors who need a clear, evidence-led SEO plan and practical support matched to their capacity.",
         "included": [
@@ -207,6 +208,7 @@ SERVICES = [
             ("Support", "Review agreed changes, answer implementation questions and discuss performance and next actions at the agreed cadence."),
         ],
         "faq": [
+            ("Are you a freelance SEO consultant or an agency?", "I'm an independent SEO consultant, not an agency. You work with me directly, from the first review to the monthly report, and the scope is SEO: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together under one roof, an agency may suit you better."),
             ("Is this a retainer?", "It can be. Advisory support is usually most useful as a recurring monthly or quarterly engagement."),
             ("Will you write every brief?", "The scope is flexible. Some teams want strategy only; others want briefs and implementation review too."),
             ("Who implements the recommendations?", "That is agreed before work starts. Your developers or writers can implement the recommendations while I provide direction and review; any hands-on work is specified in the scope."),
@@ -516,7 +518,7 @@ SERVICES.sort(key=lambda item: SERVICE_ORDER.index(item["slug"]))
 # Answer-first block shown at the top of each service page (40–60 words).
 SERVICE_ANSWERS = {
     "seo-services": "SEO services cover the whole programme: fixing what stops Google crawling and trusting your site, giving each page one clear search intent, improving content and internal links, and measuring enquiries rather than traffic. Expect first movement in two to four months; competitive terms take longer.",
-    "seo-consulting": "An SEO consultant in India helps business owners and teams improve search visibility and attract relevant enquiries. I review your website and available Search Console data, prioritise technical, content, local and authority work, then provide a roadmap or implementation support matched to your capacity. Plans start at ₹8,000 per month; rankings are not guaranteed.",
+    "seo-consulting": "An independent SEO consultant in India helps business owners and teams improve search visibility and attract relevant enquiries. I review your website and available Search Console data, prioritise technical, content, local and authority work, then provide a roadmap or implementation support matched to your capacity. Plans start at ₹8,000 per month; rankings are not guaranteed.",
     "local-seo": "Local SEO makes a business easy to find for searches in a specific place: a complete Google Business Profile if you meet customers in person, one genuinely useful page per real service area, consistent business details across listings, and a steady flow of honest reviews.",
     "technical-seo": "Technical SEO removes the reasons Google can’t crawl, render or confidently index your pages: broken internal links, duplicate URLs, wrong canonicals, slow templates, blocked resources and schema that doesn’t match the page. The output is a ranked fix list your developers can ship and verify.",
     "ai-search-optimization": "AI search optimisation helps Google AI Overviews, AI Mode, ChatGPT and Perplexity identify your business and cite it. Google says it is still SEO; the emphasis shifts to an unambiguous entity, direct answers on your pages, open crawl access for search bots and mentions in the sources AI answers draw on.",
@@ -2397,6 +2399,24 @@ RESOURCE_SERVICE_LINKS = {
     "seo-vs-google-ads-india": ["google-ads-management", "seo-services", "analytics-reporting"],
 }
 
+# In-body links from each guide to the pages that answer hiring searches
+# ("freelance SEO expert in <city>", "independent SEO consultant"). Markdown-style
+# [anchor](/path/) links; every path is checked against the built pages.
+RESOURCE_HIRE_LINKS = {
+    "technical-seo-audit-checklist": "Want this checklist run on your site? I do audits like this as an [independent SEO consultant](/services/seo-consulting/), including for businesses looking for a [freelance SEO expert in Chennai](/locations/chennai/) or a [freelance SEO expert in Bengaluru](/locations/bengaluru/).",
+    "choosing-seo-keywords-that-convert": "Hiring searches show the pattern well: a person to hire plus a place. You can see the pages I built for two of them, [freelance SEO expert in Kochi](/locations/kerala/kochi/) and [freelance SEO expert in Thrissur](/locations/kerala/thrissur/).",
+    "local-seo-foundation-checklist": "If you run a business in Kerala and want this foundation set up for you, see how I work as a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
+    "practical-seo-measurement": "This is the same setup I use with clients, whether they find me as an [independent SEO consultant](/services/seo-consulting/) or as a [freelance SEO expert in Bengaluru](/locations/bengaluru/).",
+    "seo-cost-india": "For what one consultant charges, see my [independent SEO consultant](/services/seo-consulting/) page. The pages for a [freelance SEO expert in Chennai](/locations/chennai/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) answer the cost question for those cities too.",
+    "choose-seo-consultant-india": "If you are weighing up an [independent SEO consultant](/services/seo-consulting/), the same questions apply city by city. Here is how I answer them as a [freelance SEO expert in Chennai](/locations/chennai/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/).",
+    "local-seo-indian-businesses": "For Kerala businesses, the pages for a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/) show how this strategy is applied locally.",
+    "seo-vs-google-ads-india": "If SEO turns out to be the better fit and you want one person to run it, see how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/).",
+    "location-pages-without-doorway-risk": "My own city pages are built to this test. Compare the pages for a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/) and a [freelance SEO expert in Chennai](/locations/chennai/).",
+    "seo-consultant-vs-agency-india": "If a consultant suits you better, my [independent SEO consultant](/services/seo-consulting/) page sets out the scope and prices, and the pages for a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) cover those cities.",
+    "choose-seo-expert-kerala": "If you are in Kerala, these pages explain how I work as a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/), a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
+    "geo-aeo-what-to-expect": "If you want help with this as a small business, see how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
+}
+
 RESOURCE_ANSWERS = {
     "location-pages-without-doorway-risk": "A city page is ready only if it becomes false when you swap in another city’s name. If the swap leaves it true, it is a template, not a city page: merge it into a regional page or redirect it instead of letting similar pages compete.",
     "technical-seo-audit-checklist": "A technical audit is useful when it ends in prioritised, evidence-backed fixes, each with an owner and a way to verify it after release. Check crawlability and indexation together, group root-cause fixes first, and recrawl to confirm the change.",
@@ -2502,7 +2522,7 @@ LOCATION_BY_SLUG = {item["slug"]: item for item in LOCATIONS}
 RESOURCE_BY_SLUG = {item["slug"]: item for item in RESOURCES}
 
 SERVICE_SEO_TITLES = {
-    "seo-consulting": "SEO Consultant in India | Senior-Led, With Pricing Guide",
+    "seo-consulting": "Independent SEO Consultant in India | Sreejith Digital",
     "technical-seo": "Technical SEO Consultant India | Audits & Implementation",
     "local-seo": "Local SEO Services India | Profiles & Location Pages",
     "ai-search-optimization": "AI SEO Expert India | AI Search Optimisation (AEO, GEO)",
@@ -3151,6 +3171,17 @@ def dash_list(items: list[str]) -> str:
 
 def status_tag(key: str, label: str) -> str:
     return f'<span class="status-tag status-tag--{e(key)}">{e(label)}</span>'
+
+
+def inline_links(text: str) -> str:
+    """Escape text and turn [anchor](/internal/path/) into internal links."""
+    out, pos = [], 0
+    for match in re.finditer(r"\[([^\]]+)\]\((/[a-z0-9/-]*)\)", text):
+        out.append(e(text[pos:match.start()]))
+        out.append(f'<a href="{match.group(2)}">{e(match.group(1))}</a>')
+        pos = match.end()
+    out.append(e(text[pos:]))
+    return "".join(out)
 
 
 def answer_block(text: str, label: str = "In short") -> str:
@@ -4706,6 +4737,7 @@ def resource_page(resource: dict) -> None:
       <p class="byline">By <a href="/about/">{e(OWNER_NAME)}</a>, SEO consultant</p>
       {answer_block(RESOURCE_ANSWERS[resource["slug"]])}
       {''.join(sections)}
+      {f'<p class="guide-hire">{inline_links(RESOURCE_HIRE_LINKS[resource["slug"]])}</p>' if resource["slug"] in RESOURCE_HIRE_LINKS else ""}
       <div class="article-end"><span aria-hidden="true">✦</span><p>Written by <a href="/about/"><strong>{e(OWNER_NAME)}</strong></a> · Practical SEO guidance from real client work.</p></div>
     </article>
     <aside class="article-aside">
@@ -5146,19 +5178,20 @@ def privacy_page() -> None:
 <section class="section">
   <div class="container prose-layout">
     <div class="prose">
-      <p class="lead">This site collects only what you choose to send, and it loads analytics only if you allow them.</p>
+      <p class="lead">This site collects only what you choose to send, and it loads cookie-based analytics only if you allow them.</p>
       <h2>Who is responsible</h2>
       <p>{e(OWNER_NAME)}, trading as {e(SITE_NAME)}, Chennai, India, is responsible for personal data collected through this website. Contact: <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p>
       <h2>Information you send</h2>
       <p>The enquiry and free-review forms ask for your name, email, website, the service you need and a service fee budget range. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
       <p>The contact page can show my phone number after you enter an email address. That address is checked for validity (including a DNS lookup of its domain), your number is checked for format, and a notice of the request, with your email address and number, is sent to my inbox so I can follow up. It is not used for marketing and is deleted with other enquiries.</p>
-      <p>Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
+      <p>With each form, the site also sends the page you sent it from and the page or website you came from (for example, a city page or a search engine’s name), so I know which page led to your enquiry. Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
       <p>Optional measurement is off by default. You can choose analytics and Google Ads measurement separately. If you allow analytics, Google Tag Manager loads Google Analytics 4 and Microsoft Clarity to measure visits and how pages are used. If you allow Google Ads measurement, Tag Manager can use advertising cookies and an enquiry reference to measure whether an ad led to a submitted enquiry. The Ads tag does not receive your form name, email or message. Ad personalisation and remarketing remain off. You can change both choices at any time with “Cookie settings” in the footer. The site’s own scripts store your choices in your browser.</p>
       <h2>Technical information</h2>
       <p>The hosting provider may process routine technical data such as IP addresses, request times and requested URLs to deliver the site, keep it secure and prevent abuse. This data is not used for advertising.</p>
+      <p>Cloudflare Web Analytics counts page visits for the site as a whole. Cloudflare states that it does not collect or use visitors’ personal data, and it is not used for advertising, so it runs without the optional choices above.</p>
       <h2>Your rights</h2>
       <p>You can ask to see, correct or delete the personal data I hold about you, withdraw consent, or raise a concern, by emailing <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>. I will respond within a reasonable time.</p>
       <h2>Changes</h2>

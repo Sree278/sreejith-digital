@@ -23,7 +23,7 @@ import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY_BYTES = 20000;
 const MIN_FILL_MS = 2500;
-const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, reference: 40 };
+const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, reference: 40 };
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 export default {
@@ -460,6 +460,7 @@ function buildMessage(from, to, record) {
     `Received:  ${record.received_at}`,
     `Type:      ${record.offer || "—"}`,
     `Form:      ${record.form_location || "—"} (${record.page || "—"})`,
+    `Came from: ${record.came_from || "—"}`,
     "",
     `Name:      ${record.name}`,
     `Email:     ${record.email}`,
