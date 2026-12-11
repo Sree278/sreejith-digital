@@ -243,11 +243,14 @@
     if (analyticsConfig.gtm) {
       // In GTM, the GA4 tag and generate_lead send cookieless pings while
       // analytics is denied; Clarity and the other tags still require consent.
-      // Cloudflare's Google tag gateway can inject this container itself. Never
-      // load the same container twice, or every tag would fire twice.
+      // Cloudflare's Google tag gateway serves this container from the site's
+      // own domain and loads it itself. Never load it twice, or every tag would
+      // fire twice. The gateway no longer starts the container, so the start
+      // event goes here, after the consent default, unless one is already queued.
       const injected = window.google_tags_first_party || [];
+      const started = window.dataLayer.some((item) => item && item.event === "gtm.js");
+      if (!started) window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       if (typeof injected.indexOf === "function" && injected.indexOf(analyticsConfig.gtm) !== -1) return;
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       const gtm = document.createElement("script");
       gtm.async = true;
       gtm.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(analyticsConfig.gtm)}`;
