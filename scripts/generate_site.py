@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-12.4"
-ASSET_VERSION = "2026-12-12.4"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-12.5"
+ASSET_VERSION = "2026-12-12.5"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -3513,6 +3513,111 @@ def timeline_html(items: list[tuple[str, str, str]]) -> str:
     return f'<ol class="timeline">{entries}</ol>'
 
 
+# --- Graphics (12 Dec 2026): inline SVG and CSS only, no images, no scripts. ---
+
+GRAPHIC_ICONS = {
+    "search": '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+    "results": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    "page": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    "enquiry": '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>',
+    "tracked": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+}
+
+
+def graphic_icon(name: str) -> str:
+    return (
+        '<svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+        f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{GRAPHIC_ICONS[name]}</svg>'
+    )
+
+
+def journey_graphic(stages: list[tuple[str, str, str]] | None = None, *, title: str = "From a search to an enquiry you can trace") -> str:
+    """Process diagram as an ordered list, so screen readers get the steps in order."""
+    stages = stages or [
+        ("search", "Search", "Someone types a service and a town, or asks an AI assistant."),
+        ("results", "Shortlist", "Google shows the map, the organic results and an AI answer. Your page has to be one of them."),
+        ("page", "Your page", "One page per need, with proof beside the claim and the form near the top."),
+        ("enquiry", "Enquiry", "A short form, tested on a phone, that asks only what you need."),
+        ("tracked", "Traced", "Each enquiry names the page and where the visitor came from, so you see what pays."),
+    ]
+    items = "".join(
+        f'<li class="journey__step"><span class="journey__icon">{graphic_icon(icon)}</span>'
+        f'<strong>{e(label)}</strong><span>{e(text)}</span></li>'
+        for icon, label, text in stages
+    )
+    return f'''<figure class="journey">
+  <figcaption class="journey__title">{e(title)}</figcaption>
+  <ol class="journey__steps">{items}</ol>
+</figure>'''
+
+
+def demand_rows(rows: list[tuple[str, str]]) -> str:
+    """Table rows with a bar beside each figure; the number stays the source of truth."""
+    values = [int(volume.replace(",", "")) for _, volume in rows]
+    top = max(values) or 1
+    return "".join(
+        f'<tr><td>{e(term)}</td><td class="num bar-cell"><span class="bar" aria-hidden="true" '
+        f'style="--bar:{value / top:.3f}"></span><span class="bar-value">{e(volume)}</span></td></tr>'
+        for (term, volume), value in zip(rows, values)
+    )
+
+
+def rank_ladder(rows: list[dict], caption: str) -> str:
+    """Page 1 as ten slots, with each client page in its dated position."""
+    by_position = {row["position"]: row for row in rows}
+    slots = []
+    for position in range(1, 11):
+        row = by_position.get(position)
+        if row:
+            slots.append(
+                f'<li class="ladder__slot ladder__slot--hit"><span class="ladder__pos">#{position}</span>'
+                f'<span class="ladder__term">{e(row["term"])} · {e(row["city"])}</span></li>'
+            )
+        else:
+            slots.append(f'<li class="ladder__slot" aria-hidden="true"><span class="ladder__pos">#{position}</span></li>')
+    return f'''<figure class="ladder">
+  <figcaption><span class="ladder__title">Google page 1, ten positions</span><span class="ladder__source">{e(caption)}</span></figcaption>
+  <ol class="ladder__slots">{"".join(slots)}</ol>
+</figure>'''
+
+
+def before_after_graphic() -> str:
+    return f'''<figure class="before-after">
+  <figcaption class="visually-hidden">Mindtech Solutions before and after: in August 2026 none of 15 priority keywords showed in Search Console; on {e(RESULTS_DATE)} five commercial terms were on Google India page 1, the best at #1.</figcaption>
+  <div class="before-after__side">
+    <span class="before-after__label">August 2026</span>
+    <strong class="before-after__figure">0 of 15</strong>
+    <span>priority keywords showing in Search Console</span>
+    <span class="dot-row" aria-hidden="true">{"".join('<i></i>' for _ in range(15))}</span>
+  </div>
+  <span class="before-after__arrow" aria-hidden="true">→</span>
+  <div class="before-after__side before-after__side--after">
+    <span class="before-after__label">{e(RESULTS_DATE)}</span>
+    <strong class="before-after__figure">5 on page 1</strong>
+    <span>commercial terms on Google India, best at #1</span>
+    <span class="dot-row" aria-hidden="true">{"".join('<i class="on"></i>' for _ in range(5))}{"".join('<i></i>' for _ in range(10))}</span>
+  </div>
+</figure>'''
+
+
+def audit_graphic() -> str:
+    """Decorative picture of the written review: three numbered changes."""
+    return '''<div class="audit-graphic" aria-hidden="true">
+  <svg viewBox="0 0 240 180" width="240" height="180" focusable="false">
+    <rect class="ag-sheet" x="34" y="10" width="172" height="160" rx="10"/>
+    <rect class="ag-bar" x="54" y="30" width="96" height="10" rx="3"/>
+    <rect class="ag-line" x="54" y="48" width="132" height="5" rx="2.5"/>
+    <circle class="ag-badge" cx="64" cy="80" r="11"/><text class="ag-num" x="64" y="84">1</text>
+    <rect class="ag-line" x="84" y="74" width="100" height="5" rx="2.5"/><rect class="ag-line ag-line--soft" x="84" y="84" width="72" height="5" rx="2.5"/>
+    <circle class="ag-badge" cx="64" cy="114" r="11"/><text class="ag-num" x="64" y="118">2</text>
+    <rect class="ag-line" x="84" y="108" width="92" height="5" rx="2.5"/><rect class="ag-line ag-line--soft" x="84" y="118" width="80" height="5" rx="2.5"/>
+    <circle class="ag-badge" cx="64" cy="148" r="11"/><text class="ag-num" x="64" y="152">3</text>
+    <rect class="ag-line" x="84" y="142" width="104" height="5" rx="2.5"/><rect class="ag-line ag-line--soft" x="84" y="152" width="60" height="5" rx="2.5"/>
+  </svg>
+  <span>Three changes, in writing</span>
+</div>'''
+
+
 def case_study_cards() -> str:
     study = CASE_STUDIES[0]
     return card_grid(
@@ -3837,6 +3942,9 @@ def home_page() -> None:
       ])}
       <a class="btn btn--secondary btn--full" href="/free-seo-review/">Request a free review <span aria-hidden="true">→</span></a>
     </aside>
+  </div>
+  <div class="container">
+    {journey_graphic()}
   </div>
 </section>
 
@@ -5300,9 +5408,7 @@ def niche_page(niche: dict) -> None:
         "areaServed": niche_area_place(niche),
         "url": BASE_URL + path,
     }
-    search_rows = "".join(
-        f'<tr><td>{e(term)}</td><td class="num">{e(volume)}</td></tr>' for term, volume in niche["searches"]
-    )
+    search_rows = demand_rows(niche["searches"])
     work_cards = [{"title": title, "text": text} for title, text in niche["work"]]
     service_cards = [
         {
@@ -5350,7 +5456,7 @@ def niche_page(niche: dict) -> None:
     <div>
       {section_header("Search demand", niche["search_title"], niche["search_intro"])}
       <div class="table-wrap">
-        <table class="data-table">
+        <table class="data-table data-table--bars">
           <caption class="visually-hidden">{e(niche["search_title"])}: average monthly searches in India</caption>
           <thead><tr><th scope="col">Search</th><th scope="col" class="num">Searches a month</th></tr></thead>
           <tbody>{search_rows}</tbody>
@@ -5370,6 +5476,7 @@ def niche_page(niche: dict) -> None:
 <section class="section section--surface">
   <div class="container">
     {section_header("What I do", "From the first search to a booked enquiry", "Rankings matter only when the page they lead to turns a visit into a call, a form or a booking.")}
+    {journey_graphic()}
     {card_grid(work_cards, 3)}
   </div>
 </section>
@@ -5379,6 +5486,7 @@ def niche_page(niche: dict) -> None:
     <div>
       <h2>What the free audit covers</h2>
       <p class="lead">A written review of your site, your Google profile and your competitors, with the three changes I’d make first.</p>
+      {audit_graphic()}
       {check_list(niche["audit"])}
       <p><a class="btn btn--primary" href="#review-form">Request the free audit <span aria-hidden="true">→</span></a></p>
     </div>
@@ -5700,6 +5808,7 @@ def case_study_page(study: dict) -> None:
 <section class="section">
   <div class="container">
     {proof_strip()}
+    {before_after_graphic()}
   </div>
 </section>
 
@@ -5737,6 +5846,7 @@ def case_study_page(study: dict) -> None:
     <div class="prose">
       <h2>Outcomes</h2>
       <h3>Google positions, {e(RESULTS_DATE)}</h3>
+      {rank_ladder(CLIENT_RANKINGS, f"Mindtech Solutions pages, Google India, recorded {RESULTS_DATE}")}
       {rankings_table(CLIENT_RANKINGS, f"Client pages, Google India, recorded {RESULTS_DATE}.")}
       <h3 id="bangalore-trade-searches">Which pages appeared for Bangalore buyers?</h3>
       <p>In a Google India check from Kerala on 30 November 2026, two searches led to different Mindtech service pages:</p>
@@ -5958,7 +6068,10 @@ def free_review_page() -> None:
 
 <section class="section section--tight">
   <div class="container">
-    <p>Send your website and your goal. I’ll reply with the three changes I’d make first and an honest view on whether SEO is the right channel for you right now.</p>
+    <div class="graphic-intro">
+      {audit_graphic()}
+      <p>Send your website and your goal. I’ll reply with the three changes I’d make first and an honest view on whether SEO is the right channel for you right now.</p>
+    </div>
     {benefits}
   </div>
 </section>
