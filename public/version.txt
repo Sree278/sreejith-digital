@@ -1,4 +1,4 @@
-release: 2026-12-12.5
+release: 2026-12-12.6
 updated: 2026-12-05
 indexable-pages: 60
 homepage-title: Freelance SEO Expert in India | Sreejith Digital

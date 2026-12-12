@@ -3588,3 +3588,61 @@ p { color: var(--muted); }
   .ladder { border: 1px solid CanvasText; }
   .data-table--bars .bar { forced-color-adjust: none; background: linear-gradient(90deg, Highlight calc(var(--bar, 0) * 100%), Canvas 0); border: 1px solid CanvasText; }
 }
+
+/* Photos (release 2026-12-12.6): page banner under the hero and card thumbnails.
+   Free Unsplash photos, self-hosted; credits on /privacy/#photo-credits. */
+.page-plate {
+  margin: var(--space-4) 0 0;
+}
+.page-plate picture,
+.card__media picture {
+  display: block;
+}
+.page-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1500 / 773;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--line);
+}
+.page-plate figcaption {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: right;
+}
+.card__media {
+  margin: 0 0 var(--space-2);
+}
+.card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--line);
+}
+.photo-credits {
+  padding-left: 1.2em;
+}
+.photo-credits li {
+  margin-bottom: 6px;
+}
+@media (max-width: 640px) {
+  .page-plate {
+    margin-top: var(--space-3);
+  }
+  .page-plate img {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+  }
+  .page-plate figcaption {
+    text-align: left;
+  }
+}
+@media (forced-colors: active) {
+  .page-plate img, .card__media img { border: 1px solid CanvasText; }
+}
