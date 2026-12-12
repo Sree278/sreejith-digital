@@ -683,8 +683,13 @@
     // Wait briefly for the check's token; send without it rather than lose the enquiry.
     const enquiryToken = async () => {
       if (!turnstileSlot) return "";
-      await renderEnquiryCheck();
+      // The 4-second limit covers loading the check's script too, so a
+      // stalled script can never hold back a real enquiry.
       const deadline = Date.now() + 4000;
+      await Promise.race([
+        renderEnquiryCheck(),
+        new Promise((resolve) => window.setTimeout(resolve, 4000)),
+      ]);
       while (Date.now() < deadline) {
         const value = window.turnstile && enquiryWidget !== null ? window.turnstile.getResponse(enquiryWidget) : "";
         if (value) return value;
