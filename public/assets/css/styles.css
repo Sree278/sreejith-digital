@@ -2968,7 +2968,21 @@ p { color: var(--muted); }
   background: var(--surface-3);
 }
 .nav-chevron { color: var(--green); }
-.primary-nav { background: var(--bg); }
+.nav-chevron {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  font-size: 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.nav-group[open] .nav-chevron {
+  transform: translateY(1px) rotate(-135deg);
+}
+@media (max-width: 1079px) {
+  .primary-nav { background: var(--bg); }
+}
 .nav-panel {
   border-color: var(--line);
   border-radius: var(--radius);
