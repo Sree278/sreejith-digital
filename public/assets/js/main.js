@@ -634,12 +634,67 @@
     form_location: "Form",
   };
 
+  /* ---------------------------------------------------------------------
+     Cloudflare Turnstile (human check), loaded once and only when a form
+     needs it. Explicit rendering, so each form keeps its own widget id.
+     --------------------------------------------------------------------- */
+  let turnstileLoading = null;
+  const loadTurnstile = () => {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!turnstileLoading) {
+      turnstileLoading = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.dataset.turnstile = "1";
+        script.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error("turnstile")));
+        script.onerror = () => { turnstileLoading = null; reject(new Error("turnstile")); };
+        document.head.appendChild(script);
+      });
+    }
+    return turnstileLoading;
+  };
+
   document.querySelectorAll("[data-enquiry-form]").forEach((form) => {
     if (!(form instanceof HTMLFormElement)) return;
     const status = form.querySelector("[data-form-status]");
     const startedAt = form.querySelector("[data-started-at]");
     const submitButton = form.querySelector('button[type="submit"]');
     if (startedAt instanceof HTMLInputElement) startedAt.value = String(Date.now());
+
+    // Human check: rendered when the visitor first touches the form, so pages
+    // that are only read never load it. Most visitors never see a puzzle.
+    const turnstileSlot = form.querySelector("[data-turnstile-slot]");
+    let enquiryWidget = null;
+    let widgetPending = null;
+    const renderEnquiryCheck = () => {
+      if (!turnstileSlot || widgetPending) return widgetPending || Promise.resolve(null);
+      widgetPending = loadTurnstile().then((turnstile) => {
+        enquiryWidget = turnstile.render(turnstileSlot, {
+          sitekey: turnstileSlot.getAttribute("data-turnstile-key"),
+          action: "enquiry",
+          appearance: "interaction-only",
+          size: "flexible",
+        });
+        return enquiryWidget;
+      }).catch(() => { widgetPending = null; return null; });
+      return widgetPending;
+    };
+    // Wait briefly for the check's token; send without it rather than lose the enquiry.
+    const enquiryToken = async () => {
+      if (!turnstileSlot) return "";
+      await renderEnquiryCheck();
+      const deadline = Date.now() + 4000;
+      while (Date.now() < deadline) {
+        const value = window.turnstile && enquiryWidget !== null ? window.turnstile.getResponse(enquiryWidget) : "";
+        if (value) return value;
+        await new Promise((resolve) => window.setTimeout(resolve, 200));
+      }
+      return "";
+    };
+    if (turnstileSlot) {
+      ["focusin", "pointerdown"].forEach((type) => form.addEventListener(type, () => { renderEnquiryCheck(); }, { once: true }));
+    }
 
     const details = form.querySelector("[data-review-details]");
     if (details) {
@@ -751,6 +806,8 @@
 
       if (submitButton) submitButton.disabled = true;
       setStatus("Sending…");
+      delete payload["cf-turnstile-response"];
+      payload.turnstile_token = await enquiryToken();
 
       const controller = "AbortController" in window ? new AbortController() : null;
       const timer = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
@@ -776,16 +833,14 @@
           window.location.href = `/thank-you/?ref=${encodeURIComponent(ref)}`;
           return;
         }
-        if (response.status === 422 && result && result.code === "vendor_pitch") {
-          setStatus(result.message, "error");
-          return;
-        }
         fallbackToEmail(data, reference);
       } catch (error) {
         fallbackToEmail(data, reference);
       } finally {
         if (timer) window.clearTimeout(timer);
         if (submitButton) submitButton.disabled = false;
+        // A token works once; get a fresh one in case the visitor sends again.
+        if (window.turnstile && enquiryWidget !== null) window.turnstile.reset(enquiryWidget);
       }
     });
   });
@@ -804,17 +859,13 @@
     if (started instanceof HTMLInputElement) started.value = String(Date.now());
 
     const turnstileHost = form.querySelector("[data-turnstile-sitekey]");
-    if (turnstileHost && !document.querySelector("script[data-turnstile]")) {
-      const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      script.async = true;
-      script.defer = true;
-      script.dataset.turnstile = "1";
-      script.onload = () => {
-        if (window.turnstile) window.turnstile.render(turnstileHost, { sitekey: turnstileHost.getAttribute("data-turnstile-sitekey") });
-      };
-      document.head.appendChild(script);
+    let phoneWidget = null;
+    if (turnstileHost) {
+      loadTurnstile()
+        .then((turnstile) => { phoneWidget = turnstile.render(turnstileHost, { sitekey: turnstileHost.getAttribute("data-turnstile-sitekey") }); })
+        .catch(() => {});
     }
+    const resetPhoneCheck = () => { if (window.turnstile && phoneWidget !== null) window.turnstile.reset(phoneWidget); };
 
     const messages = {
       invalid_email: "Please enter a valid email address.",
@@ -889,8 +940,7 @@
         started_at: started instanceof HTMLInputElement ? started.value : "",
         company_url: String(new FormData(form).get("company_url") || ""),
       };
-      const token = form.querySelector('[name="cf-turnstile-response"]');
-      if (token instanceof HTMLInputElement) payload.turnstile_token = token.value;
+      if (window.turnstile && phoneWidget !== null) payload.turnstile_token = window.turnstile.getResponse(phoneWidget) || "";
       if (button) button.disabled = true;
       setStatus("Checking…");
       try {
@@ -907,7 +957,7 @@
         }
         if (response.ok && data && data.ok && data.step === "verify_sent") {
           setStatus("Check your inbox: I have emailed you a link. Open it within 30 minutes to see my number.", "ok");
-          if (window.turnstile) window.turnstile.reset();
+          resetPhoneCheck();
           return;
         }
         setStatus(messages[data && data.code] || "Something went wrong. Please use the enquiry form or email.", "error");
@@ -915,7 +965,7 @@
         setStatus("The check couldn’t reach the server. Please use the enquiry form or email.", "error");
       } finally {
         // A Turnstile token works once; always get a fresh one for the next try.
-        if (window.turnstile && !form.hidden) window.turnstile.reset();
+        if (!form.hidden) resetPhoneCheck();
         if (button) button.disabled = false;
       }
     });

@@ -436,3 +436,126 @@ test("the site's own start event also comes after the consent default", () => {
   assert.equal(current.events("gtm.js").length, 1);
   assert.ok(defaultAt !== -1 && defaultAt < startAt);
 });
+
+// Spam check (PROJECT-LOG X1). The pitches below are shortened from real
+// form spam the site received between 29 Nov and 9 Dec 2026; addresses are
+// changed to example ones except where the trick is the address itself.
+function spamWorker(envExtra = {}) {
+  const context = { Request, Response, URL, URLSearchParams, TextEncoder, Uint8Array, crypto: globalThis.crypto, btoa, atob, EmailMessage: class {} };
+  runInNewContext(workerScript, context);
+  const sent = [];
+  const kv = new Map();
+  const env = {
+    ENQUIRY_EMAIL: { async send(message) { sent.push(message); } },
+    ENQUIRY_TO: "owner@example.com",
+    ENQUIRY_FROM: "site@example.com",
+    CONTACT_KV: { async get(key) { return kv.get(key) ?? null; }, async put(key, value) { kv.set(key, value); } },
+    ...envExtra,
+  };
+  let n = 0;
+  const submit = async (fields, ip) => {
+    n++;
+    const body = { consent: "yes", started_at: Date.now() - 30000, offer: "Free SEO review", ...fields };
+    const request = new Request("https://sreejithdigital.com/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip || `203.0.113.${n}` },
+      body: JSON.stringify(body),
+    });
+    return (await context.worker.fetch(request, env, {})).json();
+  };
+  return { context, env, sent, kv, submit };
+}
+
+const subjectOf = (message) => {
+  const line = message.split("\r\n").find((item) => item.startsWith("Subject: ")).slice(9);
+  const encoded = line.match(/^=\?UTF-8\?B\?(.*)\?=$/);
+  return encoded ? Buffer.from(encoded[1], "base64").toString("utf8") : line;
+};
+
+const realSpam = [
+  { name: "Iona Escamilla", email: "domains@search-sreejithdigital.com", message: "Include sreejithdigital.com in Google's Search Index. Register sreejithdigital.com here: addwebsite.pro" },
+  { name: "Glen Strayer", email: "domains@search-sreejithdigital.com", message: "Your domain needs to be listed in search. Submit it today." },
+  { name: "Radhika Sunar", email: "radhika@example.com", budget: "₹40,000 – ₹1,00,000", message: "Hello http://sreejithdigital.com, I checked your website and your ranking is not good on Google, Yahoo and Bing. Would you like to optimize your site? I can send you SEO Packages. Can I send?" },
+  { name: "Lucy Johnson", email: "lucy@example.com", website: "http://027digitalmedia.online/", message: "I'd love to help you grow your online visibility. We help businesses rank higher on Google and AI-powered search. May I send you a quote & price list? http://027digitalmedia.online/" },
+  { name: "Andrewvoile", email: "no.reply.example@gmail.com", website: "https://www.no-site.com", message: "Hi! Your message, like this one, can be submitted through a contact form on millions of sites. Free trial. $59 per one million messages. Telegram t.me/example WhatsApp wa.me/123" },
+];
+
+const realEnquiries = [
+  { name: "Anitha Menon", email: "anitha@example.com", website: "thrissurtextiles.in", message: "We are a textile shop in Thrissur. We want to rank higher on Google for saree shops near me. Can you send me a quote for local SEO?" },
+  { name: "Rahul K", email: "rahul@example.com", message: "My site is not ranking after the redesign last month. Traffic dropped by half. Can we talk this week?" },
+  { name: "Priya S", email: "priya@example.com", website: "https://www.coimbatorepumps.com", message: "We are a manufacturing company in Coimbatore with a WordPress site. Looking for an SEO consultant for 6 months. What does it cost?" },
+  { name: "Joseph", email: "joseph@example.com", message: "Need help with Google Business Profile for my clinic in Kochi" },
+];
+
+test("spam check blocks the real pitches the site received, quietly and without a lead", async () => {
+  const { submit, sent, kv } = spamWorker();
+  for (const sample of realSpam) {
+    const result = await submit(sample);
+    assert.equal(result.ok, true, sample.name);
+    assert.equal(result.delivered, undefined, `${sample.name} must not count as a lead`);
+  }
+  // The clear pitches are dropped and kept for review; none is a lead.
+  const blocked = [...kv.keys()].filter((key) => key.startsWith("spam:SD-"));
+  assert.ok(blocked.length >= 4, `expected at least 4 blocked, got ${blocked.length}`);
+  assert.ok(sent.length <= realSpam.length - blocked.length);
+});
+
+test("spam check delivers real enquiries as leads, even ones that mention ranking or a quote", async () => {
+  const { submit, sent } = spamWorker();
+  for (const sample of realEnquiries) {
+    const result = await submit(sample);
+    assert.equal(result.delivered, true, `${sample.name} should be a lead`);
+  }
+  assert.equal(sent.length, realEnquiries.length);
+});
+
+test("a borderline enquiry is emailed with [Possible spam] and not counted", async () => {
+  const { context, submit, sent } = spamWorker();
+  // Sent within a second of opening the page: suspicious, but could be a person.
+  const result = await submit({ name: "Quick Person", email: "q@example.com", message: "Please call me about SEO", started_at: Date.now() - 500 });
+  assert.equal(result.ok, true);
+  assert.equal(result.review, true);
+  assert.equal(result.delivered, undefined);
+  assert.equal(sent.length, 1);
+  const record = { name: "Quick Person", reference: "SD-20261212-AAAAAA", received_at: "2026-12-12T00:00:00Z", spam: { verdict: "flag", score: 5, reasons: ["sent within seconds of opening the page (+5)"] } };
+  const message = context.buildMessage("site@example.com", "owner@example.com", record);
+  assert.match(subjectOf(message), /^\[Possible spam\] /);
+});
+
+test("our own test submissions are emailed as [TEST] and never counted as a lead", async () => {
+  const { context, submit, sent } = spamWorker();
+  const result = await submit({ name: "INTERNAL TEST - EXCLUDE FROM LEAD PIPELINE", email: "qa@example.com", message: "Checking the form" });
+  assert.equal(result.delivered, undefined);
+  assert.equal(result.review, true);
+  assert.equal(sent.length, 1);
+  const message = context.buildMessage("site@example.com", "owner@example.com", { name: "INTERNAL TEST", reference: "SD-20261212-BBBBBB", received_at: "2026-12-12T00:00:00Z", test: true, spam: { verdict: "pass", score: 0, reasons: [] } });
+  assert.match(subjectOf(message), /^\[TEST\] /);
+});
+
+test("the human check counts against a sender only when it is switched on", async () => {
+  const off = spamWorker();
+  assert.equal((await off.submit(realEnquiries[1])).delivered, true);
+  // Switched on but no token sent: flagged, still emailed, not lost.
+  const on = spamWorker({ TURNSTILE_SECRET: "test-secret" });
+  const missing = await on.submit(realEnquiries[1]);
+  assert.equal(missing.review, true);
+  assert.equal(on.sent.length, 1);
+});
+
+test("many forms from one network in an hour are flagged, then blocked", async () => {
+  const { submit } = spamWorker();
+  const results = [];
+  for (let i = 0; i < 8; i++) results.push(await submit({ ...realEnquiries[3], name: `Person ${i}` }, "198.51.100.7"));
+  assert.equal(results[0].delivered, true);
+  assert.equal(results[4].review, true);
+  assert.equal(results[7].delivered, undefined);
+  assert.equal(results[7].review, undefined);
+});
+
+test("extra blocked phrases can be added in storage without a code change", async () => {
+  const { submit, kv } = spamWorker();
+  kv.set("spam:phrases", JSON.stringify([{ pattern: "magic backlinks", weight: 8 }]));
+  const result = await submit({ name: "New Pitch", email: "n@example.com", message: "Buy magic backlinks today" });
+  assert.equal(result.delivered, undefined);
+  assert.ok([...kv.keys()].some((key) => key.startsWith("spam:SD-")));
+});

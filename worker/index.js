@@ -22,7 +22,7 @@
 import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY_BYTES = 20000;
-const MIN_FILL_MS = 2500;
+const MIN_FILL_MS = 4000;
 const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
@@ -369,13 +369,193 @@ async function notifyOwnerOfReveal(env, email, visitorPhone) {
   }
 }
 
-function isVendorPitch(message) {
-  const text = message.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
-  const indexSolicitation = /\b(register|submit|add)\b.{0,100}\b(search index|google.s index|sreejithdigital\.com)\b/.test(text)
-    && /\bsiteindex\.pro\b/.test(text);
-  const rankingOffer = /\bwe (?:help|can help) (?:businesses|you) rank higher\b/.test(text)
-    && /\b(?:may|can) i send you (?:a |our )?(?:quote|price list)\b/.test(text);
-  return indexSolicitation || rankingOffer;
+/* ---------------------------------------------------------------------
+   Spam check for the enquiry forms (12 Dec 2026, see PROJECT-LOG.md X1).
+   Each signal adds points. 8 or more: blocked (kept 30 days in CONTACT_KV
+   under spam:<reference>, never emailed, never a lead). 3 to 7: emailed with
+   "[Possible spam]" in the subject, not counted as a lead. Below 3: normal.
+   Extra phrases can be added without a code change: put a JSON list such as
+   [{"pattern":"some phrase","weight":3}] in CONTACT_KV under spam:phrases.
+   --------------------------------------------------------------------- */
+const SITE_DOMAIN = "sreejithdigital.com";
+const OWN_NAME_RE = /sreejith[\s._-]*digital/i;
+const SPAM_BLOCK_SCORE = 8;
+const SPAM_FLAG_SCORE = 3;
+const SPAM_KEEP_SECONDS = 30 * 24 * 60 * 60;
+const SPAM_TLDS = "com|in|net|org|co|io|pro|online|site|xyz|info|biz|me|app|dev|store|shop|top|agency|digital|tech|live|ai|us|uk|ca|au|website|space|club|click|link|world|today|ru|cn|tk|ml|ga|cf|gq|buzz|icu|cyou|sbs|life|services|solutions|marketing|seo";
+const DOMAIN_RE = new RegExp(`\\b((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+(?:${SPAM_TLDS}))\\b`, "gi");
+const PITCH_RULES = [
+  // Selling SEO, links or indexing to the site owner
+  [/\bseo (?:packages?|plans?|proposal)\b/, 3, "offers SEO packages"],
+  [/\b(?:link[- ]building|backlinks?|guest[- ]post(?:ing|s)?)\b.{0,40}\b(?:services?|packages?|offer|sites?)\b|\bguest[- ]post/, 3, "offers links or guest posts"],
+  [/\bwhite[- ]label (?:seo |link |marketing )?(?:services|packages|reseller)\b/, 2, "white-label offer"],
+  [/\b(?:search (?:engine )?(?:index|registration|submission)|google.?s (?:search )?index|index(?:ing)? (?:registration|submission))\b/, 3, "search-index registration offer"],
+  [/\b(?:register|submit|add|include|list)\b.{0,30}\b(?:your|this|the)?\s?(?:site|website|domain)\b.{0,20}\b(?:here|to google|in google|on google|with google)\b/, 3, "asks to register this site somewhere"],
+  [/\b(?:we are|we're|i am|i'm) an? (?:professional |expert |certified |leading |top )?(?:seo|digital marketing|marketing|web design|web development|website design|it|software|outsourcing) (?:agency|company|firm|expert|specialist|consultant|team|freelancer|professional)\b/, 3, "introduces a selling agency"],
+  [/\b(?:boost|increase|improve|grow|double|skyrocket) your (?:online |website |web |google |search )?(?:traffic|rankings?|visibility|presence|sales|leads|revenue)\b/, 3, "promises to grow this site"],
+  [/\byour (?:web ?)?site\b.{0,120}\b(?:rank|ranking|seo score|traffic|visibility|optimi[sz]|redesign|outdated|not good|poor)/, 3, "talks about this site's ranking or design"],
+  [/\b(?:optimi[sz]e|redesign|revamp|audit|fix) your (?:web ?)?site\b/, 3, "offers to work on this site"],
+  [/\b(?:we|i) (?:help|helped|can help) (?:businesses|companies|brands|clients|websites|you rank)\b/, 2, "sales line"],
+  [/\b(?:can|may|shall|could) i (?:send|share|email|show) (?:you|over)?\b/, 2, "asks permission to send an offer"],
+  [/\bwould you (?:be interested|like (?:me|us) to|like to (?:optimi[sz]e|improve|grow|rank))\b/, 2, "asks if the owner is interested"],
+  [/\b(?:price list|pricing list|rate card|quote (?:&|and) price)\b/, 2, "offers a price list"],
+  [/\bour (?:seo|marketing|digital|web|design|development|link building) (?:services|packages|team|experts)\b/, 2, "describes the sender's own services"],
+  [/\b(?:website owner|business owner|site owner|dear webmaster|dear (?:sir|madam|sir\/madam))\b/, 1, "generic greeting"],
+  // Bulk messaging, form-spam services and scams
+  [/\bcontact forms?\b/, 2, "mentions contact forms"],
+  [/\b(?:free trial|per (?:one )?million|bulk (?:email|e-mail|sms|messag\w*)|commercial messag\w*|mass messag\w*)\b/, 3, "bulk messaging offer"],
+  [/\b(?:crypto(?:currency)?|bitcoin|forex|casino|betting|loan offer|investment opportunit\w*)\b/, 3, "money or crypto offer"],
+  [/\b(?:unsubscribe|opt[- ]out|reply (?:stop|no|remove))\b/, 2, "mass-mail opt-out wording"],
+  // Weak signals: buyers say these too, so they count for little
+  [/\b(?:rank higher|first page|page one|top of google|top position)\b/, 1, "ranking wording"],
+  [/\b(?:affordable|cheap|lowest price|budget[- ]friendly)\b/, 1, "price wording"],
+];
+
+function normaliseForSpam(value) {
+  return String(value || "").toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ");
+}
+
+function hostOf(value) {
+  const text = String(value || "").trim().toLowerCase();
+  if (!text) return "";
+  try {
+    return new URL(/^[a-z][a-z0-9+.-]*:\/\//.test(text) ? text : `https://${text}`).hostname.replace(/^www\./, "");
+  } catch (error) {
+    return "";
+  }
+}
+
+// A domain that carries this site's name but is not this site, such as
+// search-sreejithdigital.com or sreejithdigital.com.example.net.
+function imitatesOwnDomain(domain) {
+  const host = String(domain || "").toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
+  if (!host || host === SITE_DOMAIN) return false;
+  return OWN_NAME_RE.test(host.replace(/\.[a-z]+$/, "").replace(/[.-]/g, " ")) || host.includes(SITE_DOMAIN);
+}
+
+async function extraSpamRules(env) {
+  if (!env.CONTACT_KV) return [];
+  try {
+    const list = JSON.parse((await env.CONTACT_KV.get("spam:phrases")) || "[]");
+    return Array.isArray(list)
+      ? list.filter((item) => item && typeof item.pattern === "string" && item.pattern.length <= 120).slice(0, 50)
+      : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function assessSpam(record, signals = {}, extraRules = []) {
+  const reasons = [];
+  let score = 0;
+  let behaviour = 0;
+  let certain = false;
+  const add = (points, reason) => { score += points; reasons.push(`${reason} (+${points})`); };
+  const addBehaviour = (points, reason) => { behaviour += points; add(points, reason); };
+
+  const message = normaliseForSpam(record.message);
+  const text = normaliseForSpam(`${record.name} ${record.message}`);
+  const emailDomain = String(record.email || "").toLowerCase().split("@")[1] || "";
+  const websiteHost = hostOf(record.website);
+
+  if (signals.honeypot) { certain = true; addBehaviour(SPAM_BLOCK_SCORE, "hidden field filled in"); }
+  if (signals.tooFast) addBehaviour(5, "sent within seconds of opening the page");
+  if (signals.turnstile === "missing") addBehaviour(3, "no human check");
+  if (signals.turnstile === "failed") addBehaviour(4, "human check failed");
+  if (signals.recentFromNetwork >= 7) { certain = true; addBehaviour(SPAM_BLOCK_SCORE, "many forms from one network this hour"); }
+  else if (signals.recentFromNetwork >= 4) addBehaviour(3, "several forms from one network this hour");
+
+  const messageDomains = Array.from(message.matchAll(DOMAIN_RE), (match) => match[1].replace(/^www\./, ""));
+  if ([emailDomain, websiteHost, ...messageDomains].some(imitatesOwnDomain)) { certain = true; add(8, "address or link imitates this site's name"); }
+  if (message.includes(SITE_DOMAIN) || OWN_NAME_RE.test(String(record.name || ""))) add(2, "mentions this site's own address");
+  if (/\b(?:t\.me|wa\.me|telegram\.me|bit\.ly|tinyurl\.com)\b|\btelegram\b/.test(message)) add(3, "messaging-app or short link");
+  // A link to the sender's own website or email domain is normal; others count a little.
+  const strangers = new Set(messageDomains.filter((domain) => domain !== SITE_DOMAIN && domain !== websiteHost && domain !== emailDomain
+    && !/^(?:t\.me|wa\.me|telegram\.me|bit\.ly|tinyurl\.com)$/.test(domain)));
+  if (strangers.size >= 2) add(2, "links to other websites");
+  else if (strangers.size === 1) add(1, "link to another website");
+
+  let phrasePoints = 0;
+  const phraseReasons = [];
+  for (const [pattern, weight, reason] of PITCH_RULES) {
+    if (pattern.test(text)) { phrasePoints += weight; phraseReasons.push(reason); }
+  }
+  for (const rule of extraRules) {
+    const phrase = normaliseForSpam(rule.pattern);
+    if (phrase && text.includes(phrase)) {
+      const weight = Math.min(Math.max(Number(rule.weight) || 2, 1), 8);
+      phrasePoints += weight;
+      phraseReasons.push(`phrase "${phrase.slice(0, 40)}"`);
+    }
+  }
+  if (phrasePoints) add(Math.min(phrasePoints, 10), `sales or spam wording: ${phraseReasons.join(", ")}`);
+
+  // Block only on strong evidence, so a real visitor whose human check did not
+  // load is never dropped for that alone: a certain sign, clear pitch wording,
+  // pitch wording plus bot behaviour, or a failed check sent within seconds.
+  const content = score - behaviour;
+  const block = certain || content >= SPAM_BLOCK_SCORE || (content >= 5 && behaviour >= 3) || behaviour >= 9;
+  const verdict = block ? "block" : score >= SPAM_FLAG_SCORE ? "flag" : "pass";
+  return { score, verdict, reasons };
+}
+
+async function verifyTurnstile(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return "off";
+  if (!token) return "missing";
+  try {
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+    });
+    const result = await response.json();
+    if (!result.success) return "failed";
+    if (result.hostname && result.hostname !== SITE_DOMAIN && !result.hostname.endsWith(`.${SITE_DOMAIN}`)) return "failed";
+    return "passed";
+  } catch (error) {
+    // Cloudflare unreachable: neither punish nor trust the visitor.
+    return "unchecked";
+  }
+}
+
+// Forms sent from one network in the current hour. In-memory per isolate
+// plus a KV counter keyed by a hash of the IP (the IP itself is not stored).
+async function recentFormsFromNetwork(env, ip) {
+  const hour = new Date().toISOString().slice(0, 13);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${ip}|${hour}|enquiry`));
+  const key = `rl:enq:${b64url(new Uint8Array(digest)).slice(0, 22)}`;
+  tooManyRequests(key, 1000, 60 * 60 * 1000);
+  let count = (contactHits.get(key) || []).length;
+  if (env.CONTACT_KV) {
+    try {
+      const stored = Number(await env.CONTACT_KV.get(key)) || 0;
+      count = Math.max(count, stored + 1);
+      await env.CONTACT_KV.put(key, String(count), { expirationTtl: 2 * 60 * 60 });
+    } catch (error) {
+      // The counter is a convenience; the other checks still run.
+    }
+  }
+  return count;
+}
+
+async function quarantine(env, record, assessment) {
+  globalThis.console?.log("enquiry_blocked", record.reference, assessment.score, assessment.reasons.join("; ").slice(0, 400));
+  if (!env.CONTACT_KV) return;
+  try {
+    const kept = {
+      reference: record.reference, received_at: record.received_at, score: assessment.score, reasons: assessment.reasons,
+      name: record.name, email: record.email, website: record.website, page: record.page,
+      form_location: record.form_location, message: String(record.message || "").slice(0, 1500),
+    };
+    await env.CONTACT_KV.put(`spam:${record.reference}`, JSON.stringify(kept), { expirationTtl: SPAM_KEEP_SECONDS });
+  } catch (error) {
+    // Blocking must not depend on the copy.
+  }
+}
+
+// Our own test submissions: emailed with [TEST] and never counted as a lead.
+function isInternalTest(record) {
+  return /\binternal (?:qa|test)\b/i.test(`${record.name} ${record.message}`);
 }
 
 async function handleEnquiry(request, env) {
@@ -407,28 +587,37 @@ async function handleEnquiry(request, env) {
 
   const reference = /^SD-[0-9]{8}-[A-Z0-9]{6}$/.test(clean.reference) ? clean.reference : makeReference();
 
-  // Bots: honeypot filled, or the form was submitted implausibly fast.
-  const startedAt = Number(fields.started_at || 0);
-  const tooFast = startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS;
-  if (String(fields.company_url || "").trim() !== "" || tooFast) {
-    return respond(wantsJson, { ok: true, reference }, 200);
-  }
-
   const consent = String(fields.consent || "").toLowerCase();
   if (!clean.name || !EMAIL_RE.test(clean.email) || !["yes", "on", "true"].includes(consent)) {
-    return respond(wantsJson, { ok: false, code: "invalid" }, 422);
-  }
-
-  if (isVendorPitch(clean.message)) {
-    const message = "This form is for customers seeking help with their website. If that’s you, describe your own project and try again.";
-    if (wantsJson) return json({ ok: false, code: "vendor_pitch", message }, 422);
-    return new Response(message, { status: 422, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    // A filled hidden field still gets the quiet decoy answer below.
+    if (String(fields.company_url || "").trim() === "") {
+      return respond(wantsJson, { ok: false, code: "invalid" }, 422);
+    }
   }
 
   const record = { ...clean, reference, received_at: new Date().toISOString() };
   // Approximate place from the network, only for visitors whose browser sent
   // a visit story (analytics consent). The IP address itself is never kept.
   if (record.journey) record.location = approximateLocation(request);
+
+  // Spam check: hidden field, fill time, human check, sender network, wording.
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const startedAt = Number(fields.started_at || 0);
+  const signals = {
+    honeypot: String(fields.company_url || "").trim() !== "",
+    tooFast: startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS,
+    turnstile: await verifyTurnstile(env, String(fields.turnstile_token || fields["cf-turnstile-response"] || ""), ip),
+    recentFromNetwork: await recentFormsFromNetwork(env, ip),
+  };
+  const assessment = assessSpam(record, signals, await extraSpamRules(env));
+  if (assessment.verdict === "block") {
+    record.spam = assessment;
+    await quarantine(env, record, assessment);
+    // Quiet answer: the sender sees the thank-you page; nothing is emailed or measured.
+    return respond(wantsJson, { ok: true, reference }, 200);
+  }
+  record.spam = assessment;
+  record.test = isInternalTest(record);
 
   if (env.ENQUIRIES && typeof env.ENQUIRIES.put === "function") {
     try {
@@ -449,8 +638,11 @@ async function handleEnquiry(request, env) {
     return respond(wantsJson, { ok: false, code: "send_failed", reference }, 502);
   }
 
-  // Only a successfully delivered enquiry may be measured as a lead. The
-  // deliberate bot decoy above returns ok without this marker.
+  // Only a delivered enquiry that passed the spam check may be measured as a
+  // lead. Blocked, flagged and test submissions return ok without the marker.
+  if (assessment.verdict === "flag" || record.test) {
+    return respond(wantsJson, { ok: true, reference, review: true }, 200);
+  }
   return respond(wantsJson, { ok: true, delivered: true, reference }, 200);
 }
 
@@ -479,7 +671,7 @@ function leadSheetRow(record) {
     cell(record.arrived_from),
     cell(record.campaign),
     cell(record.service),
-    "Open",
+    record.test ? "Test" : record.spam && record.spam.verdict === "flag" ? "Possible spam" : "Open",
     cell(record.visit_number),
     cell(record.device),
     cell(record.location),
@@ -502,9 +694,17 @@ function visitStory(record) {
 }
 
 function buildMessage(from, to, record) {
-  const subject = `${record.offer || "Enquiry"} — ${record.name} [${record.reference}]`;
+  const flagged = record.spam && record.spam.verdict === "flag";
+  const prefix = record.test ? "[TEST] " : flagged ? "[Possible spam] " : "";
+  const subject = `${prefix}${record.offer || "Enquiry"} — ${record.name} [${record.reference}]`;
   const body = [
     "New enquiry from sreejithdigital.com",
+    ...(record.test ? ["", "TEST SUBMISSION: not a real lead, not counted in analytics."] : []),
+    ...(flagged
+      ? ["", `Spam check: score ${record.spam.score}, so this may be a sales pitch or spam. It was not counted as a lead.`,
+         `Why: ${record.spam.reasons.join("; ")}`,
+         "If it is a real enquiry, reply as normal and change its status in the lead sheet to Open."]
+      : []),
     "",
     `Reference: ${record.reference}`,
     `Received:  ${record.received_at}`,
