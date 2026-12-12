@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-12.5"
-ASSET_VERSION = "2026-12-12.5"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-12.6"
+ASSET_VERSION = "2026-12-12.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -108,6 +108,166 @@ CLARITY_PROJECT_ID = ""  # direct-load fallback only, e.g. "abcd1234ef"
 ENQUIRY_ENDPOINT = "/api/enquiry"
 
 OG_IMAGE = "/assets/img/og-image.png"
+
+# Free photos (Unsplash Licence: free for commercial use, no permission needed;
+# licence read 12 Dec 2026). Files are self-hosted under /assets/img/photos/
+# (AVIF + WebP at several widths) and /assets/img/og/ (1200x630 JPEG).
+# Credits: docs/image-credits.md and the privacy page.
+PHOTO_DIR = "/assets/img/photos"
+PHOTOS: dict[str, dict[str, str]] = {
+    "kerala": {"alt": "Kettuvallam houseboat on a palm-lined Kerala backwater", "by": "pavi_thra_", "id": "29ezCWtMtnM"},
+    "kochi": {"alt": "Chinese fishing nets on the Kochi waterfront at dusk", "by": "gaurav kumar", "id": "33Z4FsBTiAY"},
+    "chennai": {"alt": "Chennai Central railway station with auto-rickshaws in front", "by": "Ahamed Sameel", "id": "8T7urQLgX6g"},
+    "bengaluru": {"alt": "Aerial view of Bengaluru with green trees and the city skyline", "by": "Mahadev Ittina", "id": "vJ94Yh36524"},
+    "hyderabad": {"alt": "The Charminar in Hyderabad seen from below against the sky", "by": "Its me Pravin", "id": "V82L12ZcBLM"},
+    "delhi": {"alt": "India Gate in New Delhi under a pink evening sky", "by": "shalender kumar", "id": "XjKaPInYVCM"},
+    "tamilnadu": {"alt": "Painted gopuram of the Meenakshi Amman Temple in Madurai, Tamil Nadu", "by": "Priya Singh", "id": "euPcmfnuOe8"},
+    "dental": {"alt": "Bright dental clinic treatment room with a patient chair", "by": "Benyamin Bohlouli", "id": "e7MJLM5VGjY"},
+    "ayurveda": {"alt": "Brass dhara vessel used for Ayurvedic shirodhara treatment", "by": "Charanjeet Dhiman", "id": "kvf5kfVMqng"},
+    "interiors": {"alt": "Modern living room interior with a grey sofa and shelving", "by": "Prydumano Design", "id": "vIbxvHj9m9g"},
+    "mep": {"alt": "Insulated ductwork and pipes running through a building", "by": "Compagnons", "id": "yZmHFF-g-W0"},
+    "ecommerce": {"alt": "Pile of cardboard shipping boxes sealed with blue tape", "by": "Rohit Choudhari", "id": "qO2ztAz5g7A"},
+    "analytics": {"alt": "Website analytics charts on a laptop screen", "by": "Luke Chesser", "id": "JKUTrJ4vK00"},
+    "desk": {"alt": "Open notebook, pen and pencils on a wooden desk", "by": "Clay Banks", "id": "n9AaeihA9HI"},
+}
+PAGE_PHOTO: dict[str, str] = {
+    "/about/": "desk",
+    "/contact/": "desk",
+    "/hire-freelance-seo-consultant/": "desk",
+    "/free-seo-review/": "analytics",
+    "/services/": "analytics",
+    "/services/seo-consulting/": "desk",
+    "/services/seo-services/": "analytics",
+    "/services/technical-seo/": "analytics",
+    "/services/analytics-reporting/": "analytics",
+    "/services/ai-search-optimization/": "analytics",
+    "/services/google-ads-management/": "analytics",
+    "/services/content-strategy/": "desk",
+    "/services/local-seo/": "chennai",
+    "/services/website-design/": "interiors",
+    "/industries/": "mep",
+    "/industries/construction-mep-contractors/": "mep",
+    "/industries/ecommerce/": "ecommerce",
+    "/industries/b2b-saas/": "analytics",
+    "/industries/professional-services/": "desk",
+    "/industries/local-multi-location/": "chennai",
+    "/industries/dental-clinics-kerala/": "dental",
+    "/industries/ayurveda-centres-kerala/": "ayurveda",
+    "/industries/builders-interior-designers-chennai/": "interiors",
+    "/case-studies/": "mep",
+    "/case-studies/mindtech-solutions-mep-seo/": "mep",
+    "/locations/": "bengaluru",
+    "/locations/chennai/": "chennai",
+    "/locations/chennai/tambaram/": "chennai",
+    "/locations/bengaluru/": "bengaluru",
+    "/locations/hyderabad/": "hyderabad",
+    "/locations/delhi-ncr/": "delhi",
+    "/locations/kerala/": "kerala",
+    "/locations/kerala/kochi/": "kochi",
+    "/locations/tamil-nadu/": "tamilnadu",
+    "/resources/": "desk",
+    "/resources/technical-seo-audit-checklist/": "analytics",
+    "/resources/practical-seo-measurement/": "analytics",
+    "/resources/geo-aeo-what-to-expect/": "analytics",
+    "/resources/seo-vs-google-ads-india/": "analytics",
+    "/resources/seo-cost-india/": "desk",
+    "/resources/seo-consultant-vs-agency-india/": "desk",
+    "/resources/choose-seo-consultant-india/": "desk",
+    "/resources/choosing-seo-keywords-that-convert/": "desk",
+    "/resources/choose-seo-expert-kerala/": "kerala",
+    "/resources/local-seo-foundation-checklist/": "chennai",
+    "/resources/local-seo-indian-businesses/": "chennai",
+    "/resources/location-pages-without-doorway-risk/": "bengaluru",
+}
+
+
+def photo_for(path: str | None) -> str | None:
+    """The photo a page uses for its banner, card thumbnail and share image."""
+    if not path:
+        return None
+    if path in PAGE_PHOTO:
+        return PAGE_PHOTO[path]
+    parts = path.strip("/").split("/")
+    if len(parts) == 3 and parts[0] == "locations" and parts[1] == "kerala":
+        return "kerala"
+    if len(parts) == 3 and parts[0] == "locations" and parts[1] == "tamil-nadu":
+        return "tamilnadu"
+    return None
+
+
+def photo_picture(key: str, *, kind: str, sizes: str, alt: str, eager: bool = False) -> str:
+    """A <picture> with AVIF and WebP at several widths; width/height reserve the space."""
+    if kind == "banner":
+        widths, height_ratio, stem = (640, 1024, 1500), 773 / 1500, f"{PHOTO_DIR}/{key}"
+    else:
+        widths, height_ratio, stem = (480, 800), 2 / 3, f"{PHOTO_DIR}/{key}-thumb"
+
+    def srcset(ext: str) -> str:
+        return ", ".join(f"{stem}-{w}.{ext} {w}w" for w in widths)
+
+    width = widths[-1]
+    height = round(width * height_ratio)
+    loading = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return (
+        f'<picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}">'
+        f'<img src="{stem}-{widths[1]}.webp" width="{width}" height="{height}" '
+        f'alt="{e(alt)}" decoding="async"{loading}></picture>'
+    )
+
+
+# Pages whose form sits right under the hero: no banner, so the form stays in view
+# (they keep their share image).
+NO_PLATE = {"/contact/", "/free-seo-review/"}
+
+
+def page_plate(path: str) -> str:
+    """Wide photo banner under a page hero (the page's LCP image)."""
+    key = photo_for(path)
+    if not key or path in NO_PLATE:
+        return ""
+    photo = PHOTOS[key]
+    picture = photo_picture(
+        key,
+        kind="banner",
+        sizes="(min-width: 1240px) 1200px, calc(100vw - 40px)",
+        alt=photo["alt"],
+        eager=True,
+    )
+    return (
+        f'<figure class="page-plate">{picture}'
+        f'<figcaption>Photo: {e(photo["by"])} on Unsplash</figcaption></figure>'
+    )
+
+
+def card_media(href: str | None) -> str:
+    """Small 3:2 thumbnail for a card that links to a page with a photo."""
+    key = photo_for(href)
+    if not key:
+        return ""
+    picture = photo_picture(
+        key,
+        kind="thumb",
+        sizes="(min-width: 1000px) 380px, (min-width: 640px) 45vw, calc(100vw - 40px)",
+        alt="",
+    )
+    return f'<div class="card__media">{picture}</div>'
+
+
+def photo_credits_list() -> str:
+    items = "".join(
+        f'<li>{e(photo["alt"])}: photo by {e(photo["by"])}, '
+        f'<a href="https://unsplash.com/photos/{e(photo["id"])}">on Unsplash</a></li>'
+        for photo in PHOTOS.values()
+    )
+    return f'<ul class="photo-credits">{items}</ul>'
+
+
+def page_og_image(path: str) -> tuple[str, str] | None:
+    key = photo_for(path)
+    if not key:
+        return None
+    return f"/assets/img/og/{key}.jpg", PHOTOS[key]["alt"]
 PERSON_ID = BASE_URL + "/about/#person"
 BUSINESS_ID = BASE_URL + "/#business"
 WEBSITE_ID = BASE_URL + "/#website"
@@ -3267,6 +3427,8 @@ def render_page(
         classes.append("has-mobile-cta")
     body_class_attr = f' class="{e(" ".join(classes))}"' if classes else ""
     canonical_tag = f'  <link rel="canonical" href="{e(canonical)}">\n' if "noindex" not in robots else ""
+    og_photo = page_og_image(path)
+    og_image, og_alt = og_photo if og_photo else (OG_IMAGE, "Sreejith Digital — SEO consulting, Chennai and across India")
     return f'''<!doctype html>
 <html lang="en-IN">
 <head>
@@ -3283,14 +3445,14 @@ def render_page(
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{e(canonical)}">
-  <meta property="og:image" content="{BASE_URL}{OG_IMAGE}">
+  <meta property="og:image" content="{BASE_URL}{og_image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sreejith Digital — SEO consulting, Chennai and across India">
+  <meta property="og:image:alt" content="{e(og_alt)}">
 {article_meta}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title)}">
   <meta name="twitter:description" content="{e(description)}">
-  <meta name="twitter:image" content="{BASE_URL}{OG_IMAGE}">
+  <meta name="twitter:image" content="{BASE_URL}{og_image}">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -3365,9 +3527,11 @@ def card_grid(cards: list[dict], columns: int = 3, *, ruled: bool = False) -> st
             if link
             else ""
         )
+        media = card_media(link) if card.get("image") else ""
+        card_class = "card card--media" if media else "card"
         items.append(
-            f'''<article class="card">
-  {tag}
+            f'''<article class="{card_class}">
+  {media}{tag}
   <h3>{e(card["title"])}</h3>
   <p>{e(card["text"])}</p>
   {link_html}
@@ -3682,6 +3846,7 @@ def page_hero(
       </div>
       {aside_html}
     </div>
+    {page_plate(path)}
   </div>
 </section>'''
 
@@ -3754,6 +3919,7 @@ def location_cards(items: list[dict], columns: int = 3) -> str:
                 "text": item["short"],
                 "href": f'/locations/{item["slug"]}/',
                 "link_label": f'SEO in {item["name"]}',
+                "image": True,
             }
             for item in items
         ],
@@ -3851,6 +4017,7 @@ def home_page() -> None:
             "text": item["short"],
             "href": f'/industries/{item["slug"]}/',
             "link_label": "View approach",
+            "image": True,
         }
         for item in INDUSTRIES
     ]
@@ -4371,6 +4538,7 @@ def industries_hub() -> None:
             "text": item["short"],
             "href": f'/industries/{item["slug"]}/',
             "link_label": "View approach",
+            "image": True,
         }
         for item in INDUSTRIES
     ]
@@ -5373,6 +5541,7 @@ def niche_cards(slugs: list[str]) -> str:
             "text": NICHE_BY_SLUG[slug]["short"],
             "href": f"/industries/{slug}/",
             "link_label": "See the sector page",
+            "image": True,
         }
         for slug in slugs
     ]
@@ -6238,6 +6407,9 @@ def privacy_page() -> None:
       <p>You can ask to see, correct or delete the personal data I hold about you, withdraw consent, or raise a concern, by emailing <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>. I will respond within a reasonable time.</p>
       <h2>Changes</h2>
       <p>If the way this site handles data changes, this page will be updated before the change takes effect.</p>
+      <h2 id="photo-credits">Photo credits</h2>
+      <p>The photographs on this site are free photos from Unsplash, used under the <a href="https://unsplash.com/license">Unsplash License</a>, and stored on this site. They show places and settings, not clients or projects.</p>
+      {photo_credits_list()}
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">In short</p>
