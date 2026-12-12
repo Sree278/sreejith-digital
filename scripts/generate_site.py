@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.12"
+SITE_VERSION = "2026-12-12.1"
 ASSET_VERSION = "2026-12-11.12"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -2889,7 +2889,7 @@ def business_node() -> dict:
             {"@type": "City", "name": city["name"], "sameAs": WIKI + city["wiki"]}
             for cities in STATE_CITIES.values()
             for city in cities
-        ],
+        ] + [{"@type": "City", "name": TAMBARAM["name"], "sameAs": WIKI + TAMBARAM["wiki"]}],
         "knowsAbout": OWNER_KNOWS_ABOUT,
     }
 
@@ -4281,6 +4281,8 @@ def industry_page(industry: dict) -> None:
 def locations_item_list() -> dict:
     """Every location page, in hierarchy order, for search engines and AI systems."""
     entries = [(f'SEO expert in {item["name"]}', f'/locations/{item["slug"]}/') for item in LOCATIONS]
+    chennai_at = next(i for i, item in enumerate(LOCATIONS) if item["slug"] == "chennai") + 1
+    entries.insert(chennai_at, (f'SEO expert in {TAMBARAM["name"]}', TAMBARAM_PATH))
     entries += [
         (f"SEO expert in {city_label(city)}", f'/locations/{state_slug}/{city["slug"]}/')
         for state_slug, cities in STATE_CITIES.items()
@@ -4423,6 +4425,12 @@ def location_page(location: dict) -> None:
     {section_header("Across the state", "SEO services in Tamil Nadu cities", "Coimbatore, Madurai and Salem, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("tamil-nadu", STATE_CITIES["tamil-nadu"], 3)}
     <div class="prose"><p><a class="text-link" href="/locations/chennai/">SEO in Chennai, where I’m based <span aria-hidden="true">→</span></a></p></div>
+  </div>
+</section>'''
+    elif location["slug"] == "chennai":
+        cities_html = f'''<section class="section">
+  <div class="container">
+    {section_header("Home area", "Freelance SEO expert in Tambaram", "I live in Perungalathur, inside Tambaram City Municipal Corporation. Businesses in Tambaram, Chromepet, Pallavaram and Selaiyur can meet me in person when a project needs it.", ("SEO in Tambaram", TAMBARAM_PATH))}
   </div>
 </section>'''
     results_html = ""
@@ -4744,6 +4752,243 @@ def state_city_page(state_slug: str, city: dict) -> None:
         main=main,
         schema_extra=[service_schema, faq_schema(city["faqs"])],
         body_class="kerala-review-journey" if kerala_review else "",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Tambaram: the home-area page under Chennai (owner decision, 12 Dec 2026).
+# The owner is based in Perungalathur, one of the town panchayats merged into
+# Tambaram City Municipal Corporation. Area-level only: no street is published.
+# Local facts checked on Wikipedia (Tambaram, Tambaram City Municipal
+# Corporation, Kilambakkam bus terminus) on 12 Dec 2026.
+# ---------------------------------------------------------------------------
+TAMBARAM_PATH = "/locations/chennai/tambaram/"
+TAMBARAM = {
+    "slug": "tambaram",
+    "name": "Tambaram",
+    "crumb": "Tambaram",
+    "wiki": "Tambaram",
+    "district": "Chengalpattu",
+    "title": "Freelance SEO Expert in Tambaram, Chennai | Sreejith Digital",
+    "description": (
+        f"Freelance SEO expert based in Perungalathur, Tambaram: SEO and digital marketing for Chromepet, "
+        f"Pallavaram and Selaiyur businesses. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month."
+    ),
+    "h1": "Freelance SEO expert in Tambaram",
+    "lede": (
+        "I’m based in Perungalathur, inside Tambaram City Municipal Corporation, on the GST Road side of south Chennai. "
+        "If your business is in Tambaram, Chromepet, Pallavaram or Selaiyur, you can work with an SEO consultant who lives "
+        "nearby and can meet you when a project needs it. I’m an independent consultant, not an agency."
+    ),
+    "short": "My home area: Tambaram, Chromepet, Pallavaram, Selaiyur and Perungalathur.",
+    "answer": (
+        f"{OWNER_NAME} is an independent SEO consultant based in Perungalathur, in Tambaram City Municipal Corporation, "
+        f"south Chennai, working with Tambaram, Chromepet, Pallavaram and Selaiyur businesses directly in English or "
+        f"Malayalam and meeting in person when a project needs it. One-off SEO support is {SEO_HOURLY_FEE} per hour; "
+        f"monthly plans start at {SEO_STARTER_FEE}."
+    ),
+    "economy": [
+        ("Export zone suppliers and IT units",
+         "The Madras Export Processing Zone on GST Road has run since 1984, with IT companies and small manufacturing "
+         "units. Their buyers are usually outside Tambaram, often outside India, so their pages need specifications, "
+         "certifications and proof, not a Tambaram keyword."),
+        ("Colleges and admissions",
+         "Madras Christian College in East Tambaram, the Madras Institute of Technology in Chromepet and Vels in "
+         "Pallavaram draw students and parents from across Tamil Nadu. Admission searches peak in a few months each "
+         "year, so course, fee and hostel pages have to be ready before that window."),
+        ("Clinics and hospitals",
+         "From the large government hospitals at Chromepet and the Tambaram Sanatorium to private clinics, diagnostic "
+         "centres and eye hospitals, healthcare searches here are local and urgent. An accurate Google Business Profile, "
+         "doctor details and clear appointment routes matter more than long articles."),
+        ("Shops and local services",
+         "Most Tambaram businesses are shops, contractors, coaching centres, interior firms and repair services that "
+         "serve a few kilometres around them. For them, the map results and one honest service page decide most "
+         "enquiries."),
+    ],
+    "search": [
+        "People here search by locality, not only by city: Chromepet, Pallavaram, Selaiyur, East Tambaram, Sembakkam, "
+        "Perungalathur. A clinic or shop should name the localities it really serves on its Google Business Profile and on "
+        "one strong service page, rather than building a thin page for every neighbourhood.",
+        "Measured search demand for SEO services in Tambaram itself is small. On 12 December 2026 keyword tools showed close "
+        "to zero monthly searches for “SEO company in Tambaram”, although Google still suggests it, and about 20 a month for "
+        "“digital marketing agency in Tambaram”. The map results for that search were held by agencies with Tambaram "
+        "addresses, and the rest of page one was local agencies and directories.",
+        "Tambaram is also a transport hub: its railway station is one of the four main train terminals in the Chennai area, "
+        "and the Kilambakkam bus terminus opened on GST Road in December 2023. Businesses that serve travellers or people "
+        "moving into the new housing along GST Road should check how those searches show up in Search Console.",
+    ],
+    "areas": [
+        "Tambaram (East and West)", "Chromepet", "Pallavaram", "Selaiyur", "Perungalathur",
+        "Sembakkam", "Chitlapakkam", "Madambakkam", "Pammal", "Vandalur",
+    ],
+    "plan": [
+        ("Check what people really search",
+         "I start with your Search Console data and the map results from where your customers are. A Chromepet clinic, an "
+         "MEPZ supplier and a Selaiyur coaching centre need very different keywords, so the first job is choosing the right ones."),
+        ("Fix the profile and one page",
+         "For local businesses that means a complete Google Business Profile with the real service areas, and one service "
+         "page that answers price, timing and location questions. For exporters and IT units it means specification and "
+         "proof pages for buyers elsewhere."),
+        ("Measure enquiries, not just positions",
+         "Every month you get calls, forms and direction requests by page and by source, with what changed and why. We can "
+         "meet in Tambaram to go through it when that helps."),
+    ],
+    "faqs": [
+        ("Do you meet Tambaram clients in person?",
+         "Yes, when a project needs it. I’m based in Perungalathur, so Tambaram, Chromepet, Pallavaram and Selaiyur are close. "
+         "Most work happens remotely because it’s faster, but a kick-off or a walk-through of your premises is easy to arrange."),
+        ("How much does SEO cost for a Tambaram business?",
+         f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to "
+         f"{SEO_STARTER_HOURS} hours. We agree the work and who implements it before anything starts."),
+        ("Should I make a separate page for Chromepet, Pallavaram and every other area?",
+         "Usually not. One strong page for your service, with the localities you really serve, plus those areas on your Google "
+         "Business Profile, works better than a stack of near-identical pages. A separate page makes sense only when an area "
+         "has its own branch, staff or offer."),
+        ("How do I show up in the Google map results in Tambaram?",
+         "Map results depend mostly on your Google Business Profile, your reviews, how relevant you are and how close you are "
+         "to the person searching. I set up and fix the profile and the pages behind it. Nobody can promise a position, and "
+         "reviews from real customers matter most."),
+        ("Do you also handle digital marketing and Google Ads?",
+         "Yes. Alongside SEO I manage Google Ads and can rebuild a website when it holds the business back. I lead the work "
+         "myself, so you deal with one person rather than an agency team."),
+    ],
+}
+
+LABEL_LOOKUP[TAMBARAM["slug"]] = TAMBARAM["crumb"]
+for _nav in NAV_ITEMS:
+    if _nav.get("href") == "/locations/":
+        _children = _nav["children"]
+        _at = next(i for i, link in enumerate(_children) if link["href"] == "/locations/chennai/") + 1
+        _children.insert(_at, {"label": "Tambaram (Chennai)", "href": TAMBARAM_PATH, "description": TAMBARAM["short"]})
+
+
+def tambaram_place() -> dict:
+    return {
+        "@type": "City",
+        "name": TAMBARAM["name"],
+        "sameAs": WIKI + TAMBARAM["wiki"],
+        "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": f'{TAMBARAM["district"]} district',
+            "sameAs": WIKI + f'{TAMBARAM["district"]}_district',
+            "containedInPlace": STATE_PLACES["Tamil Nadu"],
+        },
+    }
+
+
+def tambaram_page() -> None:
+    path = TAMBARAM_PATH
+    label = TAMBARAM["name"]
+    service_schema = {
+        "@type": "Service",
+        "@id": BASE_URL + path + "#service",
+        "name": f"SEO services in {label}",
+        "serviceType": "Search engine optimization",
+        "description": TAMBARAM["description"],
+        "provider": {"@id": BUSINESS_ID},
+        "areaServed": [tambaram_place()] + [
+            {"@type": "Place", "name": f"{area}, Chennai"}
+            for area in ["Chromepet", "Pallavaram", "Selaiyur", "Perungalathur"]
+        ],
+        "url": BASE_URL + path,
+    }
+    economy_cards = [{"tag": "Sector", "title": title, "text": text} for title, text in TAMBARAM["economy"]]
+    search_paragraphs = "".join(f"<p>{e(paragraph)}</p>" for paragraph in TAMBARAM["search"])
+    main = f'''{page_hero(
+        path=path,
+        eyebrow="Chennai · Tambaram",
+        title=TAMBARAM["h1"],
+        lede=TAMBARAM["lede"],
+        meta=["Based in Perungalathur", "Meetings in person when needed"],
+        hero_cta=True,
+        tag_html=status_tag("home", "Home area"),
+    )}
+
+<section class="section section--tight">
+  <div class="container">
+    {answer_block(TAMBARAM["answer"])}
+  </div>
+</section>
+
+{inline_review_section(form_location="city-tambaram", title="Business in Tambaram? Send your website", text="Tell me the areas you serve and the enquiries you want. You’ll get the three changes I’d make first, in writing.")}
+
+<section class="section">
+  <div class="container">
+    {section_header("Local market", "What Tambaram businesses need from search", "The work that pays off depends on who your customers are and where they search from.")}
+    {card_grid(economy_cards, 4)}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container split-section">
+    <div class="prose">
+      <h2>How people in Tambaram search</h2>
+      {search_paragraphs}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Areas covered</p>
+      <h3>Tambaram and nearby</h3>
+      {check_list(TAMBARAM["areas"])}
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      <h2>How I’d start with a Tambaram business</h2>
+      <p class="lead">The first three months of work, shaped by what your customers search for.</p>
+      {numbered_steps(TAMBARAM["plan"])}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Services</p>
+      <h3>SEO and digital marketing</h3>
+      <ul class="check-list">
+        <li><a href="/services/local-seo/">Local SEO and Google Business Profile</a></li>
+        <li><a href="/services/technical-seo/">Technical SEO audits</a></li>
+        <li><a href="/services/google-ads-management/">Google Ads management</a></li>
+        <li><a href="/services/website-design/">Website design</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose-layout">
+    <div class="prose">
+      <h2>Results you can check</h2>
+      <p>My published case study is an MEP contractor whose pages reached Google India page one for commercial terms ({e(RESULTS_DATE)}); that work is in Bengaluru, not Tambaram. I don’t have a published Tambaram client result yet. When I do, it will be here with its dates.</p>
+      <p><a href="{CASE_STUDY_URL}">Read the case study, including what hasn’t reached page 1 yet →</a></p>
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Working together</p>
+      <h3>From Perungalathur, nearby</h3>
+      {check_list(["A written baseline before any change", "Calls in English or Malayalam", "Meetings in Tambaram when a project needs one", "Reporting tied to enquiries, not just rankings"])}
+    </aside>
+  </div>
+</section>
+
+{location_pricing()}
+
+<section class="section">
+  <div class="container">
+    {section_header("Questions", "SEO in Tambaram: common questions")}
+    {faq_html(TAMBARAM["faqs"])}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose">
+    <p>For the rest of the city, see <a class="text-link" href="/locations/chennai/">freelance SEO expert in Chennai</a>, or <a class="text-link" href="{HIRE_URL}">how hiring me works</a>.</p>
+  </div>
+</section>
+'''
+    write_page(
+        path=path,
+        title=TAMBARAM["title"],
+        description=TAMBARAM["description"],
+        main=main,
+        schema_extra=[service_schema, faq_schema(TAMBARAM["faqs"])],
     )
 
 
@@ -5568,6 +5813,7 @@ def write_version_marker() -> None:
         f"locations: {', '.join(item['name'] for item in LOCATIONS)}",
         f"kerala-cities: {', '.join(city_label(item) for item in KERALA_CITIES)}",
         f"tamil-nadu-cities: {', '.join(city_label(item) for item in STATE_CITIES['tamil-nadu'])}",
+        f"chennai-areas: {TAMBARAM['name']}",
         "",
     ])
     write_text(SITE_ROOT / "version.txt", content)
@@ -5610,6 +5856,7 @@ def write_llms_txt() -> None:
         f"- [SEO expert in Thrissur]({BASE_URL}/locations/kerala/thrissur/): home town page",
         f"- [SEO expert in Kochi]({BASE_URL}/locations/kerala/kochi/)",
         f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
+        f"- [Freelance SEO expert in Tambaram]({BASE_URL}{TAMBARAM_PATH}): home area in south Chennai",
         f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
         f"- [SEO consulting]({BASE_URL}/services/seo-consulting/): plans and pricing",
         f"- [Case study: MEP contractor]({BASE_URL}{CASE_STUDY_URL}): dated results",
@@ -5637,6 +5884,7 @@ def main() -> None:
     for state_slug, cities in STATE_CITIES.items():
         for city in cities:
             state_city_page(state_slug, city)
+    tambaram_page()
     resources_hub()
     for resource in RESOURCES:
         resource_page(resource)
