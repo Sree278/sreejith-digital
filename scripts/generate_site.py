@@ -3576,7 +3576,7 @@ def rank_ladder(rows: list[dict], caption: str) -> str:
         else:
             slots.append(f'<li class="ladder__slot" aria-hidden="true"><span class="ladder__pos">#{position}</span></li>')
     return f'''<figure class="ladder">
-  <figcaption><span class="ladder__title">Google page 1, ten positions</span><span class="ladder__source">{e(caption)}</span></figcaption>
+  <figcaption><span class="ladder__title">Where each page ranked on Google page 1</span><span class="ladder__source">{e(caption)}</span></figcaption>
   <ol class="ladder__slots">{"".join(slots)}</ol>
 </figure>'''
 
@@ -3595,7 +3595,7 @@ def before_after_graphic() -> str:
     <span class="before-after__label">{e(RESULTS_DATE)}</span>
     <strong class="before-after__figure">5 on page 1</strong>
     <span>commercial terms on Google India, best at #1</span>
-    <span class="dot-row" aria-hidden="true">{"".join('<i class="on"></i>' for _ in range(5))}{"".join('<i></i>' for _ in range(10))}</span>
+    <span class="dot-row" aria-hidden="true">{"".join('<i class="on"></i>' for _ in range(5))}</span>
   </div>
 </figure>'''
 
@@ -3603,7 +3603,7 @@ def before_after_graphic() -> str:
 def audit_graphic() -> str:
     """Decorative picture of the written review: three numbered changes."""
     return '''<div class="audit-graphic" aria-hidden="true">
-  <svg viewBox="0 0 240 180" width="240" height="180" focusable="false">
+  <svg viewBox="28 4 184 172" width="184" height="172" focusable="false">
     <rect class="ag-sheet" x="34" y="10" width="172" height="160" rx="10"/>
     <rect class="ag-bar" x="54" y="30" width="96" height="10" rx="3"/>
     <rect class="ag-line" x="54" y="48" width="132" height="5" rx="2.5"/>
