@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-11"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-11.11"
-ASSET_VERSION = "2026-12-11.11"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-12.1"
+ASSET_VERSION = "2026-12-11.12"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -55,7 +55,7 @@ OWNER_PHOTO = ""  # e.g. "/assets/img/sreejith.jpg" once a real headshot is adde
 OWNER_PROFILES: dict[str, str] = {
     # Fill only with verified public profiles. See the B3 checklist in docs/seo-briefs/.
     "Google Business Profile": "",
-    "LinkedIn": "",
+    "LinkedIn": "https://www.linkedin.com/in/freelance-seo-consultant-india/",  # owner's own profile, checked 11 Dec 2026
     "Clutch": "",
     "GoodFirms": "",
     "DesignRush": "",
@@ -970,8 +970,8 @@ LOCATIONS = [
         "name": "Kerala",
         "status": "Home state",
         "status_key": "home",
-        "title": "Freelance SEO Expert in Kerala — Kochi, Trivandrum, Calicut",
-        "description": "Freelance SEO expert for Kerala small businesses, with one-off and monthly options. Work directly with Sreejith, not an agency, in Malayalam or English.",
+        "title": "SEO Expert in Kerala | Freelance SEO Consultant from Thrissur",
+        "description": f"SEO expert in Kerala for small businesses: work directly with {OWNER_NAME}, an independent consultant from Thrissur, in Malayalam or English. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month.",
         "h1": "Freelance SEO expert in Kerala",
         "lede": "I help small businesses in Kerala get found for the services they sell. I’m from Thrissur, based in Chennai and available for consulting calls in Malayalam or English. I’m an independent SEO consultant, not an agency.",
         "short": "Where I’m from: a Kerala hub with pages for eight cities.",
@@ -997,10 +997,17 @@ LOCATIONS = [
         "faqs": [
             ("Who is the best SEO expert in Kerala?", "There is no official ranking, and lists in AI answers are assembled from websites and profiles, not verified results. Judge any SEO expert — including me — by dated results you can check: the page that ranked, the date it was recorded and what didn’t work."),
             (
-                "How much does SEO consulting cost for a Kerala business?",
+                "How much does an SEO expert cost in Kerala?",
                 f"My one-off SEO support is {SEO_HOURLY_FEE} per hour. Monthly plans for one website start at "
                 f"{SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, including a progress update. "
                 "We agree the work and who will implement it before starting.",
+            ),
+            (
+                "What does SEO service cost in Kerala, and what changes the price?",
+                "The price depends on how much work your site needs, not on the city: the number of pages and services, "
+                "how strong the competing sites are, whether you need a Google Business Profile set up, and whether you or "
+                "the SEO expert makes the changes. Ask for a written scope and a fixed hourly or monthly fee before you pay. "
+                f"Mine are published: {SEO_HOURLY_FEE} per hour, or from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours.",
             ),
             ("Should I hire an SEO company in Kerala or a freelance SEO expert?", "An agency suits you if you need many services at once — ads, social media, design and SEO — handled by a team. A freelance SEO expert suits you if you want one accountable specialist leading the strategy and the hands-on work. That is how I work: you deal with me directly, from audit to release."),
             ("What should I look for when hiring an SEO expert in Kerala?", "Dated results you can check — the search term, the page that ranked and the date — a written plan before any work starts, clarity on who does the work, honest timelines without ranking guarantees, and reporting tied to enquiries. Be wary of unverified “No. 1” claims and of Google Maps listings with keywords stuffed into the business name, which Google’s guidelines prohibit."),
@@ -2819,6 +2826,14 @@ def verified_profile_urls() -> list[str]:
     return list(dict.fromkeys(url.strip() for url in OWNER_PROFILES.values() if url.strip()))
 
 
+def profile_links_html() -> str:
+    """Visible links to the owner's verified public profiles, named by site."""
+    return " · ".join(
+        f'<a href="{e(url.strip())}" rel="me noopener">{e(name)}</a>'
+        for name, url in OWNER_PROFILES.items() if url.strip()
+    )
+
+
 def person_node() -> dict:
     person = {
         "@type": "Person",
@@ -2874,7 +2889,7 @@ def business_node() -> dict:
             {"@type": "City", "name": city["name"], "sameAs": WIKI + city["wiki"]}
             for cities in STATE_CITIES.values()
             for city in cities
-        ],
+        ] + [{"@type": "City", "name": TAMBARAM["name"], "sameAs": WIKI + TAMBARAM["wiki"]}],
         "knowsAbout": OWNER_KNOWS_ABOUT,
     }
 
@@ -3317,7 +3332,7 @@ def page_hero(
 
 def kerala_hero_review() -> str:
     return f"""<div class="kerala-hero-review">
-  <a class="btn btn--primary" data-hero-review href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
+  <a class="btn btn--primary" data-hero-review href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>
   <p><a href="{CASE_STUDY_URL}">Mindtech Solutions reached Google India page 1 for five commercial terms ({e(RESULTS_DATE)}).</a></p>
 </div>"""
 
@@ -3343,6 +3358,7 @@ def inline_review_section(*, form_location: str, title: str, text: str) -> str:
           <li><span>02</span><p><strong>Review</strong><br>I read the site, the search results and your competitors myself.</p></li>
           <li><span>03</span><p><strong>Decide</strong><br>You get the three changes I’d make first, usually within one business day.</p></li>
         </ol>
+        <p><a class="text-link" href="/contact/#phone">Prefer WhatsApp or a call? Get my number <span aria-hidden="true">→</span></a></p>
       </div>
       <div class="aside-panel">
         <p class="eyebrow">Before you hire</p>
@@ -3524,9 +3540,9 @@ def home_page() -> None:
       <p class="eyebrow eyebrow--pill">Independent SEO consultant · Chennai · Across India</p>
       <h1>Freelance SEO expert in India</h1>
       <p class="hero-tagline">For businesses that need enquiries, not just traffic.</p>
-      <p class="hero-lede">I’m {e(OWNER_NAME)}, a <a href="{HIRE_URL}">freelance SEO consultant</a> — originally from Thrissur, Kerala, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
+      <p class="hero-lede">I’m {e(OWNER_NAME)}, a <a href="{HIRE_URL}">freelance SEO consultant</a> — originally from <a href="/locations/kerala/thrissur/">Thrissur</a>, <a href="/locations/kerala/">Kerala</a>, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
       <div class="hero-actions">
-        <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>
         <a class="btn btn--secondary" href="{CASE_STUDY_URL}">See the case study</a>
       </div>
     </div>
@@ -3546,6 +3562,8 @@ def home_page() -> None:
     <li><strong>Verified</strong><span>{e(RESULTS_DATE)}</span></li>
   </ul>
 </section>
+
+{inline_review_section(form_location="home", title="Send your website for a free SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing.")}
 
 <section class="section">
   <div class="container prose-layout">
@@ -3661,9 +3679,7 @@ def about_page() -> None:
     profiles_html = ""
     profiles = verified_profile_urls()
     if profiles:
-        profiles_html = '<p class="profile-links">Also on: ' + " · ".join(
-            f'<a href="{e(url)}" rel="me">{e(url.split("//")[-1].split("/")[0])}</a>' for url in profiles
-        ) + "</p>"
+        profiles_html = '<p class="profile-links">Also on: ' + profile_links_html() + "</p>"
     glance = [
         f"From {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}",
         "Works remotely with businesses across India",
@@ -4265,6 +4281,8 @@ def industry_page(industry: dict) -> None:
 def locations_item_list() -> dict:
     """Every location page, in hierarchy order, for search engines and AI systems."""
     entries = [(f'SEO expert in {item["name"]}', f'/locations/{item["slug"]}/') for item in LOCATIONS]
+    chennai_at = next(i for i, item in enumerate(LOCATIONS) if item["slug"] == "chennai") + 1
+    entries.insert(chennai_at, (f'SEO expert in {TAMBARAM["name"]}', TAMBARAM_PATH))
     entries += [
         (f"SEO expert in {city_label(city)}", f'/locations/{state_slug}/{city["slug"]}/')
         for state_slug, cities in STATE_CITIES.items()
@@ -4347,6 +4365,28 @@ def locations_hub() -> None:
     )
 
 
+def kerala_quick_facts() -> str:
+    """Plain facts about the consultant, for readers and for AI answers (all owner-confirmed site facts)."""
+    facts = [
+        ("Who", f"{OWNER_NAME}, independent SEO consultant (not an agency)"),
+        ("From", f'{OWNER_ORIGIN}; <a href="/locations/kerala/thrissur/">Thrissur page</a>'),
+        ("Based in", f"{OWNER_BASE_CITY}; works with Kerala businesses remotely"),
+        ("Languages", ", ".join(OWNER_LANGUAGES)),
+        ("Working in SEO since", str(OWNER_SEO_SINCE)),
+        ("Fees", f"{SEO_HOURLY_FEE} per hour, or from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours"),
+        ("Proof", f'<a href="{CASE_STUDY_URL}">MEP contractor case study</a>, #1 on Google India in Bengaluru ({e(RESULTS_DATE)}); no published Kerala result yet'),
+        *([("Profile", profile_links_html())] if verified_profile_urls() else []),
+        ("Kerala cities", '<a href="/locations/kerala/thrissur/">Thrissur</a>, <a href="/locations/kerala/kochi/">Kochi</a>, <a href="/locations/kerala/calicut/">Calicut</a>, <a href="/locations/kerala/trivandrum/">Trivandrum</a> and four more below'),
+    ]
+    rows = "".join(
+        f"<div><dt>{e(label)}</dt><dd>{value if '<a ' in value else e(value)}</dd></div>" for label, value in facts
+    )
+    return f'''<div class="quick-facts">
+      <h2 class="quick-facts__title">SEO expert in Kerala: quick facts</h2>
+      <dl>{rows}</dl>
+    </div>'''
+
+
 def location_page(location: dict) -> None:
     path = f'/locations/{location["slug"]}/'
     kerala_review = location["slug"] == "kerala"
@@ -4387,6 +4427,12 @@ def location_page(location: dict) -> None:
     <div class="prose"><p><a class="text-link" href="/locations/chennai/">SEO in Chennai, where I’m based <span aria-hidden="true">→</span></a></p></div>
   </div>
 </section>'''
+    elif location["slug"] == "chennai":
+        cities_html = f'''<section class="section">
+  <div class="container">
+    {section_header("Home area", "Freelance SEO expert in Tambaram", "I live in Perungalathur, inside Tambaram City Municipal Corporation. Businesses in Tambaram, Chromepet, Pallavaram and Selaiyur can meet me in person when a project needs it.", ("SEO in Tambaram", TAMBARAM_PATH))}
+  </div>
+</section>'''
     results_html = ""
     if results:
         results_html = rankings_table(results, f"Client pages, Google India, recorded {RESULTS_DATE}.")
@@ -4419,12 +4465,17 @@ def location_page(location: dict) -> None:
         review_panel = ""
         work_layout = ""
     answer_section = ""
+    top_form = ""
+    bottom_form = inline_review_section(form_location=f'location-{location["slug"]}', title=f'Growing in {location["name"]}? Send your website', text="Tell me the cities you serve. You’ll get the three changes I’d make first, in writing.")
     if kerala_review:
         answer_section = f'''<section class="section section--tight">
   <div class="container">
     {answer_block(KERALA_HUB_ANSWER)}
+    {kerala_quick_facts()}
   </div>
 </section>'''
+        top_form = inline_review_section(form_location="location-kerala", title="Send your website for a free Kerala SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing, in Malayalam or English.")
+        bottom_form = ""
     main = f'''{page_hero(
         path=path,
         eyebrow=f'Location · {location["name"]}',
@@ -4439,6 +4490,7 @@ def location_page(location: dict) -> None:
     )}
 
 {answer_section}
+{top_form}
 
 <section class="section">
   <div class="container split-section">
@@ -4488,7 +4540,7 @@ def location_page(location: dict) -> None:
   </div>
 </section>
 
-{inline_review_section(form_location=f'location-{location["slug"]}', title=f'Growing in {location["name"]}? Send your website', text="Tell me the cities you serve. You’ll get the three changes I’d make first, in writing.")}
+{bottom_form}
 '''
     write_page(
         path=path,
@@ -4591,12 +4643,20 @@ def state_city_page(state_slug: str, city: dict) -> None:
                      "A Thrissur jeweller may want more bridal appointments. A technology consultancy in Koratty may want project enquiries from outside Kerala. Send me your website and the kind of enquiry you want. I’ll suggest three changes in writing, in Malayalam or English."),
     }
     offer_html = ""
+    thrissur_links = ""
+    if state_slug == "kerala" and city["slug"] == "thrissur":
+        thrissur_links = (
+            "\n    <p>Thrissur is my home town, and calls can be in Malayalam. For how I work across the state, see "
+            '<a href="/locations/kerala/">SEO expert in Kerala</a>; before you hire anyone, read '
+            '<a href="/resources/choose-seo-expert-kerala/">how to choose an SEO expert in Kerala</a>. '
+            f'Nearby: <a href="/locations/kerala/kochi/">Kochi</a> and <a href="/locations/kerala/palakkad/">Palakkad</a>.</p>'
+        )
     if state_slug == "kerala" and city["slug"] in city_offers:
         heading, description = city_offers[city["slug"]]
         offer_html = f'''<div class="prose"><h2>{e(heading)}</h2><p>{e(description)}</p>
     <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
-    <p><a href="/free-seo-review/">Get a free written SEO review →</a></p>
-    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” respectively in a Google India check from Kerala. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p></div>'''
+    <p><a href="#review-form">Get a free written SEO review →</a></p>
+    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” respectively in a Google India check from Kerala. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
     main = f'''{page_hero(
         path=path,
         eyebrow=f"{state_label} · {label}{aka}",
@@ -4692,6 +4752,243 @@ def state_city_page(state_slug: str, city: dict) -> None:
         main=main,
         schema_extra=[service_schema, faq_schema(city["faqs"])],
         body_class="kerala-review-journey" if kerala_review else "",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Tambaram: the home-area page under Chennai (owner decision, 12 Dec 2026).
+# The owner is based in Perungalathur, one of the town panchayats merged into
+# Tambaram City Municipal Corporation. Area-level only: no street is published.
+# Local facts checked on Wikipedia (Tambaram, Tambaram City Municipal
+# Corporation, Kilambakkam bus terminus) on 12 Dec 2026.
+# ---------------------------------------------------------------------------
+TAMBARAM_PATH = "/locations/chennai/tambaram/"
+TAMBARAM = {
+    "slug": "tambaram",
+    "name": "Tambaram",
+    "crumb": "Tambaram",
+    "wiki": "Tambaram",
+    "district": "Chengalpattu",
+    "title": "Freelance SEO Expert in Tambaram, Chennai | Sreejith Digital",
+    "description": (
+        f"Freelance SEO expert based in Perungalathur, Tambaram: SEO and digital marketing for Chromepet, "
+        f"Pallavaram and Selaiyur businesses. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month."
+    ),
+    "h1": "Freelance SEO expert in Tambaram",
+    "lede": (
+        "I’m based in Perungalathur, inside Tambaram City Municipal Corporation, on the GST Road side of south Chennai. "
+        "If your business is in Tambaram, Chromepet, Pallavaram or Selaiyur, you can work with an SEO consultant who lives "
+        "nearby and can meet you when a project needs it. I’m an independent consultant, not an agency."
+    ),
+    "short": "My home area: Tambaram, Chromepet, Pallavaram, Selaiyur and Perungalathur.",
+    "answer": (
+        f"{OWNER_NAME} is an independent SEO consultant based in Perungalathur, in Tambaram City Municipal Corporation, "
+        f"south Chennai, working with Tambaram, Chromepet, Pallavaram and Selaiyur businesses directly in English or "
+        f"Malayalam and meeting in person when a project needs it. One-off SEO support is {SEO_HOURLY_FEE} per hour; "
+        f"monthly plans start at {SEO_STARTER_FEE}."
+    ),
+    "economy": [
+        ("Export zone suppliers and IT units",
+         "The Madras Export Processing Zone on GST Road has run since 1984, with IT companies and small manufacturing "
+         "units. Their buyers are usually outside Tambaram, often outside India, so their pages need specifications, "
+         "certifications and proof, not a Tambaram keyword."),
+        ("Colleges and admissions",
+         "Madras Christian College in East Tambaram, the Madras Institute of Technology in Chromepet and Vels in "
+         "Pallavaram draw students and parents from across Tamil Nadu. Admission searches peak in a few months each "
+         "year, so course, fee and hostel pages have to be ready before that window."),
+        ("Clinics and hospitals",
+         "From the large government hospitals at Chromepet and the Tambaram Sanatorium to private clinics, diagnostic "
+         "centres and eye hospitals, healthcare searches here are local and urgent. An accurate Google Business Profile, "
+         "doctor details and clear appointment routes matter more than long articles."),
+        ("Shops and local services",
+         "Most Tambaram businesses are shops, contractors, coaching centres, interior firms and repair services that "
+         "serve a few kilometres around them. For them, the map results and one honest service page decide most "
+         "enquiries."),
+    ],
+    "search": [
+        "People here search by locality, not only by city: Chromepet, Pallavaram, Selaiyur, East Tambaram, Sembakkam, "
+        "Perungalathur. A clinic or shop should name the localities it really serves on its Google Business Profile and on "
+        "one strong service page, rather than building a thin page for every neighbourhood.",
+        "Measured search demand for SEO services in Tambaram itself is small. On 12 December 2026 keyword tools showed close "
+        "to zero monthly searches for “SEO company in Tambaram”, although Google still suggests it, and about 20 a month for "
+        "“digital marketing agency in Tambaram”. The map results for that search were held by agencies with Tambaram "
+        "addresses, and the rest of page one was local agencies and directories.",
+        "Tambaram is also a transport hub: its railway station is one of the four main train terminals in the Chennai area, "
+        "and the Kilambakkam bus terminus opened on GST Road in December 2023. Businesses that serve travellers or people "
+        "moving into the new housing along GST Road should check how those searches show up in Search Console.",
+    ],
+    "areas": [
+        "Tambaram (East and West)", "Chromepet", "Pallavaram", "Selaiyur", "Perungalathur",
+        "Sembakkam", "Chitlapakkam", "Madambakkam", "Pammal", "Vandalur",
+    ],
+    "plan": [
+        ("Check what people really search",
+         "I start with your Search Console data and the map results from where your customers are. A Chromepet clinic, an "
+         "MEPZ supplier and a Selaiyur coaching centre need very different keywords, so the first job is choosing the right ones."),
+        ("Fix the profile and one page",
+         "For local businesses that means a complete Google Business Profile with the real service areas, and one service "
+         "page that answers price, timing and location questions. For exporters and IT units it means specification and "
+         "proof pages for buyers elsewhere."),
+        ("Measure enquiries, not just positions",
+         "Every month you get calls, forms and direction requests by page and by source, with what changed and why. We can "
+         "meet in Tambaram to go through it when that helps."),
+    ],
+    "faqs": [
+        ("Do you meet Tambaram clients in person?",
+         "Yes, when a project needs it. I’m based in Perungalathur, so Tambaram, Chromepet, Pallavaram and Selaiyur are close. "
+         "Most work happens remotely because it’s faster, but a kick-off or a walk-through of your premises is easy to arrange."),
+        ("How much does SEO cost for a Tambaram business?",
+         f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to "
+         f"{SEO_STARTER_HOURS} hours. We agree the work and who implements it before anything starts."),
+        ("Should I make a separate page for Chromepet, Pallavaram and every other area?",
+         "Usually not. One strong page for your service, with the localities you really serve, plus those areas on your Google "
+         "Business Profile, works better than a stack of near-identical pages. A separate page makes sense only when an area "
+         "has its own branch, staff or offer."),
+        ("How do I show up in the Google map results in Tambaram?",
+         "Map results depend mostly on your Google Business Profile, your reviews, how relevant you are and how close you are "
+         "to the person searching. I set up and fix the profile and the pages behind it. Nobody can promise a position, and "
+         "reviews from real customers matter most."),
+        ("Do you also handle digital marketing and Google Ads?",
+         "Yes. Alongside SEO I manage Google Ads and can rebuild a website when it holds the business back. I lead the work "
+         "myself, so you deal with one person rather than an agency team."),
+    ],
+}
+
+LABEL_LOOKUP[TAMBARAM["slug"]] = TAMBARAM["crumb"]
+for _nav in NAV_ITEMS:
+    if _nav.get("href") == "/locations/":
+        _children = _nav["children"]
+        _at = next(i for i, link in enumerate(_children) if link["href"] == "/locations/chennai/") + 1
+        _children.insert(_at, {"label": "Tambaram (Chennai)", "href": TAMBARAM_PATH, "description": TAMBARAM["short"]})
+
+
+def tambaram_place() -> dict:
+    return {
+        "@type": "City",
+        "name": TAMBARAM["name"],
+        "sameAs": WIKI + TAMBARAM["wiki"],
+        "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": f'{TAMBARAM["district"]} district',
+            "sameAs": WIKI + f'{TAMBARAM["district"]}_district',
+            "containedInPlace": STATE_PLACES["Tamil Nadu"],
+        },
+    }
+
+
+def tambaram_page() -> None:
+    path = TAMBARAM_PATH
+    label = TAMBARAM["name"]
+    service_schema = {
+        "@type": "Service",
+        "@id": BASE_URL + path + "#service",
+        "name": f"SEO services in {label}",
+        "serviceType": "Search engine optimization",
+        "description": TAMBARAM["description"],
+        "provider": {"@id": BUSINESS_ID},
+        "areaServed": [tambaram_place()] + [
+            {"@type": "Place", "name": f"{area}, Chennai"}
+            for area in ["Chromepet", "Pallavaram", "Selaiyur", "Perungalathur"]
+        ],
+        "url": BASE_URL + path,
+    }
+    economy_cards = [{"tag": "Sector", "title": title, "text": text} for title, text in TAMBARAM["economy"]]
+    search_paragraphs = "".join(f"<p>{e(paragraph)}</p>" for paragraph in TAMBARAM["search"])
+    main = f'''{page_hero(
+        path=path,
+        eyebrow="Chennai · Tambaram",
+        title=TAMBARAM["h1"],
+        lede=TAMBARAM["lede"],
+        meta=["Based in Perungalathur", "Meetings in person when needed"],
+        hero_cta=True,
+        tag_html=status_tag("home", "Home area"),
+    )}
+
+<section class="section section--tight">
+  <div class="container">
+    {answer_block(TAMBARAM["answer"])}
+  </div>
+</section>
+
+{inline_review_section(form_location="city-tambaram", title="Business in Tambaram? Send your website", text="Tell me the areas you serve and the enquiries you want. You’ll get the three changes I’d make first, in writing.")}
+
+<section class="section">
+  <div class="container">
+    {section_header("Local market", "What Tambaram businesses need from search", "The work that pays off depends on who your customers are and where they search from.")}
+    {card_grid(economy_cards, 4)}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container split-section">
+    <div class="prose">
+      <h2>How people in Tambaram search</h2>
+      {search_paragraphs}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Areas covered</p>
+      <h3>Tambaram and nearby</h3>
+      {check_list(TAMBARAM["areas"])}
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      <h2>How I’d start with a Tambaram business</h2>
+      <p class="lead">The first three months of work, shaped by what your customers search for.</p>
+      {numbered_steps(TAMBARAM["plan"])}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Services</p>
+      <h3>SEO and digital marketing</h3>
+      <ul class="check-list">
+        <li><a href="/services/local-seo/">Local SEO and Google Business Profile</a></li>
+        <li><a href="/services/technical-seo/">Technical SEO audits</a></li>
+        <li><a href="/services/google-ads-management/">Google Ads management</a></li>
+        <li><a href="/services/website-design/">Website design</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose-layout">
+    <div class="prose">
+      <h2>Results you can check</h2>
+      <p>My published case study is an MEP contractor whose pages reached Google India page one for commercial terms ({e(RESULTS_DATE)}); that work is in Bengaluru, not Tambaram. I don’t have a published Tambaram client result yet. When I do, it will be here with its dates.</p>
+      <p><a href="{CASE_STUDY_URL}">Read the case study, including what hasn’t reached page 1 yet →</a></p>
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Working together</p>
+      <h3>From Perungalathur, nearby</h3>
+      {check_list(["A written baseline before any change", "Calls in English or Malayalam", "Meetings in Tambaram when a project needs one", "Reporting tied to enquiries, not just rankings"])}
+    </aside>
+  </div>
+</section>
+
+{location_pricing()}
+
+<section class="section">
+  <div class="container">
+    {section_header("Questions", "SEO in Tambaram: common questions")}
+    {faq_html(TAMBARAM["faqs"])}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose">
+    <p>For the rest of the city, see <a class="text-link" href="/locations/chennai/">freelance SEO expert in Chennai</a>, or <a class="text-link" href="{HIRE_URL}">how hiring me works</a>.</p>
+  </div>
+</section>
+'''
+    write_page(
+        path=path,
+        title=TAMBARAM["title"],
+        description=TAMBARAM["description"],
+        main=main,
+        schema_extra=[service_schema, faq_schema(TAMBARAM["faqs"])],
     )
 
 
@@ -5266,8 +5563,13 @@ def contact_page() -> None:
         <h3>Write directly</h3>
         <a class="contact-email-lg" href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>
         <p>Include your website and one sentence about the goal. That is enough to start.</p>
-      </div>
-      <div class="aside-panel" data-phone-panel>
+      </div>{f'''
+      <div class="aside-panel">
+        <p class="eyebrow">Check my background</p>
+        <h3>Also on</h3>
+        <p class="profile-links">{profile_links_html()}</p>
+      </div>''' if verified_profile_urls() else ""}
+      <div class="aside-panel" id="phone" data-phone-panel>
         <p class="eyebrow">Prefer to call?</p>
         <h3>Get my phone and WhatsApp</h3>
         <p>To keep the number away from spam and scrapers, enter your email address and your own mobile number and I will show mine here. Temporary and relay emails and made-up numbers are not accepted.</p>
@@ -5511,6 +5813,7 @@ def write_version_marker() -> None:
         f"locations: {', '.join(item['name'] for item in LOCATIONS)}",
         f"kerala-cities: {', '.join(city_label(item) for item in KERALA_CITIES)}",
         f"tamil-nadu-cities: {', '.join(city_label(item) for item in STATE_CITIES['tamil-nadu'])}",
+        f"chennai-areas: {TAMBARAM['name']}",
         "",
     ])
     write_text(SITE_ROOT / "version.txt", content)
@@ -5533,6 +5836,39 @@ def remove_stale_pages() -> None:
                 print(f"Removed stale page: /{index_file.parent.relative_to(SITE_ROOT)}/")
 
 
+def write_llms_txt() -> None:
+    """A plain-text summary of the site for AI tools (llms.txt). Harmless; not a ranking factor."""
+    lines = [
+        f"# {SITE_NAME}",
+        "",
+        f"> {OWNER_NAME} is an independent SEO consultant (not an agency) from {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}, India, "
+        f"working in SEO since {OWNER_SEO_SINCE}. Works with businesses across India, remotely, in {' and '.join(OWNER_LANGUAGES)}.",
+        "",
+        f"- Fees: one-off consulting {SEO_HOURLY_FEE} per hour; monthly SEO for one website from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.",
+        f"- Proof: an MEP contractor reached #1 on Google India in Bengaluru ({RESULTS_DATE}); no published Kerala client result yet.",
+        "- No ranking guarantees. A free written review comes before any paid work.",
+        *[f"- {name}: {url.strip()}" for name, url in OWNER_PROFILES.items() if url.strip()],
+        "",
+        "## Key pages",
+        "",
+        f"- [Freelance SEO expert in India]({BASE_URL}/): home page and free review form",
+        f"- [SEO expert in Kerala]({BASE_URL}/locations/kerala/): Kerala hub, fees, FAQs and city pages",
+        f"- [SEO expert in Thrissur]({BASE_URL}/locations/kerala/thrissur/): home town page",
+        f"- [SEO expert in Kochi]({BASE_URL}/locations/kerala/kochi/)",
+        f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
+        f"- [Freelance SEO expert in Tambaram]({BASE_URL}{TAMBARAM_PATH}): home area in south Chennai",
+        f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
+        f"- [SEO consulting]({BASE_URL}/services/seo-consulting/): plans and pricing",
+        f"- [Case study: MEP contractor]({BASE_URL}{CASE_STUDY_URL}): dated results",
+        f"- [How to choose an SEO expert in Kerala]({BASE_URL}/resources/choose-seo-expert-kerala/)",
+        f"- [SEO cost in India]({BASE_URL}/resources/seo-cost-india/)",
+        f"- [About]({BASE_URL}/about/)",
+        f"- [Contact]({BASE_URL}/contact/)",
+        "",
+    ]
+    write_text(SITE_ROOT / "llms.txt", "\n".join(lines))
+
+
 def main() -> None:
     home_page()
     about_page()
@@ -5548,6 +5884,7 @@ def main() -> None:
     for state_slug, cities in STATE_CITIES.items():
         for city in cities:
             state_city_page(state_slug, city)
+    tambaram_page()
     resources_hub()
     for resource in RESOURCES:
         resource_page(resource)
@@ -5564,6 +5901,7 @@ def main() -> None:
     remove_stale_pages()
     write_sitemap()
     write_version_marker()
+    write_llms_txt()
     print(f"Generated {len(sitemap_paths())} indexable pages plus thank-you, 404.html, sitemap.xml and version.txt")
 
 
