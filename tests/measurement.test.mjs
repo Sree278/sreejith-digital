@@ -535,11 +535,12 @@ test("our own test submissions are emailed as [TEST] and never counted as a lead
 test("the human check counts against a sender only when it is switched on", async () => {
   const off = spamWorker();
   assert.equal((await off.submit(realEnquiries[1])).delivered, true);
-  // Switched on but no token sent: flagged, still emailed, not lost.
+  // Switched on but no token sent: a real enquiry still counts as a lead,
+  // because many real visitors never tick the box.
   const on = spamWorker({ TURNSTILE_SECRET: "test-secret" });
-  const missing = await on.submit(realEnquiries[1]);
-  assert.equal(missing.review, true);
-  assert.equal(on.sent.length, 1);
+  for (const sample of realEnquiries) assert.equal((await on.submit(sample)).delivered, true, sample.name);
+  // Pitch wording with no human check is still blocked.
+  for (const sample of realSpam) assert.equal((await on.submit(sample)).delivered, undefined, sample.name);
 });
 
 test("many forms from one network in an hour are flagged, then blocked", async () => {
