@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-12.2"
-ASSET_VERSION = "2026-12-12.2"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-12.3"
+ASSET_VERSION = "2026-12-12.3"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -807,6 +807,257 @@ INDUSTRIES.insert(
         },
     },
 )
+
+# Sector landing pages for Kerala and Chennai (owner decision, 12 Dec 2026: "Build the niche pages").
+# Search figures: Semrush keyword overview, India database, exact phrase, pulled 12 Dec 2026
+# (doc "Who needs SEO most in Kerala and Chennai"). No client result exists in these sectors yet,
+# and each page says so. No prices beyond the published fees, no reviews, no phone number.
+SEMRUSH_DATE = "12 December 2026"
+NICHES = [
+    {
+        "slug": "dental-clinics-kerala",
+        "name": "Dental & Specialty Clinics, Kerala",
+        "crumb": "Dental & specialty clinics in Kerala",
+        "short": "Map results, treatment pages and booking tracking for clinics in Kochi, Thrissur and Calicut.",
+        "title": "SEO for Dental Clinics in Kerala | Kochi, Thrissur, Calicut",
+        "h1": "SEO for dental and specialty clinics in Kerala",
+        "description": "SEO for dental, eye, skin and hair clinics in Kochi, Thrissur and Calicut: Google profile, treatment pages, genuine reviews and booking tracking.",
+        "eyebrow": "Industry · Kerala clinics",
+        "lede": "Patients in Kochi, Thrissur and Calicut choose a clinic from the map results, its reviews and one treatment page. I help dental, eye, skin and hair clinics show up there and turn that visit into a booked appointment.",
+        "hero_meta": ["Dental · eye · skin · hair", "Kochi · Thrissur · Calicut", "Calls in Malayalam or English"],
+        "answer": (
+            "SEO for a clinic in Kerala means appearing in Google’s map and organic results when a patient searches "
+            "for a treatment and a town, such as “dental clinic in Kochi” or “root canal near me”, and then making "
+            "the appointment easy to book. The work is a complete Google Business Profile, one useful page for each "
+            "treatment you offer often, a steady flow of genuine reviews, and tracking that shows which page produced "
+            f"each call or booking. Monthly SEO starts at {SEO_STARTER_FEE}."
+        ),
+        "form_title": "Run a clinic in Kerala? Send your website",
+        "form_text": "Tell me your town and the treatments you want more patients for. You’ll get the three changes I’d make first, in writing.",
+        "audience_label": "patients",
+        "search_title": "What patients in Kerala search for",
+        "search_intro": "Patients search for a treatment or a clinic type with their town, then compare the clinics they see.",
+        "searches": [
+            ("Dental clinic, Kochi", "2,900"),
+            ("Dental clinic, Thrissur", "1,900"),
+            ("Dental clinic, Calicut", "1,900"),
+            ("Eye hospital, Kochi", "1,900"),
+            ("Skin clinic, Thrissur", "720"),
+            ("Hair transplant, Kochi", "720"),
+        ],
+        "search_note": "Advertiser competition on these searches ranged from low to medium (0.07 to 0.61 on Semrush’s 0 to 1 scale), so fewer clinics are paying to sit above the map and organic results.",
+        "leaks_intro": "Most clinics lose patients in the same few places, and each one can be fixed without publishing thin pages.",
+        "leaks": [
+            "The Google Business Profile has the wrong main category, old hours or no treatment list, so the clinic misses map results for treatments it does offer.",
+            "One “Services” page lists every treatment in a line, so no page answers a patient’s questions about root canals, aligners or implants.",
+            "Reviews arrive in bursts or not at all, and nobody replies to them.",
+            "Calling is the only way to book, calls are missed at lunch, and nobody knows which calls came from Google.",
+        ],
+        "work": [
+            ("Google Business Profile", "The right main and extra categories, every treatment listed, real photos of the clinic and team, accurate hours, and replies to every review."),
+            ("A page for each main treatment", "What the treatment is, who it suits, how many visits it takes, what recovery looks like, the doctor who does it, and how to book."),
+            ("A genuine reviews routine", "A simple link your front desk sends after each visit, to every patient, not only happy ones. Bought or filtered reviews break Google’s rules."),
+            ("A short path to an appointment", "A booking form near the top of each page, tap-to-call and a tracked WhatsApp link, tested on a phone."),
+            ("Tracking that names the page", "Every enquiry records the page, the source and a reference, so you can see which treatments and searches bring patients."),
+            ("Answers AI search can quote", "Plain answers to the questions patients ask, doctor qualifications on the page, and structured data for the clinic, its doctors and its FAQs."),
+        ],
+        "audit": [
+            "Your Google Business Profile: main category, treatments, photos, hours, review count and replies, beside the three clinics above you in the map.",
+            "Your three main treatments: whether each has its own page, and what a patient can’t find on it.",
+            "Booking on a phone: how fast the page loads and how many taps it takes to book.",
+            "The searches you already appear for, and the treatment searches you miss.",
+            "Your clinic name, address and phone number on Google, Practo, Justdial and your site: whether they match.",
+        ],
+        "fit": [
+            "You run a dental, eye, skin, hair or physiotherapy clinic in Kochi, Thrissur, Calicut or another Kerala town.",
+            "Your doctors can check treatment pages before they go live.",
+            "You want more booked appointments, not only more visitors.",
+            "Someone at the front desk can ask patients for reviews.",
+        ],
+        "not_fit": [
+            "You want bought reviews, or reviews only from happy patients. Both break Google’s rules.",
+            "You need patients this week. Google Ads is faster for that, and I manage it too.",
+            "You want “best clinic” claims or promised results on your site.",
+        ],
+        "proof": "I don’t have a published clinic result yet. My published case study is an MEP contractor whose pages reached Google India page 1 for five commercial terms ({date}). The method carries over: one page for each service people search for, proof beside every claim, and tracking that names the page behind each enquiry.",
+        "faqs": [
+            ("How do patients in Kerala find a dental clinic on Google?", f"Most search for a treatment or “dental clinic” with their town, or add “near me”, then choose from the map results, the reviews and one or two clinic websites. In Semrush’s India data for {SEMRUSH_DATE}, “dental clinic” with Kochi was searched about 2,900 times a month, and with Thrissur or Calicut about 1,900 times each."),
+            ("How long does SEO take for a clinic?", "Fixes to your Google Business Profile can show in the map results within weeks. New treatment pages usually take two to four months to settle in the organic results. It depends on your town, your competitors and how complete your profile is, so the free audit gives an honest view for your clinic. Nobody can guarantee a position."),
+            ("Can a clinic promote itself online and still follow the professional codes?", "Yes, if the pages inform rather than advertise. India’s medical and dental codes of ethics limit self-promotion by doctors and dentists, so I keep pages factual: the treatment, the doctor’s qualifications, what to expect and how to book. No “best clinic” claims, no promised results, and patient stories only with written consent."),
+            ("Should each treatment have its own page?", "Yes, for treatments patients search for and you offer often, such as root canal treatment, implants, aligners, cataract surgery or acne treatment. Each page answers the questions patients ask before they book. Treatments you rarely offer can stay on your main services page."),
+            ("Do you work with clinics outside Kochi?", f"Yes. I’m from {OWNER_ORIGIN.split(',')[0]} and based in {OWNER_BASE_CITY}. I work remotely with clinics across Kerala, in Malayalam or English, and we can meet in person when I travel there."),
+            ("What does SEO for a clinic cost?", f"Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, and one-off work is {SEO_HOURLY_FEE} an hour. A clinic with several branches or many treatments usually needs more hours. You get a written quote after the free audit."),
+        ],
+        "services": ["local-seo", "website-design", "analytics-reporting"],
+        "audience": "Dental, eye, skin, hair and other specialty clinics",
+        "area": "kerala",
+        "cities": ["kochi", "thrissur", "calicut"],
+        "form_location": "niche-clinics-kerala",
+        "cta": ("Want more booked appointments from Google?", "Send your website and the treatments you want to grow. You’ll get the three changes I’d make first, in writing."),
+    },
+    {
+        "slug": "ayurveda-centres-kerala",
+        "name": "Ayurveda Hospitals & Centres, Kerala",
+        "crumb": "Ayurveda hospitals and centres in Kerala",
+        "short": "Condition, therapy and package pages with an enquiry path for Indian, NRI and overseas visitors.",
+        "title": "SEO for Ayurveda Hospitals & Wellness Centres in Kerala",
+        "h1": "SEO for Ayurveda hospitals and wellness centres in Kerala",
+        "description": "SEO for Ayurveda hospitals and wellness centres in Kerala: condition, therapy and package pages, with an enquiry path for Indian, NRI and overseas guests.",
+        "eyebrow": "Industry · Kerala Ayurveda",
+        "lede": "People planning Ayurveda treatment in Kerala research for weeks: the condition, the therapy, the centre, the doctors and the stay. I help Ayurveda hospitals and centres answer those questions clearly and turn them into enquiries.",
+        "hero_meta": ["Hospitals · centres · wellness resorts", "Indian, NRI and overseas visitors", "No cure claims"],
+        "answer": (
+            "SEO for an Ayurveda centre in Kerala means appearing when people search for Ayurveda treatment in Kerala, "
+            "a therapy such as panchakarma, or Ayurveda for a condition like back pain, and then giving them what they "
+            "need before they enquire: what the treatment involves, how long it takes, who the doctors are, what the "
+            "stay is like and the price range. The work covers condition, therapy and package pages, an enquiry path "
+            f"that suits visitors from India and abroad, and tracking from first visit to enquiry. Monthly SEO starts at {SEO_STARTER_FEE}."
+        ),
+        "form_title": "Run an Ayurveda centre in Kerala? Send your website",
+        "form_text": "Tell me the treatments you offer and where your guests come from. You’ll get the three changes I’d make first, in writing.",
+        "audience_label": "guests",
+        "search_title": "What people planning Ayurveda treatment search for",
+        "search_intro": "Searches start broad, with Kerala and Ayurveda, then narrow to a condition, a therapy or a kind of stay.",
+        "searches": [
+            ("Ayurvedic hospital in Kerala", "4,400"),
+            ("Ayurveda treatment in Kerala", "3,600"),
+            ("Ayurveda for back pain", "1,600"),
+            ("Ayurveda resort", "720"),
+            ("Panchakarma", "590"),
+        ],
+        "search_note": "Advertiser competition on these searches ranged from 0.14 to 0.68 on Semrush’s 0 to 1 scale, and the condition and therapy searches had the fewest advertisers.",
+        "leaks_intro": "Ayurveda centres tend to lose careful buyers in the same places, long before anyone sends an enquiry.",
+        "leaks": [
+            "Therapy pages give the Sanskrit or Malayalam name without explaining what happens, how many days it takes or who it suits.",
+            "Package pages hide the length and the price range, so visitors leave to compare centres that show them.",
+            "Overseas and NRI visitors can’t find how to get there from the airport, what a day looks like, the food or how to book.",
+            "Enquiries arrive by email, WhatsApp and travel sites, with no record of which page or country they came from.",
+        ],
+        "work": [
+            ("Condition pages", "Pages for the conditions people search for with Ayurveda, such as back pain or joint pain: how your doctors assess each guest, the usual therapies and how long a course takes. No cure claims."),
+            ("Therapy and package pages", "Panchakarma and your other therapies explained in plain words, with the package lengths you offer, what is included and a price range if you publish one."),
+            ("Doctors and credentials", "Doctor profiles with qualifications, and any accreditation the hospital holds, on the pages where guests decide."),
+            ("An enquiry path for every guest", "A short form that asks for dates, condition and country, tested on a phone, with a clear reply time and a follow-up email."),
+            ("Plan-your-stay answers", "Travel from Kochi or Calicut airport, a typical day, food, what to bring and how booking works, for guests from India and abroad."),
+            ("Tracking by page and country", "Every enquiry records the page, the source and a reference, so you can see which conditions, therapies and countries bring guests."),
+        ],
+        "audit": [
+            "Your three main therapy or condition pages: what a first-time visitor can’t find, such as length, price range, doctors or a typical day.",
+            "The searches you already appear for, and the condition and therapy searches you miss.",
+            "Your enquiry path on a phone, for a visitor in Kerala and one abroad.",
+            "Your Google Business Profile and reviews, beside the centres above you in the map.",
+            "Claims on your site that may break advertising rules or put off careful buyers.",
+        ],
+        "fit": [
+            "You run an Ayurveda hospital, treatment centre or wellness resort in Kerala with qualified doctors.",
+            "You offer residential or outpatient treatments with set lengths.",
+            "You want direct enquiries from India, NRIs or overseas visitors.",
+            "Your team can reply to enquiries within a day.",
+        ],
+        "not_fit": [
+            "You want pages that promise to cure a disease. I won’t write them.",
+            "Most bookings come through tour operators and you don’t want direct enquiries.",
+            "You need bookings for next month. Ads and travel platforms are faster.",
+        ],
+        "proof": "I don’t have a published Ayurveda client result yet. My published case study is an MEP contractor whose pages reached Google India page 1 for five commercial terms ({date}). The method carries over: one page for each question people search for, proof beside every claim, and tracking that names the page behind each enquiry.",
+        "faqs": [
+            ("How do people search for Ayurveda treatment in Kerala?", f"Many start broad. In Semrush’s India data for {SEMRUSH_DATE}, “Ayurvedic hospital in Kerala” was searched about 4,400 times a month and “Ayurveda treatment in Kerala” about 3,600 times. Others search for a condition, such as Ayurveda for back pain (about 1,600), or a therapy, such as panchakarma (about 590). A centre needs pages for each of those steps."),
+            ("Can an Ayurveda website say a treatment cures a disease?", "It shouldn’t. India’s Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954 restricts advertising that claims a remedy cures listed conditions, and careful buyers distrust such claims anyway. I write what the treatment involves, how your doctors assess each guest and how long a course usually takes."),
+            ("Do we need separate pages for overseas guests?", "Usually not. One plan-your-stay page and clear answers are enough for most centres: how to get there from the airport, what a day of treatment looks like, food and how to book. A version in another language is worth it only when you already get many enquiries from that country."),
+            ("How long does SEO take for an Ayurveda centre?", "Fixes to your Google Business Profile and existing pages can show within weeks. New condition and therapy pages usually take two to four months to settle in the results. Guests also research for weeks before they enquire, so I judge the work on enquiries over a season, not a single month."),
+            ("Do you work with centres across Kerala?", f"Yes. I’m from {OWNER_ORIGIN.split(',')[0]} and based in {OWNER_BASE_CITY}. I work remotely with centres anywhere in Kerala, in Malayalam or English, and we can meet in person when I travel there."),
+            ("What does SEO for an Ayurveda centre cost?", f"Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, and one-off work is {SEO_HOURLY_FEE} an hour. A hospital with many therapies or several languages usually needs more hours. You get a written quote after the free audit."),
+        ],
+        "services": ["content-strategy", "local-seo", "analytics-reporting"],
+        "audience": "Ayurveda hospitals, treatment centres and wellness resorts",
+        "area": "kerala",
+        "cities": ["thrissur", "kochi", "calicut"],
+        "form_location": "niche-ayurveda-kerala",
+        "cta": ("Want more direct enquiries for your treatments?", "Send your website and the therapies you want to grow. You’ll get the three changes I’d make first, in writing."),
+    },
+    {
+        "slug": "builders-interior-designers-chennai",
+        "name": "Builders & Interior Designers, Chennai",
+        "crumb": "Builders and interior designers in Chennai",
+        "short": "Project, locality and portfolio pages with lead tracking beside your ads, for south Chennai and GST Road.",
+        "title": "SEO for Builders & Interior Designers in Chennai",
+        "h1": "SEO for builders and interior designers in Chennai",
+        "description": "SEO for builders and interior designers in Chennai, Tambaram and GST Road: project, locality and portfolio pages, with lead tracking beside your ads.",
+        "eyebrow": "Industry · Chennai real estate",
+        "lede": "Home buyers in Chennai search by locality, BHK and budget, and many builders pay for every one of those clicks. I help builders and interior designers in south Chennai earn the same enquiries from organic results, so each lead costs less.",
+        "hero_meta": ["Builders · developers · interior designers", "Tambaram · GST Road · south Chennai", "Runs beside your ads"],
+        "answer": (
+            "SEO for a builder or interior designer in Chennai means ranking project, locality and portfolio pages for "
+            "searches such as flats in Tambaram, villas on GST Road or interior designers in Chennai, then turning those "
+            "visits into site-visit or consultation requests. It runs beside your Google Ads rather than replacing them, "
+            "and every enquiry records the page and source behind it, so you can compare the cost per lead of both. "
+            f"Monthly SEO starts at {SEO_STARTER_FEE}."
+        ),
+        "form_title": "Builder or interior designer in Chennai? Send your website",
+        "form_text": "Tell me your projects or the kind of homes you design, and the areas you sell in. You’ll get the three changes I’d make first, in writing.",
+        "audience_label": "buyers",
+        "search_title": "What home buyers in Chennai search for",
+        "search_intro": "Buyers search for a property type with a city or locality, then narrow by BHK, budget and builder.",
+        "searches": [
+            ("Flats for sale, Chennai", "8,100"),
+            ("Plots for sale, Chennai", "3,600"),
+            ("Interior designers, Chennai", "2,900"),
+            ("Builders, Chennai", "2,400"),
+            ("Flats in Tambaram", "480"),
+        ],
+        "search_note": "These searches are crowded with ads: advertiser competition ranged from 0.46 to 0.69 on Semrush’s 0 to 1 scale, and clicks in this group cost up to US$1.27 each. Every enquiry that comes from organic results instead saves that cost.",
+        "leaks_intro": "Builders and designers often pay for leads that a better website could earn, for the same few reasons.",
+        "leaks": [
+            "Each project has one brochure-style page with no locality detail, so it can’t rank for the areas buyers search.",
+            "Ad landing pages are temporary or hidden from Google, so the money spent on clicks builds nothing that lasts.",
+            "Leads from portals, ads and the website land in different places, and nobody knows which source turns into site visits.",
+            "The RERA number, possession date and floor plans are missing or hard to find, so careful buyers move on. For designers, the portfolio is a photo gallery with no home type, area or budget.",
+        ],
+        "work": [
+            ("Project pages that rank", "For each live project: locality, RERA registration number, approvals, floor plans, possession date, price range if you publish one, and the schools, stations and roads nearby."),
+            ("Locality pages with substance", "Pages for the areas you build or design in, such as Tambaram, Perungalathur, Vandalur, Guduvanchery or Chromepet, only where you have projects or work to show."),
+            ("Portfolio pages for designers", "Work grouped by home type and budget, such as 2BHK apartments, villas or kitchens, with real photos, the brief and the area."),
+            ("A lead path to site visits", "A site-visit or consultation form near the top, tap-to-call and a tracked WhatsApp link, tested on a phone."),
+            ("Tracking beside your ads", "Every lead records its page, source and a reference, so organic and paid leads can be compared on cost per lead and site visits."),
+            ("Google Business Profile", "A complete profile for your sales office or design studio, with photos of real projects and replies to reviews."),
+        ],
+        "audit": [
+            "Your main project or service pages: what a buyer comparing localities can’t find on them.",
+            "The searches you already appear for, and the locality and BHK searches you miss.",
+            "Your ad landing pages: whether any of them could also earn organic visits.",
+            "Your lead path on a phone, and whether each lead records where it came from.",
+            "Your Google Business Profile for the sales office or studio, beside competitors in the map.",
+        ],
+        "fit": [
+            "You build or sell homes or plots, or design interiors, in Chennai, especially south Chennai and along GST Road.",
+            "You already spend on ads or property portals and want a lower cost per lead.",
+            "You can share RERA, approval and project details for the pages.",
+            "Someone follows up leads within a day.",
+        ],
+        "not_fit": [
+            "You are selling one project that must close in weeks. Ads and portals are faster.",
+            "You want to promote a project before its RERA registration. The law doesn’t allow it.",
+            "You want guaranteed rankings. Nobody can honestly promise them.",
+        ],
+        "proof": "I don’t have a published real estate result yet. My published case study is an MEP contractor, close to construction, whose pages reached Google India page 1 for five commercial terms ({date}). The method carries over: one page for each service and city people search for, proof beside every claim, and tracking that names the page behind each enquiry.",
+        "faqs": [
+            ("Can SEO lower our cost per lead if we already run Google Ads?", f"It can, over time. Ads stop when you stop paying, while a project or locality page that ranks keeps bringing enquiries. In Semrush’s India data for {SEMRUSH_DATE}, property searches in Chennai had high advertiser competition and clicks costing up to US$1.27, so every organic enquiry saves that cost. I track both, so you can compare cost per lead side by side."),
+            ("Should each project have its own page?", "Yes. Each live project needs a page with its locality, RERA registration number, floor plans, approvals, possession date and what is nearby. When a project sells out, its page can point to your next project in the same area instead of disappearing."),
+            ("What must a builder’s website show under RERA?", "Under the Real Estate (Regulation and Development) Act, 2016, advertisements for a registered project must show its registration number and the regulator’s website address, and a project that needs registration can’t be advertised before it is registered. In Tamil Nadu the regulator is TNRERA. I make sure every project page shows the number."),
+            ("Do interior designers need a different approach?", "Yes. Interior designers win on portfolio and locality: pages for the kinds of homes you design, such as 2BHK apartments, villas or kitchens, and the areas you work in, with real project photos, the brief and a budget band. Client reviews on Google matter as much as rankings."),
+            ("Do you meet builders in person?", f"Yes, in south Chennai. I live in {OWNER_LOCALITY}, near Tambaram, so meetings in Tambaram, Chromepet, Pallavaram or along GST Road are easy when a project needs one."),
+            ("What does SEO for a builder cost?", f"Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, and one-off work is {SEO_HOURLY_FEE} an hour. A builder with many projects or localities usually needs more hours. You get a written quote after the free audit."),
+        ],
+        "services": ["local-seo", "google-ads-management", "website-design"],
+        "audience": "Builders, property developers and interior designers",
+        "area": "chennai",
+        "cities": [],
+        "form_location": "niche-builders-chennai",
+        "cta": ("Want leads that cost less than your ads?", "Send your website and the projects or areas you want to grow. You’ll get the three changes I’d make first, in writing."),
+    },
+]
+NICHE_BY_SLUG = {item["slug"]: item for item in NICHES}
+
 
 LOCATIONS = [
     {
@@ -2532,7 +2783,7 @@ CASE_STUDIES = [
 ]
 
 LABEL_LOOKUP = dict(STATIC_LABELS)
-for collection in (SERVICES, INDUSTRIES, LOCATIONS, RESOURCES, CASE_STUDIES, *STATE_CITIES.values()):
+for collection in (SERVICES, INDUSTRIES, NICHES, LOCATIONS, RESOURCES, CASE_STUDIES, *STATE_CITIES.values()):
     for item in collection:
         LABEL_LOOKUP[item["slug"]] = item.get("crumb", item["name"])
 
@@ -2611,7 +2862,7 @@ NAV_ITEMS = [
         "label": "Industries",
         "href": "/industries/",
         "children": child_links(
-            "/industries/", "Industries", INDUSTRIES, "See sector-specific search approaches"
+            "/industries/", "Industries", INDUSTRIES + NICHES, "See sector-specific search approaches"
         ),
     },
     {
@@ -3934,6 +4185,7 @@ def service_page(service: dict) -> None:
       </div>
     </div>
     {card_grid(guide_cards, 3)}
+    {niche_cards_block([n["slug"] for n in NICHES], title="SEO for clinics, Ayurveda centres and builders", text="Sector pages for Kerala clinics, Kerala Ayurveda centres and Chennai builders and interior designers.")}
   </div>
 </section>'''
     main = f'''{page_hero(
@@ -4019,13 +4271,14 @@ def industries_hub() -> None:
         eyebrow="Industries",
         title="SEO shaped by how your customers buy",
         lede="Different business models create different search problems. These pages explain the common constraints and how the work is structured around them.",
-        meta=["Contractors", "B2B & SaaS", "Professional services", "Ecommerce", "Multi-location"],
+        meta=["Contractors", "B2B & SaaS", "Professional services", "Ecommerce", "Multi-location", "Clinics", "Ayurveda", "Builders"],
     )}
 
 <section class="section">
   <div class="container">
     {section_header("Explore industries", "A starting point, not a template", "“Proven” marks the sector with a published case study. The others share the same method.")}
     {card_grid(cards, 3)}
+    {niche_cards_block([n["slug"] for n in NICHES], title="Kerala and Chennai sector pages", text="Pages for sectors where local search decides who gets the patient, the guest or the buyer.")}
   </div>
 </section>
 
@@ -4047,7 +4300,7 @@ def industries_hub() -> None:
     write_page(
         path="/industries/",
         title="SEO by Industry: Contractors, B2B, Ecommerce & Services",
-        description="SEO approaches for construction and MEP contractors, B2B and SaaS, professional services, ecommerce and multi-location businesses in India.",
+        description="SEO approaches for contractors, B2B and SaaS, professional services, ecommerce, multi-location businesses, Kerala clinics and Ayurveda centres, and Chennai builders.",
         main=main,
         page_type="CollectionPage",
     )
@@ -4418,6 +4671,7 @@ def location_page(location: dict) -> None:
   <div class="container">
     {section_header("Across the state", "SEO expert in each Kerala city", "Eight cities, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("kerala", KERALA_CITIES, 4)}
+    {niche_cards_block(["dental-clinics-kerala", "ayurveda-centres-kerala"], title="SEO for Kerala clinics and Ayurveda centres", text="Two sectors where Kerala patients and guests search hard before they choose.")}
   </div>
 </section>'''
     elif location["slug"] == "tamil-nadu":
@@ -4432,6 +4686,7 @@ def location_page(location: dict) -> None:
         cities_html = f'''<section class="section">
   <div class="container">
     {section_header("Home area", "Freelance SEO expert in Tambaram", "I live in Perungalathur, inside Tambaram City Municipal Corporation. Businesses in Tambaram, Chromepet, Pallavaram and Selaiyur can meet me in person when a project needs it.", ("SEO in Tambaram", TAMBARAM_PATH))}
+    {niche_cards_block(["builders-interior-designers-chennai"], title="SEO for Chennai builders and interior designers", text="Project, locality and portfolio pages for south Chennai and GST Road, tracked beside your ads.")}
   </div>
 </section>'''
     results_html = ""
@@ -4589,6 +4844,13 @@ def state_city_answer(state_slug: str, city: dict) -> str:
 
 def state_city_page(state_slug: str, city: dict) -> None:
     path = f'/locations/{state_slug}/{city["slug"]}/'
+    city_niche_html = ""
+    if state_slug == "kerala" and city["slug"] in {"kochi", "thrissur", "calicut"}:
+        city_niche_html = niche_cards_block(
+            ["dental-clinics-kerala", "ayurveda-centres-kerala"],
+            title="Clinics and Ayurveda centres",
+            text="Sector pages for two kinds of business that win patients and guests from Google in Kerala.",
+        )
     kerala_review = state_slug == "kerala"
     label = city_label(city)
     state_label = STATE_CITY_STATE_NAMES[state_slug]
@@ -4741,6 +5003,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
   <div class="container">
     {section_header("Nearby", nearby_heading, nearby_intro, (f"{state_label} overview", f"/locations/{state_slug}/"))}
     {state_city_cards(state_slug, nearby, 3)}
+    {city_niche_html}
   </div>
 </section>
 
@@ -4980,6 +5243,7 @@ def tambaram_page() -> None:
 
 <section class="section section--surface">
   <div class="container prose">
+    <p>Builders and interior designers along GST Road can see <a class="text-link" href="/industries/builders-interior-designers-chennai/">SEO for builders and interior designers in Chennai</a>.</p>
     <p>For the rest of the city, see <a class="text-link" href="/locations/chennai/">freelance SEO expert in Chennai</a>, or <a class="text-link" href="{HIRE_URL}">how hiring me works</a>.</p>
   </div>
 </section>
@@ -4990,6 +5254,184 @@ def tambaram_page() -> None:
         description=TAMBARAM["description"],
         main=main,
         schema_extra=[service_schema, faq_schema(TAMBARAM["faqs"])],
+    )
+
+
+def niche_cards(slugs: list[str]) -> str:
+    cards = [
+        {
+            "tag": "Sector",
+            "title": NICHE_BY_SLUG[slug]["crumb"],
+            "text": NICHE_BY_SLUG[slug]["short"],
+            "href": f"/industries/{slug}/",
+            "link_label": "See the sector page",
+        }
+        for slug in slugs
+    ]
+    return card_grid(cards, 3 if len(cards) > 2 else 2)
+
+
+def niche_cards_block(slugs: list[str], *, title: str, text: str) -> str:
+    """Sector-page cards inside an existing section of a city, state or service page."""
+    return f'''<div class="niche-links">
+    {section_header("By sector", title, text)}
+    {niche_cards(slugs)}
+    </div>'''
+
+
+def niche_area_place(niche: dict) -> list[dict]:
+    if niche["area"] == "chennai":
+        return [LOCATION_PLACES["chennai"], tambaram_place()]
+    return [STATE_PLACES["Kerala"]] + [
+        city_place(STATE_CITY_BY_SLUG["kerala"][slug], "kerala") for slug in niche["cities"]
+    ]
+
+
+def niche_page(niche: dict) -> None:
+    path = f'/industries/{niche["slug"]}/'
+    service_schema = {
+        "@type": "Service",
+        "@id": BASE_URL + path + "#service",
+        "name": niche["h1"],
+        "serviceType": "Search engine optimization",
+        "description": niche["description"],
+        "provider": {"@id": BUSINESS_ID},
+        "audience": {"@type": "BusinessAudience", "audienceType": niche["audience"]},
+        "areaServed": niche_area_place(niche),
+        "url": BASE_URL + path,
+    }
+    search_rows = "".join(
+        f'<tr><td>{e(term)}</td><td class="num">{e(volume)}</td></tr>' for term, volume in niche["searches"]
+    )
+    work_cards = [{"title": title, "text": text} for title, text in niche["work"]]
+    service_cards = [
+        {
+            "tag": "Service",
+            "title": SERVICE_BY_SLUG[slug]["name"],
+            "text": SERVICE_BY_SLUG[slug]["short"],
+            "href": f"/services/{slug}/",
+            "link_label": "See the service",
+        }
+        for slug in niche["services"]
+    ]
+    if niche["area"] == "chennai":
+        place_links = (
+            f'<a class="text-link" href="{TAMBARAM_PATH}">SEO in Tambaram</a>, '
+            '<a class="text-link" href="/locations/chennai/">freelance SEO expert in Chennai</a>'
+        )
+        meet_line = f"I live in {OWNER_LOCALITY}, near Tambaram, so meetings in south Chennai are easy."
+    else:
+        city_links = ", ".join(
+            f'<a class="text-link" href="/locations/kerala/{slug}/">{e(STATE_CITY_BY_SLUG["kerala"][slug]["name"])}</a>'
+            for slug in niche["cities"]
+        )
+        place_links = f'{city_links} and <a class="text-link" href="/locations/kerala/">SEO expert in Kerala</a>'
+        meet_line = f"I’m from {OWNER_ORIGIN.split(',')[0]}, so calls in Malayalam are easy, and we can meet when I’m in Kerala."
+    proof = niche["proof"].format(date=RESULTS_DATE)
+    main = f'''{page_hero(
+        path=path,
+        eyebrow=niche["eyebrow"],
+        title=niche["h1"],
+        lede=niche["lede"],
+        meta=niche["hero_meta"],
+        hero_cta=True,
+    )}
+
+<section class="section section--tight">
+  <div class="container">
+    {answer_block(niche["answer"])}
+  </div>
+</section>
+
+{inline_review_section(form_location=niche["form_location"], title=niche["form_title"], text=niche["form_text"])}
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      {section_header("Search demand", niche["search_title"], niche["search_intro"])}
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">{e(niche["search_title"])}: average monthly searches in India</caption>
+          <thead><tr><th scope="col">Search</th><th scope="col" class="num">Searches a month</th></tr></thead>
+          <tbody>{search_rows}</tbody>
+        </table>
+      </div>
+      <p class="table-note">Average monthly searches in India, exact phrase, from Semrush on {e(SEMRUSH_DATE)}. Searches with “near me” or a locality add to these. {e(niche["search_note"])}</p>
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Where enquiries are lost</p>
+      <h3>Before anyone calls you</h3>
+      <p>{e(niche["leaks_intro"])}</p>
+      {dash_list(niche["leaks"])}
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    {section_header("What I do", "From the first search to a booked enquiry", "Rankings matter only when the page they lead to turns a visit into a call, a form or a booking.")}
+    {card_grid(work_cards, 3)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      <h2>What the free audit covers</h2>
+      <p class="lead">A written review of your site, your Google profile and your competitors, with the three changes I’d make first.</p>
+      {check_list(niche["audit"])}
+      <p><a class="btn btn--primary" href="#review-form">Request the free audit <span aria-hidden="true">→</span></a></p>
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">A good fit</p>
+      <h3>When this works well</h3>
+      {check_list(niche["fit"])}
+      <p class="eyebrow">Not a fit</p>
+      {dash_list(niche["not_fit"])}
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose-layout">
+    <div class="prose">
+      <h2>Results you can check</h2>
+      <p>{e(proof)}</p>
+      <p><a href="{CASE_STUDY_URL}">Read the case study, including what hasn’t reached page 1 yet →</a></p>
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Working together</p>
+      <h3>One person, start to finish</h3>
+      {check_list(["A written baseline before any change", "Calls in English or Malayalam", meet_line, "Reporting tied to enquiries, not just rankings"])}
+    </aside>
+  </div>
+</section>
+
+{location_pricing()}
+
+<section class="section">
+  <div class="container">
+    {section_header("Questions", f'{niche["h1"]}: common questions')}
+    {faq_html(niche["faqs"])}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    {section_header("Related services", "The services this work draws on")}
+    {card_grid(service_cards, 3)}
+    <p>Nearby pages: {place_links}, or <a class="text-link" href="/services/seo-consulting/">work with me as an independent SEO consultant</a>.</p>
+  </div>
+</section>
+
+{cta_section(*niche["cta"])}
+'''
+    write_page(
+        path=path,
+        title=niche["title"],
+        description=niche["description"],
+        main=main,
+        schema_extra=[service_schema, faq_schema(niche["faqs"])],
     )
 
 
@@ -5817,6 +6259,7 @@ def write_version_marker() -> None:
         f"kerala-cities: {', '.join(city_label(item) for item in KERALA_CITIES)}",
         f"tamil-nadu-cities: {', '.join(city_label(item) for item in STATE_CITIES['tamil-nadu'])}",
         f"chennai-areas: {TAMBARAM['name']}",
+        f"sector-pages: {', '.join(n['slug'] for n in NICHES)}",
         "",
     ])
     write_text(SITE_ROOT / "version.txt", content)
@@ -5861,6 +6304,7 @@ def write_llms_txt() -> None:
         f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
         f"- [Freelance SEO expert in Tambaram]({BASE_URL}{TAMBARAM_PATH}): home area in south Chennai",
         f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
+        *[f"- [{n['h1']}]({BASE_URL}/industries/{n['slug']}/): {n['short']}" for n in NICHES],
         f"- [SEO consulting]({BASE_URL}/services/seo-consulting/): plans and pricing",
         f"- [Case study: MEP contractor]({BASE_URL}{CASE_STUDY_URL}): dated results",
         f"- [How to choose an SEO expert in Kerala]({BASE_URL}/resources/choose-seo-expert-kerala/)",
@@ -5888,6 +6332,8 @@ def main() -> None:
         for city in cities:
             state_city_page(state_slug, city)
     tambaram_page()
+    for niche in NICHES:
+        niche_page(niche)
     resources_hub()
     for resource in RESOURCES:
         resource_page(resource)

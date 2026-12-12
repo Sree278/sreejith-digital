@@ -2841,3 +2841,8 @@ h2 { font-size: var(--type-section); }
     flex: 0 0 auto;
   }
 }
+
+/* Sector-page links inside a city, state or service section (12 Dec 2026). */
+.niche-links {
+  margin-top: var(--space-5);
+}
