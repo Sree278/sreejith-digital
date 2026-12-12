@@ -50,3 +50,11 @@ Owner's Chrome, branch stylesheet loaded into the live pages: desktop 1536px and
 ## Rollback
 
 Revert the PR's merge commit; Cloudflare redeploys main.
+
+## Graphics (release 2026-12-12.5)
+
+- Journey diagram, five steps from search to a traced enquiry: home page and the dental, Ayurveda and builders sector pages. Ordered list markup, line icons in ink circles, last step marigold. Vertical on phones.
+- Demand bars in the sector search-volume tables (Semrush, 12 December 2026), scaled to the largest row; numbers kept as text.
+- Audit-sheet illustration (decorative) on sector audit sections and the free review page.
+- Case study: page-one ladder of the five recorded positions (6 November 2026) and a before/after panel (August 2026 baseline vs 6 November 2026), each with a text equivalent.
+- No images, no scripts, no new fonts. Rollback: revert the graphics PR's merge commit.
