@@ -460,7 +460,10 @@ function assessSpam(record, signals = {}, extraRules = []) {
 
   if (signals.honeypot) { certain = true; addBehaviour(SPAM_BLOCK_SCORE, "hidden field filled in"); }
   if (signals.tooFast) addBehaviour(5, "sent within seconds of opening the page");
-  if (signals.turnstile === "missing") addBehaviour(3, "no human check");
+  // Many real visitors never tick the check (it can show a box), so a missing
+  // check alone is only a note; it still tips pitch wording into a block below.
+  const noCheck = signals.turnstile === "missing" || signals.turnstile === "failed";
+  if (signals.turnstile === "missing") addBehaviour(1, "no human check");
   if (signals.turnstile === "failed") addBehaviour(4, "human check failed");
   if (signals.recentFromNetwork >= 7) { certain = true; addBehaviour(SPAM_BLOCK_SCORE, "many forms from one network this hour"); }
   else if (signals.recentFromNetwork >= 4) addBehaviour(3, "several forms from one network this hour");
@@ -494,7 +497,7 @@ function assessSpam(record, signals = {}, extraRules = []) {
   // load is never dropped for that alone: a certain sign, clear pitch wording,
   // pitch wording plus bot behaviour, or a failed check sent within seconds.
   const content = score - behaviour;
-  const block = certain || content >= SPAM_BLOCK_SCORE || (content >= 5 && behaviour >= 3) || behaviour >= 9;
+  const block = certain || content >= SPAM_BLOCK_SCORE || (content >= 5 && (behaviour >= 3 || noCheck)) || behaviour >= 9;
   const verdict = block ? "block" : score >= SPAM_FLAG_SCORE ? "flag" : "pass";
   return { score, verdict, reasons };
 }
