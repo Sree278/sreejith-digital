@@ -2193,6 +2193,16 @@ ol {
   overflow: hidden;
 }
 
+/* Human check (Cloudflare Turnstile). Usually invisible; it only takes
+   space when a visitor has to tick or solve something. */
+.form-turnstile {
+  margin: 0 0 1rem;
+}
+
+.form-turnstile:empty {
+  display: none;
+}
+
 .checkbox-field a {
   color: var(--green-soft);
   text-decoration: underline;

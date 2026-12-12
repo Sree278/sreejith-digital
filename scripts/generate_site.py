@@ -21,10 +21,10 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-PRIVACY_UPDATED = "2026-12-11"
+PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-12.1"
-ASSET_VERSION = "2026-12-11.12"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-12.2"
+ASSET_VERSION = "2026-12-12.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -3476,6 +3476,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     <input type="checkbox" name="consent" value="yes" required>
     <span>I agree that {e(SITE_NAME)} may use these details to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>
   </label>
+  {f'<div class="form-turnstile" data-turnstile-slot data-turnstile-key="{e(TURNSTILE_SITE_KEY)}"></div>' if TURNSTILE_SITE_KEY else ""}
   <div class="form-actions">
     <button class="btn btn--primary" type="submit">{e(submit_label)} <span aria-hidden="true">→</span></button>
     <p class="form-note">I read every enquiry myself and usually reply within one business day.</p>
@@ -5669,6 +5670,8 @@ def privacy_page() -> None:
       <p>The enquiry and free-review forms ask for your name, email, website, the service you need and a service fee budget range. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
       <p>The contact page can show my phone number after you enter an email address. That address is checked for validity (including a DNS lookup of its domain), your number is checked for format, and a notice of the request, with your email address and number, is sent to my inbox so I can follow up. It is not used for marketing and is deleted with other enquiries.</p>
       <p>With each form, the site also sends the page you sent it from, the page or website you came from, the first page you opened on this visit, the website that sent you there (for example, a search engine’s name) and any campaign name in that link, so I know which search or link led to your enquiry. Until you send a form, these details stay in your browser tab and are not sent anywhere. Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
+      <h2>Spam protection</h2>
+      <p>To stop automated spam and sales pitches, the forms use Cloudflare Turnstile, a check that usually runs invisibly when you start filling in a form and only sometimes asks you to tick a box. Turnstile processes technical signals from your browser, such as your IP address and browser characteristics, only to tell people from automated programs; Cloudflare states that it is not used for advertising and sets no advertising cookies. The site also checks each submission for signs of automated spam, such as links, sales wording or many forms from one network in a short time. Submissions that are clearly spam are not delivered; they are kept for up to 30 days so a real enquiry stopped by mistake can be found, then deleted automatically. The count of forms from one network is kept for two hours as a one-way code, never as the IP address itself.</p>
       <h2>How long it is kept</h2>
       <p>Enquiries are kept only as long as needed to respond and follow up — normally no longer than 12 months — unless we start working together, in which case they are kept for the length of the engagement and any period the law requires.</p>
       <h2>Analytics and cookies</h2>
