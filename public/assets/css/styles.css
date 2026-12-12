@@ -3610,7 +3610,7 @@ p { color: var(--muted); }
 .page-plate figcaption {
   margin-top: 8px;
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--on-ink-muted);
   text-align: right;
 }
 .card__media {
