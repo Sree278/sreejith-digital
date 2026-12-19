@@ -81,6 +81,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X9 | 5 Dec, 11:13 UTC | Free SEO review journey | Earlier review form, Kerala hero CTA and dedicated mobile dock | PR #55, proposed release 2026-12-05.3 | Open for review |
 | X10 | 5 Dec, 11:48 UTC | Warm paper and serif redesign | Shared templates, ruled services, dated home proof and regression gate | PR #56, proposed release 2026-12-05.4 | Open for review |
 | X11 | 5 Dec, 12:22 UTC | Full tap target audit | 44px minimum for links and controls on 55 generated routes | PR #57, proposed release 2026-12-05.5 | Open for review |
+| X35 | 19 Dec | Kerala search split with DotMiracle | Kerala hub retargeted from "SEO expert in Kerala" to SEO freelancer / freelance SEO consultant in Kerala | PR #83, release 2026-12-19.1 | Done |
 
 ---
 
@@ -775,6 +776,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **One canonical host:** `https://sreejithdigital.com`.
 - **Every change through a PR**, merged by the owner; secrets live only in Cloudflare.
 - **Freelance and independent positioning (11 Dec 2026, owner):** sreejithdigital.com targets freelance and independent SEO consultant searches; this replaces the 27 Nov "not a solo freelancer" positioning.
+- **Kerala search split (19 Dec 2026, owner):** dotmiracle.in owns "SEO expert in Kerala" (its page `/seo-expert-kerala/`); sreejithdigital.com's Kerala hub targets "SEO freelancer in Kerala" and freelance / independent SEO consultant searches. Do not put "SEO expert in Kerala" back in this site's titles, H1s or descriptions.
 
 ## Lessons learned
 
@@ -895,3 +897,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** Regression gate against main's build: titles, descriptions, H1/H2, canonicals, JSON-LD, internal links, forms, tracking, sitemap and robots unchanged; flagged only the intended share-image meta and the new /privacy/ credits section (+22% words, one new H2). Photo captions add 4 to 6 words per page (under 2%). Tests 28 of 28. Every image path in the HTML exists. Live check and PageSpeed: see the PR.
 - **Open:** Rollback = revert this PR's merge commit (X32 and X33 stay).
 - **Correction (12 Dec 2026, release 2026-12-12.7):** live check of X34 found the "Photo: … on Unsplash" caption under each banner was dark grey on the dark green hero, hard to read. The caption now uses the hero's own muted text colour (`--on-ink-muted`, the same as the hero lede). CSS only.
+
+### X35. Kerala hub moves to freelance consultant searches; DotMiracle keeps "SEO expert in Kerala" (PR #83, release 2026-12-19.1)
+- **What:** `/locations/kerala/` (same URL) retargeted. Title "SEO Expert in Kerala | Freelance SEO Consultant from Thrissur" → "SEO Freelancer in Kerala | Independent SEO Consultant". H1 "Freelance SEO expert in Kerala" → "Freelance SEO consultant in Kerala". New meta description (152 characters) leading with "SEO freelancer in Kerala". Lede, offer panel heading, "How it works" points, form intro, quick-facts heading, "In short" answer and city-section heading now speak to hiring one freelancer rather than an agency team. Five FAQ questions reworded from "SEO expert" to freelancer / freelance SEO consultant wording (answers kept; prices unchanged). Internal anchors pointing at the hub changed from "SEO expert in Kerala" to "freelance SEO consultant in Kerala" (Thrissur page) and "freelance SEO in Kerala" (clinic and Ayurveda pages); Locations menu blurb and `/llms.txt` line updated. The Service and WebPage schema pick up the new title and description automatically.
+- **Why:** since 18 Dec both sites had a live "SEO expert in Kerala" page (dotmiracle.in `/seo-expert-kerala/` from ₹10,000 a month; this hub from ₹8,000), so the owner's two sites competed for one search. Owner, 19 Dec 2026 ("Go ahead"), approved the split: DotMiracle keeps "SEO expert in Kerala", sreejithdigital.com moves to freelance / independent consultant searches, matching the 11 Dec freelance positioning. Semrush India, 19 Dec 2026: "SEO freelancer in Kerala" 590/month (difficulty 14), "freelance SEO Kerala" 590 (7), "SEO freelancer Kerala" 590 (3), "freelance SEO expert in Kerala" 390 (36), "SEO expert in Kerala" 1,900 (19).
+- **When:** 19 Dec 2026, PR #83, release 2026-12-19.1.
+- **Where:** `scripts/generate_site.py` (`LOCATIONS` Kerala entry, `KERALA_HUB_ANSWER`, `kerala_quick_facts`, `location_page`, `state_city_page` Thrissur links, `niche_page` place links, `write_llms_txt`, `SITE_VERSION`), regenerated `public/`.
+- **How:** copy edits only; no price, form, tracking, schema type, URL or layout change. The guide `/resources/choose-seo-expert-kerala/` and its links are left as they are (informational "how to choose" intent, not the commercial term). City pages unchanged. No link to dotmiracle.in added: whether this site should name DotMiracle is the owner's decision (the two sites also differ on start year, 2012 vs 2015, and starting price).
+- **Evidence:** generator run, 60 indexable pages; `node --test tests/measurement.test.mjs` 28 of 28; `python3 scripts/check_site_regression.py` against main's build failed only on the intended items (Kerala hub title, meta, headings, schema); other pages changed by one menu blurb word (+0.06 to +0.17% words). "SEO expert in Kerala" now appears on the hub only as the guide link. Live check: see the PR.
+- **Open:** IndexNow ping after deploy; request indexing for `/locations/kerala/` in Search Console (owner's browser). Owner to decide which starting price (₹8,000 here, ₹10,000 on DotMiracle) and SEO start year are right for each site. Re-check Search Console for freelancer queries in late January 2027.

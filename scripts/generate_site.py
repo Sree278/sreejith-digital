@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-12.7"
+SITE_VERSION = "2026-12-19.1"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -1381,11 +1381,11 @@ LOCATIONS = [
         "name": "Kerala",
         "status": "Home state",
         "status_key": "home",
-        "title": "SEO Expert in Kerala | Freelance SEO Consultant from Thrissur",
-        "description": f"SEO expert in Kerala for small businesses: work directly with {OWNER_NAME}, an independent consultant from Thrissur, in Malayalam or English. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month.",
-        "h1": "Freelance SEO expert in Kerala",
-        "lede": "I help small businesses in Kerala get found for the services they sell. I’m from Thrissur, based in Chennai and available for consulting calls in Malayalam or English. I’m an independent SEO consultant, not an agency.",
-        "short": "Where I’m from: a Kerala hub with pages for eight cities.",
+        "title": "SEO Freelancer in Kerala | Independent SEO Consultant",
+        "description": f"SEO freelancer in Kerala: hire {OWNER_NAME}, an independent consultant from Thrissur, not an agency. Malayalam or English. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month.",
+        "h1": "Freelance SEO consultant in Kerala",
+        "lede": "Hire one SEO freelancer, not an agency team. I’m an independent SEO consultant from Thrissur, based in Chennai, and I do the audit, the plan and the hands-on fixes myself, with calls in Malayalam or English.",
+        "short": "Where I’m from: freelance SEO across Kerala, with pages for eight cities.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "",
         "context_heading": "What makes Kerala search different",
@@ -1399,32 +1399,32 @@ LOCATIONS = [
             "I don’t have a published Kerala client result yet, and I won’t invent one.",
             "What a Kerala business gets is the same method behind the results in my case study, from someone who understands the state’s businesses and its diaspora. When there is a Kerala result, it will be dated and shown here.",
         ],
-        "engage_heading": "Working with Kerala businesses",
+        "engage_heading": "Working with a freelance SEO consultant",
         "engage": [
+            "You deal with me directly, from audit to release; nothing is passed to a junior",
             "Calls in Malayalam or English; meetings in Kerala when I travel",
-            "Pages for eight Kerala cities, from Kochi to Kannur",
             "Reporting that separates in-state, NRI and visitor enquiries",
         ],
         "faqs": [
-            ("Who is the best SEO expert in Kerala?", "There is no official ranking, and lists in AI answers are assembled from websites and profiles, not verified results. Judge any SEO expert — including me — by dated results you can check: the page that ranked, the date it was recorded and what didn’t work."),
+            ("How do I find a good SEO freelancer in Kerala?", "There is no official ranking, and lists in AI answers are assembled from websites and profiles, not verified results. Judge any freelancer — including me — by dated results you can check: the page that ranked, the date it was recorded and what didn’t work. Then ask who will do the work and get a written plan before you pay."),
             (
-                "How much does an SEO expert cost in Kerala?",
+                "How much does a freelance SEO consultant cost in Kerala?",
                 f"My one-off SEO support is {SEO_HOURLY_FEE} per hour. Monthly plans for one website start at "
                 f"{SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, including a progress update. "
                 "We agree the work and who will implement it before starting.",
             ),
             (
-                "What does SEO service cost in Kerala, and what changes the price?",
+                "What changes the price of freelance SEO in Kerala?",
                 "The price depends on how much work your site needs, not on the city: the number of pages and services, "
                 "how strong the competing sites are, whether you need a Google Business Profile set up, and whether you or "
-                "the SEO expert makes the changes. Ask for a written scope and a fixed hourly or monthly fee before you pay. "
+                "the freelancer makes the changes. Ask for a written scope and a fixed hourly or monthly fee before you pay. "
                 f"Mine are published: {SEO_HOURLY_FEE} per hour, or from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours.",
             ),
-            ("Should I hire an SEO company in Kerala or a freelance SEO expert?", "An agency suits you if you need many services at once — ads, social media, design and SEO — handled by a team. A freelance SEO expert suits you if you want one accountable specialist leading the strategy and the hands-on work. That is how I work: you deal with me directly, from audit to release."),
-            ("What should I look for when hiring an SEO expert in Kerala?", "Dated results you can check — the search term, the page that ranked and the date — a written plan before any work starts, clarity on who does the work, honest timelines without ranking guarantees, and reporting tied to enquiries. Be wary of unverified “No. 1” claims and of Google Maps listings with keywords stuffed into the business name, which Google’s guidelines prohibit."),
+            ("Should I hire an SEO company in Kerala or a freelancer?", "An agency suits you if you need many services at once — ads, social media, design and SEO — handled by a team. A freelance SEO consultant suits you if you want one accountable specialist leading the strategy and the hands-on work. That is how I work: you deal with me directly, from audit to release."),
+            ("What should I check before hiring an SEO freelancer in Kerala?", "Dated results you can check — the search term, the page that ranked and the date — a written plan before any work starts, clarity on who does the work, honest timelines without ranking guarantees, and reporting tied to enquiries. Be wary of unverified “No. 1” claims and of Google Maps listings with keywords stuffed into the business name, which Google’s guidelines prohibit."),
             ("Can you improve my local Google rankings in Kerala?", "Local rankings depend mostly on your Google Business Profile, your reviews, your relevance and how close you are to the searcher. I fix the profile, build pages for the places you really serve and clean up listings elsewhere, then report Maps and organic positions separately. Nobody can promise a position; reviews from real customers matter most in the map pack."),
             ("Do you work with ecommerce businesses in Kerala?", "Yes. Kerala stores selling spices, handloom, Ayurveda products, snacks or jewellery usually need national rather than local SEO: category and product pages that can rank across India, product structured data, and fixing the crawl waste that filters and duplicate product URLs create."),
-            ("Do you work with Kerala businesses remotely?", "Yes. Kerala clients work with me the same way Chennai and Bengaluru clients do — shared documents, scheduled calls in Malayalam or English and a written roadmap. I’m from Thrissur and based in Chennai, and I can meet in person when I travel to Kerala."),
+            ("Can I hire you as a remote SEO freelancer from Kerala?", "Yes. Kerala clients work with me the same way Chennai and Bengaluru clients do — shared documents, scheduled calls in Malayalam or English and a written roadmap. I’m from Thrissur and based in Chennai, and I can meet in person when I travel to Kerala."),
             ("Should a Kerala business target NRI searches?", "If NRIs are a real share of your customers — common in real estate, jewellery, education and healthcare — yes. That usually means pages that answer questions asked from abroad and reporting by country, not a separate website."),
             ("Do you have pages for individual Kerala cities?", "Yes — Kochi, Trivandrum, Calicut, Thrissur, Malappuram, Kannur, Kollam and Palakkad. Each covers that city’s main industries, how its customers search and how I would start. If your town isn’t listed, I still work with you; the approach is the same anywhere in Kerala."),
         ],
@@ -2869,8 +2869,8 @@ RESOURCE_RELATED = {
 }
 
 KERALA_HUB_ANSWER = (
-    f"{OWNER_NAME} is an independent SEO consultant from Thrissur, Kerala, based in Chennai, who works with Kerala "
-    f"businesses remotely, in Malayalam or English. One-off SEO support is {SEO_HOURLY_FEE} per hour, and monthly plans "
+    f"{OWNER_NAME} is a freelance, independent SEO consultant from Thrissur, Kerala, based in Chennai, who works with Kerala "
+    f"businesses remotely, in Malayalam or English, and does the work personally rather than through an agency team. One-off SEO support is {SEO_HOURLY_FEE} per hour, and monthly plans "
     f"for one website start at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. There is no published Kerala client "
     f"result yet; the method comes from a case study in which an MEP contractor reached #1 on Google India in Bengaluru "
     f"({RESULTS_DATE})."
@@ -4912,7 +4912,7 @@ def kerala_quick_facts() -> str:
         f"<div><dt>{e(label)}</dt><dd>{value if '<a ' in value else e(value)}</dd></div>" for label, value in facts
     )
     return f'''<div class="quick-facts">
-      <h2 class="quick-facts__title">SEO expert in Kerala: quick facts</h2>
+      <h2 class="quick-facts__title">Freelance SEO consultant in Kerala: quick facts</h2>
       <dl>{rows}</dl>
     </div>'''
 
@@ -4945,7 +4945,7 @@ def location_page(location: dict) -> None:
     if location["slug"] == "kerala":
         cities_html = f'''<section class="section section--surface">
   <div class="container">
-    {section_header("Across the state", "SEO expert in each Kerala city", "Eight cities, each with its main industries, how its customers search and how I would start.")}
+    {section_header("Across the state", "Freelance SEO in each Kerala city", "Eight cities, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("kerala", KERALA_CITIES, 4)}
     {niche_cards_block(["dental-clinics-kerala", "ayurveda-centres-kerala"], title="SEO for Kerala clinics and Ayurveda centres", text="Two sectors where Kerala patients and guests search hard before they choose.")}
   </div>
@@ -4989,7 +4989,7 @@ def location_page(location: dict) -> None:
       <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
     </aside>'''
     if location["slug"] == "kerala":
-        offer_panel = f'''<h2>SEO consulting for small businesses</h2>
+        offer_panel = f'''<h2>Freelance SEO for small businesses</h2>
 <p>Get help with a specific issue at {SEO_HOURLY_FEE} per hour, or ongoing support for one website from {SEO_STARTER_FEE} per month for up to {SEO_STARTER_HOURS} hours.</p>
 <p>Send your website and goal for a free written review with the three changes I’d make first.</p>
 <p><a class="text-link" href="/services/seo-consulting/#pricing">See SEO consulting plans <span aria-hidden="true">→</span></a></p>
@@ -5006,7 +5006,7 @@ def location_page(location: dict) -> None:
     {kerala_quick_facts()}
   </div>
 </section>'''
-        top_form = inline_review_section(form_location="location-kerala", title="Send your website for a free Kerala SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing, in Malayalam or English.")
+        top_form = inline_review_section(form_location="location-kerala", title="Send your website for a free Kerala SEO review", text="Three fields: your name, email and website. I reply myself, with the three changes I’d make first, in writing, in Malayalam or English.")
         bottom_form = ""
     main = f'''{page_hero(
         path=path,
@@ -5186,7 +5186,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
     if state_slug == "kerala" and city["slug"] == "thrissur":
         thrissur_links = (
             "\n    <p>Thrissur is my home town, and calls can be in Malayalam. For how I work across the state, see "
-            '<a href="/locations/kerala/">SEO expert in Kerala</a>; before you hire anyone, read '
+            '<a href="/locations/kerala/">freelance SEO consultant in Kerala</a>; before you hire anyone, read '
             '<a href="/resources/choose-seo-expert-kerala/">how to choose an SEO expert in Kerala</a>. '
             f'Nearby: <a href="/locations/kerala/kochi/">Kochi</a> and <a href="/locations/kerala/palakkad/">Palakkad</a>.</p>'
         )
@@ -5600,7 +5600,7 @@ def niche_page(niche: dict) -> None:
             f'<a class="text-link" href="/locations/kerala/{slug}/">{e(STATE_CITY_BY_SLUG["kerala"][slug]["name"])}</a>'
             for slug in niche["cities"]
         )
-        place_links = f'{city_links} and <a class="text-link" href="/locations/kerala/">SEO expert in Kerala</a>'
+        place_links = f'{city_links} and <a class="text-link" href="/locations/kerala/">freelance SEO in Kerala</a>'
         meet_line = f"I’m from {OWNER_ORIGIN.split(',')[0]}, so calls in Malayalam are easy, and we can meet when I’m in Kerala."
     proof = niche["proof"].format(date=RESULTS_DATE)
     main = f'''{page_hero(
@@ -6583,7 +6583,7 @@ def write_llms_txt() -> None:
         "## Key pages",
         "",
         f"- [Freelance SEO expert in India]({BASE_URL}/): home page and free review form",
-        f"- [SEO expert in Kerala]({BASE_URL}/locations/kerala/): Kerala hub, fees, FAQs and city pages",
+        f"- [Freelance SEO consultant in Kerala]({BASE_URL}/locations/kerala/): Kerala hub for hiring an SEO freelancer, fees, FAQs and city pages",
         f"- [SEO expert in Thrissur]({BASE_URL}/locations/kerala/thrissur/): home town page",
         f"- [SEO expert in Kochi]({BASE_URL}/locations/kerala/kochi/)",
         f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
