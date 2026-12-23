@@ -146,6 +146,10 @@
       arrived_at: new Date().toISOString(),
       arrived_from: arrivedFrom.slice(0, 120),
       campaign: [tags, adsClick].filter(Boolean).join(" · ").slice(0, 200),
+      utm_source: tag("utm_source"),
+      utm_medium: tag("utm_medium"),
+      utm_campaign: tag("utm_campaign"),
+      utm_term: tag("utm_term"),
     }));
   }
 
@@ -798,6 +802,9 @@
       payload.landing_page = String(arrival.landing_page || "");
       payload.arrived_from = String(arrival.arrived_from || "");
       payload.campaign = String(arrival.campaign || "");
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term"]) {
+        payload[key] = String(arrival[key] || "");
+      }
       payload.arrived_at = String(arrival.arrived_at || "");
       const story = journeyStory();
       if (story) {
@@ -1023,3 +1030,4 @@
     }
   }
 })();
+

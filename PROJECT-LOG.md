@@ -83,6 +83,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X11 | 5 Dec, 12:22 UTC | Full tap target audit | 44px minimum for links and controls on 55 generated routes | PR #57, proposed release 2026-12-05.5 | Open for review |
 | X35 | 19 Dec | Kerala search split with DotMiracle | Kerala hub retargeted from "SEO expert in Kerala" to SEO freelancer / freelance SEO consultant in Kerala | PR #83, release 2026-12-19.1 | Done |
 
+| X36 | 23 Dec | Enquiry verification and source hints | Proposed Worker email confirmation and structured campaign fields | PR pending | In review |
 ---
 
 ## Starting state (26 Nov 2026, before any work)
@@ -906,3 +907,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** copy edits only; no price, form, tracking, schema type, URL or layout change. The guide `/resources/choose-seo-expert-kerala/` and its links are left as they are (informational "how to choose" intent, not the commercial term). City pages unchanged. No link to dotmiracle.in added: whether this site should name DotMiracle is the owner's decision (the two sites also differ on start year, 2012 vs 2015, and starting price).
 - **Evidence:** generator run, 60 indexable pages; `node --test tests/measurement.test.mjs` 28 of 28; `python3 scripts/check_site_regression.py` against main's build failed only on the intended items (Kerala hub title, meta, headings, schema); other pages changed by one menu blurb word (+0.06 to +0.17% words). "SEO expert in Kerala" now appears on the hub only as the guide link. Live check: see the PR.
 - **Open:** IndexNow ping after deploy; request indexing for `/locations/kerala/` in Search Console (owner's browser). Owner to decide which starting price (₹8,000 here, ₹10,000 on DotMiracle) and SEO start year are right for each site. Re-check Search Console for freelancer queries in late January 2027.
+
+### X36. Enquiry verification and source hints (PR pending)
+- **What:** Proposed email confirmation for eligible enquiries, status records in KV and separate UTM fields in enquiry emails.
+- **Why:** Owner requested a workflow to review suspicious leads and understand how visitors found the site. A form notification alone cannot identify a Google searcher.
+- **When:** 23 Dec 2026, 07:39 UTC, proposed for review.
+- **Where:** `worker/index.js`, `public/assets/js/main.js`, `tests/enquiry-confirmation.test.mjs`, `docs/enquiry-verification.md`.
+- **How:** Keep existing owner delivery and spam checks. For eligible Turnstile-passed enquiries, send an expiring confirmation link using Brevo and store a status record in KV. Require a confirmation POST. Review business ownership manually. Record UTM fields separately as visitor-supplied hints.
+- **Evidence:** Node syntax checks and 30 local tests passed, including confirmation, replay and invalid-token checks with mocked bindings. Live Brevo, Turnstile and KV integration not verified.
+- **Open:** Owner to review and merge, verify bindings and test on staging or after deployment. KV is eventually consistent, so strict single-use and global limits require transactional storage. Review privacy disclosures and retention before enabling.

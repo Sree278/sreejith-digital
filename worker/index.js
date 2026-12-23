@@ -23,14 +23,17 @@ import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY_BYTES = 20000;
 const MIN_FILL_MS = 4000;
-const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
+const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, utm_source: 60, utm_medium: 60, utm_campaign: 60, utm_term: 60, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/enquiry") {
-      return handleEnquiry(request, env);
+      return handleEnquiry(request, env, ctx);
+    }
+    if (url.pathname === "/api/enquiry/confirm") {
+      return confirmEnquiry(request, env);
     }
     if (url.pathname === "/api/contact") {
       return handleContactReveal(request, env, ctx);
@@ -561,7 +564,7 @@ function isInternalTest(record) {
   return /\binternal (?:qa|test)\b/i.test(`${record.name} ${record.message}`);
 }
 
-async function handleEnquiry(request, env) {
+async function handleEnquiry(request, env, ctx) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { Allow: "POST, OPTIONS" } });
   }
@@ -579,6 +582,7 @@ async function handleEnquiry(request, env) {
   let fields;
   try {
     fields = wantsJson ? JSON.parse(raw) : Object.fromEntries(new URLSearchParams(raw));
+    if (!fields || typeof fields !== "object" || Array.isArray(fields)) throw new Error("invalid");
   } catch (error) {
     return respond(wantsJson, { ok: false, code: "bad_request" }, 400);
   }
@@ -621,6 +625,7 @@ async function handleEnquiry(request, env) {
   }
   record.spam = assessment;
   record.test = isInternalTest(record);
+  record.lead_status = "New";
 
   if (env.ENQUIRIES && typeof env.ENQUIRIES.put === "function") {
     try {
@@ -641,12 +646,108 @@ async function handleEnquiry(request, env) {
     return respond(wantsJson, { ok: false, code: "send_failed", reference }, 502);
   }
 
+  // Only send a confirmation to a visitor after a successful human check.
+  // Owner delivery remains independent of verification availability.
+  if (!record.test && assessment.verdict === "pass" && signals.turnstile === "passed") {
+    const task = requestEnquiryConfirmation(env, record).catch(() => {
+      console.error("enquiry_confirmation_unavailable", reference);
+    });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(task);
+    else await task;
+  }
+
   // Only a delivered enquiry that passed the spam check may be measured as a
   // lead. Blocked, flagged and test submissions return ok without the marker.
   if (assessment.verdict === "flag" || record.test) {
     return respond(wantsJson, { ok: true, reference, review: true }, 200);
   }
   return respond(wantsJson, { ok: true, delivered: true, reference }, 200);
+}
+
+async function hashText(text) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// KV is eventually consistent. Confirmation is best effort, and does not
+// establish company ownership. Use a Durable Object for strict single use.
+async function requestEnquiryConfirmation(env, record) {
+  if (!env.CONTACT_KV || !env.BREVO_API_KEY || !env.VERIFY_FROM) return;
+  const emailKey = `enq:cooldown:${await hashText(record.email.toLowerCase())}`;
+  if (await env.CONTACT_KV.get(emailKey)) return;
+  const dailyKey = `enq:verify-count:${new Date().toISOString().slice(0, 10)}`;
+  const count = Number(await env.CONTACT_KV.get(dailyKey)) || 0;
+  if (count >= 100) return;
+  // Best effort only: KV counters can lag across locations.
+  await env.CONTACT_KV.put(dailyKey, String(count + 1), { expirationTtl: 2 * 86400 });
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(32)),
+    (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const key = `lead:${await hashText(token)}`;
+  const entry = {
+    reference: record.reference, name: record.name, email: record.email,
+    website: record.website, status: "New", received_at: record.received_at,
+    landing_page: record.landing_page, arrived_from: record.arrived_from,
+    campaign: record.campaign, utm_source: record.utm_source, utm_medium: record.utm_medium,
+    utm_campaign: record.utm_campaign, utm_term: record.utm_term,
+    expires: Date.now() + 24 * 60 * 60 * 1000,
+  };
+  await env.CONTACT_KV.put(key, JSON.stringify(entry), { expirationTtl: 7 * 86400 });
+  await env.CONTACT_KV.put(emailKey, "1", { expirationTtl: 15 * 60 });
+  const link = `https://sreejithdigital.com/api/enquiry/confirm?token=${token}`;
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      sender: { name: "Sreejith Digital", email: env.VERIFY_FROM },
+      to: [{ email: record.email }],
+      subject: "Confirm your Sreejith Digital enquiry",
+      textContent: `Please confirm your enquiry within 24 hours:\n${link}\n\nIf you did not request this, ignore this email.`,
+    }),
+  });
+  if (!response.ok) console.error("enquiry_confirmation_send_failed", record.reference, response.status);
+}
+
+function confirmationPage(message, token = "") {
+  // Tokens are restricted to hex before they reach this page.
+  const form = token ? `<form method="post" action="/api/enquiry/confirm"><input type="hidden" name="token" value="${token}"><button type="submit">Confirm enquiry</button></form>` : "";
+  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Confirm enquiry</title><body><main><h1>${message}</h1>${form}</main></body></html>`, {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" },
+  });
+}
+
+async function confirmEnquiry(request, env) {
+  if (!env.CONTACT_KV) return json({ ok: false, code: "not_configured" }, 503);
+  let token = "";
+  if (request.method === "GET") {
+    token = new URL(request.url).searchParams.get("token") || "";
+    if (!/^[a-f0-9]{64}$/.test(token)) return json({ ok: false, code: "invalid_token" }, 400);
+    return confirmationPage("Confirm your enquiry", token);
+  }
+  if (request.method !== "POST") return json({ ok: false, code: "method_not_allowed" }, 405);
+  const raw = await request.text();
+  if (raw.length > 200) return json({ ok: false, code: "too_large" }, 413);
+  token = new URLSearchParams(raw).get("token") || "";
+  if (!/^[a-f0-9]{64}$/.test(token)) return json({ ok: false, code: "invalid_token" }, 400);
+  const key = `lead:${await hashText(token)}`;
+  const entry = await env.CONTACT_KV.get(key, "json");
+  if (!entry || entry.status !== "New" || entry.expires <= Date.now()) {
+    return confirmationPage("This link has expired or was already used.");
+  }
+  entry.status = "Verified";
+  entry.verified_at = new Date().toISOString();
+  await env.CONTACT_KV.put(key, JSON.stringify(entry), { expirationTtl: 180 * 86400 });
+  // The owner already has the original enquiry. Send a short confirmation.
+  if (env.ENQUIRY_EMAIL && env.ENQUIRY_TO && env.ENQUIRY_FROM) {
+    try {
+      const record = { ...entry, offer: "Email verified", message: "Mailbox confirmed. Check the business relationship before marking Qualified." };
+      await env.ENQUIRY_EMAIL.send(new EmailMessage(env.ENQUIRY_FROM, env.ENQUIRY_TO,
+        buildMessage(env.ENQUIRY_FROM, env.ENQUIRY_TO, record)));
+    } catch (error) {
+      console.error("enquiry_verified_notification_failed", entry.reference);
+    }
+  }
+  return confirmationPage("Your email is confirmed. Thank you.");
 }
 
 function approximateLocation(request) {
@@ -697,6 +798,22 @@ function visitStory(record) {
 }
 
 function buildMessage(from, to, record) {
+  if (record.status === "Verified") {
+    const body = [
+      "An enquiry email address was confirmed.",
+      `Reference: ${record.reference}`,
+      `Name: ${record.name}`,
+      `Email: ${record.email}`,
+      "Check the business relationship before marking this lead Qualified.",
+    ].join("\r\n");
+    return [
+      `From: Sreejith Digital website <${headerSafe(from)}>`,
+      `To: <${headerSafe(to)}>`,
+      `Subject: ${encodeWord(`[Verified email] ${record.reference}`)}`,
+      "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8",
+      "Content-Transfer-Encoding: base64", "", wrapBase64(base64Utf8(body)), "",
+    ].join("\r\n");
+  }
   const flagged = record.spam && record.spam.verdict === "flag";
   const prefix = record.test ? "[TEST] " : flagged ? "[Possible spam] " : "";
   const subject = `${prefix}${record.offer || "Enquiry"} — ${record.name} [${record.reference}]`;
@@ -710,6 +827,7 @@ function buildMessage(from, to, record) {
       : []),
     "",
     `Reference: ${record.reference}`,
+    `Lead status: ${record.status || record.lead_status || "New"}`,
     `Received:  ${record.received_at}`,
     `Type:      ${record.offer || "—"}`,
     `Form:      ${record.form_location || "—"} (${record.page || "—"})`,
@@ -717,6 +835,10 @@ function buildMessage(from, to, record) {
     `Landed on: ${record.landing_page || "—"} (first page this visit)`,
     `Arrived from: ${record.arrived_from || "—"}`,
     `Campaign:  ${record.campaign || "—"}`,
+    `UTM source: ${record.utm_source || "—"}`,
+    `UTM medium: ${record.utm_medium || "—"}`,
+    `UTM campaign: ${record.utm_campaign || "—"}`,
+    `UTM term: ${record.utm_term || "—"}`,
     "",
     `Name:      ${record.name}`,
     `Email:     ${record.email}`,
@@ -794,3 +916,4 @@ function respond(wantsJson, payload, status) {
   const html = `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Enquiry not sent | Sreejith Digital</title></head><body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.6"><h1>Your enquiry wasn’t sent</h1><p>Please email <a href="mailto:hello@sreejithdigital.com">hello@sreejithdigital.com</a> with your website and goal, or go back and try again.</p><p><a href="/contact/">Back to the contact page</a></p></body></html>`;
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
+
