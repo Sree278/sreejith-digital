@@ -1,6 +1,6 @@
-release: 2026-12-19.1
+release: 2026-12-23.1
 updated: 2026-12-05
-indexable-pages: 60
+indexable-pages: 61
 homepage-title: Freelance SEO Expert in India | Sreejith Digital
 locations: Bengaluru, Delhi NCR, Hyderabad, Chennai, Kerala, Tamil Nadu
 kerala-cities: Kochi, Trivandrum, Calicut, Thrissur, Malappuram, Kannur, Kollam, Palakkad

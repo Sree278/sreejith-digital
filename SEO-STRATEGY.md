@@ -97,6 +97,7 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 | `/locations/kerala/` | seo consultant in kerala | seo services for small businesses in kerala · seo expert in kerala | Small-business consulting offer. Track “seo expert in Kerala” as the broader ranking benchmark. |
 | `/locations/kerala/kochi/` | seo expert in kochi (100–1k; Easy) | seo services / company / agency in kochi (100–1k each) · seo expert in ernakulam (10–100) | |
 | `/locations/kerala/calicut/` | seo expert in calicut (100–1k; +900% 3-month) | seo company in calicut (100–1k) · seo expert in kozhikode (—) | |
+| `/locations/kerala/calicut/digital-marketer/` | digital marketer in calicut (volume not yet checked; competitor's page gets about 1,197 visits a month, Ubersuggest, 23 Dec 2026) | digital marketing expert in calicut · digital marketer in kozhikode | Hiring-intent page; the row above keeps "seo expert". Do not use "SEO expert" in this page's title or H1 |
 | `/locations/kerala/thrissur/` | seo expert in thrissur (100–1k; +900% 3-month) | — | Home town |
 | `/locations/kerala/trivandrum/` | seo company in trivandrum (100–1k) | seo expert in trivandrum (10–100) | The "company" phrasing has more volume here |
 | `/locations/kerala/{malappuram,kannur,palakkad}/` | seo expert in <city> (100–1k each) | — | |
