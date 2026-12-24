@@ -959,3 +959,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** Removed the skip; added a test with three bad variants and one valid autofill case.
 - **Evidence:** `node --test tests/measurement.test.mjs`: `node --test` 31 of 31.
 - **Open:** None.
+
+### X42. Kerala city pages and Calicut digital marketer page added to the Locations menu (release 2026-12-24.4)
+- **What:** The Locations menu now lists the eight Kerala city pages as short sub-links under "Kerala", with "Digital marketer in Calicut" directly under Calicut. The Kerala page gains one sentence linking to the Calicut digital marketer page. No addresses, titles or redirects changed.
+- **Why:** Site structure review, 24 Dec 2026: the Calicut digital marketer page had one inbound link (from the Calicut page) and no city page was in the menu. Sree approved the fix on 24 Dec.
+- **When:** 24 Dec 2026, not yet merged.
+- **Where:** `scripts/generate_site.py` (Locations menu, Kerala page, `SITE_VERSION`), `public/assets/css/styles.css` (`.nav-panel__sub`, `.nav-panel__link--sub`), regenerated `public/`.
+- **How:** Sub-links reuse the existing menu list. On desktop with a mouse the Locations panel is wider and the cities sit in four columns, so the whole menu fits a 900-pixel-high screen without scrolling (745 px tall; it scrolls inside the panel on shorter screens). On phones the cities are two columns of 44-pixel tap targets. Redirect review done in the same pass (below).
+- **Evidence:** generator run, 61 pages; every page now links to the Calicut digital marketer page through the menu. Redirect review of `public/_redirects` (50 rules): no loops, no chains inside the file, every target exists, no sitemap address redirects (checked for the current sitemap and for the 7 Dec 2026 commit), and no internal link points at a redirected address. So the code does not explain Google's 7 Dec "Redirect error". Not verified: live responses (no network from this session), the Cloudflare www redirect and HTTP-to-HTTPS rules, and the Search Console list of affected addresses.
+- **Open:** Owner to send the Search Console "Redirect error" example addresses. Possible two-step redirects for old no-slash addresses such as `/locations/kochi` (Cloudflare adds the slash, then the rule redirects): to be checked live, not changed without Sree's approval. Compare the two Calicut pages' queries in Search Console in about four weeks.
