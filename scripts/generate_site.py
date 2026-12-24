@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-24.3"
+SITE_VERSION = "2026-12-24.4"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -3098,10 +3098,12 @@ def render_nav(current: str) -> str:
                     if child.get("featured")
                     else "nav-panel__link"
                 )
+                if child.get("sub"):
+                    link_class += " nav-panel__link--sub"
+                description = "" if child.get("sub") else f'<span>{e(child["description"])}</span>'
                 children.append(
                     f'<a class="{link_class}" href="{e(child["href"])}"{current_attr}>'
-                    f'<strong>{e(child["label"])}</strong>'
-                    f'<span>{e(child["description"])}</span></a>'
+                    f'<strong>{e(child["label"])}</strong>{description}</a>'
                 )
             output.append(
                 f'''<li>
@@ -5049,6 +5051,7 @@ def location_page(location: dict) -> None:
   <div class="container">
     {section_header("Across the state", "Freelance SEO in each Kerala city", "Eight cities, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("kerala", KERALA_CITIES, 4)}
+    <p class="table-note">Hiring in Calicut and want SEO, Google Ads and the website handled by one person? See <a href="/locations/kerala/calicut/digital-marketer/">digital marketer in Calicut</a>.</p>
     {niche_cards_block(["dental-clinics-kerala", "ayurveda-centres-kerala"], title="SEO for Kerala clinics and Ayurveda centres", text="Two sectors where Kerala patients and guests search hard before they choose.")}
   </div>
 </section>'''
@@ -5711,6 +5714,20 @@ CALICUT_DM = {
 }
 
 LABEL_LOOKUP["digital-marketer"] = "Digital marketer"
+
+# 24 Dec 2026: the Kerala city pages and the Calicut digital marketer page were reachable only
+# from inside the Kerala page. List them under "Kerala" in the Locations menu, as short sub-links.
+for _nav in NAV_ITEMS:
+    if _nav.get("href") == "/locations/":
+        _children = _nav["children"]
+        _at = next(i for i, link in enumerate(_children) if link["href"] == "/locations/kerala/") + 1
+        _sub = []
+        for _city in KERALA_CITIES:
+            _sub.append({"label": city_label(_city), "href": f'/locations/kerala/{_city["slug"]}/', "description": "", "sub": True})
+            if _city["slug"] == "calicut":
+                _sub.append({"label": "Digital marketer in Calicut", "href": CALICUT_DM_PATH, "description": "", "sub": True})
+        _children[_at:_at] = _sub
+
 
 
 def calicut_digital_marketer_page() -> None:

@@ -397,6 +397,21 @@ ol {
   line-height: 1.45;
 }
 
+.nav-panel__link--sub {
+  padding: 7px 12px 7px 28px;
+}
+
+.nav-panel__link--sub strong {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 560;
+}
+
+.nav-panel__link--sub:hover strong,
+.nav-panel__link--sub[aria-current="page"] strong {
+  color: var(--text);
+}
+
 .nav-panel__link--overview {
   margin-bottom: 6px;
   border-bottom: 1px solid var(--line);
