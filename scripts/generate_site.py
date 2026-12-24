@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-19.1"
+SITE_VERSION = "2026-12-23.1"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -164,6 +164,7 @@ PAGE_PHOTO: dict[str, str] = {
     "/locations/delhi-ncr/": "delhi",
     "/locations/kerala/": "kerala",
     "/locations/kerala/kochi/": "kochi",
+    "/locations/kerala/calicut/digital-marketer/": "kerala",
     "/locations/tamil-nadu/": "tamilnadu",
     "/resources/": "desk",
     "/resources/technical-seo-audit-checklist/": "analytics",
@@ -5190,6 +5191,11 @@ def state_city_page(state_slug: str, city: dict) -> None:
             '<a href="/resources/choose-seo-expert-kerala/">how to choose an SEO expert in Kerala</a>. '
             f'Nearby: <a href="/locations/kerala/kochi/">Kochi</a> and <a href="/locations/kerala/palakkad/">Palakkad</a>.</p>'
         )
+    if state_slug == "kerala" and city["slug"] == "calicut":
+        offer_html = (
+            '<div class="prose"><p>Want SEO, Google Ads and website fixes handled together? See '
+            f'<a href="{CALICUT_DM_PATH}">hiring a digital marketer in Calicut</a>.</p></div>'
+        )
     if state_slug == "kerala" and city["slug"] in city_offers:
         heading, description = city_offers[city["slug"]]
         offer_html = f'''<div class="prose"><h2>{e(heading)}</h2><p>{e(description)}</p>
@@ -5530,6 +5536,196 @@ def tambaram_page() -> None:
         description=TAMBARAM["description"],
         main=main,
         schema_extra=[service_schema, faq_schema(TAMBARAM["faqs"])],
+    )
+
+
+# ---------------------------------------------------------------------------
+# Calicut: "digital marketer in Calicut" page (owner go-ahead, 23 Dec 2026).
+# The competitor jijojosephseo.in earns most of its traffic from "digital marketer
+# in Calicut". This page targets that hiring intent; /locations/kerala/calicut/
+# keeps "freelance SEO expert in Calicut". No Calicut client result exists yet,
+# and the page says so; add one with its dates when there is one.
+# ---------------------------------------------------------------------------
+CALICUT_DM_PATH = "/locations/kerala/calicut/digital-marketer/"
+CALICUT_PATH = "/locations/kerala/calicut/"
+CALICUT_DM = {
+    "title": "Digital Marketer in Calicut (Kozhikode) | Sreejith Digital",
+    "description": (
+        f"Hire one digital marketer in Calicut (Kozhikode): SEO, Google Ads, website fixes and enquiry tracking "
+        f"in one plan. From {SEO_STARTER_FEE}/month, dated proof."
+    ),
+    "h1": "Digital marketer in Calicut",
+    "lede": (
+        "If you run a Calicut business and want more enquiries from Google, you can hire one digital marketer who plans "
+        "and does the search work: SEO, Google Ads, website fixes and tracking. I work remotely from Chennai, I’m from "
+        "Thrissur, and you deal with me directly, not an account manager."
+    ),
+    "answer": (
+        f"{OWNER_NAME} is an independent digital marketer for Calicut (Kozhikode) businesses, working remotely in Malayalam or "
+        f"English. The work covers search: SEO, Google Ads, website fixes and enquiry tracking. Monthly SEO starts at "
+        f"{SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, Google Ads management from ₹20,000, and one-off help is "
+        f"{SEO_HOURLY_FEE} an hour. I don’t run social media accounts, and I have no office in Calicut."
+    ),
+    "scope": [
+        ("SEO and Google Maps", "Search pages, your Google Business Profile and local listings, so people searching for what you sell in Kozhikode find you first.", "/services/seo-services/", "SEO services"),
+        ("Google Ads", "Search campaigns for services and products that have urgent, high-intent buyers. Your ad spend goes to Google; my fee is separate.", "/services/google-ads-management/", "Google Ads management"),
+        ("Website fixes", "Speed, page structure and clear enquiry paths on the site you have, or a rebuild when the site is holding the business back.", "/services/website-design/", "Website design"),
+        ("Tracking and reports", "Calls, forms and WhatsApp clicks traced to the page or campaign that produced them, reported monthly with dates.", "/services/analytics-reporting/", "Analytics and reporting"),
+    ],
+    "fit": [
+        "You sell to people in Calicut, north Kerala or Malayali buyers in the Gulf, and Google is where they look.",
+        "You want one accountable person for SEO, ads and the website, not three suppliers.",
+        "You can share Search Console, Google Business Profile and analytics access, or let me set them up.",
+        "You want reports tied to enquiries, not only rankings.",
+    ],
+    "not_fit": [
+        "You want Instagram, Facebook or YouTube accounts run for you. I don’t do that.",
+        "You need a team on call, a studio shoot or print and hoardings. An agency suits that better.",
+        "You want a guaranteed ranking or a fixed number of leads. Nobody honest can promise either.",
+    ],
+    "steps": [
+        ("Free written review", "Send your website and what you sell. You get the three changes I’d make first, in writing, usually within one business day."),
+        ("Baseline before changes", "I record where you stand: Search Console, your Google profile, the map results and who is winning. It is dated, so progress can be checked later."),
+        ("Fix the money pages", "The few pages, listings and campaigns that decide enquiries get fixed first. Many Calicut businesses win more from one clear service page and a complete profile than from ten blog posts."),
+        ("Report monthly", "A dated note on what changed, what it produced in calls and forms, and what comes next. Where something didn’t work, it says so."),
+    ],
+    "faqs": [
+        ("What does a digital marketer in Calicut actually do?",
+         "In my case, the search side: SEO so you appear on Google and Maps, Google Ads for buyers ready to act, website fixes so visitors can enquire, and tracking so you know what produced each call or form. I don’t manage social media accounts."),
+        ("Should I hire a digital marketer, an SEO expert or an agency in Calicut?",
+         "Hire an SEO expert if search is the only gap. Hire a digital marketer like me if you want SEO, Google Ads and the website handled together by one person. Choose an agency if you also need social media, design and video from a team. My Calicut SEO page covers the SEO-only route."),
+        ("How much does a digital marketer cost in Calicut?",
+         f"My published fees are {SEO_HOURLY_FEE} per hour for one-off help, monthly SEO from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, and Google Ads management from ₹20,000 a month plus your ad spend. Larger plans give more time. The work is agreed in writing before we start."),
+        ("Can you show results from a Calicut client?",
+         f"Not yet, and I won’t pretend otherwise. My published client result is an MEP contractor in other cities: five commercial terms on Google India page 1, recorded {RESULTS_DATE}, with the terms that had not reached page 1 listed beside them. A Calicut result will appear here with its dates when there is one."),
+        ("Do you have an office in Calicut?",
+         "No. I’m from Thrissur and based in Chennai, and I work with Calicut businesses remotely, by call or WhatsApp. I can meet in person when I’m in Kerala. I won’t list an address I don’t have."),
+        ("Will you guarantee first-page rankings or a number of leads?",
+         "No. Rankings depend on your competition, your site and Google. I promise a written baseline, clear work, honest dated reporting and the same person on your account throughout."),
+        ("Should my site say Calicut or Kozhikode?",
+         "Both, in different places. Most people type “Calicut”, so use it in titles and headings. Use “Kozhikode” in your address and Google Business Profile, which follow the official name."),
+        ("Can you reach customers in the Gulf as well as in Calicut?",
+         "Yes. Many Calicut businesses sell to families and buyers abroad. That means pages that answer remote questions such as price, delivery and documents, and reports that split enquiries by country so you can see what the Gulf audience is worth."),
+    ],
+}
+
+LABEL_LOOKUP["digital-marketer"] = "Digital marketer"
+
+
+def calicut_digital_marketer_page() -> None:
+    path = CALICUT_DM_PATH
+    data = CALICUT_DM
+    calicut = KERALA_CITY_BY_SLUG["calicut"]
+    service_schema = {
+        "@type": "Service",
+        "@id": BASE_URL + path + "#service",
+        "name": "Digital marketing for Calicut (Kozhikode) businesses",
+        "serviceType": "Digital marketing: SEO, Google Ads, website optimisation and analytics",
+        "description": data["description"],
+        "provider": {"@id": BUSINESS_ID},
+        "areaServed": city_place(calicut),
+        "url": BASE_URL + path,
+    }
+    scope_cards = [
+        {"tag": "Included", "title": title, "text": text, "href": href, "link_label": label}
+        for title, text, href, label in data["scope"]
+    ]
+    main = f'''{page_hero(
+        path=path,
+        eyebrow="Kerala · Calicut (Kozhikode)",
+        title=data["h1"],
+        lede=data["lede"],
+        meta=["SEO · Google Ads · website · tracking", "Malayalam or English", "From " + SEO_STARTER_FEE + " a month"],
+        hero_cta=True,
+        tag_html=status_tag("home", "Home state"),
+    )}
+
+<section class="section section--tight">
+  <div class="container">
+    {answer_block(data["answer"])}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {section_header("What you get", "One digital marketer for the search work", "Four parts, planned together so they don’t pull against each other.")}
+    {card_grid(scope_cards, 4)}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container split-section">
+    <div>
+      <h2>Is this right for your Calicut business?</h2>
+      <p class="lead">Honest fit check, before either of us spends money.</p>
+      <h3>It suits you if</h3>
+      {check_list(data["fit"])}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Not the right fit</p>
+      <h3>Look elsewhere if</h3>
+      {dash_list(data["not_fit"])}
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      <h2>How I’d start with a Calicut business</h2>
+      <p class="lead">What happens between your first message and your first monthly report.</p>
+      {numbered_steps(data["steps"])}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Working together</p>
+      <h3>Remote, direct, dated</h3>
+      {check_list(["One person on your account, not an account manager", "A written baseline before any change", "Calls in Malayalam or English; meetings when I’m in Kerala", "Reports that separate local, Kerala and Gulf enquiries"])}
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose-layout">
+    <div class="prose">
+      <h2>Results you can check</h2>
+      <p>I don’t have a published Calicut client result yet, so I won’t show one. What I can show is dated work for an MEP contractor in other Indian cities. On {e(RESULTS_DATE)}, its pages held these positions on Google India, counting organic results only:</p>
+      {rankings_table(CLIENT_RANKINGS, f"Mindtech Solutions, Google India, {RESULTS_DATE}")}
+      <p>It started in August 2026 with none of 15 priority keywords producing a reportable impression. Six terms, including the Hyderabad and Chennai MEP pages, had not reached page 1 when I checked, and the case study lists them. A first Calicut result will be added here with its dates and method.</p>
+      <p><a href="{CASE_STUDY_URL}">Read the full case study, including what hasn’t worked yet →</a></p>
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Hiring checklist</p>
+      <h3>Before you hire anyone, ask for</h3>
+      {check_list(["The page that ranked", "The date it was recorded", "What didn’t work, and why"])}
+    </aside>
+  </div>
+</section>
+
+{inline_review_section(form_location="city-calicut-digital-marketer", title="Business in Calicut? Send your website", text="Tell me what you sell and where your buyers are. You’ll get the three changes I’d make first, in writing.")}
+
+{location_pricing()}
+
+<section class="section">
+  <div class="container">
+    {section_header("Questions", "Hiring a digital marketer in Calicut: common questions")}
+    {faq_html(data["faqs"])}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose">
+    <p>If search engine optimisation alone is what you need, see <a class="text-link" href="{CALICUT_PATH}">freelance SEO expert in Calicut</a>. For how I work across the state, see <a class="text-link" href="/locations/kerala/">freelance SEO consultant in Kerala</a>, <a class="text-link" href="{HIRE_URL}">how hiring me works</a> and <a class="text-link" href="/resources/seo-cost-india/">what SEO costs in India</a>.</p>
+    <p>Nearby: <a class="text-link" href="/locations/kerala/malappuram/">Malappuram</a>, <a class="text-link" href="/locations/kerala/kannur/">Kannur</a> and <a class="text-link" href="/locations/kerala/thrissur/">Thrissur</a>.</p>
+  </div>
+</section>
+'''
+    write_page(
+        path=path,
+        title=data["title"],
+        description=data["description"],
+        main=main,
+        schema_extra=[service_schema, faq_schema(data["faqs"])],
+        body_class="kerala-review-journey",
     )
 
 
@@ -6587,6 +6783,7 @@ def write_llms_txt() -> None:
         f"- [SEO expert in Thrissur]({BASE_URL}/locations/kerala/thrissur/): home town page",
         f"- [SEO expert in Kochi]({BASE_URL}/locations/kerala/kochi/)",
         f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
+        f"- [Digital marketer in Calicut]({BASE_URL}{CALICUT_DM_PATH}): SEO, Google Ads, website and tracking from one person",
         f"- [Freelance SEO expert in Tambaram]({BASE_URL}{TAMBARAM_PATH}): home area in south Chennai",
         f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
         *[f"- [{n['h1']}]({BASE_URL}/industries/{n['slug']}/): {n['short']}" for n in NICHES],
@@ -6617,6 +6814,7 @@ def main() -> None:
         for city in cities:
             state_city_page(state_slug, city)
     tambaram_page()
+    calicut_digital_marketer_page()
     for niche in NICHES:
         niche_page(niche)
     resources_hub()
