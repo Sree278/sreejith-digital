@@ -406,6 +406,8 @@ const PITCH_RULES = [
   [/\b(?:free trial|per (?:one )?million|bulk (?:email|e-mail|sms|messag\w*)|commercial messag\w*|mass messag\w*)\b/, 3, "bulk messaging offer"],
   [/\b(?:crypto(?:currency)?|bitcoin|forex|casino|betting|loan offer|investment opportunit\w*)\b/, 3, "money or crypto offer"],
   [/\b(?:unsubscribe|opt[- ]out|reply (?:stop|no|remove))\b/, 2, "mass-mail opt-out wording"],
+  // A buyer asks about the owner's services and fees; a seller talks about theirs.
+  [/\b(?:what (?:are|is) your|do you (?:offer|provide|do|have)|how much (?:do you|does it|would)|what does it cost|what do you charge|your (?:fees?|pricing|rates|packages|services))\b/, -4, "asks about the owner's own services or fees"],
   // Weak signals: buyers say these too, so they count for little
   [/\b(?:rank higher|first page|page one|top of google|top position)\b/, 1, "ranking wording"],
   [/\b(?:affordable|cheap|lowest price|budget[- ]friendly)\b/, 1, "price wording"],
@@ -452,20 +454,29 @@ function assessSpam(record, signals = {}, extraRules = []) {
   let certain = false;
   const add = (points, reason) => { score += points; reasons.push(`${reason} (+${points})`); };
   const addBehaviour = (points, reason) => { behaviour += points; add(points, reason); };
+  // Weak signs that honest visitors sometimes show (a business name in the
+  // website field, a shop called "WhatsApp Hub"). They can mark an enquiry
+  // "[Possible spam]" and, only several together, block one.
+  let soft = 0;
+  const addSoft = (points, reason) => { soft += points; add(points, reason); };
 
   const message = normaliseForSpam(record.message);
   const text = normaliseForSpam(`${record.name} ${record.message}`);
   const emailDomain = String(record.email || "").toLowerCase().split("@")[1] || "";
   const websiteHost = hostOf(record.website);
 
-  if (signals.honeypot) { certain = true; addBehaviour(SPAM_BLOCK_SCORE, "hidden field filled in"); }
+  // Browser autofill can fill a hidden "company" field for a real person, so the
+  // hidden field alone only marks "[Possible spam]"; with pitch wording it blocks.
+  if (signals.honeypot) addBehaviour(6, "hidden field filled in");
   if (signals.tooFast) addBehaviour(5, "sent within seconds of opening the page");
   // Many real visitors never tick the check (it can show a box), so a missing
   // check alone is only a note; it still tips pitch wording into a block below.
   const noCheck = signals.turnstile === "missing" || signals.turnstile === "failed";
   if (signals.turnstile === "missing") addBehaviour(1, "no human check");
   if (signals.turnstile === "failed") addBehaviour(4, "human check failed");
-  if (signals.recentFromNetwork >= 7) { certain = true; addBehaviour(SPAM_BLOCK_SCORE, "many forms from one network this hour"); }
+  if (signals.recentFromNetwork >= 15) { certain = true; addBehaviour(SPAM_BLOCK_SCORE, "flood of forms from one network this hour"); }
+  // 7 to 14 in an hour could be an office or a mobile network sharing one address.
+  else if (signals.recentFromNetwork >= 7) addBehaviour(6, "many forms from one network this hour");
   else if (signals.recentFromNetwork >= 4) addBehaviour(3, "several forms from one network this hour");
 
   const messageDomains = Array.from(message.matchAll(DOMAIN_RE), (match) => match[1].replace(/^www\./, ""));
@@ -474,10 +485,10 @@ function assessSpam(record, signals = {}, extraRules = []) {
   if (/\b(?:t\.me|wa\.me|telegram\.me|bit\.ly|tinyurl\.com)\b|\btelegram\b/.test(message)) add(3, "messaging-app or short link");
   // Added after the 23 Dec 2026 spam "Telegram Darymarket": a messaging-app handle
   // in the name, a website field that is not an address, or a no-reply sender.
-  if (/\b(?:telegram|whats ?app|skype)\b/.test(normaliseForSpam(record.name))) add(4, "messaging app named in the name field");
+  if (/\b(?:telegram|whats ?app|skype)\b/.test(normaliseForSpam(record.name))) addSoft(4, "messaging app named in the name field");
   const websiteText = String(record.website || "").trim().toLowerCase();
-  if (websiteText && !/^(?:none|no|na|n\/a|nil|-+|not yet|no website|don'?t have)\b/.test(websiteText) && !websiteHost.includes(".")) add(2, "website field is not a web address");
-  if (/^(?:no[._-]?reply|do[._-]?not[._-]?reply|donotreply)/.test(String(record.email || "").toLowerCase())) add(3, "no-reply sender address");
+  if (websiteText && !/^(?:none|no|na|n\/a|nil|-+|not yet|no website|don'?t have)\b/.test(websiteText) && !websiteHost.includes(".")) addSoft(2, "website field is not a web address");
+  if (/^(?:no[._-]?reply|do[._-]?not[._-]?reply|donotreply)/.test(String(record.email || "").toLowerCase())) addSoft(3, "no-reply sender address");
   // A link to the sender's own website or email domain is normal; others count a little.
   const strangers = new Set(messageDomains.filter((domain) => domain !== SITE_DOMAIN && domain !== websiteHost && domain !== emailDomain
     && !/^(?:t\.me|wa\.me|telegram\.me|bit\.ly|tinyurl\.com)$/.test(domain)));
@@ -497,13 +508,14 @@ function assessSpam(record, signals = {}, extraRules = []) {
       phraseReasons.push(`phrase "${phrase.slice(0, 40)}"`);
     }
   }
-  if (phrasePoints) add(Math.min(phrasePoints, 10), `sales or spam wording: ${phraseReasons.join(", ")}`);
+  if (phrasePoints > 0) add(Math.min(phrasePoints, 10), `sales or spam wording: ${phraseReasons.join(", ")}`);
 
   // Block only on strong evidence, so a real visitor whose human check did not
   // load is never dropped for that alone: a certain sign, clear pitch wording,
   // pitch wording plus bot behaviour, or a failed check sent within seconds.
-  const content = score - behaviour;
-  const block = certain || content >= SPAM_BLOCK_SCORE || (content >= 5 && (behaviour >= 3 || noCheck)) || behaviour >= 9;
+  const content = score - behaviour - soft;
+  const block = certain || content >= SPAM_BLOCK_SCORE || (content >= 5 && behaviour >= 3) || (content >= 3 && behaviour >= 6) || (content >= 6 && noCheck)
+    || (content >= 3 && soft >= 6 && noCheck) || behaviour >= 9;
   const verdict = block ? "block" : score >= SPAM_FLAG_SCORE ? "flag" : "pass";
   return { score, verdict, reasons };
 }
