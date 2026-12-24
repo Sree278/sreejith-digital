@@ -781,8 +781,131 @@
         `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     };
 
+    /* Code step: a normal enquiry is held until the visitor confirms it with a
+       6-digit code, by email or (when switched on) by text message. */
+    const codeStep = form.querySelector("[data-code-step]");
+    let codeActive = false;
+    let codeRef = "";
+    let codeMethod = "";
+    let smsConfirmation = null;
+    let smsAuth = null;
+    let codeSource = {};
+    const codeEl = (name) => codeStep && codeStep.querySelector(`[data-code-${name}]`);
+    const codeStatus = (text, state) => {
+      const el = codeEl("status");
+      if (!el) return;
+      el.textContent = text;
+      if (state) el.dataset.state = state; else el.removeAttribute("data-state");
+    };
+    const callVerify = async (path, body) => {
+      const response = await fetch(`/api/enquiry/${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.assign({ reference: codeRef }, body)),
+      });
+      let result = null;
+      try { result = await response.json(); } catch (error) { result = null; }
+      return result || { ok: false, code: "network" };
+    };
+    const goThankYou = (counted) => {
+      store.sessionSet("sd-last-enquiry", counted ? codeRef : "");
+      store.sessionSet("sd-last-enquiry-source", JSON.stringify(codeSource));
+      window.location.href = `/thank-you/?ref=${encodeURIComponent(codeRef)}`;
+    };
+    const showCodeStep = (result, reference, payload) => {
+      codeActive = true;
+      codeRef = result.reference || reference;
+      codeSource = { form_location: payload.form_location || "", lead_page: payload.page, came_from: payload.came_from };
+      Array.from(form.children).forEach((child) => { if (child !== codeStep) child.hidden = true; });
+      codeStep.hidden = false;
+      const smsButton = codeEl("method") && codeStep.querySelector('[data-code-method="sms"]');
+      if (smsButton) smsButton.hidden = !(result.methods || []).includes("sms");
+      const heading = codeEl("heading");
+      if (heading) heading.focus();
+      if (!(result.methods || []).includes("sms")) {
+        const intro = codeEl("intro");
+        if (intro) intro.textContent = "I am emailing you a 6-digit code. Enter it below and your enquiry reaches me.";
+        chooseMethod("email");
+      }
+    };
+    async function chooseMethod(method) {
+      codeMethod = method;
+      codeStatus(method === "sms" ? "Sending the text message…" : "Sending the email…");
+      try {
+        const started = await callVerify("send-code", { method });
+        if (started.ok && started.fallback) { goThankYou(false); return; }
+        if (!started.ok) {
+          const messages = {
+            held: "Thank you. I have saved your enquiry and will review and reply to it personally.",
+            sms_limit: "Text codes are limited right now. Please use the email code instead.",
+            sms_unavailable: "Text codes are not available. Please use the email code instead.",
+            wait: "Please wait a minute before asking for another code.",
+            too_many_codes: "Too many codes were sent. Please email me directly and I will reply.",
+            network: "That did not reach the server. Please try again.",
+          };
+          if (started.code === "held") { codeStatus(messages.held, ""); window.setTimeout(() => goThankYou(false), 2500); return; }
+          codeStatus(messages[started.code] || "Something went wrong. Please try again.", "error");
+          const choose = codeEl("choose"); if (choose) choose.hidden = false;
+          return;
+        }
+        if (method === "sms") {
+          const options = await (await fetch("/api/enquiry/options")).json();
+          const base = "https://www.gstatic.com/firebasejs/10.14.1/";
+          const [{ initializeApp }, auth] = await Promise.all([import(`${base}firebase-app.js`), import(`${base}firebase-auth.js`)]);
+          smsAuth = auth.getAuth(initializeApp(options.firebase, "enquiry"));
+          const verifier = new auth.RecaptchaVerifier(smsAuth, codeStep.querySelector("[data-sms-recaptcha]") || codeStep, { size: "invisible" });
+          smsConfirmation = await auth.signInWithPhoneNumber(smsAuth, started.phone, verifier);
+          codeStatus(`A text message was sent to ${started.phone}.`, "");
+        } else {
+          codeStatus(`A code was emailed to ${started.email_hint}.`, "");
+        }
+        const choose = codeEl("choose"); if (choose) choose.hidden = true;
+        const enter = codeEl("enter"); if (enter) enter.hidden = false;
+        const help = codeEl("help");
+        if (help) help.textContent = method === "sms" ? "The text can take a minute. It comes from Google or Firebase." : "The email can take a minute. Check your spam or promotions folder.";
+        const input = codeEl("input"); if (input) input.focus();
+      } catch (error) {
+        codeStatus(method === "sms" ? "The text message could not be sent. Please use the email code instead." : "Something went wrong. Please try again.", "error");
+        const choose = codeEl("choose"); if (choose) choose.hidden = false;
+      }
+    }
+    async function submitCode() {
+      const input = codeEl("input");
+      const code = input ? String(input.value).replace(/\D/g, "") : "";
+      if (code.length !== 6) { codeStatus("Please enter the 6-digit code.", "error"); return; }
+      codeStatus("Checking…");
+      try {
+        let body;
+        if (codeMethod === "sms") {
+          if (!smsConfirmation) { codeStatus("Please ask for a new code.", "error"); return; }
+          const credential = await smsConfirmation.confirm(code);
+          body = { method: "sms", id_token: await credential.user.getIdToken() };
+        } else {
+          body = { method: "email", code };
+        }
+        const result = await callVerify("verify", body);
+        if (result.ok && result.delivered) { sent = true; goThankYou(true); return; }
+        const messages = {
+          wrong_code: "That code is not right. Please check it and try again.",
+          code_expired: "That code has expired. Please ask for a new one.",
+          too_many_tries: "Too many wrong tries. Please ask for a new code.",
+          send_failed: "Your code is right but the enquiry could not be sent. Please try again in a moment.",
+        };
+        codeStatus(messages[result.code] || "Something went wrong. Please try again.", "error");
+      } catch (error) {
+        codeStatus("That code is not right or has expired. Please check it or ask for a new one.", "error");
+      }
+    }
+    if (codeStep) {
+      codeStep.querySelectorAll("[data-code-method]").forEach((button) => button.addEventListener("click", () => chooseMethod(button.getAttribute("data-code-method"))));
+      const submitBtn = codeEl("submit"); if (submitBtn) submitBtn.addEventListener("click", submitCode);
+      const resendBtn = codeEl("resend");
+      if (resendBtn) resendBtn.addEventListener("click", () => chooseMethod(codeMethod || "email"));
+    }
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (codeActive) { submitCode(); return; }
       if (!form.reportValidity()) {
         setStatus("Please complete the required fields before sending.", "error");
         return;
@@ -826,6 +949,10 @@
         });
         let result = null;
         try { result = await response.json(); } catch (error) { result = null; }
+        if (response.ok && result && result.ok && result.verify && codeStep) {
+          showCodeStep(result, reference, payload);
+          return;
+        }
         if (response.ok && result && result.ok) {
           sent = true;
           const ref = result.reference || reference;

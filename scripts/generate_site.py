@@ -21,7 +21,7 @@ BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
-PRIVACY_UPDATED = "2026-12-12"
+PRIVACY_UPDATED = "2026-12-24"
 SITE_UPDATED = "2026-12-05"
 SITE_VERSION = "2026-12-24.3"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
@@ -4028,17 +4028,43 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     <div class="field">
       <label for="website">Website{star if website_required else ""}</label>
       <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300"{website_keys}{" required" if website_required else ""}>
+    </div>
+    <div class="field field--full">
+      <label for="phone">Phone or WhatsApp (optional)</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+91 98765 43210" aria-describedby="phone-note">
+      <p class="form-note" id="phone-note">Add it if you would like me to talk you through what I find on a short call or WhatsApp message, which is quicker than a long email thread. I use it only to reply to this enquiry.</p>
     </div>{fields_end}
   <label class="checkbox-field">
     <input type="checkbox" name="consent" value="yes" required>
-    <span>I agree that {e(SITE_NAME)} may use these details to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>
+    <span>I agree that {e(SITE_NAME)} may use these details, including my phone number if I add one, to reply to my enquiry. See the <a href="/privacy/">privacy policy</a>.</span>
   </label>
   {f'<div class="form-turnstile" data-turnstile-slot data-turnstile-key="{e(TURNSTILE_SITE_KEY)}"></div>' if TURNSTILE_SITE_KEY else ""}
   <div class="form-actions">
     <button class="btn btn--primary" type="submit">{e(submit_label)} <span aria-hidden="true">→</span></button>
-    <p class="form-note">I read every enquiry myself and usually reply within one business day.</p>
+    <p class="form-note">I read every enquiry myself and usually reply within one business day. Before it reaches me, you confirm it with a short code sent to your email.</p>
   </div>
   <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+  <div class="code-step" data-code-step hidden>
+    <h3 tabindex="-1" data-code-heading>One last step: confirm it is you</h3>
+    <p data-code-intro>Choose how to get a 6-digit code. Your enquiry reaches me as soon as you enter it.</p>
+    <div class="code-step__choose" data-code-choose>
+      <button class="btn btn--primary" type="button" data-code-method="email">Email me a code</button>
+      <button class="btn btn--secondary" type="button" data-code-method="sms" hidden>Text me a code</button>
+    </div>
+    <div class="code-step__enter" data-code-enter hidden>
+      <div class="field">
+        <label for="code-input">6-digit code</label>
+        <input id="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" data-code-input>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary" type="button" data-code-submit>Confirm and send my enquiry</button>
+        <button class="btn btn--secondary" type="button" data-code-resend>Send the code again</button>
+      </div>
+      <p class="form-note" data-code-help>The email can take a minute. Check your spam or promotions folder.</p>
+    </div>
+    <p class="form-status" data-code-status role="status" aria-live="polite"></p>
+    <div data-sms-recaptcha></div>
+  </div>
 </form>
 <noscript><p class="form-note">If the form does not send, email <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a> with your website and goal.</p></noscript>'''
 
@@ -6691,6 +6717,7 @@ def privacy_page() -> None:
       <h2>Information you send</h2>
       <p>The enquiry and free-review forms ask for your name, email, website, the service you need and a service fee budget range. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
       <p>The contact page can show my phone number after you enter an email address. That address is checked for validity (including a DNS lookup of its domain), your number is checked for format, and a notice of the request, with your email address and number, is sent to my inbox so I can follow up. It is not used for marketing and is deleted with other enquiries.</p>
+      <p>The forms have an optional phone or WhatsApp box. If you add a number, it is sent with your enquiry and used only to reply to it. Before an enquiry reaches my inbox, you confirm it with a 6-digit code. The code is emailed to you through Brevo, the email service this site uses, or, if you choose it and it is switched on, sent as a text message by Google Firebase Authentication to the number you entered. Until you enter the code, your enquiry is stored on this site’s Cloudflare storage; if you never confirm it, I may still receive a daily summary of such enquiries so a real enquiry is not lost, and they are deleted after 30 days. If the code service is unavailable, the enquiry is delivered to me marked as not confirmed. Text messages are limited per number, per network and per day to prevent abuse.</p>
       <p>With each form, the site also sends the page you sent it from, the page or website you came from, the first page you opened on this visit, the website that sent you there (for example, a search engine’s name) and any campaign name in that link, so I know which search or link led to your enquiry. Until you send a form, these details stay in your browser tab and are not sent anywhere. Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
       <h2>Spam protection</h2>
       <p>To stop automated spam and sales pitches, the forms use Cloudflare Turnstile, a check that usually runs invisibly when you start filling in a form and only sometimes asks you to tick a box. Turnstile processes technical signals from your browser, such as your IP address and browser characteristics, only to tell people from automated programs; Cloudflare states that it is not used for advertising and sets no advertising cookies. The site also checks each submission for signs of automated spam, such as links, sales wording or many forms from one network in a short time. Submissions that are clearly spam are not delivered; they are kept for up to 30 days so a real enquiry stopped by mistake can be found, then deleted automatically. The count of forms from one network is kept for two hours as a one-way code, never as the IP address itself.</p>

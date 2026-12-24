@@ -345,3 +345,23 @@ How it works is in PROJECT-LOG.md X29. Day to day:
 - **A real enquiry was blocked:** copy its details from the KV entry and reply. If a phrase caused it, tell Claude which one so the rule can be relaxed.
 - **New spam got through:** add a phrase without a code change. In the same KV namespace, create or edit key `spam:phrases` with a JSON list, for example `[{"pattern":"guest post offer","weight":8}]`. Weight 8 blocks on its own; 3 tags it "[Possible spam]".
 - **Turn the human check off in an emergency:** delete the `TURNSTILE_SECRET` secret (the check then stops counting); full rollback is reverting the PR.
+
+
+## Enquiry verification (email code, optional SMS code)
+
+A normal enquiry is held until the visitor confirms it with a 6-digit code by email (Brevo, already set up) or by text message (Firebase, optional). It then reaches the inbox marked `[Verified email]` or `[Verified phone]`. Unconfirmed enquiries are kept 30 days and listed in one daily email `[Unverified] …` (only when there are any). If Brevo is down or its daily limit is reached, the enquiry is delivered at once marked `[Not verified]`.
+
+**Email codes need nothing new**: they use `BREVO_API_KEY`, `VERIFY_FROM`, `VERIFY_SECRET` and `CONTACT_KV`. Optional variable `ENQUIRY_EMAIL_DAILY_CAP` (default 100; Brevo's free plan allows 300 a day, shared with the phone reveal).
+
+**Text codes stay hidden until all four Firebase values exist.** Steps for Sree:
+1. Go to https://console.firebase.google.com and create a project (any name, Analytics off).
+2. Build → Authentication → Get started → Sign-in method → turn on **Phone**.
+3. Project settings → upgrade the project to the Blaze (pay as you go) plan and add a payment card. Phone sign-in beyond the free tier needs it. Set a budget alert in Google Cloud Billing (for example ₹500).
+4. Authentication → Settings → **SMS region policy**: choose "Allow" and tick only the countries you want. Keep this in step with `SMS_COUNTRIES` below. This is the real safety net, because Firebase sends texts from the visitor's browser.
+5. Authentication → Settings → **Authorized domains**: make sure `sreejithdigital.com` is listed.
+6. Project settings → General → Your apps → add a **Web app**. Copy `apiKey`, `authDomain`, `projectId` and `appId` from the config shown.
+7. Cloudflare dashboard → Workers → sreejith-digital → Settings → Variables and Secrets. Add as plain variables: `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID`. Never paste them into chat or this repository.
+8. Same place, optional variables: `SMS_COUNTRIES` (calling codes, comma separated, default `91`; Gulf example `91,971,966,974,965,968,973`), `SMS_PER_NUMBER_DAY` (default 3), `SMS_PER_NETWORK_DAY` (default 5), `SMS_DAILY_CAP` (default 20 texts a day for the whole site).
+9. Test with your own phone, then check the Firebase usage page and Billing after a week.
+
+Limits the Worker applies before the browser may ask Firebase to send a text: per number, per network, per day, allowed countries. A person bypassing the site and calling Firebase directly is stopped only by Firebase's own region policy and quota, so steps 3 and 4 matter.
