@@ -933,3 +933,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Where:** `scripts/generate_site.py` (`SEO_PRICED_SERVICES`, `UNPRICED_SERVICES`, `SERVICE_FORM_TEXT`, `unpriced_service_note`, `service_form`, `INDUSTRY_PROOF_NOTE`, `industry_closing`, `SITE_VERSION`), regenerated `public/`.
 - **Evidence:** generator run, 61 indexable pages (unchanged); `node --test tests/measurement.test.mjs` 30 of 30; regression gate against main's build changed only the 9 service and 5 industry pages (headings, links, forms, word count up 30 to 80%, intended). Titles, descriptions, canonicals and schema unchanged. Not verified on the live site.
 - **Open:** After deploy, live check one service and one industry form (send an INTERNAL TEST). Watch Search Console for the service pages; the extra copy is on the page only, no keyword change.
+
+### X39. Mindtech Search Console averages added, Kerala proof line corrected (release 2026-12-24.2)
+- **What:** The Mindtech case study gains a table of seven commercial terms with Google Search Console average positions for 24 Nov to 21 Dec 2026, labelled as four-week averages and kept apart from the one-day checks of 6 and 30 November. Brand searches are left out. The Kerala Kochi and Thrissur offer line now says the Chennai and Delhi results are for other cities, not Kerala searches, and that they averaged 9 to 11 (page 1 to 2) in Search Console.
+- **Why:** Sree, 24 Dec 2026, asked for Mindtech's Google rankings as client proof. Check found Mindtech is Bengaluru-headquartered; its own site lists Kerala among project states but gives no Kerala origin, so no "Kerala-based" wording was added. No ranking query names a Kerala place.
+- **When:** 24 Dec 2026, not yet merged. Stacked on PR 87 (same file).
+- **Where:** `scripts/generate_site.py` (`SC_AVERAGES`, `search_console_block`, Kerala city offer line, `SITE_VERSION`), regenerated `public/`.
+- **How:** Search Console data for sc-domain:mindtechsolutions.co.in via OpenSEO (first-party). Average positions rounded as reported.
+- **Evidence:** generator run, 61 pages; `node --test tests/measurement.test.mjs` 30 of 30. Not verified: a live Google check today (rank tool out of credits).
+- **Open:** Live Google check of the seven terms with date and location; owner to confirm Mindtech's Kerala origin before any Kerala claim; Search Console shows country, not state, so Kerala searches cannot be isolated.

@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-24.1"
+SITE_VERSION = "2026-12-24.2"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -291,6 +291,40 @@ NOVEMBER_MEP_CHECK = (
     "For “MEP contractors in Hyderabad”, the page was absent on the first check and #7 on the second. "
     "These positions count organic web results, excluding ads and Maps."
 )
+# Google Search Console averages for the client's own property, 24 Nov to 21 Dec 2026.
+# Averages over four weeks, not one-day checks, so they are not compared with the 6 November snapshot.
+SC_WINDOW = "24 November to 21 December 2026"
+SC_AVERAGES = [
+    ("MEP company in Bangalore", "3.9"),
+    ("MEP companies in Bangalore", "5.2"),
+    ("MEP companies in Hyderabad", "6.5"),
+    ("Fire fighting contractors in Bangalore", "8.9"),
+    ("MEP companies in Chennai", "9.2"),
+    ("MEP contractors in Delhi", "10.6"),
+    ("HVAC contractors in Hyderabad", "11.4"),
+]
+SC_NOTE = (
+    f"Google Search Console average positions for Mindtech’s own site, {SC_WINDOW}. "
+    "An average over four weeks, so it is not the same measure as the one-day checks above. "
+    "Positions near 10 move between page 1 and page 2."
+)
+
+
+def search_console_block() -> str:
+    rows = "".join(
+        f'<tr><td>{e(term)}</td><td class="num">{pos}</td></tr>' for term, pos in SC_AVERAGES
+    )
+    return f'''<h3>Search Console averages, {e(SC_WINDOW)}</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">{e(SC_NOTE)}</caption>
+          <thead><tr><th scope="col">Search term</th><th scope="col" class="num">Average position</th></tr></thead>
+          <tbody>{rows}</tbody>
+        </table>
+      </div>
+      <p class="table-note">{e(SC_NOTE)} Searches for the company’s own name are left out because they show brand awareness, not new buyers.</p>'''
+
+
 CLIENT_NOT_YET = [
     "Electrical contractor (Bengaluru)",
     "AC / HVAC AMC (Bengaluru)",
@@ -5268,7 +5302,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
         offer_html = f'''<div class="prose"><h2>{e(heading)}</h2><p>{e(description)}</p>
     <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
     <p><a href="#review-form">Get a free written SEO review →</a></p>
-    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” respectively in a Google India check from Kerala. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
+    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” in a Google India check from Kerala; Search Console averages for 24 November to 21 December 2026 were between 9 and 11, so treat those as page 1 to 2. These are results for Mindtech in other cities, not Kerala searches. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
     main = f'''{page_hero(
         path=path,
         eyebrow=f"{state_label} · {label}{aka}",
@@ -6289,6 +6323,7 @@ def case_study_page(study: dict) -> None:
       <p>For “HVAC contractors Bangalore”, Mindtech was outside the first page of organic results in the same check. For a contractor selling several trades, I check each service separately so we can see which pages still need work.</p>
       <h3>City searches on 30 November 2026</h3>
       <p>{e(NOVEMBER_MEP_CHECK)} The same Chennai page also appeared at #6 for “MEP companies in Chennai”.</p>
+      {search_console_block()}
       <h3>Google AI Overview, {e(AI_CITATION_DATE)}</h3>
       <p>A logged-out Google search for “MEP contractors in India” showed an AI Overview listing five “Top Pan-India MEP Contractors”: Sterling and Wilson, Blue Star, UMPESL (Voltas), L&amp;T Construction — and Mindtech Solutions, with a citation link to its website. The description Google generated matched services, sectors and India-wide coverage stated on the site. That similarity does not establish what sources Google used or why it cited the site.</p>
     </div>
