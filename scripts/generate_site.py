@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-24.2"
+SITE_VERSION = "2026-12-24.3"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -5302,7 +5302,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
         offer_html = f'''<div class="prose"><h2>{e(heading)}</h2><p>{e(description)}</p>
     <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
     <p><a href="#review-form">Get a free written SEO review →</a></p>
-    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” in a Google India check from Kerala; Search Console averages for 24 November to 21 December 2026 were between 9 and 11, so treat those as page 1 to 2. These are results for Mindtech in other cities, not Kerala searches. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
+    <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” in a Google India check from Kerala; Search Console averages for 24 November to 21 December 2026 were 9.2 for “MEP companies in Chennai” (a different search from the one checked on 30 November) and 10.6 for “MEP contractors in Delhi”, so treat those as page 1 to 2. These are results for Mindtech in other cities, not Kerala searches. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
     main = f'''{page_hero(
         path=path,
         eyebrow=f"{state_label} · {label}{aka}",
