@@ -480,7 +480,9 @@ const realSpam = [
   { name: "Andrewvoile", email: "no.reply.example@gmail.com", website: "https://www.no-site.com", message: "Hi! Your message, like this one, can be submitted through a contact form on millions of sites. Free trial. $59 per one million messages. Telegram t.me/example WhatsApp wa.me/123" },
 ];
 
+const spam23Dec = { name: "Telegram Darymarket", email: "darymarket@example.com", website: "Darymarket", message: "Message me on Telegram Darymarket" };
 const realEnquiries = [
+  { name: "Meera", email: "meera.k@example.com", website: "none", service: "Not sure yet", budget: "Not sure yet", message: "" },
   { name: "Anitha Menon", email: "anitha@example.com", website: "thrissurtextiles.in", message: "We are a textile shop in Thrissur. We want to rank higher on Google for saree shops near me. Can you send me a quote for local SEO?" },
   { name: "Rahul K", email: "rahul@example.com", message: "My site is not ranking after the redesign last month. Traffic dropped by half. Can we talk this week?" },
   { name: "Priya S", email: "priya@example.com", website: "https://www.coimbatorepumps.com", message: "We are a manufacturing company in Coimbatore with a WordPress site. Looking for an SEO consultant for 6 months. What does it cost?" },
@@ -498,6 +500,13 @@ test("spam check blocks the real pitches the site received, quietly and without 
   const blocked = [...kv.keys()].filter((key) => key.startsWith("spam:SD-"));
   assert.ok(blocked.length >= 4, `expected at least 4 blocked, got ${blocked.length}`);
   assert.ok(sent.length <= realSpam.length - blocked.length);
+});
+
+test("the 23 Dec Telegram spam is blocked, and a bare enquiry with no message still counts", async () => {
+  const { submit, kv } = spamWorker({ TURNSTILE_SECRET: "test-secret" });
+  const result = await submit(spam23Dec);
+  assert.equal(result.delivered, undefined);
+  assert.equal([...kv.keys()].filter((key) => key.startsWith("spam:SD-")).length, 1);
 });
 
 test("spam check delivers real enquiries as leads, even ones that mention ranking or a quote", async () => {

@@ -472,6 +472,12 @@ function assessSpam(record, signals = {}, extraRules = []) {
   if ([emailDomain, websiteHost, ...messageDomains].some(imitatesOwnDomain)) { certain = true; add(8, "address or link imitates this site's name"); }
   if (message.includes(SITE_DOMAIN) || OWN_NAME_RE.test(String(record.name || ""))) add(2, "mentions this site's own address");
   if (/\b(?:t\.me|wa\.me|telegram\.me|bit\.ly|tinyurl\.com)\b|\btelegram\b/.test(message)) add(3, "messaging-app or short link");
+  // Added after the 23 Dec 2026 spam "Telegram Darymarket": a messaging-app handle
+  // in the name, a website field that is not an address, or a no-reply sender.
+  if (/\b(?:telegram|whats ?app|skype)\b/.test(normaliseForSpam(record.name))) add(4, "messaging app named in the name field");
+  const websiteText = String(record.website || "").trim().toLowerCase();
+  if (websiteText && !/^(?:none|no|na|n\/a|nil|-+|not yet|no website|don'?t have)\b/.test(websiteText) && !websiteHost.includes(".")) add(2, "website field is not a web address");
+  if (/^(?:no[._-]?reply|do[._-]?not[._-]?reply|donotreply)/.test(String(record.email || "").toLowerCase())) add(3, "no-reply sender address");
   // A link to the sender's own website or email domain is normal; others count a little.
   const strangers = new Set(messageDomains.filter((domain) => domain !== SITE_DOMAIN && domain !== websiteHost && domain !== emailDomain
     && !/^(?:t\.me|wa\.me|telegram\.me|bit\.ly|tinyurl\.com)$/.test(domain)));
