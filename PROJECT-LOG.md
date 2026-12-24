@@ -950,3 +950,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Where:** `scripts/generate_site.py` (Kerala city offer line, `SITE_VERSION`), regenerated `public/`.
 - **Evidence:** generator run, 61 pages; `node --test tests/measurement.test.mjs` 30 of 30.
 - **Open:** None for this wording; live Google check still pending.
+
+### X41. Incomplete enquiries refused even when the hidden field is filled (PR pending)
+- **What:** The name, email and consent checks in `handleEnquiry` no longer skip when the hidden `company_url` field is filled. An enquiry missing a name, with a malformed email or without consent is refused (422) every time. A filled hidden field with complete details still reaches the owner, marked "[Possible spam]".
+- **Why:** Review finding on PR #86 (Codex), confirmed in the code: after #86 turned the hidden field into a flag, the old skip let incomplete enquiries be stored and emailed. Reported by the coordinator, 24 Dec.
+- **When:** 24 Dec 2026, not yet merged.
+- **Where:** `worker/index.js` (`handleEnquiry`), `tests/measurement.test.mjs`.
+- **How:** Removed the skip; added a test with three bad variants and one valid autofill case.
+- **Evidence:** `node --test tests/measurement.test.mjs`: `node --test` 31 of 31.
+- **Open:** None.

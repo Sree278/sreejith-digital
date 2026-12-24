@@ -610,10 +610,9 @@ async function handleEnquiry(request, env) {
 
   const consent = String(fields.consent || "").toLowerCase();
   if (!clean.name || !EMAIL_RE.test(clean.email) || !["yes", "on", "true"].includes(consent)) {
-    // A filled hidden field still gets the quiet decoy answer below.
-    if (String(fields.company_url || "").trim() === "") {
-      return respond(wantsJson, { ok: false, code: "invalid" }, 422);
-    }
+    // Incomplete details are always refused, even when the hidden field is
+    // filled: that field now only flags an enquiry (browser autofill can fill it).
+    return respond(wantsJson, { ok: false, code: "invalid" }, 422);
   }
 
   const record = { ...clean, reference, received_at: new Date().toISOString() };
