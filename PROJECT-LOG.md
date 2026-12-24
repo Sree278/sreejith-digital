@@ -82,6 +82,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X10 | 5 Dec, 11:48 UTC | Warm paper and serif redesign | Shared templates, ruled services, dated home proof and regression gate | PR #56, proposed release 2026-12-05.4 | Open for review |
 | X11 | 5 Dec, 12:22 UTC | Full tap target audit | 44px minimum for links and controls on 55 generated routes | PR #57, proposed release 2026-12-05.5 | Open for review |
 | X35 | 19 Dec | Kerala search split with DotMiracle | Kerala hub retargeted from "SEO expert in Kerala" to SEO freelancer / freelance SEO consultant in Kerala | PR #83, release 2026-12-19.1 | Done |
+| X37 | 24 Dec | Verify enquiries by code | Email code (SMS ready, off until Firebase set up), optional phone box, daily summary of unconfirmed | PR pending | In review |
 | X37 | 23 Dec | Calicut "digital marketer" page | New page for the competitor's top-earning Calicut search; Calicut SEO page keeps "freelance SEO expert" | Open PR, release 2026-12-23.1 | Open for review |
 
 ---
@@ -959,3 +960,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** Removed the skip; added a test with three bad variants and one valid autofill case.
 - **Evidence:** `node --test tests/measurement.test.mjs`: `node --test` 31 of 31.
 - **Open:** None.
+
+### X37. Verify enquiries by email or SMS code (PR pending)
+- **What:** The enquiry forms now hold a normal enquiry until the visitor confirms it with a 6-digit code, by email or by SMS (SMS hidden until Firebase is configured). Verified enquiries reach the inbox marked `[Verified email]` / `[Verified phone]`. Optional "Phone or WhatsApp" box with an honest reason to fill it in. Unconfirmed enquiries are stored 30 days and summarised in one daily email; if Brevo is down or capped, the enquiry is delivered marked `[Not verified]`. Lead conversion is counted only after verification. Privacy policy updated.
+- **Why:** Owner (Sree) wants only genuine leads in the inbox; SMS and email both offered, either one mandatory (24 Dec 2026). Replaces the earlier Firebase-SMS-only idea. PR #84 (link confirmation after delivery) does not keep the inbox clean, so this is built on current `main` instead; #84 would conflict and should be closed or reduced to its UTM fields.
+- **When:** 24 Dec 2026, proposed for review.
+- **Where:** `worker/index.js`, `public/assets/js/main.js`, `scripts/generate_site.py`, `public/assets/css/styles.css`, `wrangler.toml` (daily cron), `tests/enquiry-verification.test.mjs`, `DEPLOYMENT.md`.
+- **How:** Spam scoring and required fields from #86/#90 untouched; only `pass` verdicts, human-checked, enter the code step. Code mails contain only the code (no link, no visitor text). Limits: 5 tries per code, 3 mails per enquiry, 60 s gap, one address per 10 min, 5 codes per network per hour, daily cap; SMS per number, network, day and allowed countries. Over an abuse limit an enquiry is kept for the digest, not lost. SMS uses Firebase phone sign-in; the Worker checks Google's signature, project, expiry and the phone number on the token.
+- **Evidence:** `node --test tests/*.mjs` 42 of 42 with mocked bindings. Live Brevo, Firebase, Turnstile not verified.
+- **Open:** Owner to create Firebase project (steps in DEPLOYMENT.md) and choose SMS countries; test with real mailbox and phone after deploy; confirm Brevo plan limit in its dashboard (published free plan: 300 a day).

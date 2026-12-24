@@ -23,14 +23,17 @@ import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY_BYTES = 20000;
 const MIN_FILL_MS = 4000;
-const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
+const LIMITS = { name: 100, email: 200, website: 300, phone: 30, service: 120, budget: 120, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/enquiry") {
-      return handleEnquiry(request, env);
+      return handleEnquiry(request, env, ctx);
+    }
+    if (url.pathname.startsWith("/api/enquiry/")) {
+      return handleVerification(request, env, ctx, url.pathname.slice("/api/enquiry/".length));
     }
     if (url.pathname === "/api/contact") {
       return handleContactReveal(request, env, ctx);
@@ -42,6 +45,10 @@ export default {
       return json({ ok: false, code: "not_found" }, 404);
     }
     return env.ASSETS.fetch(request);
+  },
+  // Daily summary of enquiries that were never verified (cron in wrangler.toml).
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendUnverifiedDigest(env));
   },
 };
 
@@ -579,7 +586,7 @@ function isInternalTest(record) {
   return /\binternal (?:qa|test)\b/i.test(`${record.name} ${record.message}`);
 }
 
-async function handleEnquiry(request, env) {
+async function handleEnquiry(request, env, ctx) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { Allow: "POST, OPTIONS" } });
   }
@@ -606,7 +613,9 @@ async function handleEnquiry(request, env) {
     clean[key] = String(fields[key] ?? "").replace(/\r\n?/g, "\n").trim().slice(0, limit);
   }
 
-  const reference = /^SD-[0-9]{8}-[A-Z0-9]{6}$/.test(clean.reference) ? clean.reference : makeReference();
+  let reference = /^SD-[0-9]{8}-[A-Z0-9]{6}$/.test(clean.reference) ? clean.reference : makeReference();
+  // The phone number is optional. Keep it only if it is a usable number.
+  clean.phone = clean.phone ? normaliseVisitorPhone(clean.phone) || "" : "";
 
   const consent = String(fields.consent || "").toLowerCase();
   if (!clean.name || !EMAIL_RE.test(clean.email) || !["yes", "on", "true"].includes(consent)) {
@@ -651,6 +660,22 @@ async function handleEnquiry(request, env) {
     return respond(wantsJson, { ok: false, code: "not_configured", reference }, 503);
   }
 
+  // Normal, human-checked enquiries must be verified (email code or SMS code)
+  // before they reach the inbox. Flagged, test and unconfigured cases skip it.
+  if (assessment.verdict === "pass" && !record.test && !wantsJson) {
+    record.verification = "not verified"; // plain HTML post: no way to enter a code
+  } else if (assessment.verdict === "pass" && !record.test && emailCodesConfigured(env)) {
+    const stored = await holdForVerification(env, record, signals.turnstile, ip);
+    if (stored === "pending") {
+      return respond(wantsJson, { ok: true, verify: true, reference: record.reference, methods: verificationMethods(env, record), email_hint: maskEmail(record.email) }, 200);
+    }
+    if (stored === "held") {
+      return respond(wantsJson, { ok: true, held: true, reference: record.reference, review: true }, 200);
+    }
+    // "unavailable": fall through and deliver, marked as not verified.
+    record.verification = "not verified";
+  }
+
   try {
     const message = buildMessage(env.ENQUIRY_FROM, env.ENQUIRY_TO, record);
     await env.ENQUIRY_EMAIL.send(new EmailMessage(env.ENQUIRY_FROM, env.ENQUIRY_TO, message));
@@ -660,10 +685,365 @@ async function handleEnquiry(request, env) {
 
   // Only a delivered enquiry that passed the spam check may be measured as a
   // lead. Blocked, flagged and test submissions return ok without the marker.
-  if (assessment.verdict === "flag" || record.test) {
+  if (assessment.verdict === "flag" || record.test || record.verification === "not verified") {
     return respond(wantsJson, { ok: true, reference, review: true }, 200);
   }
   return respond(wantsJson, { ok: true, delivered: true, reference }, 200);
+}
+
+/* ---------------------------------------------------------------------
+   Enquiry verification. A normal enquiry is held in KV (30 days) until the
+   visitor proves a real inbox (6-digit code by email, Brevo) or a real phone
+   (SMS code through Firebase Authentication). One of the two is required.
+   Nothing is lost: enquiries never verified are summarised once a day by
+   sendUnverifiedDigest(), and if a code service is down the enquiry is
+   delivered at once, marked "[Not verified]".
+   --------------------------------------------------------------------- */
+const PENDING_KEEP_SECONDS = 30 * 24 * 60 * 60;
+const CODE_TTL_MS = 15 * 60 * 1000;
+const MAX_CODE_TRIES = 5;
+const MAX_EMAIL_SENDS = 3;
+const RESEND_GAP_MS = 60 * 1000;
+const DEFAULT_EMAIL_DAILY_CAP = 100; // Brevo free plan allows 300 a day, shared with the phone reveal
+const DEFAULT_SMS_DAILY_CAP = 20;
+const DEFAULT_SMS_PER_NUMBER_DAY = 3;
+const DEFAULT_SMS_PER_NETWORK_DAY = 5;
+const DEFAULT_SMS_COUNTRIES = "91";   // calling codes, comma separated, set SMS_COUNTRIES in Cloudflare
+const pendingKey = (reference) => `enqv:pending:${reference}`;
+const dayStamp = () => new Date().toISOString().slice(0, 10);
+
+function emailCodesConfigured(env) {
+  return Boolean(env.CONTACT_KV && env.BREVO_API_KEY && env.VERIFY_FROM && env.VERIFY_SECRET);
+}
+
+function smsConfigured(env) {
+  return Boolean(env.CONTACT_KV && env.FIREBASE_PROJECT_ID && env.FIREBASE_API_KEY && env.FIREBASE_AUTH_DOMAIN && env.FIREBASE_APP_ID);
+}
+
+function smsCountries(env) {
+  return String(env.SMS_COUNTRIES || DEFAULT_SMS_COUNTRIES).split(",").map((code) => code.replace(/\D/g, "")).filter(Boolean);
+}
+
+function phoneCountryAllowed(env, phone) {
+  const digits = String(phone || "").replace(/^\+/, "");
+  return smsCountries(env).some((code) => digits.startsWith(code));
+}
+
+function verificationMethods(env, record) {
+  const methods = [];
+  if (emailCodesConfigured(env)) methods.push("email");
+  if (smsConfigured(env) && record.phone && phoneCountryAllowed(env, record.phone)) methods.push("sms");
+  return methods;
+}
+
+function maskEmail(email) {
+  const [user, domain] = String(email).split("@");
+  return `${user.slice(0, 2)}${"*".repeat(Math.max(1, Math.min(user.length - 2, 6)))}@${domain}`;
+}
+
+function verificationLine(record) {
+  if (record.verification === "email") return "email code confirmed by the visitor";
+  if (record.verification === "phone") return `phone confirmed by SMS code (${record.phone})`;
+  if (record.verification === "not verified") return "NOT verified (code service unavailable or no code entered)";
+  return "not required";
+}
+
+async function networkHash(request, tag) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  return (await hashText(`${ip}|${tag}`)).slice(0, 24);
+}
+
+async function hashText(text) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function bumpCounter(env, key, ttlSeconds) {
+  const value = (Number(await env.CONTACT_KV.get(key)) || 0) + 1;
+  await env.CONTACT_KV.put(key, String(value), { expirationTtl: ttlSeconds });
+  return value;
+}
+
+// Stores the enquiry until verified. Returns "pending", "held" or "unavailable".
+async function holdForVerification(env, record, turnstile, ip) {
+  if (!emailCodesConfigured(env)) return "unavailable";
+  try {
+    if (await env.CONTACT_KV.get(pendingKey(record.reference))) record.reference = makeReference();
+    const entry = {
+      record, state: "pending", created: Date.now(), turnstile,
+      emailSends: 0, lastSend: 0, tries: 0, digested: false,
+    };
+    // Visitors whose human check failed or was missing never trigger a code.
+    if (!["passed", "unchecked", "off"].includes(turnstile)) entry.held = true;
+    await env.CONTACT_KV.put(pendingKey(record.reference), JSON.stringify(entry), { expirationTtl: PENDING_KEEP_SECONDS });
+    return entry.held ? "held" : "pending";
+  } catch (error) {
+    return "unavailable";
+  }
+}
+
+async function loadPending(env, reference) {
+  if (!env.CONTACT_KV || !/^SD-[0-9]{8}-[A-Z0-9]{6}$/.test(String(reference || ""))) return null;
+  const entry = await env.CONTACT_KV.get(pendingKey(reference), "json");
+  if (!entry || entry.state !== "pending") return null;
+  return entry;
+}
+
+async function savePending(env, entry) {
+  await env.CONTACT_KV.put(pendingKey(entry.record.reference), JSON.stringify(entry), { expirationTtl: PENDING_KEEP_SECONDS });
+}
+
+async function deliverRecord(env, record) {
+  const message = buildMessage(env.ENQUIRY_FROM, env.ENQUIRY_TO, record);
+  await env.ENQUIRY_EMAIL.send(new EmailMessage(env.ENQUIRY_FROM, env.ENQUIRY_TO, message));
+}
+
+async function readJsonBody(request) {
+  const raw = await request.text();
+  if (raw.length > 4000) return null;
+  try {
+    const body = JSON.parse(raw);
+    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+async function handleVerification(request, env, ctx, action) {
+  if (action === "options") {
+    if (request.method !== "GET") return json({ ok: false, code: "method_not_allowed" }, 405);
+    const sms = smsConfigured(env);
+    return json({
+      ok: true, email: emailCodesConfigured(env), sms,
+      firebase: sms ? { apiKey: env.FIREBASE_API_KEY, authDomain: env.FIREBASE_AUTH_DOMAIN, projectId: env.FIREBASE_PROJECT_ID, appId: env.FIREBASE_APP_ID } : null,
+    }, 200, { "Cache-Control": "no-store" });
+  }
+  if (request.method !== "POST") return json({ ok: false, code: "method_not_allowed" }, 405, { Allow: "POST" });
+  const body = await readJsonBody(request);
+  if (!body) return json({ ok: false, code: "bad_request" }, 400);
+  const entry = await loadPending(env, body.reference).catch(() => null);
+  if (!entry) return json({ ok: false, code: "not_found" }, 404);
+  if (entry.held) return json({ ok: false, code: "held" }, 403);
+  if (Date.now() - entry.created > 24 * 60 * 60 * 1000) return json({ ok: false, code: "expired" }, 410);
+
+  if (action === "send-code") {
+    if (body.method === "sms") return startSms(request, env, entry);
+    return sendEmailCode(request, env, entry);
+  }
+  if (action === "verify") {
+    return body.method === "sms" ? verifySms(env, entry, String(body.id_token || "")) : verifyEmailCode(env, entry, String(body.code || ""));
+  }
+  return json({ ok: false, code: "not_found" }, 404);
+}
+
+async function fallbackDeliver(env, entry) {
+  entry.record.verification = "not verified";
+  try {
+    await deliverRecord(env, entry.record);
+  } catch (error) {
+    return json({ ok: false, code: "send_failed", reference: entry.record.reference }, 502);
+  }
+  entry.state = "delivered-unverified";
+  await savePending(env, entry).catch(() => {});
+  return json({ ok: true, fallback: true, reference: entry.record.reference, review: true });
+}
+
+async function sendEmailCode(request, env, entry) {
+  if (!emailCodesConfigured(env)) return fallbackDeliver(env, entry);
+  const now = Date.now();
+  if (entry.emailSends >= MAX_EMAIL_SENDS) return json({ ok: false, code: "too_many_codes" }, 429);
+  if (now - entry.lastSend < RESEND_GAP_MS) return json({ ok: false, code: "wait", retry_after: Math.ceil((RESEND_GAP_MS - (now - entry.lastSend)) / 1000) }, 429);
+  // Abuse limits: one address cannot be mailed from many different enquiries,
+  // and one network can only ask for a few codes an hour. Over a limit, the
+  // enquiry is kept and summarised, never lost.
+  const emailKey = `enqv:email:${(await hashText(entry.record.email.toLowerCase())).slice(0, 24)}`;
+  const owner = await env.CONTACT_KV.get(emailKey);
+  const ipKey = `enqv:ip:${await networkHash(request, "code")}:${new Date().toISOString().slice(0, 13)}`;
+  const overNetwork = (Number(await env.CONTACT_KV.get(ipKey)) || 0) >= 5 || tooManyRequests(`enqcode:${ipKey}`, 5, 60 * 60 * 1000);
+  if ((owner && owner !== entry.record.reference) || overNetwork) {
+    entry.held = true;
+    await savePending(env, entry);
+    return json({ ok: false, code: "held" }, 403);
+  }
+  const dayKey = `enqv:emails:${dayStamp()}`;
+  const cap = Number(env.ENQUIRY_EMAIL_DAILY_CAP) || DEFAULT_EMAIL_DAILY_CAP;
+  if ((Number(await env.CONTACT_KV.get(dayKey)) || 0) >= cap) return fallbackDeliver(env, entry);
+
+  const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+  entry.codeHash = await hashText(`${entry.record.reference}:${code}:${env.VERIFY_SECRET}`);
+  entry.codeExpires = now + CODE_TTL_MS;
+  entry.tries = 0;
+  const sent = await sendCodeEmail(env, entry.record.email, code);
+  if (!sent) return fallbackDeliver(env, entry);
+  entry.emailSends += 1;
+  entry.lastSend = now;
+  await Promise.all([
+    savePending(env, entry),
+    bumpCounter(env, dayKey, 2 * 86400),
+    bumpCounter(env, ipKey, 2 * 3600),
+    env.CONTACT_KV.put(emailKey, entry.record.reference, { expirationTtl: 10 * 60 }),
+  ]);
+  return json({ ok: true, sent: true, email_hint: maskEmail(entry.record.email) });
+}
+
+// The mail holds only the code: no link and no text typed by the sender,
+// so it cannot be used to deliver anyone's message to a stranger.
+async function sendCodeEmail(env, email, code) {
+  try {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        sender: { name: "Sreejith Digital", email: env.VERIFY_FROM },
+        to: [{ email }],
+        subject: `${code} is your Sreejith Digital code`,
+        textContent: `Your code is ${code}\n\nEnter it on the enquiry form within 15 minutes so your enquiry reaches me.\n\nIf you did not send an enquiry on sreejithdigital.com, ignore this email.\n\nSreejith, sreejithdigital.com`,
+      }),
+    });
+    if (!response.ok) console.error("enquiry_code_send_failed", response.status);
+    return response.ok;
+  } catch (error) {
+    console.error("enquiry_code_send_error", String(error));
+    return false;
+  }
+}
+
+async function finishVerified(env, entry, method) {
+  entry.record.verification = method;
+  try {
+    await deliverRecord(env, entry.record);
+  } catch (error) {
+    return json({ ok: false, code: "send_failed", reference: entry.record.reference }, 502);
+  }
+  entry.state = "verified";
+  entry.verified_at = new Date().toISOString();
+  await env.CONTACT_KV.put(pendingKey(entry.record.reference), JSON.stringify(entry), { expirationTtl: 3 * 86400 }).catch(() => {});
+  return json({ ok: true, delivered: true, reference: entry.record.reference });
+}
+
+async function verifyEmailCode(env, entry, code) {
+  if (!entry.codeHash || Date.now() > entry.codeExpires) return json({ ok: false, code: "code_expired" }, 400);
+  if (entry.tries >= MAX_CODE_TRIES) return json({ ok: false, code: "too_many_tries" }, 429);
+  entry.tries += 1;
+  const attempt = await hashText(`${entry.record.reference}:${code.replace(/\D/g, "")}:${env.VERIFY_SECRET}`);
+  if (attempt !== entry.codeHash) {
+    await savePending(env, entry);
+    return json({ ok: false, code: "wrong_code", tries_left: Math.max(0, MAX_CODE_TRIES - entry.tries) }, 400);
+  }
+  return finishVerified(env, entry, "email");
+}
+
+/* SMS through Firebase Authentication. Firebase sends the text from the
+   visitor's browser, so before the browser is allowed to ask, the Worker
+   applies its own limits per number, per network and per day. */
+async function startSms(request, env, entry) {
+  if (!smsConfigured(env) || !entry.record.phone || !phoneCountryAllowed(env, entry.record.phone)) {
+    return json({ ok: false, code: "sms_unavailable" }, 400);
+  }
+  const day = dayStamp();
+  const numberKey = `enqv:smsnum:${(await hashText(entry.record.phone)).slice(0, 24)}:${day}`;
+  const netKey = `enqv:smsnet:${await networkHash(request, "sms")}:${day}`;
+  const dayKey = `enqv:sms:${day}`;
+  const [number, network, total] = await Promise.all([numberKey, netKey, dayKey].map(async (key) => Number(await env.CONTACT_KV.get(key)) || 0));
+  if (number >= (Number(env.SMS_PER_NUMBER_DAY) || DEFAULT_SMS_PER_NUMBER_DAY)
+    || network >= (Number(env.SMS_PER_NETWORK_DAY) || DEFAULT_SMS_PER_NETWORK_DAY)
+    || total >= (Number(env.SMS_DAILY_CAP) || DEFAULT_SMS_DAILY_CAP)) {
+    return json({ ok: false, code: "sms_limit" }, 429);
+  }
+  await Promise.all([bumpCounter(env, numberKey, 2 * 86400), bumpCounter(env, netKey, 2 * 86400), bumpCounter(env, dayKey, 2 * 86400)]);
+  return json({ ok: true, phone: entry.record.phone });
+}
+
+let jwksCache = { keys: null, until: 0 };
+
+async function firebaseKeys() {
+  if (jwksCache.keys && Date.now() < jwksCache.until) return jwksCache.keys;
+  const response = await fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com");
+  if (!response.ok) throw new Error("jwks");
+  jwksCache = { keys: (await response.json()).keys || [], until: Date.now() + 60 * 60 * 1000 };
+  return jwksCache.keys;
+}
+
+// Checks a Firebase ID token the way Google documents: RS256 signature from
+// Google's published keys, issuer, audience, expiry and sign-in provider.
+async function verifyFirebaseToken(env, token) {
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const decode = (part) => JSON.parse(new TextDecoder().decode(b64urlDecode(part)));
+  const header = decode(parts[0]);
+  const claims = decode(parts[1]);
+  if (header.alg !== "RS256") return null;
+  const jwk = (await firebaseKeys()).find((key) => key.kid === header.kid);
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  const now = Math.floor(Date.now() / 1000);
+  if (!valid || claims.aud !== env.FIREBASE_PROJECT_ID || claims.iss !== `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}`
+    || !(claims.exp > now) || claims.iat > now + 60 || !claims.sub || !(now - Number(claims.auth_time || 0) < 600)
+    || !claims.firebase || claims.firebase.sign_in_provider !== "phone") return null;
+  return claims;
+}
+
+async function verifySms(env, entry, token) {
+  if (!smsConfigured(env) || !token) return json({ ok: false, code: "sms_unavailable" }, 400);
+  let claims = null;
+  try {
+    claims = await verifyFirebaseToken(env, token);
+  } catch (error) {
+    // Google's keys unreachable: the visitor can still use the email code.
+    return json({ ok: false, code: "sms_unavailable" }, 503);
+  }
+  if (!claims || claims.phone_number !== entry.record.phone) return json({ ok: false, code: "wrong_code" }, 400);
+  return finishVerified(env, entry, "phone");
+}
+
+// Once a day: one email listing enquiries older than two hours that were
+// never verified. Sent only when there are any; each is listed once.
+async function sendUnverifiedDigest(env) {
+  if (!env.CONTACT_KV || !env.ENQUIRY_EMAIL || !env.ENQUIRY_TO || !env.ENQUIRY_FROM) return 0;
+  const waiting = [];
+  let cursor;
+  do {
+    const page = await env.CONTACT_KV.list({ prefix: "enqv:pending:", cursor });
+    for (const item of page.keys) {
+      const entry = await env.CONTACT_KV.get(item.name, "json");
+      if (entry && entry.state === "pending" && !entry.digested && Date.now() - entry.created > 2 * 60 * 60 * 1000) waiting.push([item.name, entry]);
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  if (!waiting.length) return 0;
+  const shown = waiting.slice(0, 30);
+  const lines = [
+    `${waiting.length} enquiry(ies) were sent on the website but never confirmed with a code.`,
+    "They are real submissions that passed the spam check. Reply if they look genuine. Copies are kept 30 days.",
+    "",
+    ...shown.flatMap(([, entry]) => {
+      const r = entry.record;
+      return [
+        `Reference: ${r.reference}   Received: ${r.received_at}`,
+        `Name: ${r.name}   Email: ${r.email}   Phone: ${r.phone || "—"}`,
+        `Website: ${r.website || "—"}   Form: ${r.form_location || "—"}`,
+        `Message: ${String(r.message || "—").replace(/\s+/g, " ").slice(0, 300)}`,
+        "",
+      ];
+    }),
+    ...(waiting.length > shown.length ? [`…and ${waiting.length - shown.length} more, kept in storage for 30 days.`] : []),
+  ].join("\r\n");
+  const domain = String(env.ENQUIRY_FROM).split("@")[1] || "sreejithdigital.com";
+  const message = [
+    `From: Sreejith Digital website <${headerSafe(env.ENQUIRY_FROM)}>`,
+    `To: <${headerSafe(env.ENQUIRY_TO)}>`,
+    `Subject: ${encodeWord(`[Unverified] ${waiting.length} enquiry(ies) not confirmed`)}`,
+    `Message-ID: <digest.${Date.now()}@${headerSafe(domain)}>`,
+    `Date: ${new Date().toUTCString()}`,
+    "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64",
+  ].join("\r\n") + `\r\n\r\n${wrapBase64(base64Utf8(lines))}\r\n`;
+  await env.ENQUIRY_EMAIL.send(new EmailMessage(env.ENQUIRY_FROM, env.ENQUIRY_TO, message));
+  for (const [name, entry] of waiting) {
+    entry.digested = true;
+    await env.CONTACT_KV.put(name, JSON.stringify(entry), { expirationTtl: PENDING_KEEP_SECONDS }).catch(() => {});
+  }
+  return waiting.length;
 }
 
 function approximateLocation(request) {
@@ -715,7 +1095,8 @@ function visitStory(record) {
 
 function buildMessage(from, to, record) {
   const flagged = record.spam && record.spam.verdict === "flag";
-  const prefix = record.test ? "[TEST] " : flagged ? "[Possible spam] " : "";
+  const verifiedTag = record.verification === "email" ? "[Verified email] " : record.verification === "phone" ? "[Verified phone] " : record.verification === "not verified" ? "[Not verified] " : "";
+  const prefix = (record.test ? "[TEST] " : flagged ? "[Possible spam] " : "") + verifiedTag;
   const subject = `${prefix}${record.offer || "Enquiry"} — ${record.name} [${record.reference}]`;
   const body = [
     "New enquiry from sreejithdigital.com",
@@ -727,6 +1108,7 @@ function buildMessage(from, to, record) {
       : []),
     "",
     `Reference: ${record.reference}`,
+    `Verification: ${verificationLine(record)}`,
     `Received:  ${record.received_at}`,
     `Type:      ${record.offer || "—"}`,
     `Form:      ${record.form_location || "—"} (${record.page || "—"})`,
@@ -737,6 +1119,7 @@ function buildMessage(from, to, record) {
     "",
     `Name:      ${record.name}`,
     `Email:     ${record.email}`,
+    `Phone:     ${record.phone || "—"}`,
     `Website:   ${record.website || "—"}`,
     `Service:   ${record.service || "—"}`,
     `Service fee budget: ${record.budget || "—"}`,

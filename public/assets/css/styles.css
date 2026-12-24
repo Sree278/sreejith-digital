@@ -3646,3 +3646,12 @@ p { color: var(--muted); }
 @media (forced-colors: active) {
   .page-plate img, .card__media img { border: 1px solid CanvasText; }
 }
+
+/* Enquiry code step (email or text message code) */
+.code-step { margin-top: 18px; padding: 18px; border: 1px solid var(--line-strong, #c9d4cc); border-radius: 12px; }
+.code-step h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.code-step p { margin: 0 0 12px; }
+.code-step__choose, .code-step .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.code-step input[data-code-input] { font-size: 1.4rem; letter-spacing: 0.35em; max-width: 12rem; }
+.code-step[hidden], .code-step [hidden] { display: none; }
+.contact-form > [hidden] { display: none !important; }

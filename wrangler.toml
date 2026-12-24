@@ -42,6 +42,11 @@ name = "ENQUIRY_EMAIL"
 binding = "CONTACT_KV"
 id = "86a54c16c6094c13bad6948ce0ceb2d9"
 
+# Daily summary of enquiries never confirmed with a code (03:30 UTC = 09:00 IST).
+# It sends an email only when there is something to report.
+[triggers]
+crons = ["30 3 * * *"]
+
 # Cloudflare creates this custom-domain DNS record and certificate on deploy.
 [[routes]]
 pattern = "sreejithdigital.com"
