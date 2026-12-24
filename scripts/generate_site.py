@@ -3091,6 +3091,7 @@ def render_nav(current: str) -> str:
         if item.get("children"):
             group_active = any(is_active(child["href"], current) for child in item["children"])
             children = []
+            in_sub = False
             for child in item["children"]:
                 current_attr = ' aria-current="page"' if current == child["href"] else ""
                 link_class = (
@@ -3100,11 +3101,25 @@ def render_nav(current: str) -> str:
                 )
                 if child.get("sub"):
                     link_class += " nav-panel__link--sub"
+                    if child.get("wide"):
+                        link_class += " nav-panel__link--wide"
                 description = "" if child.get("sub") else f'<span>{e(child["description"])}</span>'
-                children.append(
+                link = (
                     f'<a class="{link_class}" href="{e(child["href"])}"{current_attr}>'
                     f'<strong>{e(child["label"])}</strong>{description}</a>'
                 )
+                if child.get("sub"):
+                    if not in_sub:
+                        children.append('<div class="nav-panel__sub">')
+                        in_sub = True
+                    children.append(link)
+                    continue
+                if in_sub:
+                    children.append("</div>")
+                    in_sub = False
+                children.append(link)
+            if in_sub:
+                children.append("</div>")
             output.append(
                 f'''<li>
   <details class="nav-group"{' data-active="true"' if group_active else ''}>
@@ -5724,8 +5739,7 @@ for _nav in NAV_ITEMS:
         _sub = []
         for _city in KERALA_CITIES:
             _sub.append({"label": city_label(_city), "href": f'/locations/kerala/{_city["slug"]}/', "description": "", "sub": True})
-            if _city["slug"] == "calicut":
-                _sub.append({"label": "Digital marketer in Calicut", "href": CALICUT_DM_PATH, "description": "", "sub": True})
+        _sub.append({"label": "Digital marketer in Calicut", "href": CALICUT_DM_PATH, "description": "", "sub": True, "wide": True})
         _children[_at:_at] = _sub
 
 

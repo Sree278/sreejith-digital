@@ -397,8 +397,24 @@ ol {
   line-height: 1.45;
 }
 
+.nav-panel__sub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 6px;
+  margin: 0 0 6px;
+  padding-left: 16px;
+}
+
+.nav-panel__sub .nav-panel__link {
+  margin-top: 0;
+}
+
 .nav-panel__link--sub {
-  padding: 7px 12px 7px 28px;
+  padding: 10px 12px;
+}
+
+.nav-panel__link--wide {
+  grid-column: 1 / -1;
 }
 
 .nav-panel__link--sub strong {
@@ -3660,4 +3676,22 @@ p { color: var(--muted); }
 }
 @media (forced-colors: active) {
   .page-plate img, .card__media img { border: 1px solid CanvasText; }
+}
+
+/* Locations menu: compact Kerala city grid on desktop (mouse); phones keep 44px tap targets. */
+@media (min-width: 1080px) and (pointer: fine) {
+  .nav-panel:has(.nav-panel__sub) {
+    width: min(420px, calc(100vw - 32px));
+  }
+
+  .nav-panel__sub {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-left: 8px;
+  }
+
+  .nav-panel__link--sub {
+    min-height: 32px;
+    padding: 5px 4px 5px 8px;
+    white-space: nowrap;
+  }
 }
