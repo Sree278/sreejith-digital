@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-23.1"
+SITE_VERSION = "2026-12-24.1"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -4364,6 +4364,39 @@ def md_links(text: str) -> str:
     return _re.sub(r'\[([^\]]+)\]\((/[^)\s]+)\)', r'<a href="\2">\1</a>', e(text))
 
 
+SEO_PRICED_SERVICES = {"seo-services", "seo-consulting", "local-seo", "technical-seo", "content-strategy", "ai-search-optimization"}
+UNPRICED_SERVICES = {"website-design", "analytics-reporting"}
+SERVICE_FORM_TEXT = {
+    "seo-consulting": ("Want an independent view of your site?", "Send your website and goal. The free review tells you the three changes I’d make first and whether consulting is the right place to start."),
+    "local-seo": ("Want more calls from Google Maps and local searches?", "Send your website and the areas you serve. The free review names the three local changes I’d make first."),
+    "technical-seo": ("Think a technical fault is holding your site back?", "Send your website. The free review points to the three technical issues I’d check first, in writing."),
+    "content-strategy": ("Not sure what to publish next?", "Send your website and what you sell. The free review names the three pages or topics I’d put first."),
+    "ai-search-optimization": ("Want to be found in AI answers as well as Google?", "Send your website. The free review tells you the three changes I’d make first so search and AI tools can read and trust your pages."),
+    "analytics-reporting": ("Can’t tell which pages bring enquiries?", "Send your website. The free review tells you what I’d measure first and what your current setup cannot show."),
+    "website-design": ("Is your website losing visitors before they enquire?", "Send your website. The free review lists the three page changes I’d make first for more enquiries."),
+    "seo-services": ("Want to know where to start?", "Send your website and goal. The free review tells you the three changes I’d make first."),
+    "google-ads-management": ("Want your ad account reviewed?", "Send your website and the keywords you pay for. The free review tells you the three changes I’d make first."),
+}
+
+
+def unpriced_service_note(name: str) -> str:
+    """Honest pricing block for services that have no published fee yet; no invented figure."""
+    return f'''<section class="section section--surface" id="pricing">
+  <div class="container">
+    {section_header("Pricing", f"How {name.lower()} is priced", "This service has no published monthly plan yet, so I quote it in writing after the free review.")}
+    <div class="prose">
+      <p>You get a written scope and one price before any work starts, so there is nothing to discover later. If the work is mainly search, the published <a href="/services/seo-services/#pricing">SEO plans</a> start at {SEO_STARTER_FEE} a month. Rankings, leads and results are not guaranteed.</p>
+      <p><a class="text-link" href="/contact/">Ask for a written quote <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>'''
+
+
+def service_form(service: dict) -> str:
+    title, text = SERVICE_FORM_TEXT[service["slug"]]
+    return inline_review_section(form_location=f'service-{service["slug"]}', title=title, text=text)
+
+
 def service_page(service: dict) -> None:
     path = f'/services/{service["slug"]}/'
     related = [item for item in SERVICES if item["slug"] != service["slug"]][:3]
@@ -4420,7 +4453,12 @@ def service_page(service: dict) -> None:
     aside = f'''<p class="eyebrow">Best for</p>
 <p>{e(service["audience"])}</p>
 <a class="btn btn--primary btn--full" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>'''
-    pricing = pricing_section("seo") if service["slug"] in {"seo-services", "seo-consulting"} else pricing_section("ads") if service["slug"] == "google-ads-management" else ""
+    pricing = (
+        pricing_section("seo") if service["slug"] in SEO_PRICED_SERVICES
+        else pricing_section("ads") if service["slug"] == "google-ads-management"
+        else unpriced_service_note(service["name"]) if service["slug"] in UNPRICED_SERVICES
+        else ""
+    )
     kerala_guides = {
         "local-seo": ("Local SEO across Kerala", "Find guidance on local searches and the areas customers look for in each city."),
         "seo-consulting": ("SEO consulting across Kerala", "See how I would prioritise SEO for a business in your city."),
@@ -4520,7 +4558,7 @@ def service_page(service: dict) -> None:
   </div>
 </section>
 
-{inline_review_section(form_location="service-seo-consulting", title="Want an independent view of your site?", text="Send your website and goal. The free review tells you the three changes I’d make first and whether consulting is the right place to start.") if service["slug"] == "seo-consulting" else cta_section("Want this scoped for your site?", "Send your website and goal. The free review will tell you whether this service is the right place to start.")}
+{service_form(service)}
 '''
     write_page(
         path=path,
@@ -4608,6 +4646,35 @@ def seo_guidance(guide: dict) -> str:
     {faq_html(guide["faqs"])}
   </div>
 </section>'''
+
+
+INDUSTRY_PROOF_NOTE = {
+    "b2b-saas": "I have no published SaaS client result yet. The only dated proof on this site is an MEP contractor, which shows the method, not a promise for software companies.",
+    "professional-services": "I have no published result for a law, accounting or consulting firm yet. The dated client proof on this site is an MEP contractor; treat it as evidence of method only.",
+    "ecommerce": "I have no published ecommerce store result yet. The dated client proof on this site is an MEP contractor, so I do not claim sales or revenue lift for shops.",
+    "local-multi-location": "I have no published multi-branch result yet. The dated client proof on this site is a multi-city MEP contractor; it shows the method, not a result for your branches.",
+}
+
+
+def industry_closing(industry: dict) -> str:
+    note = INDUSTRY_PROOF_NOTE.get(industry["slug"])
+    proof = ""
+    if note:
+        proof = f'''<section class="section section--tight">
+  <div class="container narrow prose">
+    <h2>What proof exists today</h2>
+    <p>{e(note)} <a href="{CASE_STUDY_URL}">Read the dated case study</a>. Rankings and leads are not guaranteed.</p>
+  </div>
+</section>
+
+'''
+    pricing = location_pricing() + "\n\n" if industry["slug"] in INDUSTRY_PROOF_NOTE else ""
+    form = inline_review_section(
+        form_location=f'industry-{industry["slug"]}',
+        title=f'Send your {industry["name"].lower()} website',
+        text="Three fields: your name, email and website. You get the three changes I’d make first, in writing.",
+    )
+    return proof + pricing + form
 
 
 def industry_page(industry: dict) -> None:
@@ -4744,7 +4811,7 @@ def industry_page(industry: dict) -> None:
 
 {services_html}
 
-{cta_section(cta_title, cta_text)}'''
+{inline_review_section(form_location="industry-construction-mep-contractors", title=cta_title, text=cta_text)}'''
         schema_extra = [
             {
                 "@type": "Service",
@@ -4773,7 +4840,7 @@ def industry_page(industry: dict) -> None:
   </div>
 </section>
 
-{cta_section()}'''
+{industry_closing(industry)}'''
         schema_extra = [faq_schema(guide["faqs"])]
     else:
         body = f'''{constraints_html}
@@ -4789,7 +4856,7 @@ def industry_page(industry: dict) -> None:
 
 {services_html}
 
-{cta_section()}'''
+{industry_closing(industry)}'''
     main = f'''{page_hero(
         path=path,
         eyebrow="Industry",
