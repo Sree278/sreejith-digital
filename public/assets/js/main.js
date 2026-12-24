@@ -824,7 +824,7 @@
       if (heading) heading.focus();
       if (!(result.methods || []).includes("sms")) {
         const intro = codeEl("intro");
-        if (intro) intro.textContent = "I am emailing you a 6-digit code. Enter it below and your enquiry reaches me.";
+        if (intro) intro.textContent = "Sending a 6-digit code to your email…";
         chooseMethod("email");
       }
     };
@@ -855,9 +855,13 @@
           smsAuth = auth.getAuth(initializeApp(options.firebase, "enquiry"));
           const verifier = new auth.RecaptchaVerifier(smsAuth, codeStep.querySelector("[data-sms-recaptcha]") || codeStep, { size: "invisible" });
           smsConfirmation = await auth.signInWithPhoneNumber(smsAuth, started.phone, verifier);
-          codeStatus(`A text message was sent to ${started.phone}.`, "");
+          const intro = codeEl("intro");
+          if (intro) intro.textContent = `A 6-digit code was sent by text message to ${started.phone}. Enter it below and your enquiry reaches me.`;
+          codeStatus("");
         } else {
-          codeStatus(`A code was emailed to ${started.email_hint}.`, "");
+          const intro = codeEl("intro");
+          if (intro) intro.textContent = `A 6-digit code was emailed to ${started.email_hint}. Enter it below and your enquiry reaches me.`;
+          codeStatus("");
         }
         const choose = codeEl("choose"); if (choose) choose.hidden = true;
         const enter = codeEl("enter"); if (enter) enter.hidden = false;
