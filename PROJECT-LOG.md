@@ -942,3 +942,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** Search Console data for sc-domain:mindtechsolutions.co.in via OpenSEO (first-party). Average positions rounded as reported.
 - **Evidence:** generator run, 61 pages; `node --test tests/measurement.test.mjs` 30 of 30. Not verified: a live Google check today (rank tool out of credits).
 - **Open:** Live Google check of the seven terms with date and location; owner to confirm Mindtech's Kerala origin before any Kerala claim; Search Console shows country, not state, so Kerala searches cannot be isolated.
+
+### X37. Incomplete enquiries refused even when the hidden field is filled (PR pending)
+- **What:** The name, email and consent checks in `handleEnquiry` no longer skip when the hidden `company_url` field is filled. An enquiry missing a name, with a malformed email or without consent is refused (422) every time. A filled hidden field with complete details still reaches the owner, marked "[Possible spam]".
+- **Why:** Review finding on PR #86 (Codex), confirmed in the code: after #86 turned the hidden field into a flag, the old skip let incomplete enquiries be stored and emailed. Reported by the coordinator, 24 Dec.
+- **When:** 24 Dec 2026, not yet merged.
+- **Where:** `worker/index.js` (`handleEnquiry`), `tests/measurement.test.mjs`.
+- **How:** Removed the skip; added a test with three bad variants and one valid autofill case.
+- **Evidence:** `node --test tests/measurement.test.mjs`: `node --test` 31 of 31.
+- **Open:** None.

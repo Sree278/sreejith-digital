@@ -523,6 +523,23 @@ test("edge cases: a buyer's price-list questions, autofill and shared networks s
   assert.equal(bakery.review, true);
 });
 
+test("a filled hidden field never lets an incomplete enquiry through", async () => {
+  const { context, env, sent } = spamWorker();
+  const post = async (fields) => {
+    const request = new Request("https://sreejithdigital.com/api/enquiry", {
+      method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.200" }, body: JSON.stringify(fields),
+    });
+    return context.worker.fetch(request, env, {});
+  };
+  const base = { name: "Lakshmi", email: "lakshmi@example.com", message: "Need SEO for my school", consent: "yes", started_at: Date.now() - 30000, company_url: "Lakshmi School" };
+  for (const bad of [{ name: "" }, { email: "not-an-email" }, { consent: "" }]) {
+    assert.equal((await post({ ...base, ...bad })).status, 422, JSON.stringify(bad));
+  }
+  assert.equal(sent.length, 0);
+  assert.equal((await post(base)).status, 200);
+  assert.equal(sent.length, 1);
+});
+
 test("spam check delivers real enquiries as leads, even ones that mention ranking or a quote", async () => {
   const { submit, sent } = spamWorker();
   for (const sample of realEnquiries) {
