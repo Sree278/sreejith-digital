@@ -959,3 +959,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** Removed the skip; added a test with three bad variants and one valid autofill case.
 - **Evidence:** `node --test tests/measurement.test.mjs`: `node --test` 31 of 31.
 - **Open:** None.
+
+### X41. Mindtech is a past client: wording changed to past tense (release 2026-12-26.1)
+- **What:** Removed wording that presented Mindtech as a current client or the work as ongoing: case-study period no longer "(ongoing)"; Hyderabad page and status now "past project" and no longer say the work continues; Chennai, Bengaluru and Delhi NCR copy uses "a past client's"; the work-history entry reads "2026" and past tense; the home label is "Past client results". No result, date or position was changed.
+- **Why:** Sree, 26 Dec 2026: Mindtech was a client, the project contract ended and they are no longer in touch. The earlier "ongoing" wording had been taken as true without asking. **Rule from now on:** before publishing client proof, check the client's status and permission recorded in this log, with the date confirmed by the owner.
+- **Client status and permission (as of 26 Dec 2026):** Mindtech Solutions, past client, contract ended. Naming approved by phone earlier (owner confirmed); written permission never obtained; whether to keep the name, anonymise or remove the case study is an open owner decision. Exact end date not recorded.
+- **When:** 26 Dec 2026, not yet merged.
+- **Where:** `scripts/generate_site.py` (Bengaluru, Delhi NCR, Hyderabad, Chennai location copy, status labels, locations overview, case-study period and map-pack line, `EXPERIENCE`, home label, `SITE_VERSION`), regenerated `public/`.
+- **Evidence:** generator run; `node --test tests/measurement.test.mjs`.
+- **Open:** keep name / anonymise / remove; exact contract end date; Mindtech's Search Console access should no longer be used.
