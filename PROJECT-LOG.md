@@ -83,6 +83,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X11 | 5 Dec, 12:22 UTC | Full tap target audit | 44px minimum for links and controls on 55 generated routes | PR #57, proposed release 2026-12-05.5 | Open for review |
 | X35 | 19 Dec | Kerala search split with DotMiracle | Kerala hub retargeted from "SEO expert in Kerala" to SEO freelancer / freelance SEO consultant in Kerala | PR #83, release 2026-12-19.1 | Done |
 | X37 | 23 Dec | Calicut "digital marketer" page | New page for the competitor's top-earning Calicut search; Calicut SEO page keeps "freelance SEO expert" | Open PR, release 2026-12-23.1 | Open for review |
+| X43 | 26 Dec, 11:35 UTC | Design pass on the shared components | Card layouts by purpose, clearer prices and proof, shorter phone pages, small-phone and faint-text faults fixed | PR #94, release 2026-12-26.2, `docs/ux/2026-12-26-design-pass.md` | Open for review |
 
 ---
 
@@ -764,6 +765,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 | Infrastructure | Cloudflare Workers; auto-deploy from `main`; SSL Labs A+; DNSSEC; HSTS; www → apex; observability on; IndexNow workflow merged in PR #38 |
 | Email | `hello@` forwards to Gmail; enquiry form delivers to the inbox; Brevo sends visitor verification links |
 | Measurement | GSC + Bing verified; current GSC view: 280 impressions, 0 clicks; chart data shown through 1 Dec, so a complete 28-day comparison and post-release outcome are not yet established. GA4 and Clarity behind analytics consent. Separate Ads consent and delivered-enquiry conversion remain pending live verification. |
+| Design | Signal look (12 Dec). The 26 Dec design pass (X43, PR #94) is open for review and not live. |
 | Contact safeguards | Turnstile, email + mobile checks, signed single-use email link, daily cap 20, owner notified per reveal |
 | Search results | Manual GSC review on 4 Dec: the selected 28-day view reports 280 impressions and 0 clicks, with chart data shown only for 26 Nov–1 Dec; this is not a complete 28-day comparison or post-release result. Qualified enquiries and post-release attribution remain unverified. Previous profile/referring-domain baseline is dated 29 Nov (`SEO-STRATEGY.md` §20). |
 
@@ -798,6 +800,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Phase X9:** Review the free SEO review journey and verify both viewports after release. Review the optional measurement prompt proposal separately.
 - **Phase X10:** Review the Direction B PR and verify the shared redesign and field performance after release.
 - **Phase X11:** Review the tap target PR and verify the live layouts after release.
+- **Phase X43:** Review the design pass PR. After release, check the home, contact and thank-you pages on a real iPhone and a real Android phone, and compare enquiry form starts in GA4 with the weeks before.
 - **Now:** check Bing receipt/indexing after the [successful IndexNow submission](https://github.com/Sree278/sreejith-digital/actions/runs/47183764884). Earlier items still open: delete unused Brevo keys; decide branch-preview builds; one live phone-reveal run (S1). PR #29's end-to-end test passed on 28 Nov (Q1).
 - **Owner, from the lead review (29 Nov):** LinkedIn profile first (kit in `SEO-STRATEGY.md` §20), then a business number, Google Business Profile if eligible, Clutch, GoodFirms and DesignRush, and the Mindtech credit link; decide on making the repository private; answer the pricing question in §20.
 - **Re-checks:** 3 and 10 Dec (Bing, E1), 13 Dec (contractor-query impressions, E2), 27 Dec review (E2–E4, and whether to resume new pages), 24 Jan 2027.
@@ -959,3 +962,12 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **How:** Removed the skip; added a test with three bad variants and one valid autofill case.
 - **Evidence:** `node --test tests/measurement.test.mjs`: `node --test` 31 of 31.
 - **Open:** None.
+
+### X43. Design pass on the shared components (PR #94, release 2026-12-26.2)
+- **What:** The shared parts of all 63 generated routes were redesigned inside the existing Signal look. (1) One white card style became six layouts chosen by purpose: ruled panel, rows, service tiles with a small diagram, photo cards, one lead card with rows, and a stage line. (2) Prices lead their panel with a bar comparing the hours; figures unchanged. (3) The home page shows the before and after panel already used on the Mindtech case study. (4) The contact page puts the phone and WhatsApp panel first beside the form. (5) Decorative labels ("Service", "Industry", "Sector") and 01/02/03 numbers that did not mark a sequence were removed. (6) Faults fixed: the cookie box cut off "Save choices" on 360px phones; the main sentence on the thank-you and 404 pages was almost invisible (contrast 1.57 to 1); seven pages scrolled sideways on 320px phones; form text was under 16px, which makes iPhones zoom in; "Not a fit if" and "Common search friction" lists had ticks; the case study's closing button linked to itself; the hire and services comparison tables were cut off or squeezed on phones.
+- **Why:** Sree, 26 Dec 2026: "/hallmark design". No Hallmark command is installed in the workspace, so it did not run; its published rules were read and used as a checklist. The request named no site, so it was taken as sreejithdigital.com, the last site discussed.
+- **When:** 26 Dec 2026, 11:35 UTC, not yet merged.
+- **Where:** `scripts/generate_site.py` (`card_layout`, `card_grid`, `card_media`, `SERVICE_DIAGRAMS`, `service_diagram`, `plan_cards`, `place_list`, case study and contact blocks, `SITE_VERSION`, `ASSET_VERSION`), `public/assets/css/styles.css`, `public/site.webmanifest`, regenerated `public/`, `docs/ux/2026-12-26-design-pass.md` with before and after pictures.
+- **How:** Colours, fonts, photos and headings kept. The layout is picked from the content, so new lists follow without extra work. No new script, font, image, claim or figure. `main.js`, the Worker and the tests are untouched.
+- **Evidence:** Home page at 390px wide: 21,159px before, 15,878px after (25% shorter). Local browser check of 63 pages at ten widths from 320 to 1440px: 0 sideways scroll, 0 text contrast failures, 0 small tap targets, 0 page errors (main's build: 8 and 2 for the first two). `node --test tests/measurement.test.mjs` 31 of 31. `scripts/check_site_regression.py` against main's build, with only the browser-bar colour aligned: titles, metadata, H1/H2, canonicals, schema, forms, scripts, sitemap and robots unchanged; it reports FAIL on two intended items, the removed self-link on the case study and 315 to 308 words on `/industries/` (2.22% against a 2% limit, seven repeated labels). The checks were run by the author of the change; no second reviewer.
+- **Open:** Owner review and merge. Not verified: real phones, live speed (the stylesheet grew from 15.7 KB to 20.4 KB compressed) and any effect on enquiries. PRs #91, #92 and #93 touch the same files; whichever merges later needs `main` merged in and the pages regenerated. PR #92 would put two elements with `id="phone"` on the contact page, so "Get my number" links would jump to the wrong box; fix that before merging it.

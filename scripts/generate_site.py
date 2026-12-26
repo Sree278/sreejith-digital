@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-24.3"
-ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-26.2"
+ASSET_VERSION = "2026-12-26.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -241,17 +241,18 @@ def page_plate(path: str) -> str:
     )
 
 
-def card_media(href: str | None) -> str:
-    """Small 3:2 thumbnail for a card that links to a page with a photo."""
+# On phones a photo card is a row with a small thumbnail, so the browser can
+# take the small file. Only the lead card keeps a full-width photo there.
+CARD_PHOTO_SIZES = "(max-width: 640px) 112px, (min-width: 1000px) 390px, 45vw"
+LEAD_PHOTO_SIZES = "(max-width: 900px) calc(100vw - 40px), 640px"
+
+
+def card_media(href: str | None, sizes: str = CARD_PHOTO_SIZES) -> str:
+    """Thumbnail for a card that links to a page with a photo."""
     key = photo_for(href)
     if not key:
         return ""
-    picture = photo_picture(
-        key,
-        kind="thumb",
-        sizes="(min-width: 1000px) 380px, (min-width: 640px) 45vw, calc(100vw - 40px)",
-        alt="",
-    )
+    picture = photo_picture(key, kind="thumb", sizes=sizes, alt="")
     return f'<div class="card__media">{picture}</div>'
 
 
@@ -2965,10 +2966,10 @@ CASE_STUDIES = [
             ("Nov 2026", "AI search corroboration", "When a business directory appeared among the sources of the AI Overview, the client was submitted to it to strengthen third-party corroboration."),
         ],
         "method": [
-            {"tag": "01", "title": "One page per intent", "text": "Each service and city page has a single job. The home page claims India; each city page claims its city."},
-            {"tag": "02", "title": "The city-name test", "text": "A city page ships only if swapping the city name would make it false. Otherwise it is held back or merged."},
-            {"tag": "03", "title": "Proof next to claims", "text": "Approved projects, certifications and video sit on the page that makes the claim, mirrored in structured data."},
-            {"tag": "04", "title": "Releases with evidence", "text": "Every change goes through a reviewed pull request, automated checks, a staging preview and a rollback point."},
+            {"title": "One page per intent", "text": "Each service and city page has a single job. The home page claims India; each city page claims its city."},
+            {"title": "The city-name test", "text": "A city page ships only if swapping the city name would make it false. Otherwise it is held back or merged."},
+            {"title": "Proof next to claims", "text": "Approved projects, certifications and video sit on the page that makes the claim, mirrored in structured data."},
+            {"title": "Releases with evidence", "text": "Every change goes through a reviewed pull request, automated checks, a staging preview and a rollback point."},
         ],
         "differently": [
             "Start third-party corroboration earlier. The AI Overview’s sources included a business directory and an industry list; listings like that take weeks to approve, so they should begin alongside the on-page work, not after it.",
@@ -3469,7 +3470,7 @@ def render_page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050706">
+  <meta name="theme-color" content="#0f2a26">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
   <meta name="author" content="{e(OWNER_NAME)}">
@@ -3548,32 +3549,144 @@ def section_header(eyebrow: str, title: str, text: str = "", link: tuple[str, st
 </div>'''
 
 
-def card_grid(cards: list[dict], columns: int = 3, *, ruled: bool = False) -> str:
+# Labels that say nothing about their target. Screen readers and search engines
+# also get the card's title, so the link reads "View service: Local SEO".
+GENERIC_LINK_LABELS = {
+    "Learn more", "View service", "View approach", "Read guide", "See the service", "See the sector page",
+}
+
+# One small diagram per service, drawn from what the work does: a page climbing
+# the results, a crawl path, a pin on a street grid. Geometry only; colours come
+# from the stylesheet. They are decorative, so they are hidden from assistive tech.
+SERVICE_DIAGRAMS = {
+    "seo-consulting": '<rect class="d-hit" x="18" y="21" width="84" height="25" rx="6"/><path class="d-mark" d="M28 34l5 5 9-10M54 34h36"/>'
+                      '<rect class="d-soft" x="18" y="54" width="84" height="19" rx="5"/><rect class="d-soft" x="18" y="81" width="84" height="19" rx="5"/>'
+                      '<path class="d-line" d="M30 63.5h42M30 90.5h28"/>',
+    "seo-services": '<rect class="d-hit" x="16" y="19" width="62" height="19" rx="5"/><rect class="d-soft" x="16" y="45" width="62" height="14" rx="4"/>'
+                    '<rect class="d-soft" x="16" y="66" width="62" height="14" rx="4"/><rect class="d-ghost" x="17.5" y="88" width="59" height="13" rx="4"/>'
+                    '<path class="d-climb" d="M97 98V28M87 39l10-11 10 11"/>',
+    "technical-seo": '<path class="d-line" d="M60 40v28M27 68v-6a8 8 0 0 1 8-8h50a8 8 0 0 1 8 8v6"/><rect class="d-paper" x="44" y="20" width="32" height="20" rx="5"/>'
+                     '<rect class="d-soft" x="14" y="68" width="26" height="32" rx="5"/><rect class="d-hit" x="47" y="68" width="26" height="32" rx="5"/>'
+                     '<rect class="d-soft" x="80" y="68" width="26" height="32" rx="5"/><path class="d-mark" d="M54 84l4 4 8-9"/>',
+    "local-seo": '<path class="d-faint" d="M12 38h96M12 84h96M32 12v96M90 12v96M12 106l62-66"/>'
+                 '<path class="d-hit" d="M60 21c-14 0-24 10-24 23 0 17 24 42 24 42s24-25 24-42c0-13-10-23-24-23z"/><circle class="d-hole" cx="60" cy="45" r="9"/>',
+    "ai-search-optimization": '<path class="d-soft" d="M24 20h72a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H54l-16 16V84H24a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10z"/>'
+                              '<path class="d-line" d="M28 36h62M28 48h46"/><rect class="d-hit" x="27" y="58" width="42" height="16" rx="8"/><path class="d-mark" d="M37 66h22"/>',
+    "content-strategy": '<path class="d-line" d="M34 30h32M34 60h32M34 90h32"/><circle class="d-soft" cx="24" cy="30" r="9"/><circle class="d-hit" cx="24" cy="60" r="9"/>'
+                        '<circle class="d-soft" cx="24" cy="90" r="9"/><rect class="d-soft" x="70" y="18" width="34" height="24" rx="5"/>'
+                        '<rect class="d-hit" x="70" y="48" width="34" height="24" rx="5"/><rect class="d-soft" x="70" y="78" width="34" height="24" rx="5"/>',
+    "analytics-reporting": '<path class="d-line" d="M16 101h88"/><path class="d-faint" d="M16 30h60"/><rect class="d-soft" x="22" y="70" width="15" height="24" rx="3"/>'
+                           '<rect class="d-soft" x="43" y="56" width="15" height="38" rx="3"/><rect class="d-soft" x="64" y="62" width="15" height="32" rx="3"/>'
+                           '<rect class="d-hit" x="85" y="30" width="15" height="64" rx="3"/>',
+    "google-ads-management": '<rect class="d-hit" x="16" y="18" width="88" height="30" rx="6"/><path class="d-mark" d="M27 28h16M27 38h54"/>'
+                             '<path class="d-line" d="M20 63h60M20 90h52"/><path class="d-faint" d="M20 74h78M20 101h66"/>',
+    "website-design": '<rect class="d-soft" x="16" y="16" width="88" height="88" rx="8"/><path class="d-faint" d="M16 36h88"/>'
+                      '<path class="d-line" d="M28 26h18M28 52h48M28 64h34"/><rect class="d-hit" x="28" y="76" width="38" height="17" rx="5"/><path class="d-mark" d="M38 84.5h18"/>',
+}
+
+
+def service_diagram(href: str | None) -> str:
+    """The diagram of the service page a card links to, if it links to one."""
+    match = re.fullmatch(r"/services/([a-z-]+)/", href or "")
+    if not match or match.group(1) not in SERVICE_DIAGRAMS:
+        return ""
+    return (
+        '<div class="card__media card__media--diagram"><svg viewBox="0 0 120 120" width="120" height="120" '
+        f'aria-hidden="true" focusable="false">{SERVICE_DIAGRAMS[match.group(1)]}</svg></div>'
+    )
+
+
+def card_layout(cards: list[dict]) -> str:
+    """What a card does decides how it looks, so the same kind of list looks the same on every page.
+
+    sheet   text that links nowhere: one ruled panel, not a row of boxes that look clickable
+    photos  links to pages that have a photo
+    tiles   links to services: the service's diagram beside the text
+    index   links to pages without a picture: rows, like a list of search results
+    Two more are asked for by name: lead (one large card, the rest as rows) and
+    stages (a sequence on a line).
+    """
+    if not any(card.get("href") for card in cards):
+        return "sheet"
+    if all(card.get("image") for card in cards):
+        return "photos"
+    if any(service_diagram(card.get("href")) for card in cards):
+        return "tiles"
+    return "index"
+
+
+def card_grid(cards: list[dict], columns: int = 3, *, layout: str = "") -> str:
+    layout = layout or card_layout(cards)
+    # Rows and tiles set their own column count from how many there are, so no row ends half empty.
+    if layout == "index":
+        columns = 2 if len(cards) > 5 else 1
+    elif layout == "tiles":
+        columns = 3 if len(cards) % 3 == 0 and len(cards) != 6 else 2
     items = []
-    for card in cards:
+    for index, card in enumerate(cards):
         tag = ""
         if card.get("status"):
             tag = status_tag(card["status"], card["tag"])
         elif card.get("tag"):
             tag = f'<span class="card__tag">{e(card["tag"])}</span>'
         link = card.get("href")
-        link_html = (
-            f'<a class="card__link" href="{e(link)}">{e(card.get("link_label", "Learn more"))} <span aria-hidden="true">→</span></a>'
-            if link
-            else ""
-        )
-        media = card_media(link) if card.get("image") else ""
-        card_class = "card card--media" if media else "card"
+        link_html = ""
+        classes = ["card"]
+        if link:
+            label = card.get("link_label", "Learn more")
+            if label not in GENERIC_LINK_LABELS:
+                classes.append("card--named")  # the label names the page, so it stays in view
+            context = f'<span class="visually-hidden">: {e(card["title"])}</span>' if label in GENERIC_LINK_LABELS else ""
+            link_html = (
+                f'<a class="card__link" href="{e(link)}"><span class="card__label">{e(label)}{context}</span> '
+                '<span class="card__arrow" aria-hidden="true">→</span></a>'
+            )
+        media = ""
+        if layout in {"photos", "tiles", "lead"}:
+            sizes = LEAD_PHOTO_SIZES if layout == "lead" and index == 0 else CARD_PHOTO_SIZES
+            media = service_diagram(link) or card_media(link, sizes)
+        if media:
+            classes.append("card--media")
         items.append(
-            f'''<article class="{card_class}">
-  {media}{tag}
-  <h3>{e(card["title"])}</h3>
+            f'''<article class="{" ".join(classes)}">
+  {media}
+  <div class="card__head">{tag}<h3>{e(card["title"])}</h3></div>
   <p>{e(card["text"])}</p>
   {link_html}
 </article>'''
         )
-    style = " card-grid--ruled" if ruled else ""
-    return f'<div class="card-grid card-grid--{columns}{style}">{"".join(items)}</div>'
+    rest = f' style="--rest: {len(cards) - 1}"' if layout == "lead" and len(cards) > 1 else ""
+    grid = f'<div class="card-grid card-grid--{layout} card-grid--{columns}"{rest}>{"".join(items)}</div>'
+    return "\n".join(line for line in grid.splitlines() if line.strip())
+
+
+def plan_cards(plans: list[dict]) -> str:
+    """Prices as the largest thing in the panel; the bar shows how the hours compare."""
+    most = max((plan.get("hours", 0) for plan in plans), default=0)
+    items = []
+    for plan in plans:
+        before = f'<span>{e(plan["before"])}</span> ' if plan.get("before") else ""
+        after = f' <span>{e(plan["after"])}</span>' if plan.get("after") else ""
+        meter = (
+            f'<span class="plan__meter" style="--fill: {plan["hours"] / most:.2f}" aria-hidden="true"></span>'
+            if plan.get("hours") else ""
+        )
+        link = (
+            f'<a class="card__link" href="{e(plan["href"])}"><span class="card__label">{e(plan["link_label"])}</span> '
+            '<span class="card__arrow" aria-hidden="true">→</span></a>'
+            if plan.get("href") else ""
+        )
+        items.append(
+            f'''<article class="plan">
+  <h3>{e(plan["title"])}</h3>
+  <p class="plan__price">{before}<strong>{e(plan["price"])}</strong>{after}</p>
+  <p class="plan__terms">{e(plan["terms"])}{meter}</p>
+  <p class="plan__text">{e(plan["text"])}</p>
+  {link}
+</article>'''
+        )
+    grid = f'<div class="plans plans--{len(plans)}">{"".join(items)}</div>'
+    return "\n".join(line for line in grid.splitlines() if line.strip())
 
 
 def pricing_section(service: str) -> str:
@@ -3581,28 +3694,29 @@ def pricing_section(service: str) -> str:
     if service == "seo":
         title = "SEO plans for one website"
         intro = "Choose the amount of support your site needs. Every plan receives professional attention; higher plans provide more time and wider scope."
-        cards = [
-            {"tag": f"{SEO_STARTER_FEE} / month · Up to {SEO_STARTER_HOURS} hours", "title": "Starter", "text": "Focus on the most important SEO priorities for one website."},
-            {"tag": "₹10,000 / month · Up to 10 hours", "title": "Growth", "text": "More time for page and technical improvements on one website."},
-            {"tag": "₹12,000 / month · Up to 12 hours", "title": "Advanced", "text": "Deeper work across pages, technical issues and content planning for one website."},
+        plans = [
+            {"title": "Starter", "price": SEO_STARTER_FEE, "hours": SEO_STARTER_HOURS, "text": "Focus on the most important SEO priorities for one website."},
+            {"title": "Growth", "price": "₹10,000", "hours": 10, "text": "More time for page and technical improvements on one website."},
+            {"title": "Advanced", "price": "₹12,000", "hours": 12, "text": "Deeper work across pages, technical issues and content planning for one website."},
         ]
         hourly = f"One-off SEO support: {SEO_HOURLY_FEE} per hour."
         detail = "One website is included in each SEO plan."
     else:
         title = "Google Ads management plans"
         intro = "Choose the support that fits your account. Every plan receives professional attention; higher plans provide more time for a broader or more complex account."
-        cards = [
-            {"tag": "₹20,000 / month · Up to 10 hours", "title": "Starter", "text": "A focused campaign setup and its main management priorities."},
-            {"tag": "₹35,000 / month · Up to 17 hours", "title": "Growth", "text": "Broader campaign scope with more analysis and optimisation."},
-            {"tag": "₹50,000 / month · Up to 25 hours", "title": "Advanced", "text": "Deeper analysis and planning for a more complex account."},
+        plans = [
+            {"title": "Starter", "price": "₹20,000", "hours": 10, "text": "A focused campaign setup and its main management priorities."},
+            {"title": "Growth", "price": "₹35,000", "hours": 17, "text": "Broader campaign scope with more analysis and optimisation."},
+            {"title": "Advanced", "price": "₹50,000", "hours": 25, "text": "Deeper analysis and planning for a more complex account."},
         ]
         hourly = "One-off Google Ads support: ₹2,000 per hour."
         detail = "Advertising spend is separate from my fee and is paid to Google."
+    plans = [{**plan, "after": "/ month", "terms": f'Up to {plan["hours"]} hours'} for plan in plans]
     section = f'''<section class="section section--surface" id="pricing">
   <div class="container">
     {section_header("Pricing", title, intro)}
-    {card_grid(cards, 3)}
-    <div class="prose">
+    {plan_cards(plans)}
+    <div class="prose plans-note">
       <p><strong>{e(hourly)}</strong> {e(detail)}</p>
       <p>Each monthly plan includes a monthly update within the stated hours. We agree the specific work and who implements it before starting. Extra work is quoted separately. Rankings, leads and results are not guaranteed.</p>
       <p><a class="text-link" href="/contact/">Discuss your requirements <span aria-hidden="true">→</span></a></p>
@@ -3614,14 +3728,14 @@ def pricing_section(service: str) -> str:
 
 def location_pricing() -> str:
     """Link location visitors to the same approved plans, without inventing local rates."""
-    cards = [
-        {"tag": f"Monthly from {SEO_STARTER_FEE} · One-off {SEO_HOURLY_FEE}/hour", "title": "SEO", "text": "Monthly plans for one website, with up to 8, 10 or 12 hours of support, depending on the plan.", "href": "/services/seo-services/#pricing", "link_label": "See SEO plans"},
-        {"tag": "Monthly from ₹20,000 · One-off ₹2,000/hour", "title": "Google Ads management", "text": "Monthly plans offer up to 10, 17 or 25 hours, depending on the plan. Advertising spend is separate and paid to Google.", "href": "/services/google-ads-management/#pricing", "link_label": "See Google Ads plans"},
+    plans = [
+        {"before": "Monthly from", "price": SEO_STARTER_FEE, "terms": f"One-off {SEO_HOURLY_FEE}/hour", "title": "SEO", "text": "Monthly plans for one website, with up to 8, 10 or 12 hours of support, depending on the plan.", "href": "/services/seo-services/#pricing", "link_label": "See SEO plans"},
+        {"before": "Monthly from", "price": "₹20,000", "terms": "One-off ₹2,000/hour", "title": "Google Ads management", "text": "Monthly plans offer up to 10, 17 or 25 hours, depending on the plan. Advertising spend is separate and paid to Google.", "href": "/services/google-ads-management/#pricing", "link_label": "See Google Ads plans"},
     ]
     section = f'''<section class="section section--surface">
   <div class="container">
     {section_header("Pricing", "Choose the level of support you need", "Every plan receives professional attention. Larger plans provide more time and wider scope; the work is agreed before we begin.")}
-    {card_grid(cards, 2)}
+    {plan_cards(plans)}
   </div>
 </section>'''
     return "\n".join(line.rstrip() for line in section.splitlines())
@@ -3631,6 +3745,11 @@ def check_list(items: list[str]) -> str:
     return '<ul class="check-list">' + "".join(
         f'<li><span aria-hidden="true">✓</span><span>{e(item)}</span></li>' for item in items
     ) + "</ul>"
+
+
+def place_list(items: list[str]) -> str:
+    """Place names in two columns. A tick would claim something was checked."""
+    return '<ul class="place-list">' + "".join(f"<li>{e(item)}</li>" for item in items) + "</ul>"
 
 
 def numbered_steps(steps: list[tuple[str, str]]) -> str:
@@ -3826,12 +3945,14 @@ def case_study_cards() -> str:
             {"tag": "Outcome", "title": "Page 1 + AI Overview", "text": f"#1, #3, #4, #5 and #8 for commercial terms ({RESULTS_DATE}) and a national AI Overview citation ({AI_CITATION_DATE}).", "href": f"/case-studies/{study['slug']}/", "link_label": "Read the case study"},
         ],
         3,
+        layout="stages",
     )
 
 
 def cta_section(
     title: str = "Want a clear, honest view of your search potential?",
     text: str = "Send your website and your goal. You’ll get the three changes I’d make first and a straight answer on whether SEO is the right channel for you now.",
+    second: tuple[str, str] = ("See the case study", CASE_STUDY_URL),
 ) -> str:
     return f'''<section class="section cta-section">
   <div class="container cta-panel">
@@ -3842,7 +3963,7 @@ def cta_section(
     </div>
     <div class="cta-actions">
       <a class="btn btn--primary" href="/free-seo-review/">Get a free SEO review <span aria-hidden="true">→</span></a>
-      <a class="btn btn--secondary" href="{CASE_STUDY_URL}">See the case study</a>
+      <a class="btn btn--secondary" href="{e(second[1])}">{e(second[0])}</a>
     </div>
   </div>
 </section>'''
@@ -3914,15 +4035,17 @@ def inline_review_section(*, form_location: str, title: str, text: str) -> str:
           <li><span>02</span><p><strong>Review</strong><br>I read the site, the search results and your competitors myself.</p></li>
           <li><span>03</span><p><strong>Decide</strong><br>You get the three changes I’d make first, usually within one business day.</p></li>
         </ol>
-        <p><a class="text-link" href="/contact/#phone">Prefer WhatsApp or a call? Get my number <span aria-hidden="true">→</span></a></p>
-      </div>
-      <div class="aside-panel">
-        <p class="eyebrow">Before you hire</p>
-        <h3>What you can check</h3>
-        {check_list([f"Published fees: from {SEO_STARTER_FEE} a month or {SEO_HOURLY_FEE} an hour", f"Dated client results, recorded {RESULTS_DATE}", "One independent consultant, not an agency", "No ranking guarantees"])}
-        <a class="btn btn--secondary btn--full" href="{HIRE_URL}">How hiring me works <span aria-hidden="true">→</span></a>
+        <p class="aside-panel__alt"><a class="text-link" href="/contact/#phone">Prefer WhatsApp or a call? Get my number <span aria-hidden="true">→</span></a></p>
       </div>
     </aside>
+    <div class="review-checks">
+      <div>
+        <p class="eyebrow">Before you hire</p>
+        <h3>What you can check</h3>
+      </div>
+      {check_list([f"Published fees: from {SEO_STARTER_FEE} a month or {SEO_HOURLY_FEE} an hour", f"Dated client results, recorded {RESULTS_DATE}", "One independent consultant, not an agency", "No ranking guarantees"])}
+      <a class="btn btn--secondary" href="{HIRE_URL}">How hiring me works <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>'''
 
@@ -3931,7 +4054,6 @@ def service_cards(items: list[dict], columns: int = 3) -> str:
     return card_grid(
         [
             {
-                "tag": "Service",
                 "title": item["name"],
                 "text": item["short"],
                 "href": f'/services/{item["slug"]}/',
@@ -3940,7 +4062,6 @@ def service_cards(items: list[dict], columns: int = 3) -> str:
             for item in items
         ],
         columns,
-        ruled=True,
     )
 
 
@@ -3981,7 +4102,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
         compact = form_location == "free-seo-review"
     next_key = ' enterkeyhint="next"' if compact else ""
     website_keys = ' inputmode="url" enterkeyhint="next"' if compact else ""
-    star = ' <span aria-hidden="true">*</span>'
+    star = '&nbsp;<span aria-hidden="true">*</span>'
     message_label = "What would you like help with on your website?" + ("" if message_required else " (optional)")
     optional_fields = f"""    <div class="field">
       <label for="service">What do you need?</label>
@@ -4025,7 +4146,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
       <label for="email">Business email{star}</label>
       <input id="email" name="email" type="email" autocomplete="email" maxlength="200"{next_key} required>
     </div>
-    <div class="field">
+    <div class="{"field" if message_required else "field field--full"}">
       <label for="website">Website{star if website_required else ""}</label>
       <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300"{website_keys}{" required" if website_required else ""}>
     </div>{fields_end}
@@ -4047,7 +4168,7 @@ def home_page() -> None:
     service_slugs = ["seo-consulting", "technical-seo", "local-seo", "ai-search-optimization", "content-strategy", "website-design"]
     industry_cards_data = [
         {
-            "tag": "Proven" if item.get("proof") else "Industry",
+            "tag": "Proven" if item.get("proof") else "",
             "title": item["name"],
             "text": item["short"],
             "href": f'/industries/{item["slug"]}/',
@@ -4058,7 +4179,6 @@ def home_page() -> None:
     ]
     resource_cards_data = [
         {
-            "tag": item["category"],
             "title": item["name"],
             "text": item["short"],
             "href": f'/resources/{item["slug"]}/',
@@ -4125,14 +4245,16 @@ def home_page() -> None:
 {inline_review_section(form_location="home", title="Send your website for a free SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing.")}
 
 <section class="section">
+  <div class="container">
+    <p class="statement">Most websites don’t have a keyword problem. They have pages that can’t prove what they claim, structures that confuse Google, and enquiries nobody can trace back to a search.</p>
+  </div>
   <div class="container prose-layout">
     <div class="prose">
-      <p class="lead">Most websites don’t have a keyword problem. They have pages that can’t prove what they claim, structures that confuse Google, and enquiries nobody can trace back to a search.</p>
       <h2>SEO that connects search visibility with real enquiries</h2>
       <p>I start with a baseline, fix the foundation, then build pages that each have one clear job — with proof next to every claim. Changes ship through checked releases, so the site keeps working while it improves.</p>
       <p>You work with me directly, from the first review to the monthly report. When something works, you’ll see the date and the evidence. When something hasn’t moved yet, you’ll see that too.</p>
     </div>
-    <aside class="aside-panel">
+    <aside class="aside-panel aside-panel--ink">
       <p class="eyebrow">What you can expect</p>
       <h3>Qualified enquiries, not vanity traffic</h3>
       {check_list([
@@ -4150,9 +4272,10 @@ def home_page() -> None:
   </div>
 </section>
 
-<section class="section section--surface editorial-proof">
+<section class="section section--surface">
   <div class="container">
-    {section_header("Recent work", "An MEP contractor, page 1 in about three months", "One detailed case study, with dates, the method and the misses.", ("Read the case study", CASE_STUDY_URL))}
+    {section_header("Recent work", "An MEP contractor, page\u00a01 in about three months", "One detailed case study, with dates, the method and the misses.", ("Read the case study", CASE_STUDY_URL))}
+    {before_after_graphic()}
     {case_study_cards()}
   </div>
 </section>
@@ -4177,7 +4300,7 @@ def home_page() -> None:
 <section class="section">
   <div class="container">
     {section_header("Industries", "Strategy shaped by how customers buy", "The method is consistent; the page structure follows how your buyers research and decide.", ("All industries", "/industries/"))}
-    {card_grid(industry_cards_data, 3)}
+    {card_grid(industry_cards_data, 3, layout="lead")}
   </div>
 </section>
 
@@ -4230,9 +4353,9 @@ def about_page() -> None:
         {"title": "Report the misses", "text": "Show what hasn’t moved alongside what has. A results page that only shows wins means nothing."},
     ]
     models = [
-        {"tag": "01", "title": "Audit & roadmap", "text": "A focused review that ends with a prioritised, implementation-ready plan."},
-        {"tag": "02", "title": "Consulting retainer", "text": "Ongoing strategy, implementation review, releases and monthly reporting."},
-        {"tag": "03", "title": "Build project", "text": "A defined build — site structure, city pages, schema or tracking — with clear acceptance checks."},
+        {"title": "Audit & roadmap", "text": "A focused review that ends with a prioritised, implementation-ready plan."},
+        {"title": "Consulting retainer", "text": "Ongoing strategy, implementation review, releases and monthly reporting."},
+        {"title": "Build project", "text": "A defined build — site structure, city pages, schema or tracking — with clear acceptance checks."},
     ]
     experience_items = "".join(
         f'''<li><span class="timeline__date">{e(item["period"])}</span><h3>{e(item["org"])}</h3><p><strong>{e(item["role"])}.</strong> {e(item["summary"])}{f' <a href="{e(item["href"])}">Read the case study</a>.' if item.get("href") else ""}</p></li>'''
@@ -4326,11 +4449,11 @@ SERVICES_GUIDE = [
 
 def services_guide_table() -> str:
     rows = "".join(
-        f'<tr><td>{e(situation)}</td><td><a href="/services/{slug}/">{e(name)}</a></td><td>{e(why)}</td></tr>'
+        f'<tr><td><strong>{e(situation)}</strong></td><td data-label="Start with"><a href="/services/{slug}/">{e(name)}</a></td><td data-label="What it does">{e(why)}</td></tr>'
         for situation, slug, name, why in SERVICES_GUIDE
     )
     return f'''<div class="table-wrap">
-  <table class="data-table">
+  <table class="data-table data-table--stack">
     <caption class="visually-hidden">Which service fits which situation</caption>
     <thead><tr><th scope="col">If this sounds like you</th><th scope="col">Start with</th><th scope="col">What it does</th></tr></thead>
     <tbody>{rows}</tbody>
@@ -4445,13 +4568,9 @@ def service_page(service: dict) -> None:
             + extra_blocks
             + "</div></div></section>"
         )
-    included_cards = [
-        {"tag": f"{index:02d}", "title": title, "text": text}
-        for index, (title, text) in enumerate(service["included"], start=1)
-    ]
+    included_cards = [{"title": title, "text": text} for title, text in service["included"]]
     related_cards = [
         {
-            "tag": "Related service",
             "title": item["name"],
             "text": item["short"],
             "href": f'/services/{item["slug"]}/',
@@ -4606,7 +4725,7 @@ def service_page(service: dict) -> None:
 def industries_hub() -> None:
     cards = [
         {
-            "tag": "Proven" if item.get("proof") else "Industry",
+            "tag": "Proven" if item.get("proof") else "",
             "title": item["name"],
             "text": item["short"],
             "href": f'/industries/{item["slug"]}/',
@@ -4626,7 +4745,7 @@ def industries_hub() -> None:
 <section class="section">
   <div class="container">
     {section_header("Explore industries", "A starting point, not a template", "“Proven” marks the sector with a published case study. The others share the same method.")}
-    {card_grid(cards, 3)}
+    {card_grid(cards, 3, layout="lead")}
     {niche_cards_block([n["slug"] for n in NICHES], title="Kerala and Chennai sector pages", text="Pages for sectors where local search decides who gets the patient, the guest or the buyer.")}
   </div>
 </section>
@@ -4719,7 +4838,6 @@ def industry_page(industry: dict) -> None:
     ]
     service_links = [
         {
-            "tag": "Useful service",
             "title": SERVICE_BY_SLUG[slug]["name"],
             "text": SERVICE_BY_SLUG[slug]["short"],
             "href": f"/services/{slug}/",
@@ -4766,7 +4884,7 @@ def industry_page(industry: dict) -> None:
     <aside class="aside-panel">
       <p class="eyebrow">Watch for</p>
       <h3>Common search friction</h3>
-      {check_list(industry["challenges"])}
+      {dash_list(industry["challenges"])}
     </aside>
   </div>
 </section>'''
@@ -4782,10 +4900,7 @@ def industry_page(industry: dict) -> None:
             f'<tr><td><strong>{e(who)}</strong></td><td data-label="Searches for">{e(searches)}</td><td data-label="Checks before calling">{e(checks)}</td></tr>'
             for who, searches, checks in flagship["buyers"]
         )
-        work_cards = [
-            {"tag": f"{index:02d}", "title": title, "text": text}
-            for index, (title, text) in enumerate(flagship["work"], start=1)
-        ]
+        work_cards = [{"title": title, "text": text} for title, text in flagship["work"]]
         cta_title, cta_text = flagship["cta"]
         body = f'''<section class="section section--tight">
   <div class="container">
@@ -5075,10 +5190,10 @@ def location_page(location: dict) -> None:
     context_paragraphs = "".join(f"<p>{e(paragraph)}</p>" for paragraph in location["context"])
     other_locations = [item for item in LOCATIONS if item["slug"] != location["slug"]]
     related_cards = [
-        {"tag": "Service", "title": SERVICE_BY_SLUG[slug]["name"], "text": SERVICE_BY_SLUG[slug]["short"], "href": f"/services/{slug}/", "link_label": "View service"}
+        {"title": SERVICE_BY_SLUG[slug]["name"], "text": SERVICE_BY_SLUG[slug]["short"], "href": f"/services/{slug}/", "link_label": "View service"}
         for slug in location["services"]
     ] + [
-        {"tag": "Industry", "title": INDUSTRY_BY_SLUG[slug]["name"], "text": INDUSTRY_BY_SLUG[slug]["short"], "href": f"/industries/{slug}/", "link_label": "View approach"}
+        {"title": INDUSTRY_BY_SLUG[slug]["name"], "text": INDUSTRY_BY_SLUG[slug]["short"], "href": f"/industries/{slug}/", "link_label": "View approach"}
         for slug in location["industries"][:1]
     ]
     offer_panel = ""
@@ -5170,7 +5285,7 @@ def location_page(location: dict) -> None:
 <section class="section">
   <div class="container">
     {section_header("Other markets", "Where else I work", "Each market page has its own context and status.", ("All locations", "/locations/"))}
-    {location_cards(other_locations, 4)}
+    {location_cards(other_locations, 5)}
   </div>
 </section>
 
@@ -5248,7 +5363,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
     district_heading = (
         f'Across {city["district"]} district' if city["district"] != city["name"] else f"Across {label} and nearby towns"
     )
-    economy_cards = [{"tag": "Sector", "title": title, "text": text} for title, text in city["economy"]]
+    economy_cards = [{"title": title, "text": text} for title, text in city["economy"]]
     search_paragraphs = "".join(f"<p>{e(paragraph)}</p>" for paragraph in city["search"])
     if state_slug == "kerala":
         gap_html = (
@@ -5337,7 +5452,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
     <aside class="aside-panel">
       <p class="eyebrow">Areas covered</p>
       <h3>{e(district_heading)}</h3>
-      {check_list(city["areas"])}
+      {place_list(city["areas"])}
     </aside>
   </div>
 </section>
@@ -5539,7 +5654,7 @@ def tambaram_page() -> None:
         ],
         "url": BASE_URL + path,
     }
-    economy_cards = [{"tag": "Sector", "title": title, "text": text} for title, text in TAMBARAM["economy"]]
+    economy_cards = [{"title": title, "text": text} for title, text in TAMBARAM["economy"]]
     search_paragraphs = "".join(f"<p>{e(paragraph)}</p>" for paragraph in TAMBARAM["search"])
     main = f'''{page_hero(
         path=path,
@@ -5833,7 +5948,6 @@ def calicut_digital_marketer_page() -> None:
 def niche_cards(slugs: list[str]) -> str:
     cards = [
         {
-            "tag": "Sector",
             "title": NICHE_BY_SLUG[slug]["crumb"],
             "text": NICHE_BY_SLUG[slug]["short"],
             "href": f"/industries/{slug}/",
@@ -5842,7 +5956,7 @@ def niche_cards(slugs: list[str]) -> str:
         }
         for slug in slugs
     ]
-    return card_grid(cards, 3 if len(cards) > 2 else 2)
+    return card_grid(cards, 3) if len(cards) > 2 else card_grid(cards, 2, layout="tiles")
 
 
 def niche_cards_block(slugs: list[str], *, title: str, text: str) -> str:
@@ -5878,7 +5992,6 @@ def niche_page(niche: dict) -> None:
     work_cards = [{"title": title, "text": text} for title, text in niche["work"]]
     service_cards = [
         {
-            "tag": "Service",
             "title": SERVICE_BY_SLUG[slug]["name"],
             "text": SERVICE_BY_SLUG[slug]["short"],
             "href": f"/services/{slug}/",
@@ -6083,7 +6196,6 @@ def resource_page(resource: dict) -> None:
     ]
     related_service_cards = [
         {
-            "tag": "Related service",
             "title": SERVICE_BY_SLUG[slug]["name"],
             "text": SERVICE_BY_SLUG[slug]["short"],
             "href": f"/services/{slug}/",
@@ -6214,7 +6326,7 @@ def case_studies_hub() -> None:
     <div class="prose">
       <p>Mindtech started with mostly branded Google visibility in August 2026. On {e(RESULTS_DATE)}, its pages appeared on page one for five commercial searches across Bengaluru and Delhi NCR. I recorded a national Google AI Overview citation on {e(AI_CITATION_DATE)}. The <a href="{CASE_STUDY_URL}">full Mindtech Solutions case study</a> shows the work, the exact searches and the terms that stayed outside page one.</p>
     </div>
-    {card_grid(cards, 2)}
+    {card_grid(cards, 2, layout="lead")}
   </div>
 </section>
 
@@ -6356,7 +6468,7 @@ def case_study_page(study: dict) -> None:
   </div>
 </section>
 
-{cta_section("Want this method applied to your business?", "Send your website and the markets you want. You’ll get the three changes I’d make first — free.")}
+{cta_section("Want this method applied to your business?", "Send your website and the markets you want. You’ll get the three changes I’d make first — free.", ("How hiring me works", HIRE_URL))}
 '''
     write_page(
         path=path,
@@ -6396,7 +6508,8 @@ def hire_page() -> None:
         ("Check before hiring", "Dated results and a written scope", "Who will actually work on your site", "Reviews and what the gig includes"),
     ]
     table_rows = "".join(
-        f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>" for a, b, c, d in rows
+        f'<tr><th scope="row">{e(a)}</th><td data-label="Independent consultant">{e(b)}</td>'
+        f'<td data-label="SEO agency">{e(c)}</td><td data-label="Freelance marketplace">{e(d)}</td></tr>' for a, b, c, d in rows
     )
     service_schema = {
         "@type": "Service",
@@ -6436,7 +6549,7 @@ def hire_page() -> None:
   <div class="container">
     {section_header("Compare your options", "Freelancer, agency or marketplace?", "Each can be the right choice. This is how they usually differ, so you can pick for your situation.")}
     <div class="table-wrap">
-      <table class="data-table">
+      <table class="data-table data-table--stack">
         <caption>How the three ways to hire SEO help usually differ</caption>
         <thead><tr><th scope="col">Question</th><th scope="col">Independent consultant</th><th scope="col">SEO agency</th><th scope="col">Freelance marketplace</th></tr></thead>
         <tbody>{table_rows}</tbody>
@@ -6461,7 +6574,7 @@ def hire_page() -> None:
     </div>
     <div>
       <h2>Not a fit if</h2>
-      {check_list(["You need guaranteed page-one rankings", "You want bulk links or mass-produced content", "You need a large team working full time"])}
+      {dash_list(["You need guaranteed page-one rankings", "You want bulk links or mass-produced content", "You need a large team working full time"])}
     </div>
   </div>
 </section>
@@ -6492,9 +6605,9 @@ def free_review_page() -> None:
         ("How quickly will I hear back?", "I read every enquiry myself and usually reply within one business day."),
     ]
     benefits = card_grid([
-        {"tag": "01", "title": "The three biggest blockers", "text": "What is most likely holding your site back in Google right now — technical, content or structure."},
-        {"tag": "02", "title": "A channel reality check", "text": "Whether SEO, local search, AI search or paid ads is the right place to start for your market."},
-        {"tag": "03", "title": "A clear next step", "text": "What I’d do in the first month, so you can act on it with me or without me."},
+        {"title": "The three biggest blockers", "text": "What is most likely holding your site back in Google right now — technical, content or structure."},
+        {"title": "A channel reality check", "text": "Whether SEO, local search, AI search or paid ads is the right place to start for your market."},
+        {"title": "A clear next step", "text": "What I’d do in the first month, so you can act on it with me or without me."},
     ], 3)
     benefits = "\n".join(line.rstrip() for line in benefits.splitlines())
     main = f'''{page_hero(
@@ -6581,17 +6694,6 @@ def contact_page() -> None:
       {enquiry_form(offer="General enquiry", form_location="contact", message_required=True, website_required=False, submit_label="Send enquiry")}
     </div>
     <aside class="contact-aside">
-      <div class="aside-panel">
-        <p class="eyebrow">Prefer email?</p>
-        <h3>Write directly</h3>
-        <a class="contact-email-lg" href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>
-        <p>Include your website and one sentence about the goal. That is enough to start.</p>
-      </div>{f'''
-      <div class="aside-panel">
-        <p class="eyebrow">Check my background</p>
-        <h3>Also on</h3>
-        <p class="profile-links">{profile_links_html()}</p>
-      </div>''' if verified_profile_urls() else ""}
       <div class="aside-panel" id="phone" data-phone-panel>
         <p class="eyebrow">Prefer to call?</p>
         <h3>Get my phone and WhatsApp</h3>
@@ -6620,6 +6722,17 @@ def contact_page() -> None:
         </div>
         <noscript><p class="form-note">JavaScript is needed to show the number. Use the enquiry form or email instead.</p></noscript>
       </div>
+      <div class="aside-panel">
+        <p class="eyebrow">Prefer email?</p>
+        <h3>Write directly</h3>
+        <a class="contact-email-lg" href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>
+        <p>Include your website and one sentence about the goal. That is enough to start.</p>
+      </div>{f'''
+      <div class="aside-panel">
+        <p class="eyebrow">Check my background</p>
+        <h3>Also on</h3>
+        <p class="profile-links">{profile_links_html()}</p>
+      </div>''' if verified_profile_urls() else ""}
       <div class="aside-panel">
         <p class="eyebrow">Where I work from</p>
         <h3>{e(OWNER_LOCALITY)}, {e(OWNER_BASE_CITY)}</h3>
