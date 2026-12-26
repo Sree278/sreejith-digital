@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-24.3"
+SITE_VERSION = "2026-12-26.1"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -78,11 +78,11 @@ OWNER_KNOWS_ABOUT = [
 # Work history, newest first. Add employers and projects only once confirmed.
 EXPERIENCE: list[dict] = [
     {
-        "period": "2026 – present",
+        "period": "2026",
         "role": "SEO, website and release lead",
         "org": "Mindtech Solutions — MEP, HVAC and fit-out contractor",
         "summary": (
-            "Run search strategy, the website, privacy-safe lead tracking and "
+            "Ran search strategy, the website, privacy-safe lead tracking and "
             "production releases for a contractor working across India. Results "
             "include page-1 Google positions in Bengaluru and Delhi NCR and a "
             "national Google AI Overview citation."
@@ -1263,8 +1263,8 @@ LOCATIONS = [
         "title": "Freelance SEO Expert in Bengaluru (Bangalore) | Sreejith Digital",
         "description": "Freelance SEO consultant with page-1 client results in Bengaluru: an MEP contractor reached #1, #3, #5 and #8 on Google for commercial terms (Nov 2026).",
         "h1": "Freelance SEO expert in Bengaluru",
-        "lede": "Bengaluru is where my client results are strongest. An MEP contractor’s Bengaluru pages reached Google’s first page for four commercial terms within about three months of the recorded baseline. I'm an independent SEO consultant, not an agency.",
-        "short": "Where my client results are strongest: four page-1 positions, including #1.",
+        "lede": "Bengaluru is where a past client’s results were strongest. An MEP contractor’s Bengaluru pages reached Google’s first page for four commercial terms within about three months of the recorded baseline. I'm an independent SEO consultant, not an agency.",
+        "short": "Where a past client’s results were strongest: four page-1 positions, including #1.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "Bengaluru",
         "context_heading": "What Bengaluru search rewards",
@@ -1302,8 +1302,8 @@ LOCATIONS = [
         "title": "Freelance SEO Expert in Delhi NCR — Delhi, Gurugram, Noida",
         "description": "Freelance SEO expert for Delhi NCR: one regional plan for Delhi, Gurugram and Noida. A client MEP page reached #4 on Google for its main NCR term (Nov 2026).",
         "h1": "Freelance SEO expert in Delhi NCR",
-        "lede": "Delhi NCR is a region, not a city: Delhi, Gurugram and Noida sit in three different states. My client’s Delhi NCR page reached #4 on Google for its main term with one regional page — not three thin city pages. I’m an independent SEO consultant, not an agency.",
-        "short": "One regional page, #4 on Google for the client’s main NCR term.",
+        "lede": "Delhi NCR is a region, not a city: Delhi, Gurugram and Noida sit in three different states. A past client’s Delhi NCR page reached #4 on Google for its main term with one regional page — not three thin city pages. I’m an independent SEO consultant, not an agency.",
+        "short": "One regional page, #4 on Google for a past client’s main NCR term.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "Delhi NCR",
         "context_heading": "Why NCR needs a regional plan",
@@ -1336,12 +1336,12 @@ LOCATIONS = [
     {
         "slug": "hyderabad",
         "name": "Hyderabad",
-        "status": "In progress",
+        "status": "Past project",
         "status_key": "progress",
         "title": "Freelance SEO Expert in Hyderabad | Sreejith Digital",
         "description": "Freelance SEO expert for Hyderabad and Secunderabad businesses: technical SEO, B2B search and honest, dated reporting from an independent consultant.",
         "h1": "Freelance SEO expert in Hyderabad",
-        "lede": "Hyderabad is active in my client work right now: a dedicated page built on the client’s Telangana projects. On 30 November 2026 it appeared on page one for “MEP contractors in Hyderabad” on one of two Google India checks from Kerala. I’m an independent SEO consultant, not an agency.",
+        "lede": "Hyderabad was part of a past client project: a dedicated page built on the client’s Telangana projects. On 30 November 2026 it appeared on page one for “MEP contractors in Hyderabad” on one of two Google India checks from Kerala. I’m an independent SEO consultant, not an agency.",
         "short": "Dated search results for a contractor serving Telangana.",
         "delivery": "Remote delivery from Chennai",
         "results_city": "",
@@ -1353,8 +1353,8 @@ LOCATIONS = [
         ],
         "work_heading": "Work connected to Hyderabad",
         "work": [
-            f"My MEP-contractor client’s Hyderabad page covers its projects across Telangana. In the {RESULTS_DATE} check it had not reached page 1.",
-            "At this stage the work is strengthening proof and internal links from the client’s stronger pages — not publishing more Hyderabad pages. When the page moves, the position and date will appear here.",
+            f"A past MEP-contractor client’s Hyderabad page covered its projects across Telangana. In the {RESULTS_DATE} check it had not reached page 1.",
+            "The project has ended, so this position is not being updated; it stays here as the last dated check.",
         ],
         "engage_heading": "Working with Hyderabad teams",
         "engage": [
@@ -1392,7 +1392,7 @@ LOCATIONS = [
         ],
         "work_heading": "Work connected to Chennai",
         "work": [
-            f"Chennai is one of the cities in my MEP-contractor client’s programme; its Chennai page is built around the client’s logistics and fulfilment-centre work in the city. In the {RESULTS_DATE} check it was not yet on Google’s first page — Bengaluru is where that client’s results are strongest so far.",
+            f"Chennai was one of the cities in a past MEP-contractor client’s programme; its Chennai page was built around the client’s logistics and fulfilment-centre work in the city. In the {RESULTS_DATE} check it was not yet on Google’s first page — Bengaluru is where that client’s results were strongest.",
             "I publish the misses as well as the wins. It is the only way a results page means anything.",
         ],
         "engage_heading": "Working together in Chennai",
@@ -1509,7 +1509,7 @@ LOCATIONS = [
 
 LOCATION_STATUS_NOTE = {
     "results": "Client results",
-    "progress": "Work in progress",
+    "progress": "Past project",
     "home": "Home ground",
 }
 
@@ -2936,7 +2936,7 @@ CASE_STUDIES = [
         "sector": "MEP, HVAC and fit-out contracting",
         "markets": "Bengaluru, Hyderabad, Chennai, Delhi NCR — and India nationally",
         "role": "SEO strategy, website, lead tracking and release management",
-        "period": "August to November 2026 (ongoing)",
+        "period": "August to November 2026",
         "short": "From brand-only searches to page 1 for five commercial terms — and a national Google AI Overview citation.",
         "title": "Case Study: Multi-City SEO for an MEP Contractor",
         "description": "How an MEP contractor went from brand-only Google visibility to page 1 for five commercial terms in about three months, plus a national AI Overview citation.",
@@ -2972,7 +2972,7 @@ CASE_STUDIES = [
         ],
         "differently": [
             "Start third-party corroboration earlier. The AI Overview’s sources included a business directory and an industry list; listings like that take weeks to approve, so they should begin alongside the on-page work, not after it.",
-            "Collect Google Business Profile facts in week one. The client is not yet in any map pack, and profile work depends on business inputs that take time to gather.",
+            "Collect Google Business Profile facts in week one. The client was not yet in any map pack at the last check, and profile work depends on business inputs that take time to gather.",
         ],
     },
 ]
@@ -4166,7 +4166,7 @@ def home_page() -> None:
 
 <section class="section section--surface">
   <div class="container">
-    {section_header("Where I work", "Six markets, each with an honest status", "Client results, work in progress or home ground — every location page says which. I work remotely with businesses anywhere in India.", ("All locations", "/locations/"))}
+    {section_header("Where I work", "Six markets, each with an honest status", "Client results, past projects or home ground — every location page says which. I work remotely with businesses anywhere in India.", ("All locations", "/locations/"))}
     {location_cards(LOCATIONS, 3)}
     <p class="section-intro">SEO company intent in Tamil Nadu, city by city: {" · ".join(f'<a href="/locations/tamil-nadu/{city["slug"]}/">{e(city_label(city))}</a>' for city in STATE_CITIES["tamil-nadu"])}</p>
   </div>
@@ -4968,7 +4968,7 @@ def locations_hub() -> None:
       <h2>How working together goes</h2>
       <p>We start with a written baseline of where your site stands, which searches bring enquiries today and which could. Then we agree a short list of changes, ship them carefully and report what moved, in plain language, every month.</p>
       <h2>Results you can check</h2>
-      <p>Bengaluru and Delhi NCR show client results with dates and the pages that ranked. Hyderabad shows work in progress. Where I don’t have a published local result yet, the page says so, and it will be updated when that changes.</p>
+      <p>Bengaluru and Delhi NCR show client results with dates and the pages that ranked. Hyderabad shows a past project. Where I don’t have a published local result yet, the page says so, and it will be updated when that changes.</p>
       <p><a href="/case-studies/">See the case study →</a></p>
     </div>
     <aside class="aside-panel">
@@ -6515,7 +6515,7 @@ def free_review_page() -> None:
     </div>
     <aside class="contact-aside">
       <div class="aside-panel">
-        <p class="eyebrow">Recent client results</p>
+        <p class="eyebrow">Past client results</p>
         <h3>MEP contractor · {e(RESULTS_DATE)}</h3>
         {check_list([f'#{row["position"]} — {row["term"]}, {row["city"]}' for row in CLIENT_RANKINGS])}
         <a class="btn btn--secondary btn--full" href="{CASE_STUDY_URL}">Read the case study <span aria-hidden="true">→</span></a>
