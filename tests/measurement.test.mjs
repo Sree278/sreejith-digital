@@ -281,6 +281,31 @@ test("Worker confirms delivery only for an emailed enquiry, not its bot decoy", 
   assert.equal(sent, 1);
 });
 
+test("the search words reach the enquiry email, and leaving them blank never changes the spam result", async () => {
+  const messages = [];
+  const context = { Request, Response, URL, TextEncoder, Uint8Array, crypto: globalThis.crypto, btoa, atob, EmailMessage: class { constructor(from, to, raw) { this.raw = raw; } } };
+  runInNewContext(workerScript, context);
+  const env = {
+    ENQUIRY_EMAIL: { async send(message) { const raw = String(message.raw); const [head, body] = raw.split("\r\n\r\n"); messages.push(head + "\n" + Buffer.from(body.replace(/\s/g, ""), "base64").toString("utf8")); } },
+    ENQUIRY_TO: "owner@example.com", ENQUIRY_FROM: "site@example.com",
+  };
+  const submit = async (extra) => {
+    const request = new Request("https://sreejithdigital.com/api/enquiry", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name: "Example Buyer", email: "buyer@example.com", consent: "yes", started_at: Date.now() - 5000, offer: "Enquiry", message: "Please help with our clinic website", ...extra }),
+    });
+    return (await context.worker.fetch(request, env, {})).json();
+  };
+  assert.equal((await submit({ found_by: "seo expert in Calicut" })).ok, true);
+  assert.match(messages[0], /Searched for: seo expert in Calicut/);
+  assert.equal((await submit({})).ok, true);
+  assert.match(messages[1], /Searched for: /);
+  assert.ok(!/Possible spam/.test(messages[0]) && !/Possible spam/.test(messages[1]));
+  // Words that look like a sales pitch in this field alone do not raise the spam score.
+  assert.equal((await submit({ found_by: "cheap seo agency boost your traffic https://x.example" })).ok, true);
+  assert.ok(!/Possible spam/.test(messages[2]));
+});
+
 const ctaLink = (href, className = "btn btn--primary", text = "  Book a free review ") => ({
   closest: (selector) => selector === "a[href]" ? { getAttribute: () => href, className, textContent: text } : null,
 });

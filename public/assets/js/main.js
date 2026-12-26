@@ -629,6 +629,7 @@
     website: "Website",
     service: "What do you need?",
     budget: "Monthly service fee budget",
+    found_by: "What did you search to find me?",
     message: "Message",
     offer: "Enquiry type",
     form_location: "Form",
@@ -726,7 +727,7 @@
     let lastField = "";
     const formLocation = () => form.querySelector('[name="form_location"]')?.value || "";
     // Only the visible questions are named; never their values.
-    const TRACKED_FIELDS = ["name", "email", "website", "service", "budget", "message", "consent"];
+    const TRACKED_FIELDS = ["name", "email", "website", "service", "budget", "found_by", "message", "consent"];
     const noteField = (event) => {
       const name = event.target && event.target.name;
       if (TRACKED_FIELDS.includes(name)) lastField = name;

@@ -23,8 +23,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-26.5"
-ASSET_VERSION = "2026-12-26.3"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-26.6"
+ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -4235,6 +4235,10 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     <div class="field field--full">
       <label for="message">{e(message_label)}{star if message_required else ""}</label>
       <textarea id="message" name="message" rows="5" maxlength="4000"{" required" if message_required else ""} placeholder="Your main goal, the cities or customers you want, and anything already tried."></textarea>
+    </div>
+    <div class="field field--full">
+      <label for="found_by">What did you search to find me? (optional)</label>
+      <input id="found_by" name="found_by" type="text" maxlength="150" autocomplete="off" placeholder="For example: seo expert in Calicut">
     </div>"""
     fields_end = (
         '\n  </div>\n  <details class="review-details" data-review-details>\n'
@@ -6937,7 +6941,7 @@ def privacy_page() -> None:
       <h2>Who is responsible</h2>
       <p>{e(OWNER_NAME)}, trading as {e(SITE_NAME)}, Chennai, India, is responsible for personal data collected through this website. Contact: <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p>
       <h2>Information you send</h2>
-      <p>The enquiry and free-review forms ask for your name, email, website, the service you need and a service fee budget range. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
+      <p>The enquiry and free-review forms ask for your name, email, website, the service you need, a service fee budget range and, if you wish, the words you searched to find this site. A message is required for a general enquiry and optional for a free review. These details are used only to reply to you and, if you ask for one, to prepare your review. You give consent by ticking the box on the form, as required by India’s Digital Personal Data Protection Act, 2023.</p>
       <p>The contact page can show my phone number after you enter an email address. That address is checked for validity (including a DNS lookup of its domain), your number is checked for format, and a notice of the request, with your email address and number, is sent to my inbox so I can follow up. It is not used for marketing and is deleted with other enquiries.</p>
       <p>With each form, the site also sends the page you sent it from, the page or website you came from, the first page you opened on this visit, the website that sent you there (for example, a search engine’s name) and any campaign name in that link, so I know which search or link led to your enquiry. Until you send a form, these details stay in your browser tab and are not sent anywhere. Form submissions are processed by Cloudflare, which hosts this site, and delivered to my inbox. If the form cannot reach the server, your own email app prepares the message instead, and your email provider processes it under its own terms.</p>
       <h2>Spam protection</h2>
