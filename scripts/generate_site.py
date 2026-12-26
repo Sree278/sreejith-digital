@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-26.4"
+SITE_VERSION = "2026-12-26.5"
 ASSET_VERSION = "2026-12-26.3"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -1623,7 +1623,7 @@ STATE_CITIES = {
         "wiki": "Kozhikode",
         "district": "Kozhikode",
         "title": "Freelance SEO Expert in Calicut (Kozhikode) | Sreejith Digital",
-        "description": "Freelance SEO expert for Calicut (Kozhikode): hospitals, traders, food brands and Cyberpark firms, many selling to the Gulf. Dated, honest reporting.",
+        "description": "Freelance SEO expert for Calicut (Kozhikode) businesses. Monthly SEO from ₹8,000, and you work directly with the person doing the work. Dated, honest reporting.",
         "h1": "Freelance SEO expert in Calicut",
         "lede": "Calicut businesses often sell to two audiences at once: customers in Kozhikode and Malayalis working in the Gulf. I help Kozhikode hospitals, traders, food brands and Cyberpark firms rank for both — on Google Maps locally and in search further afield — with dated reporting. I'm an independent SEO consultant, not an agency.",
         "short": "Trade, food, hospitals and Cyberpark — with a large Gulf audience.",
@@ -1662,7 +1662,7 @@ STATE_CITIES = {
         "wiki": "Thrissur",
         "district": "Thrissur",
         "title": "Freelance SEO Expert in Thrissur | Sreejith Digital",
-        "description": "Freelance SEO expert from Thrissur for local businesses. Work directly with an independent consultant, in Malayalam or English.",
+        "description": "Freelance SEO expert from Thrissur. Monthly SEO from ₹8,000, and you work directly with the person doing the work, in Malayalam or English.",
         "h1": "Freelance SEO expert in Thrissur",
         "lede": "Thrissur is my home town — and home to some of India’s best-known jewellery and banking brands, so local businesses compete with big names and big budgets. I help Thrissur firms win where size doesn’t decide: specific product and service pages, Google Maps and the trust signals buyers check. I'm an independent SEO consultant, not an agency.",
         "status_label": "Home town",
@@ -5434,12 +5434,20 @@ def state_city_cards(state_slug: str, items: list[dict], columns: int = 4) -> st
 def city_answer(city: dict) -> str:
     """Entity-first answer for AI Overviews and assistants (about 55 words)."""
     label = city_label(city)
-    return (
+    answer = (
         f"{OWNER_NAME} is an SEO consultant from Thrissur, Kerala, based in Chennai, who works with "
         f"{label} businesses remotely, in Malayalam or English. His published work took an MEP contractor to #1 on Google India "
         f"in Bengaluru ({RESULTS_DATE}) and into Google’s AI Overview for “MEP contractors in India” "
         f"({AI_CITATION_DATE})."
     )
+    # Calicut and Thrissur (owner go-ahead, 26 Dec 2026): state the fee and the
+    # absence of a local office in the short answer that search and AI answers quote.
+    if city["slug"] in {"calicut", "thrissur"}:
+        answer += (
+            f" Monthly SEO starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, "
+            f"and there is no office in {label}."
+        )
+    return answer
 
 
 def state_city_answer(state_slug: str, city: dict) -> str:
