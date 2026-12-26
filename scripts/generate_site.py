@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-24.3"
+SITE_VERSION = "2026-12-26.1"
 ASSET_VERSION = "2026-12-12.7"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -1378,7 +1378,7 @@ LOCATIONS = [
         "status": "Home base",
         "status_key": "home",
         "title": "Freelance SEO Expert in Chennai | Sreejith Digital",
-        "description": "Freelance SEO expert in Chennai for local, B2B and manufacturing firms: an independent consultant you work with directly, not an agency team.",
+        "description": "Freelance SEO expert in Chennai: SEO services for local, B2B and manufacturing firms from one independent consultant you work with directly, not an agency team.",
         "h1": "Freelance SEO expert in Chennai",
         "lede": "I’m a freelance SEO consultant based in south Chennai, on the GST Road side of the city. Chennai clients get the same method as everyone else — plus a consultant in the same city.",
         "short": "My home base, with meetings possible when a project needs one.",
@@ -1405,6 +1405,8 @@ LOCATIONS = [
             ("Should I hire an SEO company in Chennai or a freelance SEO expert?", "Chennai has many SEO companies, and an agency suits you if you want ads, social media, design and SEO handled by one team. A dedicated expert suits you if you want one accountable specialist leading the strategy and the hands-on SEO services. I’m based in south Chennai, and I lead the work myself."),
             ("How much does a freelance SEO expert cost in Chennai?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
             ("Do you meet Chennai clients in person?", "Most work happens remotely because it is faster, but I’m based in Chennai, so a meeting is easy to arrange when a workshop, a site walk-through or a kick-off would help."),
+            ("What SEO services do you offer in Chennai?", "An SEO audit, technical SEO fixes, a written plan for your key pages, local SEO and Google Business Profile advice, content direction, and monthly reporting tied to enquiries. I can also manage Google Ads and advise on website changes. Ask for the written scope first so you know which parts I do myself and which your web developer does."),
+            ("What can one SEO consultant do that a company can’t, and what can’t one person do?", "One person means you speak to the specialist doing the work, with no hand-offs to a junior. The limit is capacity: I work with a small number of clients at a time, and I don’t run large content teams, social media or print and TV campaigns. If you need those, an agency may suit you better, and I will say so."),
             ("Does my Chennai business need a Google Business Profile?", "If you meet customers in person — at your premises or theirs — yes, and it is usually the fastest local win. If you only work online, Google’s guidelines make you ineligible, so the effort goes into your website and directories instead."),
             ("Should my site have Tamil pages?", "Not by default. Commercial service searches in Chennai are still mostly in English or Romanised Tamil, so check your Search Console queries first. Google’s AI Mode has supported Tamil since October 2025, so conversational Tamil questions are worth watching."),
         ],
@@ -1474,14 +1476,14 @@ LOCATIONS = [
         "title": "SEO Expert in Tamil Nadu | Sreejith Digital",
         "description": "SEO expert for Tamil Nadu businesses, based in Chennai: manufacturers, exporters, hospitals, colleges and hotels, with dated reporting tied to enquiries.",
         "h1": "SEO expert in Tamil Nadu",
-        "lede": "I’m based in Chennai, in Tamil Nadu, and work with businesses across the state — from Coimbatore manufacturers and Madurai hotels to Salem exporters. You work with me directly, from the first audit to the monthly report.",
+        "lede": "I’m based in Chennai, in Tamil Nadu, and work with businesses across the state — from Coimbatore manufacturers, Trichy engineering and education firms and Madurai hotels to Salem exporters. You work with me directly, from the first audit to the monthly report.",
         "short": "Based in Chennai: SEO for businesses across Tamil Nadu.",
         "delivery": "Based in Chennai, same state",
         "results_city": "",
         "context_heading": "What Tamil Nadu businesses need from search",
         "context": [
             "Tamil Nadu searchers use both “SEO expert” and “SEO company” phrasing. A state hub should make the difference clear: an agency can coordinate ads, design and social, while a dedicated consultant gives one accountable specialist for strategy and technical SEO.",
-            "Buyers search differently across the state: Coimbatore’s industrial buyers compare specifications, Madurai’s visitors plan trips around the temple, and Salem’s customers search for a product before a place. The pages that win answer those questions directly.",
+            "Buyers search differently across the state: Coimbatore’s industrial buyers compare specifications, Trichy’s buyers range from engineering suppliers to colleges and temple visitors, Madurai’s visitors plan trips around the temple, and Salem’s customers search for a product before a place. The pages that win answer those questions directly.",
             "Chennai businesses have their own page with what I offer locally, including in-person meetings. Elsewhere in Tamil Nadu I work remotely, with meetings when I travel.",
         ],
         "work_heading": "Work connected to Tamil Nadu",
@@ -1498,8 +1500,9 @@ LOCATIONS = [
         "faqs": [
             ("Should I hire an SEO company in Tamil Nadu or a dedicated expert?", "A company fits if you want ads, design, social media and SEO coordinated by one team. A dedicated expert fits if you want one accountable specialist leading the strategy, technical audit and reporting. I’m based in Chennai and lead every engagement myself."),
             ("Do you have an office outside Chennai in Tamil Nadu?", "No. I’m based in Chennai and can meet in person when travelling in the same state, but I don’t list offices in other cities. A fake address is a trust risk and a Google Business Profile risk."),
-            ("Do you have published client results from Coimbatore, Madurai or Salem?", "No. I don’t have a published local client result from those cities, and I won’t invent one. The dated case study on this site is from other markets, with both wins and misses written up."),
+            ("Do you have published client results from Coimbatore, Trichy, Madurai or Salem?", "No. I don’t have a published local client result from those cities, and I won’t invent one. The dated case study on this site is from other markets, with both wins and misses written up."),
             ("Can we work in Tamil?", "I consult in English or Malayalam. If your customers search in Tamil, Tamil pages should be written by a native Tamil writer; I plan the pages, brief the writer and check the SEO."),
+            ("Which Tamil Nadu cities have their own page?", "Chennai (with Tambaram), Coimbatore, Trichy, Madurai and Salem. Other towns are covered by this page: I work with businesses across the state remotely, and the approach is the same."),
             ("Do you have separate pages for every Tamil Nadu city?", "No. Chennai has its own home-base page. A separate city page is added only when there is real local substance, distinct demand and copy that would become false if the city name were swapped."),
         ],
         "services": ["local-seo", "technical-seo", "seo-consulting"],
@@ -1831,8 +1834,8 @@ STATE_CITIES = {
                          'that answer buyers’ checks and reporting tied to enquiries.',
           'h1': 'Freelance SEO expert in Coimbatore',
           'lede': 'Coimbatore’s buyers range from textile-mill procurement teams and pump exporters to TIDEL Park '
-                  'software firms and hospital departments. I help those businesses build pages around the questions '
-                  'their buyers actually ask, from Chennai in the same state.',
+                  'software firms and hospital departments. As an independent SEO freelancer, I help those businesses '
+                  'build pages around the questions their buyers actually ask, from Chennai in the same state.',
           'short': 'Textile mills, pumps, IT parks and hospitals in the Kovai market.',
           'economy_heading': 'What Coimbatore businesses need from search',
           'economy': [('Textiles and knitwear',
@@ -1878,6 +1881,10 @@ STATE_CITIES = {
                     'Yes, and that is usually the right goal. Buyers in Chennai, Bengaluru or overseas rarely search '
                     'for a Coimbatore address; they search for the problem, integration, pricing model or proof. '
                     'Build solution pages around those queries and keep the city as context.'),
+                   ('How much does an SEO freelancer cost in Coimbatore?',
+                    f'The fee depends on the work, not the city. One-off consulting is {SEO_HOURLY_FEE} per hour, and monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. A written scope comes first, so you know what you are paying for.'),
+                   ('What can a freelance SEO expert do that a Coimbatore agency can’t, and the reverse?',
+                    'You work directly with the person doing the audit and the fixes, with no hand-offs. The limit is capacity: I am one person, so I take a small number of clients and do not run large content, social media or print teams. If you need all of those at once, a company may fit better.'),
                    ('Do you have an office in Coimbatore?',
                     'No. I am based in Chennai, in the same state. I work with Coimbatore businesses remotely, in English '
                     'or Malayalam, and can meet in person when I travel. I won’t list an address I don’t have.'),
@@ -1888,7 +1895,7 @@ STATE_CITIES = {
                    ('Can the website content be in Tamil?',
                     'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
                     'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
-          'nearby': ['madurai', 'salem'],
+          'nearby': ['madurai', 'salem', 'trichy'],
           'answer': 'Sreejith is an SEO consultant based in Chennai who works with Coimbatore textile '
                     'mills, pump and motor exporters, TIDEL Park teams and hospital departments remotely, in English '
                     'or Malayalam. His published work took an MEP contractor to page 1 on Google India for '
@@ -1958,8 +1965,12 @@ STATE_CITIES = {
                     'reporting should separate admission, appointment and general enquiries.'),
                    ('Can the website content be in Tamil?',
                     'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
-                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
-          'nearby': ['coimbatore', 'salem'],
+                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.'),
+                   ('Do you run full digital marketing for Madurai businesses?',
+                    'My work is SEO, Google Ads management and website changes. I do not run social media, video or print campaigns. If you need all of those from one team, a digital marketing agency in Madurai may fit better, and I will tell you so after the first call.'),
+                   ('How much does an SEO consultant cost for a Madurai business?',
+                    f'The fee depends on the work, not the city. One-off consulting is {SEO_HOURLY_FEE} per hour, and monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. A written scope comes first.')],
+          'nearby': ['coimbatore', 'trichy', 'salem'],
           'answer': 'Sreejith is an SEO consultant based in Chennai who works with Madurai visitor, '
                     'textile, eye-care and education organisations remotely, in English or Malayalam. He builds '
                     'separate paths for temple visitors, students, patients and trade buyers, each with its own '
@@ -2031,12 +2042,92 @@ STATE_CITIES = {
                     'Search Console shows separate queries and you have something true to say about each.'),
                    ('Can the website content be in Tamil?',
                     'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
-                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.')],
-          'nearby': ['coimbatore', 'madurai'],
+                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.'),
+                   ('Do you run full digital marketing for Salem businesses?',
+                    'My work is SEO, Google Ads management and website changes. I do not run social media, video or print campaigns. If you need all of those from one team, a digital marketing agency in Salem may fit better, and I will tell you so after the first call.'),
+                   ('How much does an SEO consultant cost for a Salem business?',
+                    f'The fee depends on the work, not the city. One-off consulting is {SEO_HOURLY_FEE} per hour, and monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. A written scope comes first.')],
+          'nearby': ['coimbatore', 'trichy', 'madurai'],
           'answer': 'Sreejith is an SEO consultant based in Chennai who works with Salem steel, sago, '
                     'handloom, mango and transport businesses remotely in English or Malayalam. Product '
                     'specifications, delivery regions and coverage pages do most of the selling for Salem firms, and he '
-                    'reports enquiries from Salem and other districts separately.'}],
+                    'reports enquiries from Salem and other districts separately.'},
+         {'slug': 'trichy',
+          'name': 'Tiruchirappalli',
+          'query_name': 'Trichy',
+          'crumb': 'Trichy',
+          'alt_names': ['Trichy'],
+          'wiki': 'Tiruchirappalli',
+          'district': 'Tiruchirappalli',
+          'status_label': 'Same state',
+          'title': 'Freelance SEO Expert in Trichy | Sreejith Digital',
+          'description': 'Freelance SEO expert in Trichy for engineering suppliers, colleges, hospitals and traders: '
+                         'pages that answer buyers’ checks and enquiry reporting.',
+          'h1': 'Freelance SEO expert in Trichy',
+          'lede': 'Trichy (Tiruchirappalli) mixes heavy engineering, big colleges and hospitals, wholesale markets and '
+                  'the temple visitors who come to Srirangam and the Rock Fort. Each buys search differently. As an '
+                  'independent SEO consultant based in Chennai, I help these businesses build pages around what their '
+                  'own buyers check first.',
+          'short': 'Engineering suppliers, colleges, hospitals, markets and temple visitors in the Cauvery city.',
+          'economy_heading': 'What Trichy businesses need from search',
+          'economy': [('Engineering and fabrication',
+                       'BHEL, the Ordnance Factory and the Golden Rock railway workshop anchor an energy-equipment and '
+                       'fabrication base. Suppliers and job-shop owners are compared on capability, materials, '
+                       'standards and delivery, so specification pages and project photographs matter more than a '
+                       'general city page.'),
+                      ('Colleges and universities',
+                       'NIT Tiruchirappalli, IIM Tiruchirappalli, Bharathidasan University and several large arts '
+                       'colleges bring students from across the state. Admission, hostel, course and fee pages need '
+                       'to be correct and current, because families compare institutions before they apply.'),
+                      ('Hospitals and clinics',
+                       'The city has a government medical college and private hospitals that draw patients from '
+                       'nearby districts. Department pages, doctor details and appointment routes should match the '
+                       'hospital’s Google profile, since patients often search by treatment before they pick a name.'),
+                      ('Markets, rice and temple visitors',
+                       'Gandhi Market, the Srirangam flower bazaar and the Ponni rice mills at Manachanallur support '
+                       'traders and exporters, while Srirangam, the Rock Fort and Samayapuram bring visitors who plan '
+                       'stays and travel in advance. Traders need product and origin pages; hotels and guides need '
+                       'route, timing and booking detail.')],
+          'search': ['Trichy buyers use two names, Trichy and Tiruchirappalli, for the same place. Lead with the one '
+                     'your customers type in Search Console, mention the other once where it reads naturally, and '
+                     'keep one page rather than two.',
+                     'Local names such as Srirangam, Thillai Nagar, Cantonment, Woraiyur and Golden Rock matter for '
+                     'clinics, shops and hotels. For an engineering supplier selling to other states, buyer '
+                     'location and product specification usually matter more, so enquiries from Trichy and from '
+                     'outside the district should be reported separately.'],
+          'areas': ['Srirangam',
+                    'Thillai Nagar',
+                    'Cantonment',
+                    'Woraiyur',
+                    'Golden Rock',
+                    'Thiruverumbur',
+                    'K.K. Nagar',
+                    'Khajamalai',
+                    'Ariyamangalam',
+                    'Thiruvanaikaval'],
+          'faqs': [('Should I hire an SEO company in Trichy or a freelance SEO expert?',
+                    'If a Trichy firm needs website design, ads, social media and SEO run by one team, a company can '
+                    'fit. If an engineering supplier or a clinic wants one person to audit its pages, fix indexing '
+                    'and report enquiries, a freelance SEO expert fits. I lead the work myself, from Chennai.'),
+                   ('Do you have an office in Trichy?',
+                    'No. I am based in Chennai, in the same state. I work with Trichy businesses remotely, in English '
+                    'or Malayalam, and can meet in person when I travel. I won’t list an address I don’t have.'),
+                   ('Do you have published client results from Trichy?',
+                    'No. My published case study is from another city, and I won’t present it as a Trichy result. '
+                    'When I have one here, it will be dated on this page.'),
+                   ('Can a Trichy engineering supplier get enquiries from outside the district?',
+                    'Yes, if the page answers the buyer’s checks: capability, materials, standards, drawings you can '
+                    'share and delivery regions. Buyers in other states search for the part or process first and the '
+                    'city second, so build around the product and keep Trichy as context.'),
+                   ('Can the website content be in Tamil?',
+                    'Yes, where your customers search in Tamil. I consult in English or Malayalam; Tamil pages should '
+                    'be written by a native Tamil writer. I plan the pages, brief the writer and check the SEO.'),
+                   ('How much does an SEO consultant cost for a Trichy business?',
+                    f'The fee depends on the work, not the city. One-off consulting is {SEO_HOURLY_FEE} per hour, and monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. A written scope comes first.')],
+          'nearby': ['madurai', 'salem', 'coimbatore'],
+          'answer': 'Sreejith is an SEO consultant based in Chennai who works with Trichy engineering suppliers, '
+                    'colleges, hospitals, traders and visitor businesses remotely, in English or Malayalam. He has no '
+                    'Trichy office and no published Trichy result yet.'}],
 }
 
 # How I would start, per city: three steps written for that city's buyers.
@@ -2090,6 +2181,11 @@ CITY_PLANS = {
         ("One page for each visitor question", "Stay, route and festival-date pages for hotels and guides near the Meenakshi Temple, built around what visitors ask before they book."),
         ("Give each audience its own path", "Course pages for colleges, department pages for eye care and hospitals, and fabric and wholesale pages for textile units, each with its own enquiry route."),
         ("Report by intent", "Visitor, admission, appointment and trade enquiries tracked separately, so you know which pages are working."),
+    ],
+    "trichy": [
+        ("Show what you can make and prove it", "Capability pages for fabrication and engineering suppliers: materials, standards, tolerances, photographs of finished work and the regions you deliver to."),
+        ("Keep every admission and appointment page current", "Course, fee and hostel pages for colleges, and department and doctor pages for hospitals, matching the Google profile so families see the same facts everywhere."),
+        ("Report by who is asking", "Enquiries split into local, outside-district and visitor, so you can see which pages bring orders, admissions or bookings."),
     ],
     "salem": [
         ("Product first, place second", "Pages for sago, steel grades, handloom sarees or Malgova mangoes that answer the buyer’s checks: grade, pack size, season, minimum order and shipping."),
@@ -4083,7 +4179,7 @@ def home_page() -> None:
     ]
     homepage_faqs = [
         ("What does an SEO consultant do?", "An SEO consultant finds what is stopping a website from being found and trusted, sets priorities, and helps ship the fixes — technical, content and local — then measures the effect on enquiries. You deal with one accountable specialist rather than an account manager."),
-        ("Do you work with businesses outside Chennai?", "Yes. I’m based in Chennai and work remotely with businesses across India. I have pages for Bengaluru, Delhi NCR, Hyderabad, Chennai, Kerala and Tamil Nadu — plus eight Kerala cities and Coimbatore, Madurai and Salem — each with an honest status."),
+        ("Do you work with businesses outside Chennai?", "Yes. I’m based in Chennai and work remotely with businesses across India. I have pages for Bengaluru, Delhi NCR, Hyderabad, Chennai, Kerala and Tamil Nadu — plus eight Kerala cities and Coimbatore, Trichy, Madurai and Salem — each with an honest status."),
         ("How much does a freelance SEO consultant cost?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
         ("Do you guarantee rankings?", "No. Nobody controls Google’s rankings. What I show instead is dated client results — including the terms that haven’t reached page 1 yet — and the method behind them."),
         ("How long does SEO take for a business like mine?", "Brand searches and niche long-tail terms can move within weeks to a few months; competitive city terms usually take six months or more. The case study shows one client reaching page 1 for five terms in about three months, but every market is different."),
@@ -4956,7 +5052,7 @@ def locations_hub() -> None:
 
 <section class="section section--surface">
   <div class="container">
-    {section_header("Tamil Nadu", "Tamil Nadu, city by city", "Coimbatore, Madurai and Salem, each with its main industries, how its customers search and how I would start.", ("Tamil Nadu overview", "/locations/tamil-nadu/"))}
+    {section_header("Tamil Nadu", "Tamil Nadu, city by city", "Coimbatore, Trichy, Madurai and Salem, each with its main industries, how its customers search and how I would start.", ("Tamil Nadu overview", "/locations/tamil-nadu/"))}
     {state_city_cards("tamil-nadu", STATE_CITIES["tamil-nadu"], 3)}
   </div>
 </section>
@@ -5055,7 +5151,7 @@ def location_page(location: dict) -> None:
     elif location["slug"] == "tamil-nadu":
         cities_html = f'''<section class="section section--surface">
   <div class="container">
-    {section_header("Across the state", "SEO services in Tamil Nadu cities", "Coimbatore, Madurai and Salem, each with its main industries, how its customers search and how I would start.")}
+    {section_header("Across the state", "SEO services in Tamil Nadu cities", "Coimbatore, Trichy, Madurai and Salem, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("tamil-nadu", STATE_CITIES["tamil-nadu"], 3)}
     <div class="prose"><p><a class="text-link" href="/locations/chennai/">SEO in Chennai, where I’m based <span aria-hidden="true">→</span></a></p></div>
   </div>
