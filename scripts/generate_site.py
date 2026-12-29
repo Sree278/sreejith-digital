@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-26.6"
+SITE_VERSION = "2026-12-29.1"
 ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -159,6 +159,11 @@ PAGE_PHOTO: dict[str, str] = {
     "/locations/": "bengaluru",
     "/locations/chennai/": "chennai",
     "/locations/chennai/tambaram/": "chennai",
+    "/locations/chennai/velachery/": "chennai",
+    "/locations/chennai/omr/": "analytics",
+    "/locations/chennai/porur/": "chennai",
+    "/locations/chennai/anna-nagar/": "chennai",
+    "/locations/chennai/ambattur/": "mep",
     "/locations/bengaluru/": "bengaluru",
     "/locations/hyderabad/": "hyderabad",
     "/locations/delhi-ncr/": "delhi",
@@ -1389,7 +1394,7 @@ LOCATIONS = [
         "context": [
             "Chennai is not one market. Automotive and electronics manufacturing along the Sriperumbudur–Oragadam belt, IT and services along OMR, hospitals and colleges, and thousands of family-run trading and service firms all search — and buy — differently.",
             "Manufacturers and industrial suppliers usually need B2B pages that answer a buyer’s specification questions. Clinics, schools and local services need Google Business Profile work and one strong location page. Treating them the same way is the most common Chennai SEO mistake I see.",
-            "Buyers here often search by area — Velachery, Anna Nagar, T. Nagar, OMR, Tambaram. For most service businesses that calls for one strong Chennai page and well-chosen service areas on the business profile, not a separate page for every neighbourhood.",
+            "Buyers here often search by area — Velachery, Anna Nagar, T. Nagar, OMR, Tambaram. For most service businesses that calls for one strong Chennai page and well-chosen service areas on the business profile, not a page for every neighbourhood. An area earns its own page only when its customers need a different answer.",
         ],
         "work_heading": "Work connected to Chennai",
         "work": [
@@ -1503,7 +1508,7 @@ LOCATIONS = [
             ("Do you have an office outside Chennai in Tamil Nadu?", "No. I’m based in Chennai and can meet in person when travelling in the same state, but I don’t list offices in other cities. A fake address is a trust risk and a Google Business Profile risk."),
             ("Do you have published client results from Coimbatore, Trichy, Madurai or Salem?", "No. I don’t have a published local client result from those cities, and I won’t invent one. The dated case study on this site is from other markets, with both wins and misses written up."),
             ("Can we work in Tamil?", "I consult in English or Malayalam. If your customers search in Tamil, Tamil pages should be written by a native Tamil writer; I plan the pages, brief the writer and check the SEO."),
-            ("Which Tamil Nadu cities have their own page?", "Chennai (with Tambaram), Coimbatore, Trichy, Madurai and Salem. Other towns are covered by this page: I work with businesses across the state remotely, and the approach is the same."),
+            ("Which Tamil Nadu cities have their own page?", "Chennai (with Tambaram, Velachery, OMR, Porur, Anna Nagar and Ambattur), Coimbatore, Trichy, Madurai and Salem. Other towns are covered by this page: I work with businesses across the state remotely, and the approach is the same."),
             ("Do you have separate pages for every Tamil Nadu city?", "No. Chennai has its own home-base page. A separate city page is added only when there is real local substance, distinct demand and copy that would become false if the city name were swapped."),
         ],
         "services": ["local-seo", "technical-seo", "seo-consulting"],
@@ -4282,7 +4287,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
 
 
 def home_page() -> None:
-    service_slugs = ["seo-consulting", "technical-seo", "local-seo", "ai-search-optimization", "content-strategy", "website-design"]
+    service_slugs = ["seo-services", "local-seo", "technical-seo", "ai-search-optimization", "seo-consulting", "content-strategy", "website-design"]
     industry_cards_data = [
         {
             "tag": "Proven" if item.get("proof") else "",
@@ -4408,6 +4413,7 @@ def home_page() -> None:
   <div class="container">
     {section_header("Where I work", "Six markets, each with an honest status", "Client results, past projects or home ground — every location page says which. I work remotely with businesses anywhere in India.", ("All locations", "/locations/"))}
     {location_cards(LOCATIONS, 3)}
+    <p class="section-intro">Chennai, area by area: {chennai_area_links()}</p>
     <p class="section-intro">SEO company intent in Tamil Nadu, city by city: {" · ".join(f'<a href="/locations/tamil-nadu/{city["slug"]}/">{e(city_label(city))}</a>' for city in STATE_CITIES["tamil-nadu"])}</p>
   </div>
 </section>
@@ -4734,6 +4740,20 @@ def service_page(service: dict) -> None:
         "seo-consulting": ("SEO consulting across Kerala", "See how I would prioritise SEO for a business in your city."),
     }
     kerala_html = kerala_city_section(*kerala_guides[service["slug"]]) if service["slug"] in kerala_guides else ""
+    chennai_html = ""
+    if service["slug"] in {"local-seo", "seo-services"}:
+        kerala_line = (
+            '<p>Outside Chennai, see <a class="text-link" href="/locations/kerala/">SEO in Kerala</a> '
+            'and <a class="text-link" href="/locations/tamil-nadu/">SEO in Tamil Nadu</a>.</p>'
+            if service["slug"] == "seo-services" else ""
+        )
+        chennai_html = f'''<section class="section">
+  <div class="container">
+    {section_header("Chennai", f'{service["name"]} in Chennai, area by area', "I’m based in south Chennai. Each area page covers who buys there, how they search and where I’d start.", ("SEO in Chennai", "/locations/chennai/"))}
+    <p class="section-intro">{chennai_area_links()}</p>
+    {kerala_line}
+  </div>
+</section>'''
     related_resources_html = ""
     if service["slug"] == "seo-consulting":
         guide_cards = [
@@ -4798,7 +4818,7 @@ def service_page(service: dict) -> None:
 {proof_html}
 
 {pricing}
-{related_resources_html}{kerala_html}
+{related_resources_html}{kerala_html}{chennai_html}
 
 <section class="section section--surface">
   <div class="container split-section split-section--reverse">
@@ -5146,7 +5166,9 @@ def locations_item_list() -> dict:
     """Every location page, in hierarchy order, for search engines and AI systems."""
     entries = [(f'SEO expert in {item["name"]}', f'/locations/{item["slug"]}/') for item in LOCATIONS]
     chennai_at = next(i for i, item in enumerate(LOCATIONS) if item["slug"] == "chennai") + 1
-    entries.insert(chennai_at, (f'SEO expert in {TAMBARAM["name"]}', TAMBARAM_PATH))
+    entries[chennai_at:chennai_at] = [(f'SEO expert in {TAMBARAM["name"]}', TAMBARAM_PATH)] + [
+        (f'SEO expert in {area["name"]}, Chennai', chennai_area_path(area["slug"])) for area in CHENNAI_AREAS
+    ]
     entries += [
         (f"SEO expert in {city_label(city)}", f'/locations/{state_slug}/{city["slug"]}/')
         for state_slug, cities in STATE_CITIES.items()
@@ -5176,6 +5198,7 @@ def locations_hub() -> None:
   <div class="container">
     {section_header("Markets", "Markets I work in", "Local context, the work done there and how to get started.", ("Local SEO service", "/services/local-seo/"))}
     {location_cards(LOCATIONS, 3)}
+    <p class="section-intro">Chennai, area by area: {chennai_area_links()}</p>
   </div>
 </section>
 
@@ -5291,12 +5314,17 @@ def location_page(location: dict) -> None:
     {section_header("Across the state", "SEO services in Tamil Nadu cities", "Coimbatore, Trichy, Madurai and Salem, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("tamil-nadu", STATE_CITIES["tamil-nadu"], 3)}
     <div class="prose"><p><a class="text-link" href="/locations/chennai/">SEO in Chennai, where I’m based <span aria-hidden="true">→</span></a></p></div>
+    <p class="section-intro">Chennai, area by area: {chennai_area_links()}</p>
   </div>
 </section>'''
     elif location["slug"] == "chennai":
         cities_html = f'''<section class="section">
   <div class="container">
     {section_header("Home area", "Freelance SEO expert in Tambaram", "I live in Perungalathur, inside Tambaram City Municipal Corporation. Businesses in Tambaram, Chromepet, Pallavaram and Selaiyur can meet me in person when a project needs it.", ("SEO in Tambaram", TAMBARAM_PATH))}
+    <div class="niche-links">
+    {section_header("By area", "SEO across Chennai", "Five more areas where the customers, and the way they search, are different enough to need their own plan.")}
+    {chennai_area_cards()}
+    </div>
     {niche_cards_block(["builders-interior-designers-chennai"], title="SEO for Chennai builders and interior designers", text="Project, locality and portfolio pages for south Chennai and GST Road, tracked beside your ads.")}
   </div>
 </section>'''
@@ -5544,6 +5572,13 @@ def state_city_page(state_slug: str, city: dict) -> None:
     <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
     <p><a href="#review-form">Get a free written SEO review →</a></p>
     <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” in a Google India check from Kerala; Search Console averages for 24 November to 21 December 2026 were 9.2 for “MEP companies in Chennai” (a different search from the one checked on 30 November) and 10.6 for “MEP contractors in Delhi”, so treat those as page 1 to 2. These are results for Mindtech in other cities, not Kerala searches. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
+    city_services_html = ""
+    if state_slug == "kerala" and city["slug"] in {"thrissur", "calicut", "kochi"}:
+        city_services_html = (
+            f'<p>Services that fit most {e(label)} businesses: <a href="/services/local-seo/">local SEO and Google Business Profile</a>, '
+            '<a href="/services/technical-seo/">technical SEO audits</a> and '
+            '<a href="/services/ai-search-optimization/">AI search optimisation</a>.</p>'
+        )
     main = f'''{page_hero(
         path=path,
         eyebrow=f"{state_label} · {label}{aka}",
@@ -5589,6 +5624,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
       <h2>How I’d start with a {e(label)} business</h2>
       <p class="lead">The first three months of work, shaped by what your buyers search for.</p>
       {numbered_steps(CITY_PLANS[city["slug"]])}
+      {city_services_html}
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Hiring checklist</p>
@@ -5731,7 +5767,7 @@ TAMBARAM = {
         ("Should I make a separate page for Chromepet, Pallavaram and every other area?",
          "Usually not. One strong page for your service, with the localities you really serve, plus those areas on your Google "
          "Business Profile, works better than a stack of near-identical pages. A separate page makes sense only when an area "
-         "has its own branch, staff or offer."),
+         "has its own branch, staff, offer or kind of customer."),
         ("How do I show up in the Google map results in Tambaram?",
          "Map results depend mostly on your Google Business Profile, your reviews, how relevant you are and how close you are "
          "to the person searching. I set up and fix the profile and the pages behind it. Nobody can promise a position, and "
@@ -5832,10 +5868,10 @@ def tambaram_page() -> None:
       <p class="eyebrow">Services</p>
       <h3>SEO and digital marketing</h3>
       <ul class="check-list">
-        <li><a href="/services/local-seo/">Local SEO and Google Business Profile</a></li>
-        <li><a href="/services/technical-seo/">Technical SEO audits</a></li>
-        <li><a href="/services/google-ads-management/">Google Ads management</a></li>
-        <li><a href="/services/website-design/">Website design</a></li>
+        <li><span aria-hidden="true">✓</span><span><a href="/services/local-seo/">Local SEO and Google Business Profile</a></span></li>
+        <li><span aria-hidden="true">✓</span><span><a href="/services/technical-seo/">Technical SEO audits</a></span></li>
+        <li><span aria-hidden="true">✓</span><span><a href="/services/google-ads-management/">Google Ads management</a></span></li>
+        <li><span aria-hidden="true">✓</span><span><a href="/services/website-design/">Website design</a></span></li>
       </ul>
     </aside>
   </div>
@@ -5868,7 +5904,7 @@ def tambaram_page() -> None:
 <section class="section section--surface">
   <div class="container prose">
     <p>Builders and interior designers along GST Road can see <a class="text-link" href="/industries/builders-interior-designers-chennai/">SEO for builders and interior designers in Chennai</a>.</p>
-    <p>For the rest of the city, see <a class="text-link" href="/locations/chennai/">freelance SEO expert in Chennai</a>, or <a class="text-link" href="{HIRE_URL}">how hiring me works</a>.</p>
+    <p>For the rest of the city, see <a class="text-link" href="/locations/chennai/">freelance SEO expert in Chennai</a>, or <a class="text-link" href="{HIRE_URL}">how hiring me works</a>. Closest areas: <a class="text-link" href="{chennai_area_path("velachery")}">SEO in Velachery</a>, <a class="text-link" href="{chennai_area_path("omr")}">SEO on OMR</a> and <a class="text-link" href="{chennai_area_path("porur")}">SEO in Porur</a>.</p>
   </div>
 </section>
 '''
@@ -5878,6 +5914,412 @@ def tambaram_page() -> None:
         description=TAMBARAM["description"],
         main=main,
         schema_extra=[service_schema, faq_schema(TAMBARAM["faqs"])],
+    )
+
+
+# ---------------------------------------------------------------------------
+# Chennai area pages (owner request, 29 Dec 2026). Each area is here because it
+# has its own kind of buyer, not only its own name: swap the area name and the
+# page becomes false. No office, client or result is claimed in any of them.
+# Local facts read on Wikipedia, 29 Dec 2026 (Velachery, Velachery MRTS, Porur,
+# Porur Junction metro, Manapakkam, Rajiv Gandhi Salai, Perungudi,
+# Sholinganallur, Siruseri, Anna Nagar, Ambattur, Ambattur Industrial Estate).
+# ---------------------------------------------------------------------------
+CHENNAI_AREAS = [
+    {
+        "slug": "velachery",
+        "name": "Velachery",
+        "wiki": "Velachery",
+        "title": "Freelance SEO Expert in Velachery, Chennai | Sreejith Digital",
+        "description": f"Freelance SEO expert for Velachery shops, clinics, tutors and home services: map results, service pages and reviews. From {SEO_STARTER_FEE}/month, no agency layers.",
+        "h1": "Freelance SEO expert in Velachery",
+        "lede": "Velachery customers usually decide within a few kilometres of home. I help shops, clinics, tuition centres and home-service firms here show up in the map results and turn that search into a call. I’m an independent consultant based in Perungalathur, not an agency.",
+        "short": "Shops, clinics, tuition centres and home services that sell to nearby households.",
+        "answer": f"{OWNER_NAME} is a freelance SEO consultant based in Perungalathur, south Chennai, who works with Velachery businesses on Google Business Profiles, local service pages and enquiry tracking. There is no Velachery office. One-off SEO support is {SEO_HOURLY_FEE} per hour; monthly plans start at {SEO_STARTER_FEE}.",
+        "meta": ["Local customers first", "Meetings in person when needed"],
+        "buyers_title": "Who searches in Velachery, and what should answer them",
+        "buyers": [
+            ("A family that has just moved in", "“AC service near me”, “packers and movers Velachery”", "A complete Google Business Profile, and one page per service with a starting price"),
+            ("A parent comparing tuition", "“maths tuition in Velachery”", "A page for each subject and class, with batch timings and fees"),
+            ("A patient choosing a clinic", "“dentist Velachery open Sunday”", "Doctor pages, correct opening hours and a call button that works on a phone"),
+            ("A shopper on the way to the malls", "“salon near Phoenix Marketcity”", "Photos, offers and directions on the profile, kept current"),
+        ],
+        "economy": [
+            ("Shops beside two malls", "Phoenix Marketcity and Grand Mall both opened here in 2013. An independent shop won’t outrank a mall for its own name, but it can win the specific searches a mall page never answers: the brand, the repair, the alteration, the size in stock."),
+            ("Households that keep changing", "IT staff settle in Velachery because it sits between the OMR offices and the city. New residents have no regular electrician, dentist or tutor yet, so they search, and they read recent reviews before they call."),
+            ("Businesses that work around the rains", "Low-lying parts of Velachery flood in the north-east monsoon. Pump hire, waterproofing, vehicle recovery and appliance repair all see demand arrive at once, so those pages need to be live and indexed well before November."),
+        ],
+        "search_heading": "What decides a Velachery enquiry",
+        "search": [
+            "Distance matters a great deal here. Google’s map results weigh how close you are to the person searching, so a business near Vijayanagar bus stand and one near the MRTS station can see quite different results for the same words.",
+            "The rail link changed recently: the MRTS line was extended from Velachery to St. Thomas Mount in March 2026. If customers now reach you by train, say so on your page and in your profile, with the walking directions.",
+            "What this means for budget: start with the profile, the reviews and two or three service pages. Long blog articles rarely bring a Velachery shop its next customer.",
+        ],
+        "areas": ["Vijayanagar", "Dhandeeswaram", "Baby Nagar", "Taramani", "Madipakkam", "Adambakkam", "Pallikaranai", "Perungudi"],
+        "areas_heading": "Velachery and next door",
+        "plan": [
+            ("Fix the Google profile", "Correct category, hours, service areas, photos and a simple way to ask every happy customer for an honest review."),
+            ("Build the two pages that sell", "Your best-earning service first, with price, timing, area and proof. Then the second."),
+            ("Count the calls", "Calls, forms and direction requests by page, every month, so you can see whether the work pays for itself."),
+        ],
+        "services": ["local-seo", "seo-services", "google-ads-management"],
+        "guide": ("/resources/local-seo-foundation-checklist/", "local SEO checklist"),
+        "faqs": [
+            ("Should I hire an SEO company in Velachery or a freelancer?", "An agency suits you if you want social media, design and ads run by a team. A freelancer suits you if you want one person who does the SEO and answers for it. For a single shop or clinic the work is usually small enough for one person."),
+            ("How much does SEO cost for a Velachery business?", f"Monthly SEO starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. If you only need your Google profile and one page put right, one-off work is {SEO_HOURLY_FEE} per hour."),
+            ("Why does a competitor appear above me on the map?", "Usually one of three things: they are closer to the person searching, their profile matches the search better, or they have more recent reviews. The first you can’t change. The other two you can."),
+            ("Do you have an office in Velachery?", "No. I’m based in Perungalathur, on the Tambaram side of south Chennai. Most work is done remotely, and I can come to Velachery when a meeting would help."),
+        ],
+        "related": ["omr", "tambaram"],
+    },
+    {
+        "slug": "omr",
+        "name": "OMR",
+        "wiki": "Rajiv_Gandhi_Salai",
+        "title": "Freelance SEO Expert on OMR, Chennai | Sreejith Digital",
+        "description": f"Freelance SEO consultant for OMR software, SaaS and B2B firms from Perungudi to Siruseri: rank for what buyers type, not for “OMR”. {SEO_HOURLY_FEE}/hour or monthly.",
+        "h1": "Freelance SEO expert on OMR",
+        "lede": "Most companies on OMR sell to people who will never visit OMR. For software, SaaS and B2B service firms between Perungudi and Siruseri, I build the product and comparison pages that buyers in other cities and countries search for.",
+        "short": "Software, SaaS and B2B firms whose buyers are in other cities and countries.",
+        "answer": f"{OWNER_NAME} is a freelance SEO consultant in south Chennai who works with software, SaaS and B2B companies along OMR (Rajiv Gandhi Salai) on technical SEO, product pages and visibility in AI answers. There is no OMR office. One-off consulting is {SEO_HOURLY_FEE} per hour; monthly plans start at {SEO_STARTER_FEE}.",
+        "meta": ["Buyers outside Chennai", "Works with your developers"],
+        "buyers_title": "Four kinds of OMR business, four different searches",
+        "buyers": [
+            ("SaaS product company", "“inventory software for distributors”", "Use-case, integration and comparison pages, with pricing a buyer can understand"),
+            ("IT services firm", "“SAP support partner for manufacturing”", "One page per service and industry, with named work and the people who did it"),
+            ("Apartment project or co-living", "“2 BHK in Sholinganallur ready to move”", "A project page with price range, registration number and commute details"),
+            ("Café, gym or clinic near an IT park", "“lunch near SIPCOT Siruseri”", "A Google profile with weekday hours and photos; the website comes second"),
+        ],
+        "economy": [
+            ("Software with buyers elsewhere", "Tidel Park, the Perungudi and Sholinganallur offices and the SIPCOT IT park at Siruseri make this Chennai’s software road. “OMR” rarely belongs in these companies’ keywords. The buyer’s problem does."),
+            ("Developer-built websites", "Many product sites here are built as web apps. They look fine in a browser but can leave Google with an almost empty page. That is a technical check to do in the first week, before anyone writes content."),
+            ("Homes for the people who work here", "Residential projects follow the offices south towards Kelambakkam. These buyers do search by place, down to the junction, and they compare commute times before price."),
+        ],
+        "search_heading": "Where OMR companies lose enquiries",
+        "search": [
+            "The common gap is language. The home page describes a “platform” or a “solution”, while the buyer types the job they need done. Closing that gap on five pages usually matters more than publishing fifty articles.",
+            "Shortlists are also changing. Buyers ask ChatGPT or Google’s AI answers for options before they visit any site. Being named there depends on clear product facts, consistent company details and mentions on other sites, and nobody can guarantee it.",
+            "OMR is a 45 km road, not one neighbourhood. If you do serve local customers, name the actual stretch: Perungudi, Thoraipakkam, Sholinganallur, Navalur or Siruseri.",
+        ],
+        "areas": ["Tidel Park and Taramani", "Perungudi", "Thoraipakkam", "Karapakkam", "Sholinganallur", "Navalur", "Siruseri", "Kelambakkam"],
+        "areas_heading": "Along Rajiv Gandhi Salai",
+        "plan": [
+            ("Check what Google can read", "Crawling, page rendering, indexing and speed, written up as tickets your developers can act on."),
+            ("Match pages to buying questions", "Sales calls and Search Console tell us what buyers ask. Those become product, use-case and comparison pages."),
+            ("Track demos, not visits", "Demo requests and qualified enquiries by landing page, separated by country where that matters."),
+        ],
+        "services": ["technical-seo", "ai-search-optimization", "content-strategy"],
+        "guide": ("/industries/b2b-saas/", "SEO for B2B and SaaS companies"),
+        "faqs": [
+            ("Should our OMR company target “Chennai” keywords at all?", "Only if clients choose you for being in Chennai. Many IT services buyers do look for a Chennai partner, so one strong page can earn its place. A SaaS product usually needs no city at all."),
+            ("Can you work with our in-house developers?", "Yes. I write each fix as a clear task with the reason, the example and how to test it, then check it after release. Your team keeps control of the code."),
+            ("Our site is built in React. Is that a problem for SEO?", "Not by itself. The question is whether the text and links are there when Google fetches the page. I test that first, because if they aren’t, content work is wasted."),
+            ("How much does SEO cost for a B2B or SaaS company?", f"A one-off review or technical audit is charged at {SEO_HOURLY_FEE} per hour with the hours agreed first. Monthly work starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours; product sites with many pages usually need a larger plan."),
+            ("Do you have an office on OMR?", "No. I’m based in Perungalathur and work remotely, with meetings in south Chennai when a workshop or kick-off needs one."),
+        ],
+        "related": ["velachery", "porur"],
+    },
+    {
+        "slug": "porur",
+        "name": "Porur",
+        "wiki": "Porur",
+        "title": "Freelance SEO Expert in Porur, Chennai | Sreejith Digital",
+        "description": f"Freelance SEO expert for Porur clinics, diagnostic centres, builders and local firms, from Valasaravakkam to Iyyapanthangal. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month.",
+        "h1": "Freelance SEO expert in Porur",
+        "lede": "Porur runs on healthcare, new housing and the offices along Mount-Poonamallee Road. I help clinics, builders and local service firms here explain what they do clearly enough for a careful buyer to pick up the phone.",
+        "short": "Clinics, builders and service firms around Mount-Poonamallee Road.",
+        "answer": f"{OWNER_NAME} is a freelance SEO consultant based in Perungalathur, Chennai, working with Porur clinics, builders and service businesses on local SEO, trustworthy service pages and enquiry tracking. There is no Porur office. One-off SEO support is {SEO_HOURLY_FEE} per hour; monthly plans start at {SEO_STARTER_FEE}.",
+        "meta": ["Healthcare and housing", "Careful, checkable claims"],
+        "buyers_title": "How Porur’s main buyers search",
+        "buyers": [
+            ("A patient told to see a specialist", "“physiotherapist in Porur”", "A page per treatment, with the doctor’s qualifications, fees and visiting hours"),
+            ("A family attending a hospital", "“scan centre near Ramachandra hospital”", "Correct map pin, opening hours and what to bring"),
+            ("A home buyer following the metro", "“flats near Porur metro”", "A project page with status, registration number and walking distance"),
+            ("An office manager near DLF or Commerzone", "“corporate catering Manapakkam”", "A business page with capacity, menus or rates, and a named contact"),
+        ],
+        "economy": [
+            ("Care around a teaching hospital", "Sri Ramachandra’s medical college and hospital brings patients and their families to Porur every day. Smaller clinics, physiotherapists, labs and pharmacies nearby are found by treatment and by landmark, not by brand."),
+            ("Housing and the new metro", "Metro services through Porur Junction began on 11 October 2026, with more stations still being built. Home buyers now search by station. Project pages that still say “upcoming metro” are out of date."),
+            ("Offices on Mount-Poonamallee Road", "L&T and DLF Cybercity at Manapakkam, and Commerzone in Porur, created steady business demand for catering, transport, facilities and staffing. Those buyers want capacity and paperwork, not a discount banner."),
+        ],
+        "search_heading": "What makes Porur different to work on",
+        "search": [
+            "Healthcare is the most careful category in search. Google looks for evidence that health information comes from someone qualified, so each page should show who wrote it, who treats you and what is not promised.",
+            "Porur also sits on a boundary. Mugalivakkam, Ramapuram and Valasaravakkam are next door, while Iyyapanthangal belongs to another local body. Customers don’t know or care, so list the places you really serve instead of relying on “Porur” alone.",
+            "If you moved, renamed or opened a second branch, check old listings first. Two addresses for the same clinic confuse patients as much as they confuse Google.",
+        ],
+        "areas": ["Porur Junction", "Mugalivakkam", "Manapakkam", "Ramapuram", "Valasaravakkam", "Alapakkam", "Karambakkam", "Iyyapanthangal"],
+        "areas_heading": "Porur and the west side",
+        "plan": [
+            ("Clean up the facts", "Name, address, phone, hours, doctors or project details made identical everywhere they appear."),
+            ("Write the pages people check before calling", "Treatments, projects or services, with qualifications, prices or ranges and honest limits."),
+            ("See which pages bring bookings", "Appointments, site visits and quote requests, reported monthly by page."),
+        ],
+        "services": ["local-seo", "content-strategy", "website-design"],
+        "guide": ("/industries/builders-interior-designers-chennai/", "SEO for Chennai builders and interior designers"),
+        "faqs": [
+            ("Do you work with clinics and hospitals in Porur?", "Yes. I don’t have a published Porur clinic result yet, so judge me on the method. I keep health pages factual: qualifications, services, timings and fees, with no cure claims and no invented reviews."),
+            ("Can a small clinic compete with a large hospital on Google?", "Not for the broad searches. It can for specific ones: one treatment, one doctor, evening hours or a nearby street. That is where I’d start."),
+            ("Should my project page mention the metro?", "Yes, if it is accurate. Name the station, say whether it is open, and give a walking distance you have checked. Update the page as other stations open."),
+            ("How much does SEO cost in Porur?", f"One-off work is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, with the scope agreed in writing first."),
+            ("Do you have an office in Porur?", "No. I’m based in Perungalathur. We can work by phone and video, and meet in Porur when it helps to see the premises."),
+        ],
+        "related": ["anna-nagar", "tambaram"],
+    },
+    {
+        "slug": "anna-nagar",
+        "name": "Anna Nagar",
+        "wiki": "Anna_Nagar",
+        "title": "Freelance SEO Expert in Anna Nagar, Chennai | Sreejith Digital",
+        "description": f"Freelance SEO consultant for Anna Nagar doctors, schools, restaurants and showrooms where buyers compare several names. Fees published: from {SEO_STARTER_FEE}/month.",
+        "h1": "Freelance SEO expert in Anna Nagar",
+        "lede": "In Anna Nagar, customers rarely lack choice. They compare three or four specialists, schools or showrooms before they contact one. I help established businesses here win that comparison with clearer pages, better evidence and a well-kept Google profile.",
+        "short": "Specialists, schools, restaurants and showrooms that customers compare closely.",
+        "answer": f"{OWNER_NAME} is a freelance SEO consultant based in south Chennai who works with Anna Nagar specialists, schools, restaurants and showrooms on service pages, reputation and local search. There is no Anna Nagar office. One-off SEO support is {SEO_HOURLY_FEE} per hour; monthly plans start at {SEO_STARTER_FEE}.",
+        "meta": ["Established local brands", "Fees published up front"],
+        "buyers_title": "What Anna Nagar customers compare",
+        "buyers": [
+            ("Someone choosing a specialist", "“best dermatologist Anna Nagar”", "Doctor profile, conditions treated, consultation fee and recent genuine reviews"),
+            ("A parent shortlisting schools", "“CBSE schools in Anna Nagar fees”", "Admissions page with dates, fee structure, transport and a visit form"),
+            ("A group choosing dinner", "“family restaurant 2nd Avenue Anna Nagar”", "Current menu, photos, parking and table booking on the profile"),
+            ("A couple buying jewellery or furniture", "“sofa showroom Anna Nagar West”", "Range, price bands, delivery and showroom hours, not only a catalogue"),
+        ],
+        "economy": [
+            ("Specialist practices", "Anna Nagar is home to many doctors, with mid-size hospitals and nursing homes serving the area. Patients often have a name already and search to confirm it, so what appears for your own name matters as much as any keyword."),
+            ("Schools and admissions", "The area was planned in the 1970s with school zones, and it still has many established schools. Parents search months before admissions open. A PDF notice from last year is not an answer."),
+            ("Food and retail on the avenues", "2nd Avenue is known for restaurants and shops, the Roundtana for showrooms, and VR Chennai added a mall near Thirumangalam. Chains bring big websites. Local names win on detail, freshness and reviews."),
+        ],
+        "search_heading": "Reputation is the search strategy here",
+        "search": [
+            "Before building new pages I’d look at what Google shows for your own business name: reviews, old addresses, unanswered questions, and directory pages sitting above your website. That is the page most of your customers see just before they decide.",
+            "Addresses here follow a grid of numbered avenues and main roads, with East and West used constantly. Write yours the way people say it, with a landmark such as the Tower Park, the Roundtana or the nearest metro station.",
+            "Reviews need a steady habit, not a campaign. Ask every customer, never pay for one, and reply to the bad ones politely with facts. A short burst of perfect reviews looks as odd to customers as it does to Google.",
+        ],
+        "areas": ["Anna Nagar East", "Anna Nagar West", "Shanthi Colony", "Thirumangalam", "Roundtana", "Aminjikarai", "Villivakkam", "Mogappair"],
+        "areas_heading": "Anna Nagar and around",
+        "plan": [
+            ("Search your own name first", "I record what a customer sees today and fix what is wrong, missing or out of date."),
+            ("Win the comparison", "Pages that answer the questions people use to choose: who, how much, how long, what if it goes wrong."),
+            ("Protect it", "A simple monthly routine for reviews, photos and hours, with enquiries reported beside it."),
+        ],
+        "services": ["seo-consulting", "local-seo", "content-strategy"],
+        "guide": ("/industries/professional-services/", "SEO for professional services"),
+        "faqs": [
+            ("Is an SEO company in Anna Nagar better placed than a consultant across the city?", "For map results, what counts is where your business is, not where your SEO person sits. Choose on evidence and on who does the work. I’m in south Chennai and say so."),
+            ("Can you remove a bad review?", "No, and be careful of anyone who says they can. If a review breaks Google’s rules it can be reported. Otherwise a calm, factual reply and a steady flow of genuine reviews work better."),
+            ("We already get customers by referral. Do we need SEO?", "Referred customers still look you up. If the search shows wrong hours, an old address or a rival’s advert, some of them don’t arrive. That check is small and worth doing even if you do nothing else."),
+            ("How much does SEO cost for an Anna Nagar business?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. The area doesn’t change the price; the amount of work does."),
+        ],
+        "related": ["ambattur", "porur"],
+    },
+    {
+        "slug": "ambattur",
+        "name": "Ambattur",
+        "wiki": "Ambattur",
+        "title": "Freelance SEO Expert in Ambattur, Chennai | Sreejith Digital",
+        "description": f"Freelance SEO for Ambattur manufacturers, component makers and contractors: product pages that win quote requests from buyers across India. {SEO_HOURLY_FEE}/hour.",
+        "h1": "Freelance SEO expert in Ambattur",
+        "lede": "A purchase manager in Pune won’t search for “Ambattur”. They’ll search for the part, the grade and the tolerance. I help manufacturers, component suppliers and contractors here turn their capability list into pages that bring quote requests.",
+        "short": "Manufacturers, component makers and contractors that sell on specification.",
+        "answer": f"{OWNER_NAME} is a freelance SEO consultant in Chennai who works with Ambattur manufacturers, component suppliers and contractors on product pages, technical SEO and quote-request tracking. There is no Ambattur office. One-off SEO support is {SEO_HOURLY_FEE} per hour; monthly plans start at {SEO_STARTER_FEE}.",
+        "meta": ["B2B and industrial", "Quote requests, not traffic"],
+        "buyers_title": "What industrial buyers type",
+        "buyers": [
+            ("Purchase manager at a vehicle maker", "“precision turned components manufacturer Chennai”", "A process page with machines, tolerances, materials and quality certificates"),
+            ("Design engineer with a drawing", "“sheet metal prototype small batch”", "Minimum quantity, lead time and an enquiry form that accepts a drawing"),
+            ("Plant head hiring a contractor", "“electrical contractor for factory Chennai”", "Completed projects with scope, capacity and year"),
+            ("Buying house sourcing garments", "“woven shirt manufacturer minimum order”", "Capacity, minimum order, compliance and sampling time"),
+        ],
+        "economy": [
+            ("Component and engineering units", "The Ambattur Industrial Estate dates from 1964 and houses well over a thousand small and medium units, many in vehicle parts and engineering. Plenty of them have decades of work and a five-page website that mentions none of it."),
+            ("Contractors who serve factories", "Electrical, HVAC, fire and fabrication contractors win work on proof of similar jobs. My published case study is about exactly this kind of buyer, for a contractor in other cities."),
+            ("Garments and packed goods", "Clothing and food companies also run plants in the estate. Their buyers ask about capacity and compliance long before price, and those answers are usually trapped in a brochure."),
+        ],
+        "search_heading": "Why a good factory can be invisible online",
+        "search": [
+            "Industrial searches are small in number and large in value. A specification search may happen only a few times a month, yet one of those buyers can be worth a year of orders. Judging this work by visitor numbers would hide whether it is succeeding.",
+            "Marketplaces such as IndiaMART take many of these searches. They are useful, but there you are one row in a list. Your own page can show the machine, the certificate and the finished part, and the enquiry comes only to you.",
+            "The person who knows the answers is usually on the shop floor, not in marketing. I’d rather spend an hour with your production head than a week writing around the gaps.",
+        ],
+        "areas": ["Ambattur Industrial Estate", "Padi", "Korattur", "Mogappair", "Athipet", "Ayapakkam", "Avadi", "Thirumullaivoyal"],
+        "areas_heading": "Ambattur and the industrial belt",
+        "plan": [
+            ("List what you can really make or do", "Processes, materials, sizes, certificates and past jobs, collected from the people who do the work."),
+            ("Publish one page per capability", "Each with specifications, photos of your own work, limits and a request-for-quote form."),
+            ("Trace each quote to its search", "So you know which capability earns its page and which one needs a different approach."),
+        ],
+        "services": ["seo-services", "technical-seo", "analytics-reporting"],
+        "guide": ("/industries/construction-mep-contractors/", "SEO for construction and MEP contractors"),
+        "faqs": [
+            ("Can SEO work for a small manufacturing unit?", "It can when you make something buyers search for by name or specification. If all your work comes from two long-term customers and you’re at capacity, you probably don’t need it, and I’ll say so."),
+            ("We are already on IndiaMART. Why have our own pages?", "Keep the listing if it brings orders. Your own pages do what a listing can’t: explain the process, show certificates and receive the enquiry without five competitors beside it."),
+            ("Do you have results with industrial companies?", f"My published case study is an MEP contractor whose pages reached Google India page one for commercial searches in Bengaluru and Delhi NCR ({RESULTS_DATE}). It is a contractor, not a manufacturer, and not in Ambattur. The case study also lists what hadn’t worked."),
+            ("How much does SEO cost for a manufacturer?", f"One-off work is {SEO_HOURLY_FEE} per hour. Monthly SEO starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. A focused start is three or four capability pages, not a full rebuild."),
+            ("Will you visit the factory?", "Yes, when it helps, and for a first set of capability pages it usually does. I’m based in Perungalathur, on the other side of the city, so we’d plan one useful visit and do the rest remotely."),
+        ],
+        "related": ["anna-nagar", "porur"],
+    },
+]
+CHENNAI_AREA_BY_SLUG = {item["slug"]: item for item in CHENNAI_AREAS}
+
+
+def chennai_area_path(slug: str) -> str:
+    return f"/locations/chennai/{slug}/"
+
+
+for _area in CHENNAI_AREAS:
+    LABEL_LOOKUP[_area["slug"]] = _area["name"]
+for _nav in NAV_ITEMS:
+    if _nav.get("href") == "/locations/":
+        _children = _nav["children"]
+        _at = next(i for i, link in enumerate(_children) if link["href"] == TAMBARAM_PATH) + 1
+        _children[_at:_at] = [
+            {"label": _area["name"], "href": chennai_area_path(_area["slug"]), "description": "", "sub": True}
+            for _area in CHENNAI_AREAS
+        ]
+
+
+def chennai_area_links(*, tambaram: bool = True) -> str:
+    """Inline links to Tambaram and every Chennai area page, for hub and service pages."""
+    links = [(TAMBARAM["name"], TAMBARAM_PATH)] if tambaram else []
+    links += [(area["name"], chennai_area_path(area["slug"])) for area in CHENNAI_AREAS]
+    return " · ".join(f'<a href="{href}">SEO {"on" if name == "OMR" else "in"} {e(name)}</a>' for name, href in links)
+
+
+def chennai_area_cards() -> str:
+    return card_grid([
+        {"title": area["name"], "text": area["short"], "href": chennai_area_path(area["slug"]), "link_label": f'SEO {"on" if area["slug"] == "omr" else "in"} {area["name"]}'}
+        for area in CHENNAI_AREAS
+    ], 3)
+
+
+def chennai_area_page(area: dict) -> None:
+    path = chennai_area_path(area["slug"])
+    label = area["name"]
+    where = "on" if area["slug"] == "omr" else "in"
+    service_schema = {
+        "@type": "Service",
+        "@id": BASE_URL + path + "#service",
+        "name": f"SEO services {where} {label}, Chennai",
+        "serviceType": "Search engine optimization",
+        "description": area["description"],
+        "provider": {"@id": BUSINESS_ID},
+        "areaServed": {
+            "@type": "Place",
+            "name": f"{label}, Chennai",
+            "sameAs": WIKI + area["wiki"],
+            "containedInPlace": LOCATION_PLACES["chennai"],
+        },
+        "url": BASE_URL + path,
+    }
+    buyer_rows = "".join(
+        f'<tr><th scope="row">{e(who)}</th><td>{e(query)}</td><td>{e(answer)}</td></tr>'
+        for who, query, answer in area["buyers"]
+    )
+    economy_cards = [{"title": title, "text": text} for title, text in area["economy"]]
+    search_paragraphs = "".join(f"<p>{e(paragraph)}</p>" for paragraph in area["search"])
+    service_items = "".join(
+        f'<li><span aria-hidden="true">✓</span><span><a href="/services/{slug}/">{e(SERVICE_BY_SLUG[slug]["name"])}</a></span></li>' for slug in area["services"]
+    )
+    guide_href, guide_label = area["guide"]
+    related = " and ".join(
+        f'<a class="text-link" href="{chennai_area_path(slug)}">SEO {"on" if slug == "omr" else "in"} {e(LABEL_LOOKUP[slug])}</a>' for slug in area["related"]
+    )
+    main = f'''{page_hero(
+        path=path,
+        eyebrow=f"Chennai · {label}",
+        title=area["h1"],
+        lede=area["lede"],
+        meta=area["meta"],
+        hero_cta=True,
+        tag_html=status_tag("home", "Home city"),
+    )}
+
+<section class="section section--tight">
+  <div class="container">
+    {answer_block(area["answer"])}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {section_header("Your buyers", area["buyers_title"], "Typical searches, to show the pattern. Your own Search Console data decides the real list.")}
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption class="visually-hidden">{e(area["buyers_title"])}</caption>
+        <thead><tr><th scope="col">Who is searching</th><th scope="col">What they might type</th><th scope="col">What should answer it</th></tr></thead>
+        <tbody>{buyer_rows}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{inline_review_section(form_location=f'area-{area["slug"]}', title=f"Business {where} {label}? Send your website", text="Tell me who you want to hear from. You’ll get the three changes I’d make first, in writing.")}
+
+<section class="section">
+  <div class="container">
+    {section_header("Local market", f"What is different about {label}")}
+    {card_grid(economy_cards, 3)}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container split-section">
+    <div class="prose">
+      <h2>{e(area["search_heading"])}</h2>
+      {search_paragraphs}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Areas covered</p>
+      <h3>{e(area["areas_heading"])}</h3>
+      {place_list(area["areas"])}
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      <h2>Where I’d start</h2>
+      {numbered_steps(area["plan"])}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Services</p>
+      <h3>What this usually needs</h3>
+      <ul class="check-list">{service_items}</ul>
+      <p>Also useful: <a class="text-link" href="{guide_href}">{e(guide_label)}</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose">
+    <h2>Results you can check</h2>
+    <p>I don’t have a published {e(label)} client result yet. My dated case study is an MEP contractor in other Indian cities, and it includes the searches that hadn’t reached page one. <a href="{CASE_STUDY_URL}">Read the case study →</a></p>
+  </div>
+</section>
+
+{location_pricing()}
+
+<section class="section">
+  <div class="container">
+    {section_header("Questions", f"SEO {where} {label}: common questions")}
+    {faq_html(area["faqs"])}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose">
+    <p>For the whole city, see <a class="text-link" href="/locations/chennai/">freelance SEO expert in Chennai</a>. Nearby: {related}.</p>
+  </div>
+</section>
+'''
+    write_page(
+        path=path,
+        title=area["title"],
+        description=area["description"],
+        main=main,
+        schema_extra=[service_schema, faq_schema(area["faqs"])],
     )
 
 
@@ -7093,7 +7535,7 @@ def write_version_marker() -> None:
         f"locations: {', '.join(item['name'] for item in LOCATIONS)}",
         f"kerala-cities: {', '.join(city_label(item) for item in KERALA_CITIES)}",
         f"tamil-nadu-cities: {', '.join(city_label(item) for item in STATE_CITIES['tamil-nadu'])}",
-        f"chennai-areas: {TAMBARAM['name']}",
+        f"chennai-areas: {', '.join([TAMBARAM['name'], *(area['name'] for area in CHENNAI_AREAS)])}",
         f"sector-pages: {', '.join(n['slug'] for n in NICHES)}",
         "",
     ])
@@ -7139,6 +7581,7 @@ def write_llms_txt() -> None:
         f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
         f"- [Digital marketer in Calicut]({BASE_URL}{CALICUT_DM_PATH}): SEO, Google Ads, website and tracking from one person",
         f"- [Freelance SEO expert in Tambaram]({BASE_URL}{TAMBARAM_PATH}): home area in south Chennai",
+        *[f"- [{area['h1']}]({BASE_URL}{chennai_area_path(area['slug'])}): {area['short']}" for area in CHENNAI_AREAS],
         f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
         *[f"- [{n['h1']}]({BASE_URL}/industries/{n['slug']}/): {n['short']}" for n in NICHES],
         f"- [SEO consulting]({BASE_URL}/services/seo-consulting/): plans and pricing",
@@ -7168,6 +7611,8 @@ def main() -> None:
         for city in cities:
             state_city_page(state_slug, city)
     tambaram_page()
+    for area in CHENNAI_AREAS:
+        chennai_area_page(area)
     calicut_digital_marketer_page()
     for niche in NICHES:
         niche_page(niche)
