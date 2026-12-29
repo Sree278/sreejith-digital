@@ -54,6 +54,8 @@ Google rewards pages that are the most useful, trustworthy answer for a search. 
 | Kerala cities (8) | `/locations/kerala/<city>/` — Kochi, Trivandrum, Calicut, Thrissur, Malappuram, Kannur, Kollam, Palakkad | Owner decision 27 Nov 2026; autocomplete demand gate | Home state — no local client result yet, said on each page |
 | Tamil Nadu cities (3) | `/locations/tamil-nadu/<city>/` — Coimbatore, Madurai, Salem | Brief 27 Nov 2026; logged-out Google India page-1 snapshots, verified local facts and city-name gate | Same state — no local office, no local client result and no Tamil-language consulting claimed on each page |
 
+| Chennai areas (6) | `/locations/chennai/<area>/` — Tambaram, Velachery, OMR, Porur, Anna Nagar, Ambattur | Owner request 29 Dec 2026; some demand signal plus a different type of buyer in each | Home city — no area office and no area client result, said on each page |
+
 **Changed 27 Nov 2026 (owner):** the proof gate is dropped, as it was for Mindtech on 15 Nov. What stays: the city-name test, honesty (no fake office, no borrowed results) and a **demand gate** — Google India autocomplete shows "seo expert in <city>" as a popular suggestion, or Keyword Planner shows 100+ searches a month. Towns get a page only on the same gate.
 
 **Previously: add a new city only when** it has (1) real work or real local knowledge, (2) a local fact that is not the city name, (3) an honest line about where work was done, and (4) distinct demand in Search Console. Candidates: Coimbatore, Kochi (own page once Kerala has a Kochi client), Mumbai.
