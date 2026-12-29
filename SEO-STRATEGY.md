@@ -55,6 +55,7 @@ Google rewards pages that are the most useful, trustworthy answer for a search. 
 | Tamil Nadu cities (3) | `/locations/tamil-nadu/<city>/` — Coimbatore, Madurai, Salem | Brief 27 Nov 2026; logged-out Google India page-1 snapshots, verified local facts and city-name gate | Same state — no local office, no local client result and no Tamil-language consulting claimed on each page |
 
 | Chennai areas (6) | `/locations/chennai/<area>/` — Tambaram, Velachery, OMR, Porur, Anna Nagar, Ambattur | Owner request 29 Dec 2026; some demand signal plus a different type of buyer in each | Home city — no area office and no area client result, said on each page |
+| Digital marketer (2) | `/locations/kerala/calicut/digital-marketer/`, `/locations/kerala/kochi/digital-marketer/` | "freelance digital marketer in kochi" 880 a month (Semrush India, 29 Dec 2026) | Home state — search work only, no social media, no local office |
 
 **Changed 27 Nov 2026 (owner):** the proof gate is dropped, as it was for Mindtech on 15 Nov. What stays: the city-name test, honesty (no fake office, no borrowed results) and a **demand gate** — Google India autocomplete shows "seo expert in <city>" as a popular suggestion, or Keyword Planner shows 100+ searches a month. Towns get a page only on the same gate.
 

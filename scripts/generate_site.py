@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-29.1"
+SITE_VERSION = "2026-12-29.2"
 ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -170,6 +170,7 @@ PAGE_PHOTO: dict[str, str] = {
     "/locations/kerala/": "kerala",
     "/locations/kerala/kochi/": "kochi",
     "/locations/kerala/calicut/digital-marketer/": "kerala",
+    "/locations/kerala/kochi/digital-marketer/": "kerala",
     "/locations/tamil-nadu/": "tamilnadu",
     "/resources/": "desk",
     "/resources/technical-seo-audit-checklist/": "analytics",
@@ -1383,10 +1384,10 @@ LOCATIONS = [
         "name": "Chennai",
         "status": "Home base",
         "status_key": "home",
-        "title": "Freelance SEO Expert in Chennai | Sreejith Digital",
-        "description": "Freelance SEO expert in Chennai: SEO services for local, B2B and manufacturing firms from one independent consultant you work with directly, not an agency team.",
+        "title": "SEO Freelancer in Chennai | Freelance SEO Expert",
+        "description": f"SEO freelancer in Chennai for local, B2B and manufacturing firms. You work with me directly, not an agency team. {SEO_HOURLY_FEE}/hour or from {SEO_STARTER_FEE}/month.",
         "h1": "Freelance SEO expert in Chennai",
-        "lede": "I’m a freelance SEO consultant based in south Chennai, on the GST Road side of the city. Chennai clients get the same method as everyone else — plus a consultant in the same city.",
+        "lede": "I’m an SEO freelancer based in south Chennai, on the GST Road side of the city. Chennai clients get the same method as everyone else — plus a consultant in the same city.",
         "short": "My home base, with meetings possible when a project needs one.",
         "delivery": "Based in Chennai",
         "results_city": "",
@@ -1410,6 +1411,7 @@ LOCATIONS = [
         "faqs": [
             ("Should I hire an SEO company in Chennai or a freelance SEO expert?", "Chennai has many SEO companies, and an agency suits you if you want ads, social media, design and SEO handled by one team. A dedicated expert suits you if you want one accountable specialist leading the strategy and the hands-on SEO services. I’m based in south Chennai, and I lead the work myself."),
             ("How much does a freelance SEO expert cost in Chennai?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
+            ("How do I choose an SEO freelancer in Chennai?", "Ask three things before you pay: which page ranked and on what date, who will do the work, and what is included each month in writing. Then ask what didn’t work. My own dated wins and misses are in the published case study, so you can start by checking me."),
             ("Do you meet Chennai clients in person?", "Most work happens remotely because it is faster, but I’m based in Chennai, so a meeting is easy to arrange when a workshop, a site walk-through or a kick-off would help."),
             ("What SEO services do you offer in Chennai?", "An SEO audit, technical SEO fixes, a written plan for your key pages, local SEO and Google Business Profile advice, content direction, and monthly reporting tied to enquiries. I can also manage Google Ads and advise on website changes. Ask for the written scope first so you know which parts I do myself and which your web developer does."),
             ("What can one SEO consultant do that a company can’t, and what can’t one person do?", "One person means you speak to the specialist doing the work, with no hand-offs to a junior. The limit is capacity: I work with a small number of clients at a time, and I don’t run large content teams, social media or print and TV campaigns. If you need those, an agency may suit you better, and I will say so."),
@@ -1558,9 +1560,9 @@ STATE_CITIES = {
         "wiki": "Kochi",
         "district": "Ernakulam",
         "title": "Freelance SEO Expert in Kochi (Ernakulam) | Sreejith Digital",
-        "description": "Freelance SEO expert for Kochi and Ernakulam businesses: technical audits for Kakkanad firms, contractors and service providers. Request a written review.",
+        "description": "Freelance SEO expert for Kochi and Ernakulam: one SEO freelancer for Kakkanad firms, contractors and service businesses. Ask for a free written review.",
         "h1": "Freelance SEO expert in Kochi",
-        "lede": "If you run an MEP or fit-out business in Kalamassery, I can help buyers find the trades you handle, see your completed projects and request a quote. For a Kakkanad technology firm, I start with a technical audit of the service pages prospective clients use to shortlist suppliers. I'm an independent SEO consultant, not an agency.",
+        "lede": "If you run an MEP or fit-out business in Kalamassery, I can help buyers find the trades you handle, see your completed projects and request a quote. For a Kakkanad technology firm, I start with a technical audit of the service pages prospective clients use to shortlist suppliers. I'm an independent SEO freelancer, not an agency.",
         "short": "Kerala’s commercial centre: Infopark, the port, retail and tourism.",
         "economy_heading": "What Kochi businesses need from search",
         "economy": [
@@ -1578,6 +1580,7 @@ STATE_CITIES = {
             ("Should my Kochi business target “Kochi”, “Cochin” or “Ernakulam”?", "All three are searched. Lead with the name your customers use (check your Search Console queries), mention the others once where it reads naturally, and use locality names like Kakkanad or Edappally where you actually serve. Don’t build a separate page for each name; that is duplication."),
             ("Should I choose an SEO company or a freelance SEO expert for my Kochi business?", "If you want ads, social media, design and SEO run by one team, an agency fits. If you want one accountable person doing the strategy and hands-on SEO, an expert fits. I lead every engagement myself and work with Kochi businesses remotely."),
             ("How much does a freelance SEO expert cost in Kochi?", f"One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. Larger plans give more time and wider scope, and the work is agreed before we begin."),
+            ("What does an SEO freelancer in Kochi do that a full-time hire doesn’t?", "A freelancer gives you a specialist for the hours you need, without a salary or training time. That suits a firm that needs an audit, a set of better service pages and steady monthly work. If you need someone in the office every day running many channels, a full-time hire fits better."),
             ("Can an Infopark company rank outside Kerala?", "Yes, and that is usually the right goal. Product and service firms in Kochi rarely need the city in their keywords. They need pages built around what buyers in Bengaluru, the Gulf or overseas type, plus proof those buyers trust."),
             ("How long does SEO take for a Kochi business?", "There is no reliable fixed timeline: the site's starting point, competition, indexing and how quickly changes are implemented all matter. In my published case study, five commercial terms reached page 1 in about three months in other markets; that is one dated result, not a forecast for Kochi."),
             ("Do you have an office in Kochi?", "No. I’m from Thrissur and based in Chennai. I work with Kochi businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
@@ -1592,10 +1595,10 @@ STATE_CITIES = {
         "alt_names": ["Trivandrum", "TVM"],
         "wiki": "Thiruvananthapuram",
         "district": "Thiruvananthapuram",
-        "title": "SEO Expert in Trivandrum (Thiruvananthapuram)",
-        "description": "SEO for Trivandrum businesses: Technopark firms, hospitals, coaching institutes and Kovalam and Varkala stays. Remote, with dated results, no promises.",
-        "h1": "SEO expert in Trivandrum",
-        "lede": "Buyers in Thiruvananthapuram compare carefully: students choosing institutes, patients choosing hospitals, Technopark firms choosing vendors. I help Trivandrum businesses earn that trust in search, with clear service pages, credentials beside every claim and Google profiles that match. I'm an independent SEO consultant, not an agency.",
+        "title": "Freelance SEO Expert in Trivandrum | Sreejith Digital",
+        "description": "Freelance SEO for Trivandrum: Technopark firms, hospitals, coaching institutes and Kovalam and Varkala stays. Remote, with dated results, no promises.",
+        "h1": "Freelance SEO expert in Trivandrum",
+        "lede": "Buyers in Thiruvananthapuram compare carefully: students choosing institutes, patients choosing hospitals, Technopark firms choosing vendors. I help Trivandrum businesses earn that trust in search, with clear service pages, credentials beside every claim and Google profiles that match. I'm an independent SEO freelancer, not an agency.",
         "short": "The capital: Technopark, healthcare, coaching and coastal tourism.",
         "economy_heading": "SEO services Trivandrum businesses need from search",
         "economy": [
@@ -1613,6 +1616,7 @@ STATE_CITIES = {
             ("Trivandrum or Thiruvananthapuram — which should my website use?", "Use “Trivandrum” in titles if that is what your customers type (check Search Console), and the official name in your address, body copy and structured data. Search engines understand both refer to the same city; your job is to match the words buyers use."),
             ("Do hospitals and clinics in Trivandrum need a different approach?", "Yes. Health pages are held to a higher standard. Show who wrote and reviewed each page, list doctors’ qualifications, avoid outcome promises, and keep department and doctor pages consistent with your Google Business Profile."),
             ("Is an SEO company in Trivandrum better than a dedicated SEO expert?", "It depends on what you need. Agencies bundle SEO with ads, social media and design; a dedicated expert gives you one specialist who owns the strategy and leads the work. Ask either for dated results and who will actually work on your site."),
+            ("How much does an SEO freelancer cost in Trivandrum?", f"One-off help is {SEO_HOURLY_FEE} per hour, and monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. A coaching centre or clinic often starts with one audit before the busy season, then decides whether monthly work is worth it."),
             ("When should a coaching centre start SEO?", "At least three to four months before admissions open. Course pages need time to be crawled and ranked, and results pages from earlier batches need dates and specifics to be believed."),
             ("Are you an SEO company or an agency in Trivandrum?", "I'm an independent SEO consultant, not an agency. You deal directly with the person doing the work, and the scope is SEO services: audit, technical fixes, content, local SEO and reporting. If you want ads, social media and design run together, an agency may suit you better."),
             ("Do you have an office in Trivandrum?", "No. I’m from Thrissur and based in Chennai. I work with Trivandrum businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
@@ -1736,10 +1740,10 @@ STATE_CITIES = {
         "alt_names": ["Cannanore"],
         "wiki": "Kannur",
         "district": "Kannur",
-        "title": "SEO Expert in Kannur | Sreejith Digital",
-        "description": "SEO for Kannur businesses: handloom makers, homestays, hospitals and institutes, from Thalassery to Payyanur. Remote from Chennai, with dated, honest reporting.",
-        "h1": "SEO expert in Kannur",
-        "lede": "Kannur’s handlooms already sell far beyond Kerala, and its international airport has opened the district to more visitors. I help Kannur makers, homestays, hospitals and institutes turn that reach into search visibility — from Thalassery to Payyanur.",
+        "title": "Freelance SEO Expert in Kannur | Sreejith Digital",
+        "description": "Freelance SEO for Kannur: handloom makers, homestays, hospitals and institutes, from Thalassery to Payyanur. Remote from Chennai, with dated, honest reporting.",
+        "h1": "Freelance SEO expert in Kannur",
+        "lede": "Kannur’s handlooms already sell far beyond Kerala, and its international airport has opened the district to more visitors. I help Kannur makers, homestays, hospitals and institutes turn that reach into search visibility, from Thalassery to Payyanur. I’m an independent SEO freelancer, so you deal with me and not an account manager.",
         "short": "Handloom, Theyyam-season tourism, hospitals and education.",
         "economy_heading": "What Kannur businesses need from search",
         "economy": [
@@ -1756,6 +1760,7 @@ STATE_CITIES = {
         "faqs": [
             ("Can a Kannur handloom unit sell online through search?", "Yes, if the product pages do the selling: real photos, materials, sizes, care instructions, wholesale terms and shipping details. Marketplaces help with reach; your own site builds the brand and the margin."),
             ("When should homestays publish Theyyam content?", "Well before the season — a guide that is live by early autumn has time to rank. Keep it factual and dated, and link it to the rooms and booking page."),
+            ("Is an SEO freelancer enough for a small Kannur business?", f"Usually, yes. A homestay, weaver or clinic tends to need a complete Google profile and a few strong pages, which is work for one person. Monthly SEO starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, and one-off help is {SEO_HOURLY_FEE} per hour. If you also need video and daily social posts, look for a team."),
             ("Do you cover Thalassery, Payyanur and Taliparamba?", "Yes. I work with businesses anywhere in Kannur district, remotely. If you serve several towns, each needs proper coverage on your site, not a copied page."),
             ("Do you have an office in Kannur?", "No. I’m from Thrissur and based in Chennai. I work with Kannur businesses remotely, in Malayalam or English, and can meet in person when I travel to Kerala. I won’t list an address I don’t have."),
         ],
@@ -1835,8 +1840,8 @@ STATE_CITIES = {
           'wiki': 'Coimbatore',
           'district': 'Coimbatore',
           'status_label': 'Same state',
-          'title': 'Freelance SEO Expert in Coimbatore | Sreejith Digital',
-          'description': 'Freelance SEO expert in Coimbatore for textile, pump, foundry, IT park and hospital firms: pages '
+          'title': 'SEO Freelancer in Coimbatore | Freelance SEO Expert',
+          'description': 'SEO freelancer in Coimbatore for textile, pump, foundry, IT park and hospital firms: pages '
                          'that answer buyers’ checks and reporting tied to enquiries.',
           'h1': 'Freelance SEO expert in Coimbatore',
           'lede': 'Coimbatore’s buyers range from textile-mill procurement teams and pump exporters to TIDEL Park '
@@ -1987,12 +1992,12 @@ STATE_CITIES = {
           'wiki': 'Salem,_Tamil_Nadu',
           'district': 'Salem',
           'status_label': 'Same state',
-          'title': 'SEO Services in Salem | Sreejith Digital',
-          'description': 'SEO services in Salem for steel, sago, handloom, mango and transport businesses: product '
-                         'pages buyers trust, coverage pages and enquiry reporting.',
-          'h1': 'SEO services in Salem',
+          'title': 'SEO Freelancer & SEO Services in Salem | Sreejith Digital',
+          'description': 'SEO freelancer in Salem for steel, sago, handloom, mango and transport businesses: SEO '
+                         'services from one person, with product pages and enquiry reporting.',
+          'h1': 'SEO freelancer in Salem',
           'lede': 'Salem is a manufacturing and distribution city: steel, sago, handloom, mangoes and road–rail '
-                  'links all shape what buyers search. I help Salem firms turn those supply-chain details into '
+                  'links all shape what buyers search. I’m an SEO freelancer, and I help Salem firms turn those supply-chain details into '
                   'specification pages, service areas and enquiry reporting that a generic city template cannot '
                   'provide.',
           'short': 'Steel, sago, handloom, mango and transport searches in the Steel City.',
@@ -2030,7 +2035,11 @@ STATE_CITIES = {
                     'Kondalampatti',
                     'Chinna Thirupathi',
                     'Swarnapuri'],
-          'faqs': [('Should I hire an SEO company in Salem or a dedicated expert?',
+          'faqs': [('What should I give an SEO freelancer before work starts in Salem?',
+                    'Your product list with grades or varieties, the districts and states you deliver to, minimum '
+                    'order sizes, and access to Search Console and your Google Business Profile. With those I can '
+                    'tell you which pages are missing. I work remotely from Chennai, in English or Malayalam.'),
+                   ('Should I hire an SEO company in Salem or a dedicated expert?',
                     'A company fits a textile retailer that wants website design, paid ads, social media and SEO run '
                     'by one team. A dedicated expert fits a sago exporter or steel supplier that wants one person '
                     'to fix product-page architecture, indexation and enquiry tracking. I lead the work from '
@@ -5304,7 +5313,7 @@ def location_page(location: dict) -> None:
   <div class="container">
     {section_header("Across the state", "Freelance SEO in each Kerala city", "Eight cities, each with its main industries, how its customers search and how I would start.")}
     {state_city_cards("kerala", KERALA_CITIES, 4)}
-    <p class="table-note">Hiring in Calicut and want SEO, Google Ads and the website handled by one person? See <a href="/locations/kerala/calicut/digital-marketer/">digital marketer in Calicut</a>.</p>
+    <p class="table-note">Hiring in Calicut and want SEO, Google Ads and the website handled by one person? See <a href="/locations/kerala/calicut/digital-marketer/">digital marketer in Calicut</a>. In Kochi, see <a href="/locations/kerala/kochi/digital-marketer/">freelance digital marketer in Kochi</a>.</p>
     {niche_cards_block(["dental-clinics-kerala", "ayurveda-centres-kerala"], title="SEO for Kerala clinics and Ayurveda centres", text="Two sectors where Kerala patients and guests search hard before they choose.")}
   </div>
 </section>'''
@@ -5566,6 +5575,13 @@ def state_city_page(state_slug: str, city: dict) -> None:
             '<div class="prose"><p>Want SEO, Google Ads and website fixes handled together? See '
             f'<a href="{CALICUT_DM_PATH}">hiring a digital marketer in Calicut</a>.</p></div>'
         )
+    if state_slug == "kerala" and city["slug"] == "kochi":
+        kochi_dm_note = (
+            '<div class="prose"><p>Need Google Ads and website fixes as well as SEO? See '
+            f'<a href="{KOCHI_DM_PATH}">freelance digital marketer in Kochi</a>.</p></div>'
+        )
+    else:
+        kochi_dm_note = ""
     if state_slug == "kerala" and city["slug"] in city_offers:
         heading, description = city_offers[city["slug"]]
         offer_html = f'''<div class="prose"><h2>{e(heading)}</h2><p>{e(description)}</p>
@@ -5593,7 +5609,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
 
 <section class="section section--tight">
   <div class="container">
-    {answer_block(state_city_answer(state_slug, city))}{offer_html}
+    {answer_block(state_city_answer(state_slug, city))}{offer_html}{kochi_dm_note}
   </div>
 </section>
 
@@ -5661,7 +5677,7 @@ def state_city_page(state_slug: str, city: dict) -> None:
 
 <section class="section section--surface">
   <div class="container">
-    {section_header("Nearby", nearby_heading, nearby_intro, (f"{state_label} overview", f"/locations/{state_slug}/"))}
+    {section_header("Nearby", nearby_heading, nearby_intro, ("SEO freelancer in Kerala" if state_slug == "kerala" else f"{state_label} overview", f"/locations/{state_slug}/"))}
     {state_city_cards(state_slug, nearby, 3)}
     {city_niche_html}
   </div>
@@ -6332,6 +6348,7 @@ def chennai_area_page(area: dict) -> None:
 # ---------------------------------------------------------------------------
 CALICUT_DM_PATH = "/locations/kerala/calicut/digital-marketer/"
 CALICUT_PATH = "/locations/kerala/calicut/"
+KOCHI_DM_PATH = "/locations/kerala/kochi/digital-marketer/"
 CALICUT_DM = {
     "title": "Digital Marketer in Calicut (Kozhikode) | Sreejith Digital",
     "description": (
@@ -6405,6 +6422,7 @@ for _nav in NAV_ITEMS:
         for _city in KERALA_CITIES:
             _sub.append({"label": city_label(_city), "href": f'/locations/kerala/{_city["slug"]}/', "description": "", "sub": True})
         _sub.append({"label": "Digital marketer in Calicut", "href": CALICUT_DM_PATH, "description": "", "sub": True, "wide": True})
+        _sub.append({"label": "Digital marketer in Kochi", "href": KOCHI_DM_PATH, "description": "", "sub": True, "wide": True})
         _children[_at:_at] = _sub
 
 
@@ -6513,6 +6531,152 @@ def calicut_digital_marketer_page() -> None:
   <div class="container prose">
     <p>If search engine optimisation alone is what you need, see <a class="text-link" href="{CALICUT_PATH}">freelance SEO expert in Calicut</a>. For how I work across the state, see <a class="text-link" href="/locations/kerala/">freelance SEO consultant in Kerala</a>, <a class="text-link" href="{HIRE_URL}">how hiring me works</a> and <a class="text-link" href="/resources/seo-cost-india/">what SEO costs in India</a>.</p>
     <p>Nearby: <a class="text-link" href="/locations/kerala/malappuram/">Malappuram</a>, <a class="text-link" href="/locations/kerala/kannur/">Kannur</a> and <a class="text-link" href="/locations/kerala/thrissur/">Thrissur</a>.</p>
+  </div>
+</section>
+'''
+    write_page(
+        path=path,
+        title=data["title"],
+        description=data["description"],
+        main=main,
+        schema_extra=[service_schema, faq_schema(data["faqs"])],
+        body_class="kerala-review-journey",
+    )
+
+
+# Kochi: "freelance digital marketer in kochi" is the most-searched freelancer
+# phrase found for Kerala or Tamil Nadu (Semrush India, 29 Dec 2026: 880 a month).
+KOCHI_DM = {
+    "title": "Freelance Digital Marketer in Kochi | Sreejith Digital",
+    "description": (
+        f"Freelance digital marketer for Kochi and Ernakulam firms: SEO, Google Ads and tracking from one person. "
+        f"SEO from {SEO_STARTER_FEE}/month. No social media."
+    ),
+    "h1": "Freelance digital marketer in Kochi",
+    "lede": (
+        "Does your website get visits but no enquiries? Do your ads cost more than they bring in, or can nobody say which is "
+        "working? I help Kochi businesses fix the Google side of all three, and I’m the person who does the work."
+    ),
+    "answer": (
+        f"{OWNER_NAME} is a freelance digital marketer who works with Kochi and Ernakulam businesses remotely from Chennai, in "
+        f"Malayalam or English. He handles SEO, Google Ads and enquiry tracking. SEO starts at {SEO_STARTER_FEE} a month for up to "
+        f"{SEO_STARTER_HOURS} hours, Google Ads management at ₹20,000 a month plus ad spend, and one-off help is {SEO_HOURLY_FEE} an hour. "
+        "He does not run social media accounts and has no office in Kochi."
+    ),
+    "choices": [
+        ("A software or services firm in Kakkanad", "SEO, then case-study pages", "Your buyers compare suppliers over weeks and are often outside Kerala, so pages keep working after an ad budget stops."),
+        ("A contractor or fit-out firm in Kalamassery", "SEO on trade pages, with a small Google Ads test", "Ads show within days which trades bring quote requests. Those trades then get the best pages."),
+        ("A clinic or home-service business in Edappally or Vyttila", "Google Business Profile first", "People choose from the map, by distance and reviews, before they open a website."),
+        ("An exporter using Cochin Port", "Product and grade pages", "Overseas buyers search by product, grade and certificate. The word Kochi rarely appears."),
+        ("A stay in Fort Kochi", "Own booking page, then ads in season", "You pay for direct bookings only in the weeks when travellers are planning."),
+    ],
+    "brief": [
+        ("Your last three enquiries", "Where each one came from, if you know. This often shows the real problem faster than any report."),
+        ("What a customer is worth", "A rough figure is enough. It decides whether Google Ads can pay for itself."),
+        ("Access, not passwords", "Invite me as a user to Search Console, Google Ads and your Google Business Profile. You keep ownership of every account."),
+    ],
+    "steps": [
+        ("Week 1: find the leak", "I check whether calls, forms and WhatsApp clicks are being counted, and which pages people leave from."),
+        ("Weeks 2 to 4: fix what buyers see first", "One or two service pages, your Google profile and, if you run ads, the searches that waste money."),
+        ("Month 2 onwards: put time where enquiries come from", "Each month you get one page: what changed, what it brought in and what I would stop."),
+    ],
+    "faqs": [
+        ("How much does a freelance digital marketer charge in Kochi?",
+         f"Fees vary widely, so ask what the hours cover. Mine are published: {SEO_HOURLY_FEE} per hour for one-off work, SEO from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours, and Google Ads management from ₹20,000 a month. Your ad spend is paid to Google separately."),
+        ("Will you manage our Instagram and Facebook pages?",
+         "No. I work on Google search, Google Maps, Google Ads and the website. If social media is your main channel, hire someone who shows you accounts they have grown. Some firms use a social media person and me side by side."),
+        ("Freelancer or digital marketing agency in Kochi: which suits a small firm?",
+         "A freelancer suits you when the budget covers one or two channels and you want to talk to the person doing the work. An agency suits you when you need design, video, social media and ads at the same time, or cover when someone is on leave."),
+        ("Do we keep our accounts and data if we stop?",
+         "Yes. The website, Google Ads account, Search Console and Business Profile stay in your name from the first day. I’m added as a user, and you can remove me at any time."),
+        ("Do you have a Kochi office or a Kochi case study?",
+         "Neither. I’m from Thrissur and based in Chennai, and I can meet when I’m in Kerala. My published result is for a contractor in other Indian cities. A Kochi result will be shown here, with its date, when there is one."),
+    ],
+}
+
+
+def kochi_digital_marketer_page() -> None:
+    path = KOCHI_DM_PATH
+    data = KOCHI_DM
+    service_schema = {
+        "@type": "Service",
+        "@id": BASE_URL + path + "#service",
+        "name": "Freelance digital marketing for Kochi (Ernakulam) businesses",
+        "serviceType": "Digital marketing: SEO, Google Ads and analytics",
+        "description": data["description"],
+        "provider": {"@id": BUSINESS_ID},
+        "areaServed": city_place(KERALA_CITY_BY_SLUG["kochi"]),
+        "url": BASE_URL + path,
+    }
+    rows = "".join(
+        f'<tr><th scope="row">{e(who)}</th><td>{e(first)}</td><td>{e(why)}</td></tr>' for who, first, why in data["choices"]
+    )
+    brief_cards = [{"title": title, "text": text} for title, text in data["brief"]]
+    main = f'''{page_hero(
+        path=path,
+        eyebrow="Kerala · Kochi (Ernakulam)",
+        title=data["h1"],
+        lede=data["lede"],
+        meta=["SEO · Google Ads · tracking", "Malayalam or English", "One person, no hand-offs"],
+        hero_cta=True,
+        tag_html=status_tag("home", "Home state"),
+    )}
+
+<section class="section section--tight">
+  <div class="container">
+    {answer_block(data["answer"])}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {section_header("Where to start", "What I’d do first, by type of Kochi business", "Buying every service at once is the usual waste. Most firms should start with one.")}
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption class="visually-hidden">First step by type of Kochi business</caption>
+        <thead><tr><th scope="col">Your business</th><th scope="col">Start with</th><th scope="col">Why</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{inline_review_section(form_location="city-kochi-digital-marketer", title="Not sure which one you are? Send your website", text="Tell me what you sell and what an enquiry is worth to you. I’ll reply in writing with the first three changes.")}
+
+<section class="section section--surface">
+  <div class="container">
+    {section_header("Before we talk", "Three things that make the first call useful")}
+    {card_grid(brief_cards, 3)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div>
+      <h2>The first two months</h2>
+      {numbered_steps(data["steps"])}
+    </div>
+    <aside class="aside-panel">
+      <p class="eyebrow">Not included</p>
+      <h3>Hire someone else for</h3>
+      {dash_list(["Running Instagram, Facebook or YouTube", "Video shoots, print and hoardings", "A guaranteed rank or number of leads"])}
+      <p><a class="text-link" href="{CASE_STUDY_URL}">See dated results, including the misses</a></p>
+    </aside>
+  </div>
+</section>
+
+{location_pricing()}
+
+<section class="section">
+  <div class="container">
+    {section_header("Questions", "Hiring a freelance digital marketer in Kochi")}
+    {faq_html(data["faqs"])}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container prose">
+    <p>Only need search? See <a class="text-link" href="/locations/kerala/kochi/">freelance SEO expert in Kochi</a>. For the whole state, see <a class="text-link" href="/locations/kerala/">SEO freelancer in Kerala</a>. You can also read about <a class="text-link" href="/services/google-ads-management/">Google Ads management</a> and <a class="text-link" href="/resources/seo-vs-google-ads-india/">SEO or Google Ads first</a>.</p>
   </div>
 </section>
 '''
@@ -7580,6 +7744,7 @@ def write_llms_txt() -> None:
         f"- [SEO expert in Kochi]({BASE_URL}/locations/kerala/kochi/)",
         f"- [SEO expert in Calicut]({BASE_URL}/locations/kerala/calicut/)",
         f"- [Digital marketer in Calicut]({BASE_URL}{CALICUT_DM_PATH}): SEO, Google Ads, website and tracking from one person",
+        f"- [Freelance digital marketer in Kochi]({BASE_URL}{KOCHI_DM_PATH}): search marketing for Kochi and Ernakulam firms, with what is not included",
         f"- [Freelance SEO expert in Tambaram]({BASE_URL}{TAMBARAM_PATH}): home area in south Chennai",
         *[f"- [{area['h1']}]({BASE_URL}{chennai_area_path(area['slug'])}): {area['short']}" for area in CHENNAI_AREAS],
         f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
@@ -7614,6 +7779,7 @@ def main() -> None:
     for area in CHENNAI_AREAS:
         chennai_area_page(area)
     calicut_digital_marketer_page()
+    kochi_digital_marketer_page()
     for niche in NICHES:
         niche_page(niche)
     resources_hub()
