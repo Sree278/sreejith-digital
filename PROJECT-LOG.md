@@ -72,7 +72,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | S | 29 Nov, 18:58 | Release 29.1 live | #30, #33, #35, #36 merged and deployed; live checks passed | PR #37 | Done |
 | T | 29 Nov, 09:10–10:40 | SEO lead review | Real-world baseline; Bing gap found; IndexNow on every deploy; contractor flagship page; off-site plan and owner kit | PR #38, release 29.2 | PR open |
 | U | 29 Nov | Kerala consulting offer | Pricing, free written review and Kerala consultant search intent | Draft PR #39, proposed release 29.3 | Draft |
-| W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR #98, proposed release 2026-12-02.1 | Draft |
+| W5 | 2 Dec, 17:40 UTC | Consent-aware Ads leads | Separate optional choices; delivered-enquiry gate; Ads and GTM draft configuration | Draft PR pending, proposed release 2026-12-02.1 | Draft |
 | X | 4 Dec | Commercial SEO visibility | Competitor gap review; consultant-page buyer fit, search intent, pricing snippet, contextual internal links; early Search Console baseline; IndexNow accepted | PR #48, release 2026-12-04.1 | Live; early baseline only |
 | X5 | 5 Dec, 10:11 UTC | Kochi and Thrissur page titles | Exact SEO expert titles/H1s; natural descriptions; matching FAQ and generated schema | PR #51, `scripts/generate_site.py`, `public/locations/kerala/{kochi,thrissur}/`, `docs/seo-briefs/2026-12-05-baseline-top5.md` | Merged and verified live |
 | X6 | 5 Dec, 10:22 UTC | Kerala internal links and entity profiles | B2 city links and B3 shared profile configuration | PR #52, release 2026-12-05.1 | Merged and verified live |
@@ -508,7 +508,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ---
 
-### W5. Consent-aware Google Ads lead measurement (draft PR #98, proposed release 2026-12-03.1)
+### W5. Consent-aware Google Ads lead measurement (draft PR pending, proposed release 2026-12-03.1)
 
 - **What:** Added independent analytics and Google Ads measurement choices. Consent Mode v2 grants `analytics_storage` only for analytics and `ad_storage` plus `ad_user_data` only for Ads measurement; `ad_personalization` remains denied. GTM loads after either choice, while GA4 and Clarity require analytics consent in GTM. The Ads conversion uses a delivered enquiry reference as its transaction ID. A typed thank-you URL or the Worker's decoy success for a dropped bot cannot create a lead event. Updated the privacy policy and deployment instructions.
 - **Why:** The owner asked for a professional Google Ads and GTM setup. The earlier site always denied ad storage and trusted any `?ref=` URL for `generate_lead`; the Worker also returned `ok: true` to silently dropped bot submissions. This could leave Ads unmeasured or count a false lead.
@@ -912,7 +912,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** generator run, 60 indexable pages; `node --test tests/measurement.test.mjs` 28 of 28; `python3 scripts/check_site_regression.py` against main's build failed only on the intended items (Kerala hub title, meta, headings, schema); other pages changed by one menu blurb word (+0.06 to +0.17% words). "SEO expert in Kerala" now appears on the hub only as the guide link. Live check: see the PR.
 - **Open:** IndexNow ping after deploy; request indexing for `/locations/kerala/` in Search Console (owner's browser). Owner to decide which starting price (₹8,000 here, ₹10,000 on DotMiracle) and SEO start year are right for each site. Re-check Search Console for freelancer queries in late January 2027.
 
-### X36. Spam check learns the "Telegram Darymarket" pattern (PR #98)
+### X36. Spam check learns the "Telegram Darymarket" pattern (PR pending)
 - **What:** Three new signals in the Worker spam check: a messaging app (Telegram, WhatsApp, Skype) named in the name field (+4), a website field that is not a web address, ignoring "none"/"no website" style answers (+2), and a no-reply sender address (+3). With the existing messaging-link signal and missing human check, the 23 Dec spam now scores 10 and is blocked quietly and kept 30 days for review, instead of being emailed as "[Possible spam]" (it scored 4).
 - **Why:** Sree, 24 Dec: asked how to make a "spam proof shield" so only genuine enquiry leads arrive. Latest case SD-20261223-1T200S (name "Telegram Darymarket", website "Darymarket", message "Message me on Telegram Darymarket") was flagged but still reached the inbox. Real traits that must not be penalised were kept in mind: personal Gmail, empty message, "Not sure yet" (SD-20261223-GAH8PW), so none of those score.
 - **Edge-case pass (same PR, 24 Dec):** (1) the three new signals are "weak": they can flag, and only block when stacked with a missing/failed human check. (2) A buyer asking "What are your SEO packages? ... price list" is no longer blocked: questions about the owner's own services/fees subtract points. (3) A filled hidden field (browser autofill) now flags instead of blocking, unless pitch wording comes with it. (4) 7th to 14th form from one network in an hour is flagged; blocking starts at 15. (5) A pitch-like genuine question about one's own site's ranking, with no human check, is flagged not blocked; still blocked if the human check explicitly fails.
@@ -955,7 +955,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** generator run, 61 pages; `node --test tests/measurement.test.mjs` 30 of 30.
 - **Open:** None for this wording; live Google check still pending.
 
-### X41. Incomplete enquiries refused even when the hidden field is filled (PR #98)
+### X41. Incomplete enquiries refused even when the hidden field is filled (PR pending)
 - **What:** The name, email and consent checks in `handleEnquiry` no longer skip when the hidden `company_url` field is filled. An enquiry missing a name, with a malformed email or without consent is refused (422) every time. A filled hidden field with complete details still reaches the owner, marked "[Possible spam]".
 - **Why:** Review finding on PR #86 (Codex), confirmed in the code: after #86 turned the hidden field into a flag, the old skip let incomplete enquiries be stored and emailed. Reported by the coordinator, 24 Dec.
 - **When:** 24 Dec 2026, not yet merged.
@@ -1011,7 +1011,7 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **Evidence:** generator run, 62 indexable pages; the diff of `public/` touches only these two pages, `version.txt` and the script cache tag on the contact and free review pages; both descriptions are under 160 characters. Not verified: whether Google shows the new snippet or ranks the pages higher; Search Console is not connected to the tools used here.
 - **Open:** Owner review and merge. After deploy, request indexing for both pages and compare their queries in Search Console in late January 2027. Thrissur local-business counts to be added when the separate check is done.
 
-### X46. Optional "What did you search to find me?" question on the enquiry forms (PR #98, release 2026-12-26.6)
+### X46. Optional "What did you search to find me?" question on the enquiry forms (PR pending, release 2026-12-26.6)
 - **What:** Both enquiry forms (contact and free review) get one optional text box, "What did you search to find me? (optional)". The answer appears in the enquiry email as "Searched for:". An empty box changes nothing. On the free review form it sits inside the existing "Add details (optional)" section so that form stays short. The privacy page now lists it among the details the forms ask for.
 - **Why:** Google hides rare searches in Search Console, so with about 6 clicks the exact words buyers used are unknown. Sree asked (26 Dec 2026) for the three ways to learn them to be worked on; this is the first (ask the buyer). Search Console per-page checks and Bing Webmaster Tools are separate and not part of this PR.
 - **When:** 26 Dec 2026, not yet merged.
