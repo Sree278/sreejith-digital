@@ -83,10 +83,11 @@ Google rewards pages that are the most useful, trustworthy answer for a search. 
 
 **Internal linking model**
 - Home → case study, 6 services, 5 locations, 5 industries, 3 guides, free review.
-- Every service page → answer block, evidence (case study), related services, free review.
+- Every service page → answer block, evidence (case study), guides and sector pages where one fits (`SERVICE_GUIDES`), 3 related services chosen for that page (`SERVICE_RELATED`), free review.
 - Every location page → status aside, case study, 3 services + 1 industry, the other 4 locations.
-- Every guide → 3 related services, 3 related guides, author (About).
+- Every guide → 3 related services, 3 related guides, author (About) and the home page in the byline ("freelance SEO expert in India").
 - No orphan pages; breadcrumbs everywhere; descriptive anchors only.
+- Home page phrase (30 Dec 2026, X49): "freelance SEO expert in India" links to `/` from the guide bylines and from the hire page, About, the locations hub and the case study. The home page does not link that phrase, or "freelance SEO consultant", to another page.
 
 **Structured data:** one `@graph` per page — ProfessionalService (`/#business`, founder → Person), Person (`/about/#person`), WebSite, WebPage/ProfilePage/CollectionPage/ContactPage, BreadcrumbList, plus Service, FAQPage (visible FAQs only), TechArticle/Article where relevant. No self-serving Review/AggregateRating.
 

@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-29.2"
+SITE_VERSION = "2026-12-29.3"
 ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -351,6 +351,7 @@ SERVICES = [
         "slug": "seo-services",
         "name": "SEO Services",
         "short": "A connected organic growth programme, from diagnosis to delivery.",
+        "page_heading": "Monthly SEO services for one website",
         "description": "End-to-end SEO services that connect technical health, search intent, content, and measurement.",
         "intro": (
             "A complete organic search programme for teams that want one clear "
@@ -428,6 +429,7 @@ SERVICES = [
         "slug": "local-seo",
         "name": "Local SEO",
         "short": "Make location-led searches easier to find, trust, and convert.",
+        "page_heading": "Local SEO services for service-area and multi-location businesses",
         "description": "Local SEO for service-area businesses and multi-location teams, including profiles, pages, and reputation signals.",
         "intro": (
             "Build a consistent local presence across search results, map surfaces, "
@@ -501,6 +503,7 @@ SERVICES = [
         "slug": "google-ads-management",
         "name": "Google Ads Management",
         "short": "Capture existing demand without wasting spend on unclear intent.",
+        "page_heading": "Google Ads management: search campaigns, tracking and landing pages",
         "description": "Google Ads management focused on account structure, conversion quality, landing pages, and useful reporting.",
         "intro": (
             "Paid search works best when it is connected to a clear offer, reliable "
@@ -535,6 +538,7 @@ SERVICES = [
         "slug": "website-design",
         "name": "Website Design",
         "short": "Fast, clear websites designed around search intent and action.",
+        "page_heading": "SEO-ready website design: fast static sites",
         "description": "SEO-aware website design and static front-end builds with clear information architecture and conversion paths.",
         "intro": (
             "A website should make the next step obvious, load quickly, and give "
@@ -569,6 +573,7 @@ SERVICES = [
         "slug": "technical-seo",
         "name": "Technical SEO",
         "short": "Remove the crawl, indexing, and performance friction holding pages back.",
+        "page_heading": "Technical SEO audits and implementation support",
         "description": "Technical SEO audits and implementation guidance for crawlability, indexation, speed, schema, and migrations.",
         "intro": (
             "Strong content cannot compensate for a site that search engines struggle "
@@ -603,6 +608,7 @@ SERVICES = [
         "slug": "content-strategy",
         "name": "Content Strategy",
         "short": "Turn search demand into an editorial system your team can maintain.",
+        "page_heading": "SEO content strategy: topic clusters, briefs and refreshes",
         "description": "Search-led content strategy covering topic clusters, intent mapping, briefs, internal links, and content refreshes.",
         "intro": (
             "Publishing more is rarely the answer. A useful content strategy makes "
@@ -637,6 +643,7 @@ SERVICES = [
         "slug": "analytics-reporting",
         "name": "Analytics & Reporting",
         "short": "Connect search work to decisions, conversions, and commercial outcomes.",
+        "page_heading": "SEO analytics and reporting with GA4 and Search Console",
         "description": "Analytics and reporting setup for SEO, including conversion definitions, dashboards, and decision-focused commentary.",
         "intro": (
             "Reporting should explain what changed and what to do next—not bury the "
@@ -674,6 +681,7 @@ SERVICES.append(
         "slug": "ai-search-optimization",
         "name": "AI Search Optimisation (AEO & GEO)",
         "short": "Be the business AI Overviews, ChatGPT and Perplexity can find, understand and cite.",
+        "page_heading": "AI search optimisation for AI Overviews, ChatGPT and Perplexity",
         "description": "AI search optimisation for Google AI Overviews, AI Mode, ChatGPT and Perplexity: entity clarity, answer-first content, crawl access and citations.",
         "intro": (
             "AI answers are built from the same web search engines already index. The work "
@@ -743,6 +751,128 @@ SERVICE_PROOF = {
     "seo-consulting": "Strategy, prioritisation and release review for an MEP contractor’s multi-city programme, documented decision by decision.",
     "analytics-reporting": "Consent-based GA4 and Clarity, a reference on every enquiry and source fields — verified end to end with controlled test enquiries.",
     "website-design": "The client site behind the case study: a design system, structured data across the site and releases with automated checks and rollback.",
+}
+
+# Search-result description for a service page, when it should say more than the
+# sentence under "What is covered". That sentence and the Service schema keep
+# the service's "description"; a page not listed here uses it for both.
+SERVICE_META_DESCRIPTIONS = {
+    "seo-services": f"Monthly SEO services in India for one website: technical fixes, on-page work, content briefs and reporting from one consultant. Plans from {SEO_STARTER_FEE} a month.",
+    "technical-seo": f"Technical SEO audits for Indian websites: crawling, indexing, speed, schema and migrations, written as fixes your developers can ship. {SEO_HOURLY_FEE} an hour.",
+    "local-seo": f"Local SEO services in India for service-area and multi-location businesses: Google Business Profile, city pages, listings and reviews. From {SEO_STARTER_FEE} a month.",
+    "content-strategy": f"SEO content strategy: a content audit, topic clusters, briefs your writers can use and a refresh plan for one website. Plans from {SEO_STARTER_FEE} a month.",
+    "analytics-reporting": "SEO analytics and reporting: GA4 and Search Console set up properly, enquiries tracked with consent, and a short monthly note on what changed and why.",
+    "google-ads-management": "Google Ads management in India for search campaigns: account structure, negative keywords, conversion tracking and landing pages. From ₹20,000 a month.",
+    "website-design": "SEO-ready website design: fast static sites with a clear page structure, structured data and redirects planned before launch. Quoted in writing first.",
+}
+
+# Section headings written for one page: covered, evidence, process, faq, related.
+# A page or a key that is missing keeps the shared wording in service_page().
+SERVICE_HEADINGS = {
+    "seo-consulting": {
+        "covered": "What SEO consulting covers",
+        "evidence": "Consulting work in a published case study",
+        "process": "How a consulting engagement runs",
+        "faq": "Questions about hiring a consultant",
+        "related": "Services I can deliver as well as advise on",
+    },
+    "technical-seo": {
+        "covered": "What a technical SEO audit covers",
+        "evidence": "Technical work behind a published result",
+        "process": "From crawl data to a verified fix",
+        "faq": "Questions about technical audits",
+        "related": "Services that pair with technical SEO",
+    },
+    "local-seo": {
+        "covered": "Profiles, pages, listings and reviews: what the work includes",
+        "evidence": "Local pages in a published case study",
+        "process": "How a local SEO engagement runs",
+        "faq": "Questions about local SEO",
+        "related": "Services that pair with local SEO",
+    },
+    "ai-search-optimization": {
+        "covered": "What AI search optimisation covers",
+        "evidence": "A dated AI Overview citation",
+        "process": "From baseline to monthly re-check",
+        "faq": "Questions about AI search",
+        "related": "Services that support AI visibility",
+    },
+    "seo-services": {
+        "covered": "What the monthly programme includes",
+        "evidence": "The full programme in a published case study",
+        "process": "How the programme runs",
+        "faq": "Questions about monthly SEO",
+        "related": "Services inside and beside the programme",
+    },
+}
+
+# The three labels under the H1. Each repeats a fact already on the page.
+# Pages not listed keep the shared three.
+SERVICE_HERO_LABELS = {
+    "seo-consulting": ["One consultant, not an agency", "Hourly or monthly", "Written scope first"],
+    "technical-seo": ["Crawling and indexing", "Speed and Core Web Vitals", "Schema and migrations"],
+    "local-seo": ["Google Business Profile", "City and service-area pages", "Listings and reviews"],
+    "ai-search-optimization": ["Google AI Overviews and AI Mode", "ChatGPT and Perplexity", "No guaranteed mentions"],
+    "seo-services": ["One website per plan", "Up to 8, 10 or 12 hours a month", "Dated monthly update"],
+}
+
+# The three services under "Related services" on each service page. Chosen per
+# page so the supporting services are linked too, not only the first three in the menu.
+SERVICE_RELATED = {
+    "seo-consulting": ["seo-services", "technical-seo", "content-strategy"],
+    "technical-seo": ["website-design", "ai-search-optimization", "analytics-reporting"],
+    "local-seo": ["google-ads-management", "website-design", "seo-services"],
+    "ai-search-optimization": ["technical-seo", "content-strategy", "local-seo"],
+    "seo-services": ["seo-consulting", "content-strategy", "analytics-reporting"],
+    "content-strategy": ["seo-services", "ai-search-optimization", "analytics-reporting"],
+    "analytics-reporting": ["seo-services", "google-ads-management", "technical-seo"],
+    "google-ads-management": ["analytics-reporting", "local-seo", "website-design"],
+    "website-design": ["technical-seo", "content-strategy", "analytics-reporting"],
+}
+
+# Guides and sector pages that go deeper on a service: heading, optional intro,
+# guide slugs (/resources/) and sector slugs (/industries/). The consulting page
+# keeps its own block in service_page(); a service not listed here shows none.
+SERVICE_GUIDES = {
+    "technical-seo": {
+        "title": "The audit checklist, and technical SEO by sector",
+        "text": "The guide sets out the audit step by step. The sector pages show how the priorities change for online shops and for B2B and SaaS sites.",
+        "guides": ["technical-seo-audit-checklist"],
+        "sectors": ["ecommerce", "b2b-saas"],
+    },
+    "local-seo": {
+        "title": "Local SEO guides and sector pages",
+        "text": "Two guides on the foundations and on city pages, then local SEO as it applies to businesses with several locations, clinics, Ayurveda centres and builders.",
+        "guides": ["local-seo-foundation-checklist", "location-pages-without-doorway-risk"],
+        "sectors": ["local-multi-location", "dental-clinics-kerala", "ayurveda-centres-kerala", "builders-interior-designers-chennai"],
+    },
+    "ai-search-optimization": {
+        "title": "What GEO and AEO can and cannot do",
+        "text": "A guide for small businesses in India, and the sector page for contractors, the sector of the client cited in Google’s AI Overview.",
+        "guides": ["geo-aeo-what-to-expect"],
+        "sectors": ["construction-mep-contractors"],
+    },
+    "seo-services": {
+        "title": "Guides on cost, keywords, ads and measurement",
+        "text": "Four guides for the questions that come up before a monthly programme starts, and the sector page for contractors, the case-study client’s sector.",
+        "guides": ["seo-cost-india", "choosing-seo-keywords-that-convert", "seo-vs-google-ads-india", "practical-seo-measurement"],
+        "sectors": ["construction-mep-contractors"],
+    },
+    "content-strategy": {
+        "title": "Choosing keywords before you brief a writer",
+        "guides": ["choosing-seo-keywords-that-convert"],
+        "sectors": [],
+    },
+    "analytics-reporting": {
+        "title": "The measurement setup, step by step",
+        "guides": ["practical-seo-measurement"],
+        "sectors": [],
+    },
+    "google-ads-management": {
+        "title": "SEO or Google Ads first?",
+        "guides": ["seo-vs-google-ads-india"],
+        "sectors": [],
+    },
 }
 
 INDUSTRIES = [
@@ -2823,7 +2953,7 @@ RESOURCES.extend(
         "slug": "choose-seo-expert-kerala",
         "name": "How to Choose an SEO Expert in Kerala",
         "short": "What to check before hiring an SEO expert or company in Kerala, from “best” claims and proof to language, city focus and NRI search.",
-        "description": "How to choose an SEO expert in Kerala: how to check “best SEO expert” claims, what proof to ask for, and what matters locally, from Malayalam support to NRI search and Google Business Profile rules.",
+        "description": "How to choose an SEO expert in Kerala: how to check “best SEO expert” claims, what proof to ask for and what matters locally, from Malayalam to NRI search.",
         "category": "SEO Strategy",
         "reading": "6 min read",
         "intro": "Search for the best SEO expert in Kerala and almost every page says it is theirs. This guide is about telling the difference with checks you can run yourself. The general framework is in the India-wide guide to choosing an SEO consultant; this one covers what is specific to Kerala.",
@@ -2962,7 +3092,7 @@ RESOURCES.extend(
 
 RESOURCE_SERVICE_LINKS = {
     "choose-seo-expert-kerala": ["seo-consulting", "local-seo", "analytics-reporting"],
-    "geo-aeo-what-to-expect": ["seo-consulting", "content-strategy", "technical-seo"],
+    "geo-aeo-what-to-expect": ["ai-search-optimization", "content-strategy", "technical-seo"],
     "location-pages-without-doorway-risk": ["local-seo", "content-strategy", "seo-consulting"],
     "technical-seo-audit-checklist": ["technical-seo", "seo-services", "analytics-reporting"],
     "choosing-seo-keywords-that-convert": ["content-strategy", "seo-consulting", "analytics-reporting"],
@@ -2990,7 +3120,13 @@ RESOURCE_HIRE_LINKS = {
     "location-pages-without-doorway-risk": "My own city pages are built to this test. Compare the pages for a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/) and a [freelance SEO expert in Chennai](/locations/chennai/).",
     "seo-consultant-vs-agency-india": "If a consultant suits you better, see how to [hire a freelance SEO consultant](/hire-freelance-seo-consultant/). My [independent SEO consultant](/services/seo-consulting/) page sets out the scope and prices, and the pages for a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) cover those cities.",
     "choose-seo-expert-kerala": "If you are in Kerala, these pages explain how I work as a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/), a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
-    "geo-aeo-what-to-expect": "If you want help with this as a small business, see how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
+    "geo-aeo-what-to-expect": "If you want help with this as a small business, see my [AI search optimisation](/services/ai-search-optimization/) service, or how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
+}
+
+# One sentence directly under a guide's opening answer, for a guide that already
+# draws searches meant for a service page. Same link format as RESOURCE_HIRE_LINKS.
+RESOURCE_OPENING_LINKS = {
+    "choose-seo-consultant-india": "Shortlisting now? This is how I work as an [independent SEO consultant in India](/services/seo-consulting/), with the scope and fees on the page.",
 }
 
 RESOURCE_ANSWERS = {
@@ -4108,6 +4244,7 @@ def page_hero(
     kerala_review: bool = False,
     hero_cta: bool = False,
 ) -> str:
+    """The lede is escaped, except that [anchor](/path/) becomes an internal link."""
     meta_html = ""
     if meta:
         meta_html = '<div class="page-hero__meta">' + "".join(
@@ -4124,7 +4261,7 @@ def page_hero(
         <p class="eyebrow">{e(eyebrow)}</p>
         {tag_html}
         <h1>{e(title)}</h1>
-        <p class="page-hero__lede">{e(lede)}</p>{review_html}
+        <p class="page-hero__lede">{inline_links(lede)}</p>{review_html}
         {meta_html}
       </div>
       {aside_html}
@@ -4350,7 +4487,7 @@ def home_page() -> None:
       <p class="eyebrow eyebrow--pill">Independent SEO consultant · Chennai · Across India</p>
       <h1>Freelance SEO expert in India</h1>
       <p class="hero-tagline">For businesses that need enquiries, not just traffic.</p>
-      <p class="hero-lede">I’m {e(OWNER_NAME)}, a <a href="{HIRE_URL}">freelance SEO consultant</a> — originally from <a href="/locations/kerala/thrissur/">Thrissur</a>, <a href="/locations/kerala/">Kerala</a>, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
+      <p class="hero-lede">I’m {e(OWNER_NAME)}, a freelance SEO consultant — originally from <a href="/locations/kerala/thrissur/">Thrissur</a>, <a href="/locations/kerala/">Kerala</a>, based in Chennai. I work independently, combining SEO strategy with hands-on technical work, and I show dated results instead of ranking promises.</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>
         <a class="btn btn--secondary" href="{CASE_STUDY_URL}">See the case study</a>
@@ -4509,7 +4646,7 @@ def about_page() -> None:
         path="/about/",
         eyebrow="About",
         title=f"{OWNER_NAME}, SEO consultant",
-        lede=f"I run {SITE_NAME}: SEO strategy plus the technical work that makes it stick — site structure, structured data, enquiry tracking and careful releases. From {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}, working with businesses across India.",
+        lede=f"I run {SITE_NAME}: SEO strategy plus the technical work that makes it stick — site structure, structured data, enquiry tracking and careful releases. From {OWNER_ORIGIN}, based in {OWNER_BASE_CITY}, and working remotely as a [freelance SEO expert in India](/).",
         meta=[f"From {OWNER_ORIGIN} · based in {OWNER_BASE_CITY}", f"SEO since {OWNER_SEO_SINCE}", "Strategy + delivery"],
     )}
 
@@ -4686,9 +4823,39 @@ def service_form(service: dict) -> str:
     return inline_review_section(form_location=f'service-{service["slug"]}', title=title, text=text)
 
 
+def service_guide_cards(slug: str) -> list[dict]:
+    """Guide cards, then sector-page cards, in the order listed in SERVICE_GUIDES."""
+    cards = [
+        {
+            "tag": "Guide",
+            "title": RESOURCE_BY_SLUG[guide]["name"],
+            "text": RESOURCE_BY_SLUG[guide]["short"],
+            "href": f"/resources/{guide}/",
+            "link_label": "Read guide",
+        }
+        for guide in SERVICE_GUIDES[slug]["guides"]
+    ]
+    for sector in SERVICE_GUIDES[slug]["sectors"]:
+        niche = NICHE_BY_SLUG.get(sector)
+        page = niche or INDUSTRY_BY_SLUG[sector]
+        cards.append(
+            {
+                "tag": "Sector",
+                "title": niche["crumb"] if niche else page["name"],
+                "text": page["short"],
+                "href": f"/industries/{sector}/",
+                "link_label": "See the sector page",
+            }
+        )
+    return cards
+
+
 def service_page(service: dict) -> None:
     path = f'/services/{service["slug"]}/'
-    related = [item for item in SERVICES if item["slug"] != service["slug"]][:3]
+    related = [SERVICE_BY_SLUG[slug] for slug in SERVICE_RELATED.get(service["slug"], [])] or [
+        item for item in SERVICES if item["slug"] != service["slug"]
+    ][:3]
+    headings = SERVICE_HEADINGS.get(service["slug"], {})
     extra_html = ""
     if service.get("sections"):
         extra_blocks = "".join(
@@ -4725,7 +4892,7 @@ def service_page(service: dict) -> None:
         proof_html = f'''<section class="section">
   <div class="container split-section">
     <div>
-      {section_header("Evidence", "This service in real work", SERVICE_PROOF[service["slug"]], ("Read the case study", CASE_STUDY_URL))}
+      {section_header("Evidence", headings.get("evidence", "This service in real work"), SERVICE_PROOF[service["slug"]], ("Read the case study", CASE_STUDY_URL))}
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Client results · {e(RESULTS_DATE)}</p>
@@ -4801,12 +4968,20 @@ def service_page(service: dict) -> None:
     {niche_cards_block([n["slug"] for n in NICHES], title="SEO for clinics, Ayurveda centres and builders", text="Sector pages for Kerala clinics, Kerala Ayurveda centres and Chennai builders and interior designers.")}
   </div>
 </section>'''
+    elif service["slug"] in SERVICE_GUIDES:
+        guides = SERVICE_GUIDES[service["slug"]]
+        related_resources_html = f'''<section class="section">
+  <div class="container">
+    {section_header("Guides", guides["title"], guides.get("text", ""), ("All resources", "/resources/"))}
+    {card_grid(service_guide_cards(service["slug"]))}
+  </div>
+</section>'''
     main = f'''{page_hero(
         path=path,
         eyebrow="Service",
         title=service.get("page_heading", service["name"]),
         lede=service["intro"],
-        meta=["Focused scope", "Practical deliverables", "Clear handover"],
+        meta=SERVICE_HERO_LABELS.get(service["slug"], ["Focused scope", "Practical deliverables", "Clear handover"]),
         aside=aside,
     )}
 
@@ -4818,7 +4993,7 @@ def service_page(service: dict) -> None:
 
 <section class="section">
   <div class="container">
-    {section_header("What is covered", "Practical work, clearly scoped", service["description"])}
+    {section_header("What is covered", headings.get("covered", "Practical work, clearly scoped"), service["description"])}
     {card_grid(included_cards, 3)}
   </div>
 </section>
@@ -4837,7 +5012,7 @@ def service_page(service: dict) -> None:
       {check_list(service["deliverables"])}
     </aside>
     <div>
-      {section_header("Process", "A straightforward sequence", "The exact scope is agreed before work begins, but the shape stays consistent.")}
+      {section_header("Process", headings.get("process", "A straightforward sequence"), "The exact scope is agreed before work begins, but the shape stays consistent.")}
       {numbered_steps(service["process"])}
     </div>
   </div>
@@ -4845,14 +5020,14 @@ def service_page(service: dict) -> None:
 
 <section class="section">
   <div class="container">
-    {section_header("Common questions", "Useful detail before you get in touch")}
+    {section_header("Common questions", headings.get("faq", "Useful detail before you get in touch"))}
     {faq_html(service["faq"])}
   </div>
 </section>
 
 <section class="section section--surface">
   <div class="container">
-    {section_header("Related services", "Work that often connects", "Combine only what supports the current goal.", ("All services", "/services/"))}
+    {section_header("Related services", headings.get("related", "Work that often connects"), "Combine only what supports the current goal.", ("All services", "/services/"))}
     {card_grid(related_cards, 3)}
   </div>
 </section>
@@ -4862,7 +5037,7 @@ def service_page(service: dict) -> None:
     write_page(
         path=path,
         title=SERVICE_SEO_TITLES[service["slug"]],
-        description=service["description"],
+        description=SERVICE_META_DESCRIPTIONS.get(service["slug"], service["description"]),
         main=main,
         schema_extra=[service_schema, faq_schema(service["faq"])],
     )
@@ -5199,7 +5374,7 @@ def locations_hub() -> None:
         path="/locations/",
         eyebrow="Locations",
         title="Where I work — and what I’ve done there",
-        lede="I’m based in Chennai and work with businesses across India. Pick your market to see what businesses there need from search, how I’d start, and the results I can show.",
+        lede="I’m a [freelance SEO expert in India](/), based in Chennai. Pick your market to see what businesses there need from search, how I’d start, and the results I can show.",
         meta=["Based in Chennai", "Remote across India", "Dated, verifiable results"],
     )}
 
@@ -6948,6 +7123,11 @@ def resource_page(resource: dict) -> None:
         }
         for slug in RESOURCE_SERVICE_LINKS.get(resource["slug"], [])
     ]
+    # Wrapped in .prose so the stylesheet's ".answer-block + .prose" spacing applies.
+    opening_link = (
+        f'\n      <div class="prose"><p class="guide-hire">{inline_links(RESOURCE_OPENING_LINKS[resource["slug"]])}</p></div>'
+        if resource["slug"] in RESOURCE_OPENING_LINKS else ""
+    )
     article_schema = {
         "@type": "TechArticle",
         "@id": BASE_URL + path + "#article",
@@ -6971,8 +7151,8 @@ def resource_page(resource: dict) -> None:
 <section class="section">
   <div class="container article-layout">
     <article class="prose article-prose">
-      <p class="byline">By <a href="/about/">{e(OWNER_NAME)}</a>, SEO consultant</p>
-      {answer_block(RESOURCE_ANSWERS[resource["slug"]])}
+      <p class="byline">By <a href="/about/">{e(OWNER_NAME)}</a>, <a href="/">freelance SEO expert in India</a></p>
+      {answer_block(RESOURCE_ANSWERS[resource["slug"]])}{opening_link}
       {''.join(sections)}
       {f'<p class="guide-hire">{inline_links(RESOURCE_HIRE_LINKS[resource["slug"]])}</p>' if resource["slug"] in RESOURCE_HIRE_LINKS else ""}
       <div class="article-end"><span aria-hidden="true">✦</span><p>Written by <a href="/about/"><strong>{e(OWNER_NAME)}</strong></a> · Practical SEO guidance from real client work.</p></div>
@@ -7200,6 +7380,7 @@ def case_study_page(study: dict) -> None:
       {differently}
       <h2>How the results were measured</h2>
       <p>The baseline rankings were checked on {e(RESULTS_DATE)}. The 30 November checks count organic web results, excluding ads and Maps. Rankings move daily, so treat them as a dated snapshot rather than a guarantee. The AI Overview was observed in a logged-out session on {e(AI_CITATION_DATE)}. The client’s private analytics are not published here.</p>
+      <p>This work was planned and delivered by {e(OWNER_NAME)}, a <a href="/">freelance SEO expert in India</a>.</p>
     </div>
     <aside class="aside-panel">
       <p class="eyebrow">Related</p>
@@ -7270,7 +7451,7 @@ def hire_page() -> None:
         path=path,
         eyebrow="Hire a freelance SEO consultant",
         title="Hire a freelance SEO consultant in India",
-        lede=f"I’m {OWNER_NAME}, an independent SEO consultant based in {OWNER_BASE_CITY}, working on SEO since {OWNER_SEO_SINCE}. You work with me directly, the fees are published and you get a free written review before you decide.",
+        lede=f"I’m {OWNER_NAME}, a [freelance SEO expert in India](/) based in {OWNER_BASE_CITY}, working on SEO since {OWNER_SEO_SINCE}. You work with me directly, the fees are published and you get a free written review before you decide.",
         meta=["One consultant, not an agency", "Remote across India", "English or Malayalam"],
         aside=hero_aside,
     )}
