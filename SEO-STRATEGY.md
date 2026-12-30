@@ -84,6 +84,7 @@ Google rewards pages that are the most useful, trustworthy answer for a search. 
 **Internal linking model**
 - Home → case study, 6 services, 5 locations, 5 industries, 3 guides, free review.
 - Every service page → answer block, evidence (case study), guides and sector pages where one fits (`SERVICE_GUIDES`), 3 related services chosen for that page (`SERVICE_RELATED`), free review.
+- The five main service pages (consulting, technical, local, AI search, SEO services) also carry prose sections (`sections`) after the cards, with in-text links to the page a reader needs next (30 Dec 2026, X50). Outside links are allowed only to the document a statement rests on: Google, OpenAI or Perplexity documentation, or a named study. No link lists.
 - Every location page → status aside, case study, 3 services + 1 industry, the other 4 locations.
 - Every guide → 3 related services, 3 related guides, author (About) and the home page in the byline ("freelance SEO expert in India").
 - No orphan pages; breadcrumbs everywhere; descriptive anchors only.
@@ -154,12 +155,13 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 
 ## 9. AEO / GEO (AI search) plan
 
-- Google's guidance (May 2026): optimising for AI features is still SEO; no special files or markup needed. Effort goes to entity clarity, answer-first content and third-party corroboration.
-- Answer blocks (40–60 words) open every service page; FAQs are visible and marked up.
+- Google's guidance (guide last updated 2 Dec 2026, read 30 Dec 2026): optimising for AI features is still SEO. No special files, markup, "chunking" or rewriting for AI is needed; Search ignores llms.txt; seeking inauthentic mentions is discouraged. A page must be indexed and able to show with a snippet, and the site must be included under Settings > Search generative AI in Search Console (this property: "Include", the default, read 30 Dec 2026). Effort goes to entity clarity, answer-first content written for readers and genuine third-party corroboration.
+- Answer blocks (40–60 words) open every service page; FAQs are visible and marked up. The word count is a house rule for readers; public copy does not present it as an AI requirement (X50).
+- Measurement in Search Console: the Generative AI performance report (clicks and impressions from AI Overviews and AI Mode; hidden until a property has enough impressions) and the Insights query-group card (rolling out gradually since 1 Dec 2026). Whether this property shows either yet: not checked.
 - Crawl access: allow Googlebot, Bingbot, OAI-SearchBot, PerplexityBot; check Cloudflare AI Crawl Control (owner, M1).
 - Get into the sources AI cites: third-party listicles, directories, review profiles.
 - Baseline and monthly re-run of 15 fixed prompts in ChatGPT, Perplexity, Gemini, Copilot and Google AI Mode (logged in the tracker).
-- llms.txt: optional, no measurable effect in current evidence.
+- llms.txt: optional, no measurable effect in current evidence (SE Ranking, nearly 300,000 domains: no link between the file and AI citations; Google Search ignores it). Not sold as a service.
 
 ## 10. Milestones and timeline
 
