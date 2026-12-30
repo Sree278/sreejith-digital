@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-30.1"
+SITE_VERSION = "2026-12-30.2"
 ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -4563,7 +4563,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
       <input id="name" name="name" type="text" autocomplete="name" maxlength="100"{next_key} required>
     </div>
     <div class="field">
-      <label for="email">Business email{star}</label>
+      <label for="email">Email{star}</label>
       <input id="email" name="email" type="email" autocomplete="email" maxlength="200"{next_key} required>
     </div>
     <div class="{"field" if message_required else "field field--full"}">

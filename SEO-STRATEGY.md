@@ -130,7 +130,7 @@ Sources: Google Keyword Planner (India, Nov 2025–Oct 2026, ranges), Google and
 
 1. **One primary offer everywhere:** "Get a free SEO review" (header button, hero, every CTA band, sticky button on phones). Secondary: "See the case study".
 2. **Proof before the ask:** dated rankings card in the home hero; evidence blocks on service, industry and location pages.
-3. **Short, qualifying form:** name, business email, website, service, monthly budget band, message (optional on the review form), DPDP consent. Honeypot + timing check against bots.
+3. **Short, qualifying form:** name, email, website, service, monthly budget band, message (optional on the review form), DPDP consent. Honeypot + timing check against bots. The email label reads "Email" since 30 Dec 2026 (it read "Business email" before): the Worker has always accepted any provider, and the first genuine enquiry came from a Gmail address (log X51).
 4. **Form never loses a lead:** posts to the Worker (`/api/enquiry` → email via Cloudflare Email Routing). If that is not configured or fails, it opens the visitor's email app with the enquiry and a reference pre-filled.
 5. **Thank-you page with reference** (`/thank-you/?ref=SD-…`), noindex, fires `generate_lead` once per enquiry (only with analytics consent).
 6. **Trust:** no guarantees, misses published, reply-time expectation ("usually within one business day"), privacy policy written for DPDP.
