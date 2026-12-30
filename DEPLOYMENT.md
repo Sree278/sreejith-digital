@@ -131,6 +131,7 @@ Without the binding or the secret the form still works: it opens the visitor's e
 - Google Search Console → add a **Domain** property for `sreejithdigital.com` (DNS TXT verification in Cloudflare) → submit `https://sreejithdigital.com/sitemap.xml` → request indexing for `/`, `/about/`, the case study and `/free-seo-review/`.
 - Bing Webmaster Tools → **Import from Google Search Console**.
 - Cloudflare → **Security → Bots / AI Crawl Control**: make sure search and citation crawlers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) are allowed. Blocking only training crawlers is a valid choice.
+- Cloudflare → **Security → Settings → Bot traffic → Bot fight mode**: keep it **off**. It challenges every automated visitor Cloudflare has not verified, which includes PerplexityBot and Perplexity-User, and on the free plan custom rules cannot exempt them. It was on from 6 Dec to 30 Dec 2026 and refused every Perplexity request in the week checked (log X52). If it has to go back on, first add IP Access "Allow" entries for the addresses Perplexity publishes (untested).
 - Add the `www` → apex Redirect Rule described below.
 
 #### IndexNow for Bing, ChatGPT search and Copilot (29 Nov 2026)
