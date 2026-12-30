@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-29.3"
+SITE_VERSION = "2026-12-30.1"
 ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -358,6 +358,42 @@ SERVICES = [
             "roadmap instead of disconnected audits and one-off fixes."
         ),
         "audience": "Growing teams that need strategy and hands-on execution in one engagement.",
+        "sections": [
+            (
+                "Monthly SEO services or SEO consulting: which fits",
+                [
+                    "Choose the monthly programme if you want the work done as well as planned: I find the problems, set the order, make or brief the changes and report every month.",
+                    "Choose [SEO consulting](/services/seo-consulting/) if your own team will do most of the work and you need direction: an audit, a roadmap, a second opinion or a review before launch. Any hands-on work is written into the scope first.",
+                ],
+            ),
+            (
+                "What a month includes",
+                [
+                    f"Each plan is a set number of hours on one website: up to {SEO_STARTER_HOURS} on Starter, 10 on Growth and 12 on Advanced. The hours go to the top items on the roadmap we agreed, and a dated update each month says what was done, what changed and what comes next.",
+                    "Work outside the plan is quoted separately before it starts.",
+                ],
+            ),
+            (
+                "What you need to provide",
+                [
+                    "Read-only access to Google Search Console and Google Analytics is usually enough to start. I never ask for your passwords, and you keep ownership of every account.",
+                    "The work, and who makes each change, is agreed before we start. If your developers or writers publish the changes, I brief them and check the result.",
+                ],
+            ),
+            (
+                "How long results take",
+                [
+                    "Expect first movement in two to four months; competitive terms take longer.",
+                    f"In the [published case study]({CASE_STUDY_URL}), an MEP contractor went from brand-only visibility at the August 2026 baseline to page 1 for five commercial terms on {RESULTS_DATE}. The same page lists what had not moved. It is one result, not a promise.",
+                ],
+            ),
+            (
+                "What is not included",
+                [
+                    "Ranking or lead guarantees: I do not give them. Advertising spend: ad budget and billing stay with you. Google Ads management: it has [its own plans](/services/google-ads-management/). Anything outside the agreed hours is quoted separately before it starts.",
+                ],
+            ),
+        ],
         "included": [
             ("Search demand map", "Map priority topics to intent, funnel stage, and the pages that should own them."),
             ("Technical foundation", "Resolve crawl, indexation, page experience, and site architecture friction."),
@@ -380,6 +416,10 @@ SERVICES = [
         "faq": [
             ("Do you guarantee rankings?", "No ethical consultant can guarantee a specific ranking. The work focuses on durable improvements, clear priorities, and measurable business outcomes."),
             ("Can you work with our in-house team?", "Yes. Engagements can be hands-on, advisory, or a mix of both depending on your execution capacity."),
+            ("How much do SEO services cost per month in India?", f"My plans for one website are {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours, ₹10,000 for up to 10 and ₹12,000 for up to 12. A monthly update is included. One-off work is {SEO_HOURLY_FEE} an hour, and anything outside the plan is quoted first."),
+            ("How long does SEO take to work?", "Expect first movement in two to four months. Competitive terms take longer, and I do not guarantee rankings."),
+            ("What do I keep if we stop?", "Everything written for you: the roadmap, the findings log, the keyword-to-URL map and the content briefs. Your Search Console, Analytics and other accounts stay in your ownership throughout."),
+            ("Do the plans cover more than one website?", "No. One website is included in each SEO plan."),
         ],
     },
     {
@@ -395,6 +435,26 @@ SERVICES = [
             "to turn search into relevant enquiries—with support matched to your capacity."
         ),
         "audience": "Business owners, independent professionals and in-house teams across sectors who need a clear, evidence-led SEO plan and practical support matched to their capacity.",
+        "sections": [
+            (
+                "Who you will work with",
+                [
+                    "I'm Sreejith. I have worked on SEO since 2015. I'm from Thrissur in Kerala, based in Chennai, and I work in English or Malayalam. You deal with me from the first review to the monthly report; there is no account manager and no junior team. Read [more about me and how I work](/about/).",
+                ],
+            ),
+            (
+                "When hourly consulting is enough",
+                [
+                    f"A single question does not need a monthly plan. At {SEO_HOURLY_FEE} an hour, jobs that fit hourly work include an audit before you hire anyone, a second opinion on a plan you have been given, a migration review and a working session with your in-house team.",
+                ],
+            ),
+            (
+                "Consulting or the monthly programme",
+                [
+                    "Consulting suits a team that will do most of the work itself and needs direction and review. If you want the work done as well as planned, the [monthly SEO programme](/services/seo-services/) is the better fit: the same person, with the hours spent on making or briefing the changes and a dated update every month.",
+                ],
+            ),
+        ],
         "included": [
             ("Strategy sessions", "Working sessions that turn ambiguous goals into a focused search plan."),
             ("Objective audit", "Review search performance, crawl and indexing issues, priority pages, and content gaps using the data available."),
@@ -445,6 +505,13 @@ SERVICES = [
                 ],
             ),
             (
+                "Who can have a Google Business Profile",
+                [
+                    "Google offers a Business Profile to a business that has a location customers can visit, or that travels to customers where they are. If you serve customers at their place and not yours, the profile is set up as a service-area business: one profile, a defined service area and the address hidden.",
+                    "A rented mailing address that you do not work from does not qualify. I check the profile against [Google's guidelines for representing your business](https://support.google.com/business/answer/3038177?hl=en) and list what to correct, because a profile that breaks them can be suspended.",
+                ],
+            ),
+            (
                 "What I check first",
                 [
                     "I start with the facts every other signal depends on: the business name as it appears on the signboard, the primary and secondary categories, services, hours, phone number and website link on the profile, and whether the same details appear on your site and on the listings that matter in your market.",
@@ -459,9 +526,16 @@ SERVICES = [
                 ],
             ),
             (
-                "Local SEO in Kerala and other Indian cities",
+                "Businesses with several locations",
                 [
-                    "Indian local search has its own habits: people search in English, Malayalam, Tamil or a mix, spelling varies (Trivandrum or Thiruvananthapuram, Calicut or Kozhikode), and many buyers search from the Gulf for services back home. I write for the name your customers type, and keep the official name in your address and profile.",
+                    "Google's Business Profile guidelines give a business one profile for each real location; the exceptions are departments and individual practitioners such as doctors and lawyers, who may have their own. A service business with more than one base is allowed a profile for each only when each has its own staff and its own service area.",
+                    "I apply the same test to pages: a real location gets its own page with its own detail, and locations that share one team share one page. For how this works across a network of branches, see [SEO for local and multi-location businesses](/industries/local-multi-location/).",
+                ],
+            ),
+            (
+                "How people search locally in India",
+                [
+                    "Indian local search has its own habits: people search in English, in a regional language such as Tamil or Malayalam, or in a mix; city names have more than one spelling (Bengaluru or Bangalore, Trivandrum or Thiruvananthapuram, Calicut or Kozhikode); and many buyers search from the Gulf for services back home. I write for the name your customers type, and keep the official name in your address and profile.",
                     "I work remotely from Chennai and I am from Thrissur. For examples of how this applies to a city, see [Thrissur](/locations/kerala/thrissur/), [Calicut](/locations/kerala/calicut/) and [Trivandrum](/locations/kerala/trivandrum/). I do not claim an office in any of them.",
                 ],
             ),
@@ -497,6 +571,8 @@ SERVICES = [
             ("Can one page target every city?", "Usually not. Distinct, genuinely useful pages perform better than a single page with a list of swapped city names."),
             ("Are you a local SEO company or an independent consultant?", "I'm an independent SEO consultant, not an agency. You work with me directly, and the scope is local SEO services: profiles, location pages, citations, reviews and reporting. If you also need ads, design and social media run together, an agency may fit better."),
             ("How long does local SEO take to show results?", "Profile and consistency fixes can show within weeks. Competitive map and organic positions usually take months, depending on competition and how established the business already is. The baseline review sets out what is realistic before you commit."),
+            ("How much do local SEO services cost in India?", f"Monthly SEO plans for one website start at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours, and one-off work is {SEO_HOURLY_FEE} an hour. The plan and the work in it are agreed in writing first."),
+            ("Can you get my business into the map results?", "I cannot promise it. Map results lean on profile accuracy, reviews and how close you are to the searcher, and the last of those is outside anyone's control. In my published case study the client reached page 1 of the organic results in two cities, and the map pack is listed there among the results that had not reached page 1."),
         ],
     },
     {
@@ -580,6 +656,43 @@ SERVICES = [
             "to crawl, render, understand, or confidently index."
         ),
         "audience": "Large sites, complex templates, JavaScript-heavy pages, and teams preparing a migration.",
+        "sections": [
+            (
+                "When a technical audit is worth paying for",
+                [
+                    "A technical audit earns its fee when something is stopping good pages from being found. The usual signs are pages listed as “Crawled – currently not indexed” or “Discovered – currently not indexed” in Search Console, traffic that fell after a redesign or a move to a new platform, several addresses showing the same content, and pages whose text only appears after JavaScript runs.",
+                    "If your site is small, indexed and quick, an audit is probably not the first thing to buy. Clearer service pages and proof usually matter more, and the [free review](/free-seo-review/) will say so.",
+                ],
+            ),
+            (
+                "Where the evidence comes from",
+                [
+                    "I start with what Google itself reports: the Page indexing report, Crawl stats and URL Inspection in Search Console. Then I crawl the site to map internal links, status codes, redirects, canonical tags, robots rules and sitemaps, and compare the two views.",
+                    "Every finding is reproduced by hand before it goes on the list. A tool can raise hundreds of warnings that come from one template; the job is to find that one cause, say how much it matters and write the fix once.",
+                ],
+            ),
+            (
+                "What the fix list looks like",
+                [
+                    "Each item has the same parts: the issue, the evidence for it, the pages or template it affects, how severe it is, the recommended fix, who owns it and the acceptance criteria that show the fix worked. Items are ranked, so your developers know what to ship first.",
+                    "After a release I retest each item and check that Search Console shows the change we expected. An item is closed when the evidence says so, not when the ticket is marked done.",
+                ],
+            ),
+            (
+                "Redesigns, migrations and platform moves",
+                [
+                    "A redesign, a new content management system or a domain change is when rankings are most at risk: old addresses go unredirected, content is dropped, or a new template hides text and links from crawlers.",
+                    "Before launch I prepare a redirect map, a content inventory and a launch checklist, and review the staging site. After launch I check redirects, indexing and Search Console errors, and list what still needs fixing.",
+                ],
+            ),
+            (
+                "Working with your developers",
+                [
+                    "Findings are written as tickets a developer can act on: what is wrong, where, what the fix is and how to tell that it worked. Who makes the changes is agreed before work starts, and I review them before and after they go live.",
+                    "If your team will do the work and you want direction and review only, that is [SEO consulting](/services/seo-consulting/), by the hour or by the month.",
+                ],
+            ),
+        ],
         "included": [
             ("Crawl review", "Analyse crawl paths, internal links, robots directives, sitemaps, and status codes."),
             ("Indexation", "Find duplication, parameter issues, canonical conflicts, and thin template pages."),
@@ -602,6 +715,11 @@ SERVICES = [
         "faq": [
             ("Is an automated audit enough?", "Automated tools are useful for evidence, but prioritisation and root-cause analysis still need human review."),
             ("Can you work with developers?", "Yes. Findings can be written as implementation-ready tickets for engineering teams."),
+            ("How much does a technical SEO audit cost in India?", f"One-off technical work is {SEO_HOURLY_FEE} an hour, and monthly SEO plans for one website start at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours. The hours depend on the size of the site and how it is built, so I confirm them in writing after the free review. Extra work is quoted separately."),
+            ("Do you fix the issues or only report them?", "That is agreed before work starts. Your developers can make the changes while I write the tickets, answer questions and check the result, or the hands-on work can be part of my scope. Either way it is written down first."),
+            ("What access do you need for a technical audit?", "Read-only access to Google Search Console and Google Analytics is usually enough to start. I never ask for your passwords, and you keep ownership of every account."),
+            ("Can you help before a migration or redesign?", "Yes. I prepare the redirect map, content inventory and launch checklist, review the staging site, and check redirects and indexing after launch."),
+            ("Will technical fixes alone improve my rankings?", "They remove what holds good pages back. They do not replace useful content or a site's reputation. In the published case study, technical work was the foundation of a wider programme. I do not guarantee positions."),
         ],
     },
     {
@@ -689,9 +807,39 @@ SERVICES.append(
             "sources AI systems trust."
         ),
         "audience": "Businesses with sound SEO basics that want to appear in AI Overviews and assistant answers for their category.",
+        "sections": [
+            (
+                "How Google’s AI answers choose their sources",
+                [
+                    "Google’s AI Overviews and AI Mode draw on the same index and ranking systems as ordinary Search. To be eligible, a page must be indexed and able to show in Search with a snippet. Google also runs several related searches behind one question, which is why a page that covers the obvious follow-up questions can be linked too. All of this is in [Google’s guide to its generative AI features](https://developers.google.com/search/docs/appearance/ai-features), which also warns that publishing a page for every variation of a question, in order to manipulate results, breaks its spam policy.",
+                    "ChatGPT and Perplexity run their own search crawlers. [OpenAI’s crawler documentation](https://developers.openai.com/api/docs/bots) says a site that blocks OAI-SearchBot will not be shown in ChatGPT search answers, and keeps that crawler separate from GPTBot, the one used for training, so you can allow search and still refuse training. [Perplexity’s crawler documentation](https://docs.perplexity.ai/guides/bots) recommends allowing PerplexityBot in robots.txt and in any firewall, and says it is not used to collect content for AI models.",
+                ],
+            ),
+            (
+                "Two settings I check before anything else",
+                [
+                    "First, Search Console has a control under Settings > Search generative AI. A site must be included there to be eligible for AI Overviews and AI Mode. Included is the default, so the check is simply that nobody has changed it. [Google’s help page on the control](https://support.google.com/webmasters/answer/16908024?hl=en) explains what excluding a site does.",
+                    "Second, crawl access. I confirm that robots.txt and your CDN’s bot settings are not blocking the search bots that AI answers rely on: Googlebot, Bingbot, OAI-SearchBot and PerplexityBot.",
+                ],
+            ),
+            (
+                "How AI visibility is measured",
+                [
+                    "Search Console has a [Generative AI performance report](https://support.google.com/webmasters/answer/16984139) with clicks and impressions from AI Overviews and AI Mode. Its Insights report is gaining a card that groups the searches behind those appearances; Google [announced it in December 2026](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) and is switching it on gradually. I pair both with AI referrals in your analytics and a fixed set of prompts re-run each month.",
+                    "A small site may not see the report at first. Google says that usually means the site has not had enough impressions in these features yet.",
+                ],
+            ),
+            (
+                "What I do not sell",
+                [
+                    "Guaranteed mentions or citations. Packages built around an llms.txt file. ‘Top 10’ lists that rank myself first.",
+                    "Google’s guide lists llms.txt files, breaking content into small chunks and rewriting pages just for AI among the things you do not need to do, and says that seeking inauthentic mentions “isn’t as helpful as it might seem”. [SE Ranking’s study of nearly 300,000 domains](https://seranking.com/blog/llms-txt/) found no link between having an llms.txt file and being cited by AI systems.",
+                ],
+            ),
+        ],
         "included": [
             ("Entity clarity", "One consistent name, description and set of profiles, with Organization or Person structured data that matches the visible page."),
-            ("Answer-first content", "Direct 40–60-word answers to the questions buyers ask, followed by detail, tables and visible FAQs."),
+            ("Answer-first content", "Direct answers to the questions buyers ask, followed by detail, tables and visible FAQs. Written for readers: Google says its AI features need no special format."),
             ("Crawl access", "Confirm search and citation bots (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) are not blocked by robots.txt or CDN bot settings."),
             ("Citation sources", "Earn listings where AI answers draw from — credible directories, industry lists and review profiles — without self-ranking ‘top 10’ pages."),
             ("Measurement", "Track AI Overview and AI Mode appearances in Search Console, AI referrals in analytics and a fixed monthly prompt set."),
@@ -709,9 +857,13 @@ SERVICES.append(
             ("Measure", "Re-run the same prompts monthly and track AI referrals and Search Console data."),
         ],
         "faq": [
-            ("Is AI search optimisation different from SEO?", "Mostly not. Google’s own guidance (May 2026) says optimising for its generative AI features is still SEO and needs no special files or markup. What changes is emphasis: entity clarity and third-party corroboration matter more."),
-            ("Does an llms.txt file help?", "There is no measurable evidence yet. A study of roughly 300,000 domains found no relationship between having llms.txt and being cited by AI systems. It is harmless, but it is not where results come from."),
+            ("Is AI search optimisation different from SEO?", "Mostly not. Google’s own guidance says optimising for its generative AI features is still SEO and needs no special files or markup. What changes is emphasis: entity clarity and third-party corroboration matter more."),
+            ("Does an llms.txt file help?", "There is no measurable evidence that it does. SE Ranking’s study of nearly 300,000 domains found no link between having an llms.txt file and being cited by AI systems, and Google says its Search ignores these files. It is harmless, but it is not where results come from."),
             ("Can you guarantee an AI Overview citation?", f"No. What I can show is a client cited in Google’s AI Overview for “MEP contractors in India” alongside national firms ({AI_CITATION_DATE}), and the method behind it."),
+            ("How do I know if my site appears in AI Overviews or AI Mode?", "Search Console’s Generative AI performance report shows clicks and impressions from both. If the report is missing, the site may not have had enough impressions in these features yet, or it may have been excluded in the settings."),
+            ("Could my site be excluded from AI Overviews without my knowing?", "Check Settings > Search generative AI in Search Console. Included is the default. If it says excluded, your pages cannot appear in AI Overviews or AI Mode."),
+            ("How much does AI search optimisation cost?", f"It is covered by the SEO plans for one website, from {SEO_STARTER_FEE} a month for up to {SEO_STARTER_HOURS} hours, or {SEO_HOURLY_FEE} an hour for one-off work."),
+            ("Should I start with AI search optimisation if my SEO is weak?", "No. A page has to be indexed and useful before any AI answer can cite it, so the basics come first."),
         ],
     }
 )
@@ -4785,9 +4937,14 @@ def services_hub() -> None:
 
 
 def md_links(text: str) -> str:
-    """Escape text, then turn [label](/path/) into an internal link."""
+    """Escape text, then turn [label](/path/) into an internal link.
+
+    [label](https://...) becomes a link to an outside source. Use it only for
+    the document a statement rests on (Google, OpenAI or Perplexity
+    documentation, a named study), never for a list of links.
+    """
     import re as _re
-    return _re.sub(r'\[([^\]]+)\]\((/[^)\s]+)\)', r'<a href="\2">\1</a>', e(text))
+    return _re.sub(r'\[([^\]]+)\]\(((?:/|https://)[^)\s]+)\)', r'<a href="\2">\1</a>', e(text))
 
 
 SEO_PRICED_SERVICES = {"seo-services", "seo-consulting", "local-seo", "technical-seo", "content-strategy", "ai-search-optimization"}

@@ -293,7 +293,7 @@
           "name": "Is AI search optimisation different from SEO?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mostly not. Google’s own guidance (May 2026) says optimising for its generative AI features is still SEO and needs no special files or markup. What changes is emphasis: entity clarity and third-party corroboration matter more."
+            "text": "Mostly not. Google’s own guidance says optimising for its generative AI features is still SEO and needs no special files or markup. What changes is emphasis: entity clarity and third-party corroboration matter more."
           }
         },
         {
@@ -301,7 +301,7 @@
           "name": "Does an llms.txt file help?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no measurable evidence yet. A study of roughly 300,000 domains found no relationship between having llms.txt and being cited by AI systems. It is harmless, but it is not where results come from."
+            "text": "There is no measurable evidence that it does. SE Ranking’s study of nearly 300,000 domains found no link between having an llms.txt file and being cited by AI systems, and Google says its Search ignores these files. It is harmless, but it is not where results come from."
           }
         },
         {
@@ -310,6 +310,38 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. What I can show is a client cited in Google’s AI Overview for “MEP contractors in India” alongside national firms (25 November 2026), and the method behind it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know if my site appears in AI Overviews or AI Mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Search Console’s Generative AI performance report shows clicks and impressions from both. If the report is missing, the site may not have had enough impressions in these features yet, or it may have been excluded in the settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Could my site be excluded from AI Overviews without my knowing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check Settings > Search generative AI in Search Console. Included is the default. If it says excluded, your pages cannot appear in AI Overviews or AI Mode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does AI search optimisation cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is covered by the SEO plans for one website, from ₹8,000 a month for up to 8 hours, or ₹1,000 an hour for one-off work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I start with AI search optimisation if my SEO is weak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A page has to be indexed and useful before any AI answer can cite it, so the basics come first."
           }
         }
       ]
@@ -422,7 +454,7 @@
   <p>One consistent name, description and set of profiles, with Organization or Person structured data that matches the visible page.</p>
 </article><article class="card">
   <div class="card__head"><h3>Answer-first content</h3></div>
-  <p>Direct 40–60-word answers to the questions buyers ask, followed by detail, tables and visible FAQs.</p>
+  <p>Direct answers to the questions buyers ask, followed by detail, tables and visible FAQs. Written for readers: Google says its AI features need no special format.</p>
 </article><article class="card">
   <div class="card__head"><h3>Crawl access</h3></div>
   <p>Confirm search and citation bots (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) are not blocked by robots.txt or CDN bot settings.</p>
@@ -436,7 +468,7 @@
   </div>
 </section>
 
-
+<section class="section section--surface"><div class="container"><div class="prose"><h2>How Google’s AI answers choose their sources</h2><p>Google’s AI Overviews and AI Mode draw on the same index and ranking systems as ordinary Search. To be eligible, a page must be indexed and able to show in Search with a snippet. Google also runs several related searches behind one question, which is why a page that covers the obvious follow-up questions can be linked too. All of this is in <a href="https://developers.google.com/search/docs/appearance/ai-features">Google’s guide to its generative AI features</a>, which also warns that publishing a page for every variation of a question, in order to manipulate results, breaks its spam policy.</p><p>ChatGPT and Perplexity run their own search crawlers. <a href="https://developers.openai.com/api/docs/bots">OpenAI’s crawler documentation</a> says a site that blocks OAI-SearchBot will not be shown in ChatGPT search answers, and keeps that crawler separate from GPTBot, the one used for training, so you can allow search and still refuse training. <a href="https://docs.perplexity.ai/guides/bots">Perplexity’s crawler documentation</a> recommends allowing PerplexityBot in robots.txt and in any firewall, and says it is not used to collect content for AI models.</p><h2>Two settings I check before anything else</h2><p>First, Search Console has a control under Settings &gt; Search generative AI. A site must be included there to be eligible for AI Overviews and AI Mode. Included is the default, so the check is simply that nobody has changed it. <a href="https://support.google.com/webmasters/answer/16908024?hl=en">Google’s help page on the control</a> explains what excluding a site does.</p><p>Second, crawl access. I confirm that robots.txt and your CDN’s bot settings are not blocking the search bots that AI answers rely on: Googlebot, Bingbot, OAI-SearchBot and PerplexityBot.</p><h2>How AI visibility is measured</h2><p>Search Console has a <a href="https://support.google.com/webmasters/answer/16984139">Generative AI performance report</a> with clicks and impressions from AI Overviews and AI Mode. Its Insights report is gaining a card that groups the searches behind those appearances; Google <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">announced it in December 2026</a> and is switching it on gradually. I pair both with AI referrals in your analytics and a fixed set of prompts re-run each month.</p><p>A small site may not see the report at first. Google says that usually means the site has not had enough impressions in these features yet.</p><h2>What I do not sell</h2><p>Guaranteed mentions or citations. Packages built around an llms.txt file. ‘Top 10’ lists that rank myself first.</p><p>Google’s guide lists llms.txt files, breaking content into small chunks and rewriting pages just for AI among the things you do not need to do, and says that seeking inauthentic mentions “isn’t as helpful as it might seem”. <a href="https://seranking.com/blog/llms-txt/">SE Ranking’s study of nearly 300,000 domains</a> found no link between having an llms.txt file and being cited by AI systems.</p></div></div></section>
 <section class="section">
   <div class="container split-section">
     <div>
@@ -556,7 +588,7 @@
   </div>
   
 </div>
-    <div class="faq-list"><details class="faq-item"><summary>Is AI search optimisation different from SEO?</summary><div><p>Mostly not. Google’s own guidance (May 2026) says optimising for its generative AI features is still SEO and needs no special files or markup. What changes is emphasis: entity clarity and third-party corroboration matter more.</p></div></details><details class="faq-item"><summary>Does an llms.txt file help?</summary><div><p>There is no measurable evidence yet. A study of roughly 300,000 domains found no relationship between having llms.txt and being cited by AI systems. It is harmless, but it is not where results come from.</p></div></details><details class="faq-item"><summary>Can you guarantee an AI Overview citation?</summary><div><p>No. What I can show is a client cited in Google’s AI Overview for “MEP contractors in India” alongside national firms (25 November 2026), and the method behind it.</p></div></details></div>
+    <div class="faq-list"><details class="faq-item"><summary>Is AI search optimisation different from SEO?</summary><div><p>Mostly not. Google’s own guidance says optimising for its generative AI features is still SEO and needs no special files or markup. What changes is emphasis: entity clarity and third-party corroboration matter more.</p></div></details><details class="faq-item"><summary>Does an llms.txt file help?</summary><div><p>There is no measurable evidence that it does. SE Ranking’s study of nearly 300,000 domains found no link between having an llms.txt file and being cited by AI systems, and Google says its Search ignores these files. It is harmless, but it is not where results come from.</p></div></details><details class="faq-item"><summary>Can you guarantee an AI Overview citation?</summary><div><p>No. What I can show is a client cited in Google’s AI Overview for “MEP contractors in India” alongside national firms (25 November 2026), and the method behind it.</p></div></details><details class="faq-item"><summary>How do I know if my site appears in AI Overviews or AI Mode?</summary><div><p>Search Console’s Generative AI performance report shows clicks and impressions from both. If the report is missing, the site may not have had enough impressions in these features yet, or it may have been excluded in the settings.</p></div></details><details class="faq-item"><summary>Could my site be excluded from AI Overviews without my knowing?</summary><div><p>Check Settings &gt; Search generative AI in Search Console. Included is the default. If it says excluded, your pages cannot appear in AI Overviews or AI Mode.</p></div></details><details class="faq-item"><summary>How much does AI search optimisation cost?</summary><div><p>It is covered by the SEO plans for one website, from ₹8,000 a month for up to 8 hours, or ₹1,000 an hour for one-off work.</p></div></details><details class="faq-item"><summary>Should I start with AI search optimisation if my SEO is weak?</summary><div><p>No. A page has to be indexed and useful before any AI answer can cite it, so the basics come first.</p></div></details></div>
   </div>
 </section>
 
