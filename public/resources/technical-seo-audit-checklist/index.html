@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-31.1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-31.2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -294,7 +294,7 @@
   </script>
   <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": ""};</script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a3ab2544655a412491cae82757d58c37"}'></script>
-  <script src="/assets/js/main.js?v=2026-12-31.1" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-31.2" defer></script>
 </head>
 <body class="has-mobile-cta">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -359,19 +359,23 @@
   <p>Before opening a crawler, define what the site needs search engines to do: discover important pages, understand the offers, and index the right version of each template. This prevents a long list of low-impact warnings from becoming the roadmap.</p><p>Write down the primary conversions, the templates that support them, and any recent releases or migrations. Those details usually explain more than a generic health score.</p>
   
   
+  
 </section><section class="prose-section" id="section-2">
   <h2>Check crawlability and indexation together</h2>
   <p>Crawlability asks whether search engines can reach a page. Indexation asks whether the page deserves to be selected as the canonical result. Review them together so you do not fix one while worsening the other.</p>
+  
   <ul class="check-list"><li><span aria-hidden="true">✓</span><span>Compare sitemap URLs with indexable internal links and important templates.</span></li><li><span aria-hidden="true">✓</span><span>Review robots directives, status codes, redirect chains, and canonical tags as a group.</span></li><li><span aria-hidden="true">✓</span><span>Look for parameter URLs, faceted navigation, and near-duplicate templates creating competing versions.</span></li><li><span aria-hidden="true">✓</span><span>Confirm that important content is present in the rendered page, not hidden behind an unnecessary interaction.</span></li></ul>
   
 </section><section class="prose-section" id="section-3">
   <h2>Turn findings into engineering-ready work</h2>
   <p>Every recommendation should include the affected template, the evidence, the expected effect, a severity, and a way to verify the fix. That format makes trade-offs visible and avoids a cycle of repeated audits.</p>
+  
   <ul class="check-list"><li><span aria-hidden="true">✓</span><span>Group root-cause fixes separately from one-off URL corrections.</span></li><li><span aria-hidden="true">✓</span><span>Add acceptance criteria that can be checked after release.</span></li><li><span aria-hidden="true">✓</span><span>Record the date of implementation so later changes in search data can be interpreted.</span></li></ul>
   
 </section><section class="prose-section" id="section-4">
   <h2>Verify after release</h2>
   <p>An audit is only complete when the expected change is confirmed. Recrawl affected templates, inspect rendered output, validate structured data, and watch coverage and performance signals over a sensible window.</p>
+  
   
   <div class="callout"><strong>Worth remembering</strong><p>Prioritise fixes that unlock important templates. A small number of root-cause changes usually beats a long tail of cosmetic warnings.</p></div>
 </section>
@@ -388,6 +392,8 @@
     </aside>
   </div>
 </section>
+
+
 
 <section class="section">
   <div class="container">

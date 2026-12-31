@@ -9,7 +9,7 @@ const paths = Array.from(read("sitemap.xml").matchAll(/<loc>https:\/\/sreejithdi
 
 test("all published enquiry screens use the same URL hint, service label, consent and required fields", () => {
   const forms = paths.filter(path => page(path).includes("data-enquiry-form"));
-  assert.equal(forms.length, 47);
+  assert.equal(forms.length, 48);
   for (const path of forms) {
     const html = page(path);
     const field = html.match(/<input id="website" [^>]*>/)[0];
