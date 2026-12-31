@@ -23,7 +23,7 @@ import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY_BYTES = 20000;
 const MIN_FILL_MS = 4000;
-const LIMITS = { name: 100, email: 200, website: 300, service: 120, budget: 120, found_by: 150, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
+const LIMITS = { name: 100, email: 200, website: 300, service: 120, plan: 40, budget: 120, found_by: 150, message: 4000, offer: 60, form_location: 60, page: 200, came_from: 200, landing_page: 200, arrived_from: 120, campaign: 200, reference: 40, arrived_at: 40, journey: 2400, journey_path: 400, visit_number: 6, device: 80 };
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 export default {
@@ -579,6 +579,22 @@ function isInternalTest(record) {
   return /\binternal (?:qa|test)\b/i.test(`${record.name} ${record.message}`);
 }
 
+// Keep in sync with the browser. Check the address without visiting it.
+function websiteAddress(value) {
+  const input = value.trim();
+  if (!input) return "";
+  const url = /^https?:\/\//i.test(input) ? input : "https://" + input;
+  if (url.length > 300 || /[\s\\]/.test(url) || !/^https?:\/\/[^/?#]+/i.test(url)) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.username || parsed.password || !parsed.hostname.includes(".")) return null;
+    if (parsed.hostname.split(".").some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 async function handleEnquiry(request, env) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { Allow: "POST, OPTIONS" } });
@@ -615,6 +631,18 @@ async function handleEnquiry(request, env) {
     return respond(wantsJson, { ok: false, code: "invalid" }, 422);
   }
 
+  // Current forms identify their location. Legacy posts without it still
+  // use the existing spam assessment for free-text website fields.
+  if (clean.form_location) {
+    const address = websiteAddress(String(fields.website ?? ""));
+    if (address === null || (!address && clean.form_location !== "contact")) {
+      return respond(wantsJson, { ok: false, code: "invalid_website" }, 422);
+    }
+    clean.website = address;
+  }
+  if (clean.plan && !/^(SEO|Google Ads) (Starter|Growth|Advanced)$/.test(clean.plan)) {
+    return respond(wantsJson, { ok: false, code: "invalid_plan" }, 422);
+  }
   const record = { ...clean, reference, received_at: new Date().toISOString() };
   // Approximate place from the network, only for visitors whose browser sent
   // a visit story (analytics consent). The IP address itself is never kept.
@@ -690,7 +718,7 @@ function leadSheetRow(record) {
     cell(record.landing_page),
     cell(record.arrived_from),
     cell(record.campaign),
-    cell(record.service),
+    cell(record.plan ? [record.service, record.plan].filter(Boolean).join(" / ") : record.service),
     record.test ? "Test" : record.spam && record.spam.verdict === "flag" ? "Possible spam" : "Open",
     cell(record.visit_number),
     cell(record.device),
@@ -739,6 +767,7 @@ function buildMessage(from, to, record) {
     `Email:     ${record.email}`,
     `Website:   ${record.website || "—"}`,
     `Service:   ${record.service || "—"}`,
+    `Monthly plan: ${record.plan || "—"}`,
     `Service fee budget: ${record.budget || "—"}`,
     `Searched for: ${record.found_by || "—"}`,
     "",

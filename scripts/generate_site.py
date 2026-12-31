@@ -22,9 +22,9 @@ SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
-SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-30.2"
-ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
+SITE_UPDATED = "2026-12-31"
+SITE_VERSION = "2026-12-31.1"
+ASSET_VERSION = "2026-12-31.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -3424,6 +3424,11 @@ def branded(title: str, limit: int = 62) -> str:
     return title + suffix
 
 
+def service_label(item: dict) -> str:
+    """Keep the original submitted value for existing lead integrations."""
+    return "Monthly SEO" if item["slug"] == "seo-services" else item["name"]
+
+
 def child_links(root: str, label: str, items: list[dict], overview: str) -> list[dict]:
     links = [{
         "label": f"All {label.lower()}",
@@ -4104,29 +4109,47 @@ def plan_cards(plans: list[dict]) -> str:
     return "\n".join(line for line in grid.splitlines() if line.strip())
 
 
+SEO_PLANS = [
+        {"title": "Starter", "price": SEO_STARTER_FEE, "hours": SEO_STARTER_HOURS, "text": "Focus on the most important SEO priorities for one website."},
+        {"title": "Growth", "price": "₹10,000", "hours": 10, "text": "More time for page and technical improvements on one website."},
+        {"title": "Advanced", "price": "₹12,000", "hours": 12, "text": "Deeper work across pages, technical issues and content planning for one website."},
+]
+ADS_PLANS = [
+        {"title": "Starter", "price": "₹20,000", "hours": 10, "text": "A focused campaign setup and its main management priorities."},
+        {"title": "Growth", "price": "₹35,000", "hours": 17, "text": "Broader campaign scope with more analysis and optimisation."},
+        {"title": "Advanced", "price": "₹50,000", "hours": 25, "text": "Deeper analysis and planning for a more complex account."},
+]
+
+
+def monthly_plans(service: str) -> list[dict]:
+    """The same prices, names and identifiers drive the cards, form and offers."""
+    group = "SEO" if service == "seo" else "Google Ads"
+    cards = []
+    for item in SEO_PLANS if service == "seo" else ADS_PLANS:
+        key = f'{service}-{item["title"].lower()}'
+        cards.append({
+            **item, "key": key, "amount": int(item["price"].replace("₹", "").replace(",", "")),
+            "label": f'{group} {item["title"]}', "after": "/ month",
+            "terms": f'Up to {item["hours"]} hours',
+            "href": f"/contact/?plan={key}#enquiry-form",
+            "link_label": f'Enquire about {item["title"]}',
+        })
+    return cards
+
+
 def pricing_section(service: str) -> str:
     """Show the agreed monthly scope and separate hourly support for one service."""
     if service == "seo":
         title = "SEO plans for one website"
         intro = "Choose the amount of support your site needs. Every plan receives professional attention; higher plans provide more time and wider scope."
-        plans = [
-            {"title": "Starter", "price": SEO_STARTER_FEE, "hours": SEO_STARTER_HOURS, "text": "Focus on the most important SEO priorities for one website."},
-            {"title": "Growth", "price": "₹10,000", "hours": 10, "text": "More time for page and technical improvements on one website."},
-            {"title": "Advanced", "price": "₹12,000", "hours": 12, "text": "Deeper work across pages, technical issues and content planning for one website."},
-        ]
         hourly = f"One-off SEO support: {SEO_HOURLY_FEE} per hour."
         detail = "One website is included in each SEO plan."
     else:
         title = "Google Ads management plans"
         intro = "Choose the support that fits your account. Every plan receives professional attention; higher plans provide more time for a broader or more complex account."
-        plans = [
-            {"title": "Starter", "price": "₹20,000", "hours": 10, "text": "A focused campaign setup and its main management priorities."},
-            {"title": "Growth", "price": "₹35,000", "hours": 17, "text": "Broader campaign scope with more analysis and optimisation."},
-            {"title": "Advanced", "price": "₹50,000", "hours": 25, "text": "Deeper analysis and planning for a more complex account."},
-        ]
         hourly = "One-off Google Ads support: ₹2,000 per hour."
         detail = "Advertising spend is separate from my fee and is paid to Google."
-    plans = [{**plan, "after": "/ month", "terms": f'Up to {plan["hours"]} hours'} for plan in plans]
+    plans = monthly_plans(service)
     section = f'''<section class="section section--surface" id="pricing">
   <div class="container">
     {section_header("Pricing", title, intro)}
@@ -4509,15 +4532,37 @@ BUDGET_OPTIONS = [
 ]
 
 
+def plan_field() -> str:
+    choices = []
+    for service, slug in [("seo", "seo-services"), ("ads", "google-ads-management")]:
+        for plan in monthly_plans(service):
+            budget = BUDGET_OPTIONS[1 if plan["amount"] < 15000 else 2 if plan["amount"] < 40000 else 3]
+            choices.append(
+                f'<option value="{e(plan["label"])}" data-key="{plan["key"]}" '
+                f'data-service="{e(SERVICE_BY_SLUG[slug]["name"])}" data-budget="{e(budget)}">'
+                f'{e(plan["label"])} — {e(plan["price"])}/month</option>'
+            )
+    return f'''<div class="field field--full">
+      <label for="plan">Monthly plan (optional)</label>
+      <select id="plan" name="plan" aria-describedby="plan-help">
+        <option value="">No plan selected</option>
+        {"".join(choices)}
+      </select>
+      <p id="plan-help" class="form-note" role="status">Choose a plan or ask a question. Sending this form is free.</p>
+    </div>'''
+
+
 def enquiry_form(*, offer: str, form_location: str, message_required: bool, website_required: bool, submit_label: str, compact: bool | None = None) -> str:
     service_options = "".join(
-        f'<option value="{e(item["name"])}">{e(item["name"])}</option>' for item in SERVICES
+        f'<option value="{e(item["name"])}"'
+        + (' selected' if form_location == f'service-{item["slug"]}' else '')
+        + f'>{e(service_label(item))}</option>' for item in SERVICES
     )
     budget_options = "".join(f'<option value="{e(value)}">{e(value)}</option>' for value in BUDGET_OPTIONS)
     if compact is None:
         compact = form_location == "free-seo-review"
     next_key = ' enterkeyhint="next"' if compact else ""
-    website_keys = ' inputmode="url" enterkeyhint="next"' if compact else ""
+    website_keys = ' inputmode="url"' + next_key
     star = '&nbsp;<span aria-hidden="true">*</span>'
     message_label = "What would you like help with on your website?" + ("" if message_required else " (optional)")
     optional_fields = f"""    <div class="field">
@@ -4528,7 +4573,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
         <option value="Something else">Something else</option>
       </select>
     </div>
-    <div class="field field--full">
+    {plan_field() if form_location == "contact" else ""}<div class="field field--full">
       <label for="budget">Monthly service fee budget</label>
       <p class="form-note">For Google Ads, this excludes the advertising spend paid to Google. If known, include that amount in your message.</p>
       <select id="budget" name="budget">
@@ -4568,7 +4613,9 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     </div>
     <div class="{"field" if message_required else "field field--full"}">
       <label for="website">Website{star if website_required else ""}</label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300"{website_keys}{" required" if website_required else ""}>
+      <input id="website" name="website" type="text" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" aria-describedby="website-help website-error"{website_keys}{" required" if website_required else ""}>
+      <p class="form-note" id="website-help">Enter a domain or a full website address.</p>
+      <p class="form-note" id="website-error" role="alert" hidden></p>
     </div>{fields_end}
   <label class="checkbox-field">
     <input type="checkbox" name="consent" value="yes" required>

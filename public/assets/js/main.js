@@ -625,9 +625,10 @@
 
   const fieldLabels = {
     name: "Name",
-    email: "Business email",
+    email: "Email",
     website: "Website",
     service: "What do you need?",
+    plan: "Monthly plan",
     budget: "Monthly service fee budget",
     found_by: "What did you search to find me?",
     message: "Message",
@@ -655,6 +656,22 @@
     }
     return turnstileLoading;
   };
+
+  // Same checks as the Worker. Leave the path, query and fragment intact.
+  function websiteAddress(value) {
+    const input = value.trim();
+    if (!input) return "";
+    const url = /^https?:\/\//i.test(input) ? input : "https://" + input;
+    if (url.length > 300 || /[\s\\]/.test(url) || !/^https?:\/\/[^/?#]+/i.test(url)) return null;
+    try {
+      const parsed = new URL(url);
+      if (parsed.username || parsed.password || !parsed.hostname.includes(".")) return null;
+      if (parsed.hostname.split(".").some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))) return null;
+      return url;
+    } catch {
+      return null;
+    }
+  }
 
   document.querySelectorAll("[data-enquiry-form]").forEach((form) => {
     if (!(form instanceof HTMLFormElement)) return;
@@ -702,11 +719,44 @@
       ["focusin", "pointerdown"].forEach((type) => form.addEventListener(type, () => { renderEnquiryCheck(); }, { once: true }));
     }
 
+    // Only a catalogue key can set a plan. Never prefill identity, message or consent.
+    const plan = form.querySelector("#plan");
+    if (plan) {
+      const service = form.querySelector("#service");
+      const budget = form.querySelector("#budget");
+      const help = form.querySelector("#plan-help");
+      const initialHelp = help.textContent;
+      const applyPlan = () => {
+        const choice = plan.selectedOptions[0];
+        service.value = choice.dataset.service || service.options[0].value;
+        budget.value = choice.dataset.budget || budget.options[0].value;
+        help.textContent = plan.value
+          ? choice.textContent + ". You can change the plan before sending. No payment is taken."
+          : initialHelp;
+      };
+      const clearMismatch = () => {
+        if (!plan.value) return;
+        const choice = plan.selectedOptions[0];
+        if (service.value === choice.dataset.service && budget.value === choice.dataset.budget) return;
+        plan.value = "";
+        help.textContent = "Plan cleared to match your new choice.";
+      };
+      plan.addEventListener("change", applyPlan);
+      service.addEventListener("change", clearMismatch);
+      budget.addEventListener("change", clearMismatch);
+      const key = new URLSearchParams(window.location.search).get("plan");
+      const match = key && Array.from(plan.options).find(option => option.dataset.key === key);
+      if (match && !plan.value) {
+        plan.value = match.value;
+        applyPlan();
+      }
+    }
+
     const details = form.querySelector("[data-review-details]");
     if (details) {
       const openSavedDetails = () => {
         if (details.querySelector("textarea").value.trim()
-          || Array.from(details.querySelectorAll("select")).some((select) => select.selectedIndex > 0)) {
+          || Array.from(details.querySelectorAll("select")).some((select) => select.selectedIndex > 0 && !select.selectedOptions[0].defaultSelected)) {
           details.open = true;
         }
       };
@@ -721,13 +771,39 @@
       else status.removeAttribute("data-state");
     };
 
+    const website = form.querySelector('[name="website"]');
+    const addressError = form.querySelector("#website-error");
+    const showAddressError = (message) => {
+      if (!website || !addressError) return;
+      website.setCustomValidity(message);
+      if (message) website.setAttribute("aria-invalid", "true");
+      else website.removeAttribute("aria-invalid");
+      addressError.textContent = message;
+      addressError.hidden = !message;
+    };
+    const checkAddress = () => {
+      if (!website) return;
+      const address = websiteAddress(website.value);
+      if (address === null) {
+        showAddressError("Enter a website such as example.com or https://example.com.");
+      } else {
+        website.value = address;
+        showAddressError("");
+      }
+    };
+    if (website) {
+      website.addEventListener("input", () => showAddressError(""));
+      website.addEventListener("blur", checkAddress);
+    }
+
     let started = false;
+    let sending = false;
     let sent = false;
     let abandonReported = false;
     let lastField = "";
     const formLocation = () => form.querySelector('[name="form_location"]')?.value || "";
     // Only the visible questions are named; never their values.
-    const TRACKED_FIELDS = ["name", "email", "website", "service", "budget", "found_by", "message", "consent"];
+    const TRACKED_FIELDS = ["name", "email", "website", "service", "plan", "budget", "found_by", "message", "consent"];
     const noteField = (event) => {
       const name = event.target && event.target.name;
       if (TRACKED_FIELDS.includes(name)) lastField = name;
@@ -784,6 +860,8 @@
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (sending) return;
+      checkAddress();
       if (!form.reportValidity()) {
         setStatus("Please complete the required fields before sending.", "error");
         return;
@@ -810,15 +888,16 @@
         if (typeof window.clarity === "function") window.clarity("set", "enquiry_ref", reference);
       }
 
+      sending = true;
       if (submitButton) submitButton.disabled = true;
       setStatus("Sending…");
       delete payload["cf-turnstile-response"];
-      payload.turnstile_token = await enquiryToken();
-
-      const controller = "AbortController" in window ? new AbortController() : null;
-      const timer = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
-
+      let timer;
+      let accepted = false;
       try {
+        payload.turnstile_token = await enquiryToken();
+        const controller = "AbortController" in window ? new AbortController() : null;
+        timer = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
         const response = await fetch(form.getAttribute("action") || "/api/enquiry", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -827,7 +906,17 @@
         });
         let result = null;
         try { result = await response.json(); } catch (error) { result = null; }
+        if (response.status === 422) {
+          if (result?.code === "invalid_website" && website) {
+            showAddressError("Check the website address and try again.");
+            website.focus();
+          } else {
+            setStatus("Check the required fields and your permission to reply, then try again.", "error");
+          }
+          return;
+        }
         if (response.ok && result && result.ok) {
+          accepted = true;
           sent = true;
           const ref = result.reference || reference;
           store.sessionSet("sd-last-enquiry", result.delivered === true ? ref : "");
@@ -844,7 +933,11 @@
         fallbackToEmail(data, reference);
       } finally {
         if (timer) window.clearTimeout(timer);
-        if (submitButton) submitButton.disabled = false;
+        // Keep the guard until navigation on success. Allow retries on errors.
+        if (!accepted) {
+          sending = false;
+          if (submitButton) submitButton.disabled = false;
+        }
         // A token works once; get a fresh one in case the visitor sends again.
         if (window.turnstile && enquiryWidget !== null) window.turnstile.reset(enquiryWidget);
       }

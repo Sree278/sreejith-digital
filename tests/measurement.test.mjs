@@ -494,6 +494,56 @@ function spamWorker(envExtra = {}) {
   return { context, env, sent, kv, submit };
 }
 
+test("review forms accept bare domains and Contact still accepts a blank website", async () => {
+  const stored = [];
+  const { submit, sent } = spamWorker({ ENQUIRIES: { put: async (_, v) => stored.push(JSON.parse(v)) } });
+  const buyer = { name: "Example Buyer", email: "buyer@example.com", form_location: "free-seo-review" };
+  for (const website of ["", " ", "not a site", "ftp://example.com", "https://user:pw@example.com", "https://a..com", "https://", "example.com/" + "a".repeat(290)]) {
+    const result = await submit({ ...buyer, website });
+    assert.equal(result.code, "invalid_website", website);
+    assert.equal(result.delivered, undefined);
+  }
+  assert.equal(sent.length, 0);
+  assert.equal(stored.length, 0);
+  for (const [website, expected] of [
+    ["  example.com  ", "https://example.com"],
+    ["https://example.com/path?test=1", "https://example.com/path?test=1"],
+    ["http://example.co.in/seo", "http://example.co.in/seo"],
+  ]) {
+    assert.equal((await submit({ ...buyer, website })).delivered, true);
+    assert.equal(stored.at(-1).website, expected);
+  }
+  assert.equal((await submit({ ...buyer, form_location: "contact", offer: "General enquiry", website: "" })).delivered, true);
+});
+
+test("the Worker never confirms a lead when mail delivery fails", async () => {
+  const { submit } = spamWorker({ ENQUIRY_EMAIL: { async send() { throw new Error("test mail failure"); } } });
+  const result = await submit({ name: "Example Buyer", email: "buyer@example.com", website: "example.com", form_location: "home" });
+  assert.equal(result.code, "send_failed");
+  assert.equal(result.delivered, undefined);
+});
+
+test("each published plan reaches the owner and the existing lead sheet column", async () => {
+  const stored = [];
+  const { context, submit, sent } = spamWorker({ ENQUIRIES: { put: async (_, v) => stored.push(JSON.parse(v)) } });
+  const buyer = { name: "Example Buyer", email: "buyer@example.com", form_location: "contact", offer: "General enquiry" };
+  for (const group of ["SEO", "Google Ads"]) {
+    for (const tier of ["Starter", "Growth", "Advanced"]) {
+      const plan = group + " " + tier;
+      const service = group === "SEO" ? "SEO Services" : "Google Ads Management";
+      assert.equal((await submit({ ...buyer, plan, service })).delivered, true);
+      const record = stored.at(-1);
+      assert.equal(record.plan, plan);
+      assert.equal(context.leadSheetRow(record).split("\t")[7], service + " / " + plan);
+      const mail = context.buildMessage("site@example.com", "owner@example.com", record);
+      const body = Buffer.from(mail.split("\r\n\r\n").at(-1), "base64").toString("utf8");
+      assert.ok(body.includes("Monthly plan: " + plan));
+    }
+  }
+  assert.equal((await submit({ ...buyer, plan: "unknown" })).code, "invalid_plan");
+  assert.equal(sent.length, 6);
+});
+
 const subjectOf = (message) => {
   const line = message.split("\r\n").find((item) => item.startsWith("Subject: ")).slice(9);
   const encoded = line.match(/^=\?UTF-8\?B\?(.*)\?=$/);

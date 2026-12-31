@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-26.6">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-31.1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -269,7 +269,7 @@
   </script>
   <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": ""};</script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a3ab2544655a412491cae82757d58c37"}'></script>
-  <script src="/assets/js/main.js?v=2026-12-30.2" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-31.1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -373,17 +373,26 @@
     </div>
     <div class="field">
       <label for="website">Website</label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300">
+      <input id="website" name="website" type="text" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" aria-describedby="website-help website-error" inputmode="url">
+      <p class="form-note" id="website-help">Enter a domain or a full website address.</p>
+      <p class="form-note" id="website-error" role="alert" hidden></p>
     </div>
     <div class="field">
       <label for="service">What do you need?</label>
       <select id="service" name="service">
         <option value="Not sure yet">Not sure yet</option>
-        <option value="SEO Consulting">SEO Consulting</option><option value="Technical SEO">Technical SEO</option><option value="Local SEO">Local SEO</option><option value="AI Search Optimisation (AEO &amp; GEO)">AI Search Optimisation (AEO &amp; GEO)</option><option value="SEO Services">SEO Services</option><option value="Content Strategy">Content Strategy</option><option value="Analytics &amp; Reporting">Analytics &amp; Reporting</option><option value="Google Ads Management">Google Ads Management</option><option value="Website Design">Website Design</option>
+        <option value="SEO Consulting">SEO Consulting</option><option value="Technical SEO">Technical SEO</option><option value="Local SEO">Local SEO</option><option value="AI Search Optimisation (AEO &amp; GEO)">AI Search Optimisation (AEO &amp; GEO)</option><option value="SEO Services">Monthly SEO</option><option value="Content Strategy">Content Strategy</option><option value="Analytics &amp; Reporting">Analytics &amp; Reporting</option><option value="Google Ads Management">Google Ads Management</option><option value="Website Design">Website Design</option>
         <option value="Something else">Something else</option>
       </select>
     </div>
     <div class="field field--full">
+      <label for="plan">Monthly plan (optional)</label>
+      <select id="plan" name="plan" aria-describedby="plan-help">
+        <option value="">No plan selected</option>
+        <option value="SEO Starter" data-key="seo-starter" data-service="SEO Services" data-budget="Under ₹15,000 per month">SEO Starter — ₹8,000/month</option><option value="SEO Growth" data-key="seo-growth" data-service="SEO Services" data-budget="Under ₹15,000 per month">SEO Growth — ₹10,000/month</option><option value="SEO Advanced" data-key="seo-advanced" data-service="SEO Services" data-budget="Under ₹15,000 per month">SEO Advanced — ₹12,000/month</option><option value="Google Ads Starter" data-key="ads-starter" data-service="Google Ads Management" data-budget="₹15,000 – ₹40,000 per month">Google Ads Starter — ₹20,000/month</option><option value="Google Ads Growth" data-key="ads-growth" data-service="Google Ads Management" data-budget="₹15,000 – ₹40,000 per month">Google Ads Growth — ₹35,000/month</option><option value="Google Ads Advanced" data-key="ads-advanced" data-service="Google Ads Management" data-budget="₹40,000 – ₹1,00,000 per month">Google Ads Advanced — ₹50,000/month</option>
+      </select>
+      <p id="plan-help" class="form-note" role="status">Choose a plan or ask a question. Sending this form is free.</p>
+    </div><div class="field field--full">
       <label for="budget">Monthly service fee budget</label>
       <p class="form-note">For Google Ads, this excludes the advertising spend paid to Google. If known, include that amount in your message.</p>
       <select id="budget" name="budget">

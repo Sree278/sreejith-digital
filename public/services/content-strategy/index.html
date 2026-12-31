@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-26.6">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2026-12-31.1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -311,7 +311,7 @@
   </script>
   <script>window.SD_ANALYTICS = {"gtm": "GTM-K4MJL3SM", "ga4": "", "clarity": ""};</script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a3ab2544655a412491cae82757d58c37"}'></script>
-  <script src="/assets/js/main.js?v=2026-12-26.6" defer></script>
+  <script src="/assets/js/main.js?v=2026-12-31.1" defer></script>
 </head>
 <body class="has-mobile-cta">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -446,16 +446,19 @@
   <p class="plan__price"><strong>₹8,000</strong> <span>/ month</span></p>
   <p class="plan__terms">Up to 8 hours<span class="plan__meter" style="--fill: 0.67" aria-hidden="true"></span></p>
   <p class="plan__text">Focus on the most important SEO priorities for one website.</p>
+  <a class="card__link" href="/contact/?plan=seo-starter#enquiry-form"><span class="card__label">Enquire about Starter</span> <span class="card__arrow" aria-hidden="true">→</span></a>
 </article><article class="plan">
   <h3>Growth</h3>
   <p class="plan__price"><strong>₹10,000</strong> <span>/ month</span></p>
   <p class="plan__terms">Up to 10 hours<span class="plan__meter" style="--fill: 0.83" aria-hidden="true"></span></p>
   <p class="plan__text">More time for page and technical improvements on one website.</p>
+  <a class="card__link" href="/contact/?plan=seo-growth#enquiry-form"><span class="card__label">Enquire about Growth</span> <span class="card__arrow" aria-hidden="true">→</span></a>
 </article><article class="plan">
   <h3>Advanced</h3>
   <p class="plan__price"><strong>₹12,000</strong> <span>/ month</span></p>
   <p class="plan__terms">Up to 12 hours<span class="plan__meter" style="--fill: 1.00" aria-hidden="true"></span></p>
   <p class="plan__text">Deeper work across pages, technical issues and content planning for one website.</p>
+  <a class="card__link" href="/contact/?plan=seo-advanced#enquiry-form"><span class="card__label">Enquire about Advanced</span> <span class="card__arrow" aria-hidden="true">→</span></a>
 </article></div>
     <div class="prose plans-note">
       <p><strong>One-off SEO support: ₹1,000 per hour.</strong> One website is included in each SEO plan.</p>
@@ -585,7 +588,9 @@
     </div>
     <div class="field field--full">
       <label for="website">Website&nbsp;<span aria-hidden="true">*</span></label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300" inputmode="url" enterkeyhint="next" required>
+      <input id="website" name="website" type="text" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" aria-describedby="website-help website-error" inputmode="url" enterkeyhint="next" required>
+      <p class="form-note" id="website-help">Enter a domain or a full website address.</p>
+      <p class="form-note" id="website-error" role="alert" hidden></p>
     </div>
   </div>
   <details class="review-details" data-review-details>
@@ -595,7 +600,7 @@
       <label for="service">What do you need?</label>
       <select id="service" name="service">
         <option value="Not sure yet">Not sure yet</option>
-        <option value="SEO Consulting">SEO Consulting</option><option value="Technical SEO">Technical SEO</option><option value="Local SEO">Local SEO</option><option value="AI Search Optimisation (AEO &amp; GEO)">AI Search Optimisation (AEO &amp; GEO)</option><option value="SEO Services">SEO Services</option><option value="Content Strategy">Content Strategy</option><option value="Analytics &amp; Reporting">Analytics &amp; Reporting</option><option value="Google Ads Management">Google Ads Management</option><option value="Website Design">Website Design</option>
+        <option value="SEO Consulting">SEO Consulting</option><option value="Technical SEO">Technical SEO</option><option value="Local SEO">Local SEO</option><option value="AI Search Optimisation (AEO &amp; GEO)">AI Search Optimisation (AEO &amp; GEO)</option><option value="SEO Services">Monthly SEO</option><option value="Content Strategy" selected>Content Strategy</option><option value="Analytics &amp; Reporting">Analytics &amp; Reporting</option><option value="Google Ads Management">Google Ads Management</option><option value="Website Design">Website Design</option>
         <option value="Something else">Something else</option>
       </select>
     </div>
