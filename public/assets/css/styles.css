@@ -4355,3 +4355,50 @@ p { color: var(--muted); }
     white-space: nowrap;
   }
 }
+
+/* Quote check: 94 published prices as dots, with the reader's quote marked on the same scale (31 Dec 2026). */
+.quote-check { margin: 22px 0 0; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius); background: var(--ink); color: var(--on-ink); }
+.quote-check__form:not([hidden]) { display: grid; grid-template-columns: 1.25fr 1fr auto; gap: 14px; align-items: end; }
+.quote-check .field label { color: var(--on-ink); font-size: 0.92rem; }
+.quote-check .field input { border-color: var(--on-ink-muted); }
+.quote-check .field input[aria-invalid="true"] { border-color: var(--marigold); box-shadow: 0 0 0 2px var(--marigold); }
+.quote-check__form .btn { min-height: 56px; }
+.quote-check :is(input, button):focus-visible { outline: 3px solid var(--on-ink-accent); outline-offset: 2px; }
+.quote-check__error { grid-column: 1 / -1; }
+.quote-check .quote-check__error { margin: 0; color: var(--on-ink-accent); font-weight: 600; }
+.quote-check .quote-check__error:empty { display: none; }
+.quote-check__result:not(:empty) { margin-top: 20px; }
+.quote-check__result p,
+.quote-check__result li { color: var(--on-ink); }
+.quote-check__result ul { margin: 0 0 14px; padding-left: 20px; }
+.quote-check__result .quote-check__headline { margin: 0 0 10px; font-family: var(--heading); font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.3; }
+.quote-check__result .quote-check__question { margin: 0; padding-left: 14px; border-left: 3px solid var(--marigold); font-weight: 600; }
+.price-strip { margin: 26px 0 0; }
+.price-strip figcaption { display: grid; gap: 2px; margin-bottom: 14px; }
+.price-strip figcaption span { color: var(--on-ink-muted); font-size: 0.92rem; line-height: 1.45; }
+.price-strip__plot { position: relative; padding-top: 30px; }
+.price-strip svg { display: block; width: 100%; height: auto; overflow: visible; }
+.price-strip circle { fill: var(--marigold); }
+.price-strip__band { fill: var(--ink-2); }
+.price-strip g:hover circle { fill: var(--on-ink); }
+.price-strip__marker { position: absolute; inset-block: 0; width: 2px; margin-left: -1px; background: var(--on-ink); }
+.price-strip__marker span { position: absolute; top: 0; left: 2px; padding: 2px 8px; background: var(--on-ink); color: var(--ink); font-size: 0.82rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.price-strip__marker[data-side="left"] span { right: 2px; left: auto; }
+.price-strip__axis { position: relative; height: 1.6em; margin-top: 6px; border-top: 1px solid var(--ink-line); color: var(--on-ink-muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.price-strip__axis span { position: absolute; top: 5px; transform: translateX(-50%); }
+.price-strip__axis span:first-child { transform: none; }
+.data-table--figures th[scope="row"] { color: var(--ink); font-size: 0.94rem; }
+.prose .table-wrap + .table-wrap { margin-top: 18px; }
+@media (max-width: 700px) {
+  .quote-check__form:not([hidden]) { grid-template-columns: 1fr; }
+}
+/* On phones each figure sits on one line with its label. */
+@media (max-width: 560px) {
+  .data-table--figures td[data-label] { display: flex; justify-content: space-between; gap: 16px; }
+  .data-table--figures td[data-label]::before { margin: 0; }
+}
+@media (forced-colors: active) {
+  .quote-check { border: 1px solid CanvasText; }
+  .price-strip circle { fill: CanvasText; }
+  .price-strip__marker { background: Highlight; }
+}

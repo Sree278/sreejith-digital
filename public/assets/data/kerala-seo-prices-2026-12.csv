@@ -1,0 +1,95 @@
+provider,type,area,plan,price_inr_per_month,max_keywords,price_basis,gst,commitment
+K01,agency or company,Kochi and Ernakulam,1,2000,5,"exact price, off-page work only",not stated,not stated
+K01,agency or company,Kochi and Ernakulam,2,4000,10,"exact price, off-page work only",not stated,not stated
+K01,agency or company,Kochi and Ernakulam,3,6000,15,"exact price, off-page work only",not stated,not stated
+K01,agency or company,Kochi and Ernakulam,4,8000,20,"exact price, off-page work only",not stated,not stated
+K01,agency or company,Kochi and Ernakulam,5,10000,25,"exact price, off-page work only",not stated,not stated
+K02,agency or company,Thrissur and Kottayam,1,3000,,starting price,not stated,not stated
+K03,agency or company,Thiruvananthapuram,1,3000,,starting price,not stated,not stated
+K04,agency or company,Kochi and Ernakulam,1,3000,,low end of a price range,not stated,not stated
+K04,agency or company,Kochi and Ernakulam,2,6000,,low end of a price range,not stated,not stated
+K04,agency or company,Kochi and Ernakulam,3,12000,,low end of a price range,not stated,not stated
+K05,agency or company,Kochi and Ernakulam,1,5000,5,exact price,not stated,minimum term
+K06,freelancer or consultant,Thiruvananthapuram,1,5000,3,exact price,not stated,not stated
+K06,freelancer or consultant,Thiruvananthapuram,2,10000,6,exact price,not stated,not stated
+K06,freelancer or consultant,Thiruvananthapuram,3,15000,12,exact price,not stated,not stated
+K07,agency or company,Thrissur and Kottayam,1,5000,5,exact price,not stated,minimum term
+K07,agency or company,Thrissur and Kottayam,2,9000,10,exact price,not stated,minimum term
+K07,agency or company,Thrissur and Kottayam,3,16000,20,exact price,not stated,minimum term
+K08,agency or company,Thiruvananthapuram,1,5000,10,exact price,not stated,not stated
+K08,agency or company,Thiruvananthapuram,2,10000,25,exact price,not stated,not stated
+K08,agency or company,Thiruvananthapuram,3,18000,,exact price,not stated,not stated
+K09,agency or company,Thiruvananthapuram,1,7000,4,exact price,not stated,not stated
+K09,agency or company,Thiruvananthapuram,2,12000,8,exact price,not stated,not stated
+K09,agency or company,Thiruvananthapuram,3,18000,12,exact price,not stated,not stated
+K10,agency or company,North Kerala,1,7500,5,per-keyword price times the 5-keyword minimum,not stated,not stated
+K11,freelancer or consultant,Kochi and Ernakulam,1,7500,,two-month price divided by two,not stated,can leave monthly
+K11,freelancer or consultant,Kochi and Ernakulam,2,20000,,two-month price divided by two,not stated,can leave monthly
+K11,freelancer or consultant,Kochi and Ernakulam,3,75000,,two-month price divided by two,not stated,can leave monthly
+K12,freelancer or consultant,Kochi and Ernakulam,1,8000,,starting price,not stated,not stated
+K13,freelancer or consultant,North Kerala,1,8000,10,exact price,not stated,not stated
+K13,freelancer or consultant,North Kerala,2,10000,15,exact price,not stated,not stated
+K13,freelancer or consultant,North Kerala,3,12000,25,exact price,not stated,not stated
+K14,freelancer or consultant,"Kerala, town not stated",1,8000,,exact price,not stated,not stated
+K14,freelancer or consultant,"Kerala, town not stated",2,18000,,exact price,not stated,not stated
+K14,freelancer or consultant,"Kerala, town not stated",3,35000,,exact price,not stated,not stated
+K15,freelancer or consultant,Kochi and Ernakulam,1,8000,20,exact price,not stated,can leave monthly
+K15,freelancer or consultant,Kochi and Ernakulam,2,18000,50,exact price,not stated,can leave monthly
+K15,freelancer or consultant,Kochi and Ernakulam,3,35000,,exact price,not stated,can leave monthly
+K16,agency or company,Kochi and Ernakulam,1,9000,,starting price,not stated,can leave monthly
+K16,agency or company,Kochi and Ernakulam,2,12000,,starting price,not stated,can leave monthly
+K16,agency or company,Kochi and Ernakulam,3,18000,,starting price,not stated,can leave monthly
+K17,freelancer or consultant,Thrissur and Kottayam,1,10000,6,exact price,not stated,minimum term
+K17,freelancer or consultant,Thrissur and Kottayam,2,19000,10,exact price,not stated,minimum term
+K18,freelancer or consultant,Thiruvananthapuram,1,10000,8,exact price,not stated,not stated
+K18,freelancer or consultant,Thiruvananthapuram,2,13000,15,exact price,not stated,not stated
+K18,freelancer or consultant,Thiruvananthapuram,3,18000,25,exact price,not stated,not stated
+K19,agency or company,Kochi and Ernakulam,1,10000,10,exact price,not stated,not stated
+K19,agency or company,Kochi and Ernakulam,2,15000,15,exact price,not stated,not stated
+K19,agency or company,Kochi and Ernakulam,3,20000,20,exact price,not stated,not stated
+K20,freelancer or consultant,North Kerala,1,10000,10,exact price,not stated,not stated
+K20,freelancer or consultant,North Kerala,2,15000,20,exact price,not stated,not stated
+K20,freelancer or consultant,North Kerala,3,25000,25,exact price,not stated,not stated
+K21,freelancer or consultant,North Kerala,1,10000,10,exact price,not stated,not stated
+K21,freelancer or consultant,North Kerala,2,15000,20,exact price,not stated,not stated
+K21,freelancer or consultant,North Kerala,3,25000,25,exact price,not stated,not stated
+K22,freelancer or consultant,North Kerala,1,10000,,exact price,not stated,not stated
+K22,freelancer or consultant,North Kerala,2,20000,,exact price,not stated,not stated
+K22,freelancer or consultant,North Kerala,3,30000,,exact price,not stated,not stated
+K23,agency or company,Kochi and Ernakulam,1,12000,15,exact price,not stated,not stated
+K23,agency or company,Kochi and Ernakulam,2,18000,20,exact price,not stated,not stated
+K23,agency or company,Kochi and Ernakulam,3,30000,30,exact price,not stated,not stated
+K23,agency or company,Kochi and Ernakulam,4,40000,50,exact price,not stated,not stated
+K24,freelancer or consultant,North Kerala,1,14999,,starting price,not stated,not stated
+K24,freelancer or consultant,North Kerala,2,24999,,starting price,not stated,not stated
+K25,agency or company,North Kerala,1,14999,15,exact price,extra,not stated
+K25,agency or company,North Kerala,2,19999,25,exact price,extra,not stated
+K25,agency or company,North Kerala,3,24999,,exact price,extra,not stated
+K26,agency or company,Kochi and Ernakulam,1,14999,20,exact price,not stated,minimum term
+K26,agency or company,Kochi and Ernakulam,2,24999,40,exact price,not stated,minimum term
+K26,agency or company,Kochi and Ernakulam,3,34999,,exact price,not stated,minimum term
+K27,agency or company,Kochi and Ernakulam,1,15000,,exact price,not stated,not stated
+K28,freelancer or consultant,Thiruvananthapuram,1,15000,,starting price,not stated,not stated
+K28,freelancer or consultant,Thiruvananthapuram,2,30000,,starting price,not stated,not stated
+K28,freelancer or consultant,Thiruvananthapuram,3,50000,,starting price,not stated,not stated
+K29,agency or company,North Kerala,1,15000,10,exact price,not stated,minimum term
+K29,agency or company,North Kerala,2,30000,25,exact price,not stated,minimum term
+K29,agency or company,North Kerala,3,60000,50,exact price,not stated,minimum term
+K30,agency or company,Kochi and Ernakulam,1,15000,,exact price,extra,can leave monthly
+K30,agency or company,Kochi and Ernakulam,2,25000,,exact price,extra,can leave monthly
+K30,agency or company,Kochi and Ernakulam,3,75000,,exact price,extra,can leave monthly
+K31,agency or company,Kochi and Ernakulam,1,15000,20,low end of a price range,extra,not stated
+K31,agency or company,Kochi and Ernakulam,2,25000,60,low end of a price range,extra,not stated
+K31,agency or company,Kochi and Ernakulam,3,75000,,low end of a price range,extra,not stated
+K32,agency or company,North Kerala,1,15000,,low end of a price range,not stated,not stated
+K32,agency or company,North Kerala,2,35000,,low end of a price range,not stated,not stated
+K32,agency or company,North Kerala,3,75000,,low end of a price range,not stated,not stated
+K33,agency or company,Kochi and Ernakulam,1,19999,,exact price,extra,not stated
+K33,agency or company,Kochi and Ernakulam,2,39999,,exact price,extra,not stated
+K33,agency or company,Kochi and Ernakulam,3,64999,,exact price,extra,not stated
+K34,agency or company,Kochi and Ernakulam,1,25000,10,starting price,not stated,can leave monthly
+K34,agency or company,Kochi and Ernakulam,2,40000,,starting price,not stated,can leave monthly
+K34,agency or company,Kochi and Ernakulam,3,75000,,starting price,not stated,can leave monthly
+K35,agency or company,North Kerala,1,26000,10,exact price,not stated,not stated
+K35,agency or company,North Kerala,2,31000,15,exact price,not stated,not stated
+K35,agency or company,North Kerala,3,41000,20,exact price,not stated,not stated

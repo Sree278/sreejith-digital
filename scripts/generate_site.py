@@ -10,7 +10,9 @@ Run this script from anywhere to regenerate every page and the sitemap:
 
 from __future__ import annotations
 
+import csv
 import json
+import math
 import re
 from html import escape
 from pathlib import Path
@@ -23,8 +25,8 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-31"
-SITE_VERSION = "2026-12-31.2"
-ASSET_VERSION = "2026-12-31.1"  # Update when the shared stylesheet or script changes.
+SITE_VERSION = "2026-12-31.3"
+ASSET_VERSION = "2026-12-31.2"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -178,6 +180,7 @@ PAGE_PHOTO: dict[str, str] = {
     "/resources/geo-aeo-what-to-expect/": "analytics",
     "/resources/seo-vs-google-ads-india/": "analytics",
     "/resources/seo-cost-india/": "desk",
+    "/resources/seo-cost-kerala/": "analytics",
     "/resources/seo-consultant-vs-agency-india/": "desk",
     "/resources/choose-seo-consultant-india/": "desk",
     "/resources/choosing-seo-keywords-that-convert/": "desk",
@@ -3251,6 +3254,7 @@ RESOURCE_SERVICE_LINKS = {
     "local-seo-foundation-checklist": ["local-seo", "website-design", "analytics-reporting"],
     "practical-seo-measurement": ["analytics-reporting", "seo-consulting", "google-ads-management"],
     "seo-cost-india": ["seo-consulting", "seo-services", "analytics-reporting"],
+    "seo-cost-kerala": ["seo-consulting", "seo-services", "local-seo"],
     "choose-seo-consultant-india": ["seo-consulting", "technical-seo", "analytics-reporting"],
     "seo-consultant-vs-agency-india": ["seo-consulting", "seo-services", "analytics-reporting"],
     "local-seo-indian-businesses": ["local-seo", "website-design", "analytics-reporting"],
@@ -3279,6 +3283,7 @@ RESOURCE_HIRE_LINKS = {
 # draws searches meant for a service page. Same link format as RESOURCE_HIRE_LINKS.
 RESOURCE_OPENING_LINKS = {
     "choose-seo-consultant-india": "Shortlisting now? This is how I work as an [independent SEO consultant in India](/services/seo-consulting/), with the scope and fees on the page.",
+    "seo-cost-india": "Hiring in Kerala? See [what 35 Kerala providers charge for SEO](/resources/seo-cost-kerala/), and check your own quote.",
 }
 
 RESOURCE_ANSWERS = {
@@ -3287,6 +3292,7 @@ RESOURCE_ANSWERS = {
     "choosing-seo-keywords-that-convert": "Choose a keyword only when its search intent, your offer and one specific page line up. Read the live results as evidence, give each keyword a single owning URL, and treat search volume as one input, not the goal.",
     "local-seo-foundation-checklist": "Local SEO rests on one consistent source of business data, location pages with real substance, a repeatable way to earn reviews and separate measurement of local actions. Avoid publishing near-identical city pages.",
     "practical-seo-measurement": "Agree what a good outcome is before choosing metrics, check that the data can be trusted, give decision-makers one focused view, and say plainly where attribution is uncertain.",
+    "seo-cost-kerala": "SEO in Kerala costs about ₹10,000 a month to start. That is the middle first-plan price of 35 Kerala providers that publish their fees, and half of them start between ₹7,250 and ₹15,000. Across all 94 plans the middle price is ₹15,000 (December 2026).",
     "seo-cost-india": "SEO quotes with the same monthly fee can describe very different work. Compare the written scope, who does the work, how results are reported and what you keep afterwards, not the headline price.",
     "choose-seo-consultant-india": "Choose an SEO consultant by checking how they diagnose problems, what evidence they can show and how they will work with you. Treat a ranking guarantee as a warning sign, not as proof.",
     "local-seo-indian-businesses": "Local SEO works when a business is easy to verify, understand and contact: consistent business details, genuinely useful location pages, a repeatable review process and local actions measured separately.",
@@ -3297,7 +3303,8 @@ RESOURCE_ANSWERS = {
 }
 
 RESOURCE_RELATED = {
-    "choose-seo-expert-kerala": ["choose-seo-consultant-india", "seo-consultant-vs-agency-india", "seo-cost-india"],
+    "choose-seo-expert-kerala": ["seo-cost-kerala", "choose-seo-consultant-india", "seo-consultant-vs-agency-india"],
+    "seo-cost-kerala": ["choose-seo-expert-kerala", "seo-cost-india", "seo-consultant-vs-agency-india"],
     "geo-aeo-what-to-expect": ["practical-seo-measurement", "local-seo-indian-businesses", "choose-seo-consultant-india"],
     "choose-seo-consultant-india": ["choose-seo-expert-kerala", "seo-consultant-vs-agency-india", "seo-cost-india"],
 }
@@ -3375,6 +3382,19 @@ CASE_STUDIES = [
         ],
     },
 ]
+
+RESOURCES.append(
+    {
+        "slug": "seo-cost-kerala",
+        "name": "SEO Cost in Kerala: 94 Published Prices, Compared",
+        "short": "What 35 Kerala providers charge each month, with a check for your own quote.",
+        "description": "What 35 SEO providers in Kerala charge: first plans run from ₹2,000 to ₹26,000 a month, with a middle price of ₹10,000. Check your own quote against them.",
+        "category": "SEO Strategy",
+        "reading": "6 min read",
+        "intro": "One owner is quoted ₹5,000 a month and another ₹40,000, for what sounds like the same work. These are the prices Kerala providers put on their own websites, so you can see where your quote sits.",
+        "sections": [],  # Built from the price file; see kerala_price_sections().
+    }
+)
 
 LABEL_LOOKUP = dict(STATIC_LABELS)
 for collection in (SERVICES, INDUSTRIES, NICHES, LOCATIONS, RESOURCES, CASE_STUDIES, *STATE_CITIES.values()):
@@ -5747,6 +5767,7 @@ def location_page(location: dict) -> None:
 <p>Get help with a specific issue at {SEO_HOURLY_FEE} per hour, or ongoing support for one website from {SEO_STARTER_FEE} per month for up to {SEO_STARTER_HOURS} hours.</p>
 <p>Send your website and goal for a free written review with the three changes I’d make first.</p>
 <p><a class="text-link" href="/services/seo-consulting/#pricing">See SEO consulting plans <span aria-hidden="true">→</span></a></p>
+<p><a class="text-link" href="/resources/seo-cost-kerala/">Compare my fees with 35 Kerala providers <span aria-hidden="true">→</span></a></p>
 <p><a class="text-link" href="/resources/choose-seo-expert-kerala/">How to choose an SEO expert in Kerala <span aria-hidden="true">→</span></a></p>'''
         review_panel = ""
         work_layout = ""
@@ -5949,18 +5970,21 @@ def state_city_page(state_slug: str, city: dict) -> None:
         thrissur_links = (
             "\n    <p>Thrissur is my home town, and calls can be in Malayalam. For how I work across the state, see "
             '<a href="/locations/kerala/">freelance SEO consultant in Kerala</a>; before you hire anyone, read '
-            '<a href="/resources/choose-seo-expert-kerala/">how to choose an SEO expert in Kerala</a>. '
+            '<a href="/resources/choose-seo-expert-kerala/">how to choose an SEO expert in Kerala</a> and '
+            '<a href="/resources/seo-cost-kerala/">what SEO costs in Kerala</a>. '
             f'Nearby: <a href="/locations/kerala/kochi/">Kochi</a> and <a href="/locations/kerala/palakkad/">Palakkad</a>.</p>'
         )
     if state_slug == "kerala" and city["slug"] == "calicut":
         offer_html = (
             '<div class="prose"><p>Want SEO, Google Ads and website fixes handled together? See '
-            f'<a href="{CALICUT_DM_PATH}">hiring a digital marketer in Calicut</a>.</p></div>'
+            f'<a href="{CALICUT_DM_PATH}">hiring a digital marketer in Calicut</a>. Comparing quotes? See '
+            '<a href="/resources/seo-cost-kerala/">what SEO costs in Kerala</a>.</p></div>'
         )
     if state_slug == "kerala" and city["slug"] == "kochi":
         kochi_dm_note = (
             '<div class="prose"><p>Need Google Ads and website fixes as well as SEO? See '
-            f'<a href="{KOCHI_DM_PATH}">freelance digital marketer in Kochi</a>.</p></div>'
+            f'<a href="{KOCHI_DM_PATH}">freelance digital marketer in Kochi</a>. Comparing quotes? See '
+            '<a href="/resources/seo-cost-kerala/">what SEO costs in Kerala</a>.</p></div>'
         )
     else:
         kochi_dm_note = ""
@@ -7236,6 +7260,334 @@ def niche_page(niche: dict) -> None:
     )
 
 
+# --- Published SEO prices in Kerala (counted 31 Dec 2026) ---------------------
+# The CSV is both the public download and the only source of the figures on
+# /resources/seo-cost-kerala/, so the page can never disagree with the file.
+KERALA_PRICES_FILE = "/assets/data/kerala-seo-prices-2026-12.csv"
+KERALA_PRICES_DATE = "31 December 2026"
+KERALA_PRICES_MONTH = "December 2026"
+INDIA_PRICES_URL = "https://ndcompany.in/blogs/seo-cost-india"
+
+
+def middle_half(values: list[int]) -> tuple[float, float, float]:
+    """Lower quarter, middle and upper quarter, by the same rule as a spreadsheet's QUARTILE."""
+    ordered = sorted(values)
+
+    def at(share: float) -> float:
+        place = (len(ordered) - 1) * share
+        low = int(place)
+        high = min(low + 1, len(ordered) - 1)
+        return ordered[low] + (ordered[high] - ordered[low]) * (place - low)
+
+    return at(0.25), at(0.5), at(0.75)
+
+
+def rupees(value: float) -> str:
+    return f"₹{int(value + 0.5):,}"
+
+
+def price_summary(values: list[int]) -> dict:
+    low, middle, high = middle_half(values)
+    return {
+        "count": len(values), "middle": rupees(middle), "half": f"{rupees(low)} to {rupees(high)}",
+        "range": f"{rupees(min(values))} to {rupees(max(values))}", "low": low, "high": high,
+        "min": rupees(min(values)), "max": rupees(max(values)),
+    }
+
+
+def kerala_prices() -> dict:
+    with (SITE_ROOT / KERALA_PRICES_FILE.lstrip("/")).open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    providers: dict[str, dict] = {}
+    for row in rows:
+        entry = providers.setdefault(row["provider"], {**row, "plans": []})
+        entry["plans"].append(int(row["price_inr_per_month"]))
+    items = list(providers.values())
+    every = [price for item in items for price in item["plans"]]
+    first = [min(item["plans"]) for item in items]
+    three = [sorted(item["plans"]) for item in items if len(item["plans"]) >= 3]
+    per_keyword = [
+        int(row["price_inr_per_month"]) / int(row["max_keywords"]) for row in rows if row["max_keywords"]
+    ]
+    return {
+        "items": items, "all": every, "first": first,
+        "all_summary": price_summary(every), "first_summary": price_summary(first),
+        "second_summary": price_summary([plans[1] for plans in three]),
+        "top_summary": price_summary([plans[-1] for plans in three]),
+        "keyword_summary": price_summary(per_keyword), "keyword_middle": middle_half(per_keyword)[1],
+        "keyword_providers": len({row["provider"] for row in rows if row["max_keywords"]}),
+        "gst_extra": sum(item["gst"] == "extra" for item in items),
+        "monthly_exit": sum(item["commitment"] == "can leave monthly" for item in items),
+        "minimum_term": sum(item["commitment"] == "minimum term" for item in items),
+    }
+
+
+KERALA_PRICES = kerala_prices()
+KP_COUNT = len(KERALA_PRICES["items"])
+KP_PLANS = len(KERALA_PRICES["all"])
+
+
+def price_table(caption: str, head: list[str], rows: list[list[str]], note: str = "") -> str:
+    """A small figures table: the first column names the row, the rest are numbers."""
+    labels = head[1:]
+    head_html = f'<th scope="col">{e(head[0])}</th>' + "".join(f'<th scope="col" class="num">{e(cell)}</th>' for cell in labels)
+    body = "".join(
+        f'<tr><th scope="row">{e(row[0])}</th>'
+        + "".join(f'<td class="num" data-label="{e(label)}">{e(cell)}</td>' for label, cell in zip(labels, row[1:]))
+        + "</tr>"
+        for row in rows
+    )
+    note_html = f'<p class="table-note">{e(note)}</p>' if note else ""
+    return f'''<div class="table-wrap">
+    <table class="data-table data-table--stack data-table--figures">
+      <caption class="visually-hidden">{e(caption)}</caption>
+      <thead><tr>{head_html}</tr></thead>
+      <tbody>{body}</tbody>
+    </table>
+  </div>
+  {note_html}'''
+
+
+def price_strip() -> str:
+    """Every published plan as one dot, on a scale where each step is the same percentage rise."""
+    prices = KERALA_PRICES["all"]
+    low, high = math.log(min(prices)), math.log(max(prices))
+    columns, step, pitch, radius = 26, 24, 21, 9
+    width = columns * step
+
+    def share(price: float) -> float:
+        return (math.log(price) - low) / (high - low)
+
+    stacks: dict[int, list[int]] = {}
+    for price in sorted(prices):
+        stacks.setdefault(min(int(share(price) * columns), columns - 1), []).append(price)
+    height = max(len(stack) for stack in stacks.values()) * pitch + 6
+    dots = []
+    for column, stack in sorted(stacks.items()):
+        label = rupees(stack[0]) if stack[0] == stack[-1] else f"{rupees(stack[0])} to {rupees(stack[-1])}"
+        circles = "".join(
+            f'<circle cx="{column * step + step / 2:g}" cy="{height - 3 - radius - index * pitch}" r="{radius}"/>'
+            for index in range(len(stack))
+        )
+        dots.append(f'<g><title>{label}: {len(stack)} {"plan" if len(stack) == 1 else "plans"}</title>{circles}</g>')
+    summary = KERALA_PRICES["all_summary"]
+    band_start, band_end = share(summary["low"]) * width, share(summary["high"]) * width
+    ticks = "".join(
+        f'<span style="left:{share(price) * 100:.2f}%">{rupees(price)}</span>' for price in (2000, 5000, 10000, 20000, 50000)
+    )
+    return f'''<figure class="price-strip">
+    <figcaption><strong>{len(prices)} published monthly prices</strong><span>One dot is one plan. The shaded band holds the middle half: {summary["half"]}.</span></figcaption>
+    <div class="price-strip__plot">
+      <svg viewBox="0 0 {width} {height}" role="img" aria-label="{len(prices)} monthly SEO prices from {summary["min"]} to {summary["max"]}, half of them between {summary["half"].replace(" to ", " and ")}. The tables below give the same figures.">
+        <rect class="price-strip__band" x="{band_start:.1f}" y="0" width="{band_end - band_start:.1f}" height="{height}"/>
+        {"".join(dots)}
+      </svg>
+      <div class="price-strip__marker" data-quote-marker hidden><span>Your quote</span></div>
+    </div>
+    <div class="price-strip__axis" aria-hidden="true">{ticks}</div>
+  </figure>'''
+
+
+def quote_check() -> str:
+    first = KERALA_PRICES["first_summary"]
+    data = {
+        "all": sorted(KERALA_PRICES["all"]), "first": sorted(KERALA_PRICES["first"]),
+        "firstLow": first["low"], "firstHigh": first["high"],
+        "topMiddle": middle_half([max(i["plans"]) for i in KERALA_PRICES["items"] if len(i["plans"]) >= 3])[1],
+        "keywordMiddle": KERALA_PRICES["keyword_middle"],
+    }
+    return f'''<div class="quote-check" data-quote-check data-clarity-mask="true">
+    <form class="quote-check__form" data-quote-form novalidate hidden>
+      <div class="field">
+        <label for="quote-price">Monthly price you were quoted (₹)</label>
+        <input id="quote-price" name="quote_price" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="12,000" aria-describedby="quote-error">
+      </div>
+      <div class="field">
+        <label for="quote-keywords">Keywords included (optional)</label>
+        <input id="quote-keywords" name="quote_keywords" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="10">
+      </div>
+      <button class="btn btn--primary" type="submit">Check my quote</button>
+      <p class="quote-check__error" id="quote-error" role="alert" data-quote-error></p>
+    </form>
+    <div class="quote-check__result" role="status" data-quote-result></div>
+    {price_strip()}
+    <script type="application/json" data-quote-data>{json.dumps(data)}</script>
+  </div>
+  <p class="table-note">The check runs in your browser. What you type is not sent to me or stored.</p>
+  <script src="/assets/js/quote-check.js?v={ASSET_VERSION}" defer></script>'''
+
+
+def kerala_price_sections() -> list[dict]:
+    data = KERALA_PRICES
+    every, first, second, top = (data[key] for key in ("all_summary", "first_summary", "second_summary", "top_summary"))
+    three = second["count"]
+
+    def group(field: str, value: str) -> tuple[dict, dict]:
+        chosen = [item for item in data["items"] if item[field] == value]
+        return price_summary([min(item["plans"]) for item in chosen]), price_summary([p for item in chosen for p in item["plans"]])
+
+    solo_first, solo_all = group("type", "freelancer or consultant")
+    firm_first, firm_all = group("type", "agency or company")
+    areas = [(name, *group("area", name)) for name in ("Kochi and Ernakulam", "North Kerala", "Thiruvananthapuram")]
+    covered = sum(area[1]["count"] for area in areas)
+    bands = [(0, 5000, "Under ₹5,000"), (5000, 10000, "₹5,000 to ₹9,999"), (10000, 15000, "₹10,000 to ₹14,999"),
+             (15000, 25000, "₹15,000 to ₹24,999"), (25000, 50000, "₹25,000 to ₹49,999"), (50000, 10**9, "₹50,000 and above")]
+    band_rows = demand_rows([(label, str(sum(low <= price < high for price in data["all"]))) for low, high, label in bands])
+    keyword = data["keyword_summary"]
+    silent = KP_COUNT - data["gst_extra"]
+    no_term = KP_COUNT - data["monthly_exit"] - data["minimum_term"]
+    plans = "".join(
+        f'<li><strong>{e(plan["title"])}</strong>: {e(plan["price"])} a month for up to {plan["hours"]} hours.</li>' for plan in SEO_PLANS
+    )
+    return [
+        {
+            "heading": f"Check your quote against {KP_PLANS} published prices",
+            "paragraphs": ["Type the monthly price you were given. You will see where it sits and what to ask next."],
+            "bullets": [],
+            "html": quote_check(),
+        },
+        {
+            "heading": "How much does SEO cost in Kerala a month?",
+            "paragraphs": [
+                f"The cheapest monthly plan has a middle price of {first['middle']} across {KP_COUNT} providers. Half of them start between {first['half'].replace(" to ", " and ")}.",
+                f"Of these providers, {three} list three or more plans. Moving up one plan usually means about {second['middle']} a month, and the top plan about {top['middle']}.",
+            ],
+            "bullets": [],
+            "html": price_table(
+                f"Monthly SEO prices published by {KP_COUNT} Kerala providers, {KERALA_PRICES_MONTH}",
+                ["Plan", "Middle price", "Middle half", "Lowest to highest"],
+                [[f"Cheapest plan ({first['count']} providers)", first["middle"], first["half"], first["range"]],
+                 [f"Second plan ({three} providers)", second["middle"], second["half"], second["range"]],
+                 [f"Top plan ({three} providers)", top["middle"], top["half"], top["range"]],
+                 [f"All plans ({KP_PLANS})", every["middle"], every["half"], every["range"]]],
+                "Middle price is the median: half the prices are lower and half are higher.",
+            ) + f'''<div class="table-wrap">
+    <table class="data-table data-table--bars">
+      <caption class="visually-hidden">Number of plans in each monthly price band</caption>
+      <thead><tr><th scope="col">Monthly price</th><th scope="col" class="num">Plans</th></tr></thead>
+      <tbody>{band_rows}</tbody>
+    </table>
+  </div>''',
+        },
+        {
+            "heading": "Do freelancers charge less than agencies?",
+            "paragraphs": [
+                f"Not by much. The middle first plan is {solo_first['middle']} from a freelancer or consultant and {firm_first['middle']} from an agency or company. Across all their plans, both have a middle price of {solo_all['middle']}." if solo_all["middle"] == firm_all["middle"] else
+                f"The middle first plan is {solo_first['middle']} from a freelancer or consultant and {firm_first['middle']} from an agency or company. Across all plans the middle prices are {solo_all['middle']} and {firm_all['middle']}.",
+                "Agencies vary more, at both ends. So the label tells you little about the bill. Ask who does the work and how many hours you get.",
+            ],
+            "bullets": [],
+            "html": price_table(
+                "First monthly plan by type of provider",
+                ["First plan", "Middle price", "Middle half", "Lowest to highest"],
+                [[f"Freelancer or consultant ({solo_first['count']})", solo_first["middle"], solo_first["half"], solo_first["range"]],
+                 [f"Agency or company ({firm_first['count']})", firm_first["middle"], firm_first["half"], firm_first["range"]]],
+            ),
+        },
+        {
+            "heading": "Does the price change by city?",
+            "paragraphs": [
+                "In this count, Thiruvananthapuram has the lowest first plans. These groups are small, so treat the gap as a hint and not a rule.",
+            ],
+            "bullets": [],
+            "html": price_table(
+                "First monthly plan by area",
+                ["First plan", "Middle price", "Lowest to highest"],
+                [[f"{name} ({summary['count']})", summary["middle"], summary["range"]] for name, summary, _ in areas],
+                f"North Kerala is Kozhikode, Malappuram, Kannur, Wayanad and Palakkad. The other {KP_COUNT - covered} providers are in Thrissur, Kottayam or a town they do not state, which is too few to compare.",
+            ),
+        },
+        {
+            "heading": "What do you pay for each keyword?",
+            "paragraphs": [
+                f"About {keyword['middle']} a month. That is the middle figure for the {keyword['count']} plans, from {data['keyword_providers']} providers, that state a keyword limit. The full spread is {keyword['range']}.",
+                "A keyword count is an easy way to compare two quotes, but a weak one. Five searches that bring enquiries are worth more than thirty that nobody makes. Ask who chooses them, and which page of your site each one belongs to.",
+            ],
+            "bullets": [],
+            "callout": f"Turn the fee into hours. At my rate of {SEO_HOURLY_FEE} an hour, {SEO_STARTER_FEE} buys {SEO_STARTER_HOURS} hours of work. Ask each provider how many hours their fee pays for, then compare.",
+        },
+        {
+            "heading": "What the price pages leave out",
+            "paragraphs": [
+                f"Two things change what you pay, and most pages checked say nothing about either. Only {data['gst_extra']} of {KP_COUNT} providers say that GST is extra. At 18%, GST turns a ₹15,000 plan into ₹17,700 a month.",
+                f"The other is leaving. On that, {data['monthly_exit']} providers say you can stop with a month’s notice or less, {data['minimum_term']} set a minimum of three to six months, and {no_term} do not say on the page.",
+            ],
+            "bullets": [
+                "Is GST included, or added to this price?",
+                "Is there a minimum term, and how do I leave?",
+                "How many hours a month does the fee pay for, and who does the work?",
+                "Who writes the pages, and is writing included?",
+                "Do I keep the accounts, pages and reports if we stop?",
+            ],
+        },
+        {
+            "heading": "How does Kerala compare with the rest of India?",
+            "paragraphs": ["Published prices in Kerala are a little lower, and the price for each keyword is the same."],
+            "bullets": [],
+            "html": price_table(
+                "Published monthly SEO prices in Kerala and across India, December 2026",
+                ["Middle price", "Kerala", "India"],
+                [["Cheapest plan", first["middle"], "₹12,000"], ["All plans", every["middle"], "₹20,000"],
+                 ["Each keyword", keyword["middle"], "₹1,000"], ["Providers counted", str(KP_COUNT), "369"]],
+            ) + f'''<p class="table-note">India figures: N&amp;D Co., <a href="{INDIA_PRICES_URL}">SEO price in India in 2027: what 369 companies charge</a>, data collected December 2026, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The two counts used similar rules but were made separately.</p>''',
+        },
+        {
+            "heading": "What I charge, and why it is not in the count",
+            "paragraphs": [
+                "I sell SEO too, so my own prices are left out of every figure above. I am from Thrissur and based in Chennai. For one website I charge:",
+            ],
+            "bullets": [],
+            "html": f'''<ul>{plans}</ul>
+  <p>A one-off question or a second opinion on a quote is {SEO_HOURLY_FEE} an hour. See <a href="/locations/kerala/">how I work with Kerala businesses</a> or <a href="{HIRE_URL}#pricing">compare the plans</a>.</p>''',
+        },
+        {
+            "heading": "How these prices were counted",
+            "paragraphs": [
+                f"The count covers providers based in Kerala that publish a monthly rupee price for SEO on their own website. Pages were found through web searches and read with the help of AI software, and each price was then checked against the text of its page. The check was finished on {KERALA_PRICES_DATE}. Some pages were read from saved copies, the oldest from April 2026.",
+                "Provider names are not published, because this is a study of prices and not a ranking. The source link for every price is on file. If you are a provider and a figure looks wrong, [tell me](/contact/) and I will check it.",
+            ],
+            "bullets": [],
+            "html": dash_list([
+                "A price range is counted at its low end, and a “from” price as stated.",
+                "One two-month price is halved. One per-keyword price is multiplied by its five-keyword minimum.",
+                "One provider’s plans cover only off-page work, such as links. They include the lowest price here.",
+                "General estimates of “what SEO costs”, plans sold only as a bundle with social media, one-off audits and dollar prices are left out. One provider whose SEO plans include a few social posts is kept.",
+                "This is not every provider in Kerala. Those who quote only on request are missing, and they may charge more or less.",
+            ]),
+        },
+        {
+            "heading": "Use these figures",
+            "paragraphs": [],
+            "bullets": [],
+            "html": f'''<p>You can reuse the figures and the table of prices in an article, a report or a pitch, with credit and a link to this page (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  <p><a class="btn btn--secondary" href="{KERALA_PRICES_FILE}" download>Download the prices (CSV)</a></p>
+  <p>Cite as: {e(OWNER_NAME)}, “SEO cost in Kerala: {KP_PLANS} published prices, compared”, {KERALA_PRICES_MONTH}, {BASE_URL}/resources/seo-cost-kerala/</p>''',
+        },
+    ]
+
+
+def kerala_price_dataset() -> dict:
+    page = BASE_URL + "/resources/seo-cost-kerala/"
+    return {
+        "@type": "Dataset",
+        "@id": page + "#dataset",
+        "name": f"Published monthly SEO prices in Kerala, {KERALA_PRICES_MONTH}",
+        "description": f"{KP_PLANS} monthly SEO plan prices in rupees, published by {KP_COUNT} providers based in Kerala, India, with provider type, area, keyword limit, GST note and commitment. Provider names are removed.",
+        "url": page,
+        "creator": {"@id": PERSON_ID},
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": True,
+        "datePublished": "2026-12-31",
+        "temporalCoverage": "2026-04/2026-12",
+        "spatialCoverage": {"@type": "Place", "name": "Kerala, India"},
+        "variableMeasured": ["Monthly price in Indian rupees", "Keyword limit", "Provider type", "Area"],
+        "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE_URL + KERALA_PRICES_FILE},
+    }
+
+
+RESOURCE_BY_SLUG["seo-cost-kerala"]["sections"] = kerala_price_sections()
+
+
 def resources_hub() -> None:
     cards = [
         {
@@ -7293,7 +7645,7 @@ def resource_page(resource: dict) -> None:
     for index, section in enumerate(resource["sections"], start=1):
         anchor = f'section-{index}'
         toc.append(f'<li><a href="#{anchor}">{e(section["heading"])}</a></li>')
-        paragraphs = "".join(f'<p>{e(paragraph)}</p>' for paragraph in section["paragraphs"])
+        paragraphs = "".join(f'<p>{inline_links(paragraph)}</p>' for paragraph in section["paragraphs"])
         bullets = check_list(section["bullets"]) if section["bullets"] else ""
         callout = (
             f'<div class="callout"><strong>Worth remembering</strong><p>{e(section["callout"])}</p></div>'
@@ -7304,6 +7656,7 @@ def resource_page(resource: dict) -> None:
             f'''<section class="prose-section" id="{anchor}">
   <h2>{e(section["heading"])}</h2>
   {paragraphs}
+  {section.get("html", "")}
   {bullets}
   {callout}
 </section>'''
@@ -7347,6 +7700,18 @@ def resource_page(resource: dict) -> None:
         "image": BASE_URL + OG_IMAGE,
         "inLanguage": "en-IN",
     }
+    schema = [article_schema]
+    review_form = ""
+    closing = cta_section("Want this applied to your site?", "A free review turns the checklist into the three changes that matter most for you.")
+    if resource["slug"] == "seo-cost-kerala":
+        schema.append(kerala_price_dataset())
+        # Readers here are holding a quote, so the short form replaces the closing link to it.
+        review_form = inline_review_section(
+            form_location="resource-seo-cost-kerala",
+            title="Holding a quote? Send your website first",
+            text="You’ll get the three changes I’d make first, in writing and free. Then you can see whether the quote covers them.",
+        )
+        closing = ""
     main = f'''{page_hero(
         path=path,
         eyebrow=resource["category"],
@@ -7375,6 +7740,8 @@ def resource_page(resource: dict) -> None:
   </div>
 </section>
 
+{review_form}
+
 <section class="section">
   <div class="container">
     {section_header("Apply the guide", "Services that connect to this topic", "Use these pages when you need the work scoped and implemented.", ("All services", "/services/"))}
@@ -7389,14 +7756,14 @@ def resource_page(resource: dict) -> None:
   </div>
 </section>
 
-{cta_section("Want this applied to your site?", "A free review turns the checklist into the three changes that matter most for you.")}
+{closing}
 '''
     write_page(
         path=path,
         title=branded(resource["name"]),
         description=resource["description"],
         main=main,
-        schema_extra=[article_schema],
+        schema_extra=schema,
         og_type="article",
     )
 
@@ -7689,7 +8056,7 @@ def hire_page() -> None:
         <tbody>{table_rows}</tbody>
       </table>
     </div>
-    <p class="table-note">General patterns, not rules. Read the <a href="/resources/seo-consultant-vs-agency-india/">consultant vs agency guide</a> and the <a href="/resources/seo-cost-india/">SEO cost guide</a> for more detail.</p>
+    <p class="table-note">General patterns, not rules. Read the <a href="/resources/seo-consultant-vs-agency-india/">consultant vs agency guide</a> the <a href="/resources/seo-cost-india/">SEO cost guide</a> and <a href="/resources/seo-cost-kerala/">what 35 Kerala providers charge</a> for more detail.</p>
   </div>
 </section>
 
@@ -8144,6 +8511,7 @@ def write_llms_txt() -> None:
         f"- [Case study: MEP contractor]({BASE_URL}{CASE_STUDY_URL}): dated results",
         f"- [How to choose an SEO expert in Kerala]({BASE_URL}/resources/choose-seo-expert-kerala/)",
         f"- [SEO cost in India]({BASE_URL}/resources/seo-cost-india/)",
+        f"- [SEO cost in Kerala]({BASE_URL}/resources/seo-cost-kerala/): {KP_PLANS} monthly prices published by {KP_COUNT} Kerala providers, {KERALA_PRICES_MONTH}; middle first plan {KERALA_PRICES['first_summary']['middle']}, middle of all plans {KERALA_PRICES['all_summary']['middle']}; price file under CC BY 4.0",
         f"- [About]({BASE_URL}/about/)",
         f"- [Contact]({BASE_URL}/contact/)",
         "",
