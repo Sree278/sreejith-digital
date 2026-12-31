@@ -72,6 +72,25 @@ test("every service is selectable by need and listed in the text summary", () =>
   for (const price of ["₹8,000", "₹10,000", "₹12,000"]) assert.ok(page("/resources/seo-cost-india/").includes(price));
 });
 
+test("Locations keeps the approved city and digital marketer links in every header", () => {
+  const expected = [
+    "/locations/", "/locations/bengaluru/", "/locations/delhi-ncr/", "/locations/hyderabad/", "/locations/chennai/",
+    ...["tambaram", "velachery", "omr", "porur", "anna-nagar", "ambattur"].map(slug => "/locations/chennai/" + slug + "/"),
+    "/locations/kerala/",
+    ...["kochi", "trivandrum", "calicut", "thrissur", "malappuram", "kannur", "kollam", "palakkad"].map(slug => "/locations/kerala/" + slug + "/"),
+    "/locations/kerala/calicut/digital-marketer/", "/locations/kerala/kochi/digital-marketer/", "/locations/tamil-nadu/",
+  ];
+  for (const path of [...paths, "/thank-you/", "/404.html"]) {
+    const html = path === "/404.html" ? read("404.html") : page(path);
+    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)[1];
+    const menus = [...header.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)].map(m => m[1]);
+    const locations = menus.find(menu => /<summary\b[^>]*>\s*Locations\b/.test(menu));
+    assert.ok(locations, path + " needs the Locations menu");
+    assert.deepEqual([...locations.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]), expected, path);
+    assert.equal(menus.length, 2, path + " should keep only Services and Locations as dropdowns");
+  }
+});
+
 test("the shorter navigation keeps all sitemap pages within two links from home", () => {
   const site = "https://sreejithdigital.com";
   const pages = new Map(paths.map(path => [path, page(path)]));

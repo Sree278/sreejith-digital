@@ -3431,6 +3431,7 @@ def service_label(item: dict) -> str:
 
 NAV_ITEMS = [
     ("Services", "/services/"),
+    ("Locations", "/locations/"),
     ("Results", "/case-studies/"),
     ("Fees & hiring", HIRE_URL),
     ("Guides", "/resources/"),
@@ -3439,11 +3440,56 @@ NAV_ITEMS = [
 ]
 
 
+def render_locations_menu(current: str) -> str:
+    """Keep the approved location hierarchy, using the same data as the pages."""
+    def link(label: str, href: str, description: str = "", extra: str = "") -> str:
+        active = ' aria-current="page"' if current == href else ""
+        detail = f'<span>{e(description)}</span>' if description else ""
+        return (
+            f'<a class="nav-panel__link{extra}" href="{e(href)}"{active}>'
+            f'<strong>{e(label)}</strong>{detail}</a>'
+        )
+
+    sub = " nav-panel__link--sub"
+    wide = sub + " nav-panel__link--wide"
+    links = [link("All locations", "/locations/", "Where I work and what I’ve done there", " nav-panel__link--overview")]
+    for location in LOCATIONS:
+        slug = location["slug"]
+        links.append(link(location["name"], f"/locations/{slug}/", location["short"]))
+        if slug == "chennai":
+            links.append(link("Tambaram (Chennai)", TAMBARAM_PATH, TAMBARAM["short"]))
+            links.append('<div class="nav-panel__sub">')
+            for area in CHENNAI_AREAS:
+                links.append(link(area["name"], chennai_area_path(area["slug"]), extra=sub))
+            links.append("</div>")
+        elif slug == "kerala":
+            links.append('<div class="nav-panel__sub">')
+            for city in KERALA_CITIES:
+                links.append(link(city_label(city), f'/locations/kerala/{city["slug"]}/', extra=sub))
+            links.append(link("Digital marketer in Calicut", CALICUT_DM_PATH, extra=wide))
+            links.append(link("Digital marketer in Kochi", KOCHI_DM_PATH, extra=wide))
+            links.append("</div>")
+    selected = current.startswith("/locations/")
+    return f'''<li>
+  <details class="nav-group"{' data-active="true"' if selected else ''}>
+    <summary class="nav-link"{' data-current="true"' if selected else ''}>
+      Locations<span class="nav-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="nav-panel">
+      <p class="nav-panel__label">Explore Locations</p>
+      {''.join(links)}
+    </div>
+  </details>
+</li>'''
+
+
 def render_nav(current: str) -> str:
     """Keep every service in reach. Each directory links to its full collection."""
     items = []
     for label, path in NAV_ITEMS:
-        if path == "/services/":
+        if path == "/locations/":
+            items.append(render_locations_menu(current))
+        elif path == "/services/":
             choices = [("All services", path)] + [
                 (service_label(item), f'/services/{item["slug"]}/') for item in SERVICES
             ]

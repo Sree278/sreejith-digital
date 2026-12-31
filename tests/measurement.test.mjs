@@ -38,6 +38,19 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
       return null;
     },
   };
+  const submitButton = { disabled: false };
+  const formStatus = { textContent: "", dataset: {}, removeAttribute() {} };
+  const requests = [];
+  class EnquiryData extends Map {
+    constructor() {
+      super(Object.entries(formFields).map(([name, field]) => [name, field.value]));
+    }
+  }
+  const fetch = async (url, { body }) => {
+    const payload = JSON.parse(body);
+    requests.push(payload);
+    return { ok: true, status: 200, json: async () => ({ ok: true, delivered: true, reference: payload.reference }) };
+  };
   const enquiryForm = Object.assign(Object.create(HTMLFormElement.prototype), {
     dataset: {},
     elements: { namedItem: (name) => formFields[name] || null },
@@ -46,7 +59,14 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
       group.push(fn);
       formListeners.set(name, group);
     },
-    querySelector: (selector) => selector === '[name="form_location"]' ? { value: "contact" } : null,
+    reportValidity: () => true,
+    getAttribute: (name) => name === "action" ? "/api/enquiry" : null,
+    querySelector(selector) {
+      if (selector === '[name="form_location"]') return { value: "contact" };
+      if (selector === 'button[type="submit"]') return submitButton;
+      if (selector === "[data-form-status]") return formStatus;
+      return null;
+    },
     querySelectorAll: () => formValues,
   });
   const refHolder = { hidden: true, querySelector: () => strong };
@@ -90,7 +110,7 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
     innerWidth: 1280,
     scrollY: 0,
   };
-  runInNewContext(siteScript, { window, document, Element, HTMLFormElement, HTMLInputElement, URLSearchParams, URL, Date, Math, Set });
+  runInNewContext(siteScript, { window, document, Element, HTMLFormElement, HTMLInputElement, URLSearchParams, URL, Date, Math, Set, FormData: EnquiryData, fetch });
   const click = (attribute) => {
     for (const fn of listeners.get("click") || []) fn({ target: new Element(attribute) });
   };
@@ -102,7 +122,8 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   const fireForm = (name, event) => { for (const fn of formListeners.get(name) || []) fn(event); };
   const fireWindow = (name, event) => { for (const fn of windowListeners.get(name) || []) fn(event); };
   const tagScripts = () => scripts.filter((script) => !String(script.src || "").includes("web-vitals"));
-  return { fire, fireForm, fireWindow, formFields, tagScripts, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
+  const submit = () => formListeners.get("submit")[0]({ preventDefault() {} });
+  return { fire, fireForm, fireWindow, formFields, submit, submitButton, formStatus, requests, tagScripts, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
 }
 
 test("no optional consent loads GTM denied and sends only one anonymous lead ping", () => {
@@ -349,6 +370,35 @@ test("page speed library loads only with analytics consent, from this site", () 
   const granted = vitals(page({ analytics: "granted" }));
   assert.equal(granted.length, 1);
   assert.equal(granted[0].src, "/assets/js/vendor/web-vitals-6.2.3.js");
+});
+
+test("Back from confirmation unlocks the cached form without allowing double sends", async () => {
+  const p = page({ analytics: "granted" });
+  p.window.location.pathname = "/contact/";
+  p.formFields.message.value = "First question";
+  p.fireForm("input", { target: p.formFields.message });
+  const first = p.submit();
+  assert.equal(p.submitButton.disabled, true);
+  await Promise.all([first, p.submit()]);
+  assert.equal(p.requests.length, 1);
+  assert.equal(p.window.location.href, "/thank-you/?ref=" + p.requests[0].reference);
+  p.fireWindow("pageshow", { persisted: false });
+  await p.submit();
+  assert.equal(p.requests.length, 1);
+  assert.equal(p.submitButton.disabled, true);
+
+  p.fireWindow("pagehide", { persisted: true });
+  p.fireWindow("pageshow", { persisted: true });
+  assert.equal(p.submitButton.disabled, false);
+  assert.equal(p.formStatus.textContent, "");
+  assert.equal(p.requests.length, 1);
+  assert.equal(p.events("form_abandon").length, 0);
+  p.formFields.message.value = "Second question";
+  p.fireForm("input", { target: p.formFields.message });
+  await Promise.all([p.submit(), p.submit()]);
+  assert.deepEqual(p.requests.map(item => item.message), ["First question", "Second question"]);
+  assert.equal(p.submitButton.disabled, true);
+  assert.equal(p.window.location.href, "/thank-you/?ref=" + p.requests[1].reference);
 });
 
 test("a started form left unsent reports the last question, never the answers", () => {

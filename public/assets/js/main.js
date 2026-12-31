@@ -813,6 +813,20 @@
     let sent = false;
     let abandonReported = false;
     let lastField = "";
+    const setSending = (value) => {
+      sending = value;
+      if (submitButton) submitButton.disabled = value;
+    };
+    // Back can restore the exact page we left locked on the way to confirmation.
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted || !sent || !sending) return;
+      setSending(false);
+      setStatus("");
+      started = false;
+      sent = false;
+      abandonReported = false;
+      lastField = "";
+    });
     const formLocation = () => form.querySelector('[name="form_location"]')?.value || "";
     // Only the visible questions are named; never their values.
     const TRACKED_FIELDS = ["name", "email", "website", "service", "plan", "budget", "found_by", "message", "consent"];
@@ -900,8 +914,7 @@
         if (typeof window.clarity === "function") window.clarity("set", "enquiry_ref", reference);
       }
 
-      sending = true;
-      if (submitButton) submitButton.disabled = true;
+      setSending(true);
       setStatus("Sending…");
       delete payload["cf-turnstile-response"];
       let timer;
@@ -946,10 +959,7 @@
       } finally {
         if (timer) window.clearTimeout(timer);
         // Keep the guard until navigation on success. Allow retries on errors.
-        if (!accepted) {
-          sending = false;
-          if (submitButton) submitButton.disabled = false;
-        }
+        if (!accepted) setSending(false);
         // A token works once; get a fresh one in case the visitor sends again.
         if (window.turnstile && enquiryWidget !== null) window.turnstile.reset(enquiryWidget);
       }
