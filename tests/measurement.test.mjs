@@ -574,9 +574,9 @@ test("spam check delivers real enquiries as leads, even ones that mention rankin
   assert.equal(sent.length, realEnquiries.length);
 });
 
-// Buyers use the words sellers use. Each of these was marked "[Possible spam]"
-// or dropped before 31 Dec 2026, because it names a plan, a proposal, backlinks
-// or a price list (PROJECT-LOG.md X54).
+// Buyers use the words sellers use. Before X54 (PROJECT-LOG.md), 16 of these 18
+// were marked "[Possible spam]" or blocked when the human check was missing,
+// because they name a plan, a proposal, backlinks or a price list.
 const buyersWhoNameAPlan = [
   "I would like the Growth SEO plan at Rs 10,000 per month for our clinic website.",
   "Enquiry on behalf of Priya Nair, Acme Clinic, Kochi. She is interested in the Growth SEO plan (up to 10 hours, Rs 10,000 per month) for acmeclinic.in. Please confirm availability and next steps.",
