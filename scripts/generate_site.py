@@ -23,7 +23,7 @@ CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
 SITE_UPDATED = "2026-12-31"
-SITE_VERSION = "2026-12-31.1"
+SITE_VERSION = "2026-12-31.2"
 ASSET_VERSION = "2026-12-31.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
@@ -3271,7 +3271,7 @@ RESOURCE_HIRE_LINKS = {
     "seo-vs-google-ads-india": "If SEO turns out to be the better fit and you want one person to run it, see how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/).",
     "location-pages-without-doorway-risk": "My own city pages are built to this test. Compare the pages for a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/) and a [freelance SEO expert in Chennai](/locations/chennai/).",
     "seo-consultant-vs-agency-india": "If a consultant suits you better, see how to [hire a freelance SEO consultant](/hire-freelance-seo-consultant/). My [independent SEO consultant](/services/seo-consulting/) page sets out the scope and prices, and the pages for a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Bengaluru](/locations/bengaluru/) cover those cities.",
-    "choose-seo-expert-kerala": "If you are in Kerala, these pages explain how I work as a [freelance SEO expert in Thrissur](/locations/kerala/thrissur/), a [freelance SEO expert in Kochi](/locations/kerala/kochi/) and a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
+    "choose-seo-expert-kerala": "If you are in Kerala, see how I work, what I charge and what to expect as an [SEO freelancer in Kerala](/locations/kerala/), or go straight to your city: [freelance SEO expert in Thrissur](/locations/kerala/thrissur/), [freelance SEO expert in Kochi](/locations/kerala/kochi/) or [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
     "geo-aeo-what-to-expect": "If you want help with this as a small business, see my [AI search optimisation](/services/ai-search-optimization/) service, or how I work as an [independent SEO consultant](/services/seo-consulting/) or a [freelance SEO expert in Calicut](/locations/kerala/calicut/).",
 }
 
