@@ -3439,7 +3439,7 @@ def child_links(root: str, label: str, items: list[dict], overview: str) -> list
     for item in items:
         links.append(
             {
-                "label": item["name"],
+                "label": service_label(item) if root == "/services/" else item["name"],
                 "href": f"{root}{item['slug']}/",
                 "description": item["short"],
             }
@@ -3587,7 +3587,7 @@ def kerala_city_section(title: str, description: str) -> str:
 
 def render_footer() -> str:
     service_links = "".join(
-        f'<li><a href="/services/{e(item["slug"])}/">{e(item["name"])}</a></li>'
+        f'<li><a href="/services/{e(item["slug"])}/">{e(service_label(item))}</a></li>'
         for item in SERVICES[:6]
     )
     explore_links = "".join(
@@ -4137,6 +4137,28 @@ def monthly_plans(service: str) -> list[dict]:
     return cards
 
 
+def monthly_offers(service: str) -> list[dict]:
+    """Describe only published monthly fees, without treating the hour cap as a rate."""
+    scope = "One website." if service == "seo" else "Advertising spend is separate."
+    return [
+        {
+            "@type": "Offer",
+            "name": plan["label"],
+            "url": BASE_URL + plan["href"],
+            "seller": {"@id": BUSINESS_ID},
+            "price": plan["amount"],
+            "priceCurrency": "INR",
+            "description": f'Up to {plan["hours"]} hours per month, including the update. {scope}',
+            "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": plan["amount"], "priceCurrency": "INR", "unitText": "month",
+                "billingDuration": "P1M",
+            },
+        }
+        for plan in monthly_plans(service)
+    ]
+
+
 def pricing_section(service: str) -> str:
     """Show the agreed monthly scope and separate hourly support for one service."""
     if service == "seo":
@@ -4483,7 +4505,7 @@ def inline_review_section(*, form_location: str, title: str, text: str) -> str:
         <h3>What you can check</h3>
       </div>
       {check_list([f"Published fees: from {SEO_STARTER_FEE} a month or {SEO_HOURLY_FEE} an hour", f"Dated client results, recorded {RESULTS_DATE}", "One independent consultant, not an agency", "No ranking guarantees"])}
-      <a class="btn btn--secondary" href="{HIRE_URL}">How hiring me works <span aria-hidden="true">→</span></a>
+      <a class="btn btn--secondary" href="{'#pricing' if form_location == 'hire-page' else HIRE_URL + '#pricing'}">Compare SEO fees <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>'''
@@ -4493,7 +4515,7 @@ def service_cards(items: list[dict], columns: int = 3) -> str:
     return card_grid(
         [
             {
-                "title": item["name"],
+                "title": service_label(item),
                 "text": item["short"],
                 "href": f'/services/{item["slug"]}/',
                 "link_label": "View service",
@@ -4904,6 +4926,7 @@ def about_page() -> None:
 
 
 SERVICES_GUIDE = [
+    ("I need someone to carry out SEO each month", "seo-services", "Monthly SEO", f"Agreed work and a monthly update for one website, from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours."),
     ("I am not sure what is wrong or where to start", "seo-consulting", "SEO consulting", "A written baseline and a short list of priorities, with a free review as the first step."),
     ("Pages are indexed but rankings are flat, or the site is slow", "technical-seo", "Technical SEO", "Fixes the crawl, speed and structure problems that hold good pages back."),
     ("My customers search for a city or area", "local-seo", "Local SEO", "Google Business Profile, consistent business details and useful city pages."),
@@ -4935,7 +4958,7 @@ def services_hub() -> None:
         eyebrow="Services",
         title="SEO services that connect strategy and delivery",
         lede="Use one focused service, or combine consulting, technical SEO, local search, AI search, content and measurement into a single programme.",
-        meta=[f"{len(SERVICES)} focused services", "Strategy + implementation", "No fixed packages"],
+        meta=[f"{len(SERVICES)} focused services", "Strategy + implementation", "Fixed hours, agreed scope"],
     )}
 
 <section class="section">
@@ -5084,13 +5107,15 @@ def service_page(service: dict) -> None:
     service_schema = {
         "@type": "Service",
         "@id": BASE_URL + path + "#service",
-        "name": service["name"],
-        "serviceType": service["name"],
+        "name": service_label(service),
+        "serviceType": service_label(service),
         "description": service["description"],
         "provider": {"@id": BUSINESS_ID},
         "areaServed": {"@type": "Country", "name": "India"},
         "url": BASE_URL + path,
     }
+    if service["slug"] in {"seo-services", "google-ads-management"}:
+        service_schema["offers"] = monthly_offers("seo" if service["slug"] == "seo-services" else "ads")
     proof_html = ""
     if service["slug"] in SERVICE_PROOF:
         proof_html = f'''<section class="section">
@@ -7287,6 +7312,19 @@ def resource_page(resource: dict) -> None:
     path = f'/resources/{resource["slug"]}/'
     sections = []
     toc = []
+    if resource["slug"] == "seo-cost-india":
+        examples = "".join(
+            f'<li><strong>{e(plan["title"])}</strong> costs {e(plan["price"])} per month for up to {plan["hours"]} hours.</li>'
+            for plan in SEO_PLANS
+        )
+        toc.append('<li><a href="#my-fees">What I charge</a></li>')
+        sections.append(f'''<section class="prose-section" id="my-fees">
+  <h2>What I charge for one website</h2>
+  <p>For a single question or a second opinion, I charge {SEO_HOURLY_FEE} an hour. For ongoing work, these are my own monthly fees. Other providers set their own prices.</p>
+  <ul>{examples}</ul>
+  <p>The monthly update counts towards your hours. On Starter, for example, we might fix a technical issue and improve one service page. We agree the priorities in writing first. Extra work is quoted separately.</p>
+  <p><a href="{HIRE_URL}#pricing">Compare the plans and ask about one</a></p>
+</section>''')
     for index, section in enumerate(resource["sections"], start=1):
         anchor = f'section-{index}'
         toc.append(f'<li><a href="#{anchor}">{e(section["heading"])}</a></li>')
@@ -7621,7 +7659,7 @@ def hire_page() -> None:
         ("How do we start?", "Send your website through the form on this page. I reply with the three changes I’d make first, usually within one business day. Work begins only when we both agree a defined scope in writing."),
     ]
     hero_aside = f'''<p class="eyebrow">Published fees</p>
-  <h3>Know the cost before you ask</h3>
+  <h2>Know the cost before you ask</h2>
   {check_list([f"One-off consulting: {SEO_HOURLY_FEE} an hour", f"Monthly SEO: from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours", "Free written review first", "No ranking guarantees"])}
   <a class="btn btn--primary btn--full" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>'''
     steps = numbered_steps([
@@ -7646,6 +7684,7 @@ def hire_page() -> None:
         "@id": BASE_URL + path + "#service",
         "name": "Freelance SEO consulting",
         "serviceType": "SEO consulting",
+        "offers": monthly_offers("seo"),
         "description": "Hire Sreejith, an independent SEO consultant in India: published fees, a free written review first and a written scope before work starts.",
         "provider": {"@id": BUSINESS_ID},
         "areaServed": {"@type": "Country", "name": "India"},
@@ -8134,7 +8173,9 @@ def write_llms_txt() -> None:
         *[f"- [{area['h1']}]({BASE_URL}{chennai_area_path(area['slug'])}): {area['short']}" for area in CHENNAI_AREAS],
         f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
         *[f"- [{n['h1']}]({BASE_URL}/industries/{n['slug']}/): {n['short']}" for n in NICHES],
-        f"- [SEO consulting]({BASE_URL}/services/seo-consulting/): plans and pricing",
+        f"- [All services]({BASE_URL}/services/): compare advice, implementation and specialist services",
+        *[f"- [{service_label(item)}]({BASE_URL}/services/{item['slug']}/): {item['short']}" for item in SERVICES],
+        f"- [Free SEO review]({BASE_URL}/free-seo-review/): written feedback, with permission to reply",
         f"- [Case study: MEP contractor]({BASE_URL}{CASE_STUDY_URL}): dated results",
         f"- [How to choose an SEO expert in Kerala]({BASE_URL}/resources/choose-seo-expert-kerala/)",
         f"- [SEO cost in India]({BASE_URL}/resources/seo-cost-india/)",
