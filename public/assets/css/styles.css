@@ -67,7 +67,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -1907,6 +1907,24 @@ ol {
   gap: 20px;
   flex-wrap: wrap;
   margin-top: 26px;
+}
+
+.start-options { padding: clamp(24px, 4vw, 54px) 0; background: var(--surface); }
+.start-options h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 20px; }
+.start-options__links { display: grid; gap: 14px; margin-bottom: 16px; }
+.start-options__links a {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 12px 16px;
+  color: var(--ink);
+  border-left: 3px solid var(--marigold);
+}
+.start-options__links span { font-size: 0.98rem; color: var(--muted-strong); }
+.start-options__links a:hover strong, .start-options__links a:focus-visible strong { text-decoration: underline; }
+#website-error { color: #922b21; }
+@media (min-width: 760px) {
+  .start-options__links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .form-note {

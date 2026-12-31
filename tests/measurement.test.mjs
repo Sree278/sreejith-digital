@@ -38,6 +38,19 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
       return null;
     },
   };
+  const submitButton = { disabled: false };
+  const formStatus = { textContent: "", dataset: {}, removeAttribute() {} };
+  const requests = [];
+  class EnquiryData extends Map {
+    constructor() {
+      super(Object.entries(formFields).map(([name, field]) => [name, field.value]));
+    }
+  }
+  const fetch = async (url, { body }) => {
+    const payload = JSON.parse(body);
+    requests.push(payload);
+    return { ok: true, status: 200, json: async () => ({ ok: true, delivered: true, reference: payload.reference }) };
+  };
   const enquiryForm = Object.assign(Object.create(HTMLFormElement.prototype), {
     dataset: {},
     elements: { namedItem: (name) => formFields[name] || null },
@@ -46,7 +59,14 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
       group.push(fn);
       formListeners.set(name, group);
     },
-    querySelector: (selector) => selector === '[name="form_location"]' ? { value: "contact" } : null,
+    reportValidity: () => true,
+    getAttribute: (name) => name === "action" ? "/api/enquiry" : null,
+    querySelector(selector) {
+      if (selector === '[name="form_location"]') return { value: "contact" };
+      if (selector === 'button[type="submit"]') return submitButton;
+      if (selector === "[data-form-status]") return formStatus;
+      return null;
+    },
     querySelectorAll: () => formValues,
   });
   const refHolder = { hidden: true, querySelector: () => strong };
@@ -90,7 +110,7 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
     innerWidth: 1280,
     scrollY: 0,
   };
-  runInNewContext(siteScript, { window, document, Element, HTMLFormElement, HTMLInputElement, URLSearchParams, URL, Date, Math, Set });
+  runInNewContext(siteScript, { window, document, Element, HTMLFormElement, HTMLInputElement, URLSearchParams, URL, Date, Math, Set, FormData: EnquiryData, fetch });
   const click = (attribute) => {
     for (const fn of listeners.get("click") || []) fn({ target: new Element(attribute) });
   };
@@ -102,7 +122,8 @@ function page({ analytics = null, ads = null, confirmed = false, ref = reference
   const fireForm = (name, event) => { for (const fn of formListeners.get(name) || []) fn(event); };
   const fireWindow = (name, event) => { for (const fn of windowListeners.get(name) || []) fn(event); };
   const tagScripts = () => scripts.filter((script) => !String(script.src || "").includes("web-vitals"));
-  return { fire, fireForm, fireWindow, formFields, tagScripts, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
+  const submit = () => formListeners.get("submit")[0]({ preventDefault() {} });
+  return { fire, fireForm, fireWindow, formFields, submit, submitButton, formStatus, requests, tagScripts, events, window, local, session, scripts, banner, analyticsCheckbox, adsCheckbox, strong, click, leads, adsLeads, defaults };
 }
 
 test("no optional consent loads GTM denied and sends only one anonymous lead ping", () => {
@@ -351,6 +372,35 @@ test("page speed library loads only with analytics consent, from this site", () 
   assert.equal(granted[0].src, "/assets/js/vendor/web-vitals-6.2.3.js");
 });
 
+test("Back from confirmation unlocks the cached form without allowing double sends", async () => {
+  const p = page({ analytics: "granted" });
+  p.window.location.pathname = "/contact/";
+  p.formFields.message.value = "First question";
+  p.fireForm("input", { target: p.formFields.message });
+  const first = p.submit();
+  assert.equal(p.submitButton.disabled, true);
+  await Promise.all([first, p.submit()]);
+  assert.equal(p.requests.length, 1);
+  assert.equal(p.window.location.href, "/thank-you/?ref=" + p.requests[0].reference);
+  p.fireWindow("pageshow", { persisted: false });
+  await p.submit();
+  assert.equal(p.requests.length, 1);
+  assert.equal(p.submitButton.disabled, true);
+
+  p.fireWindow("pagehide", { persisted: true });
+  p.fireWindow("pageshow", { persisted: true });
+  assert.equal(p.submitButton.disabled, false);
+  assert.equal(p.formStatus.textContent, "");
+  assert.equal(p.requests.length, 1);
+  assert.equal(p.events("form_abandon").length, 0);
+  p.formFields.message.value = "Second question";
+  p.fireForm("input", { target: p.formFields.message });
+  await Promise.all([p.submit(), p.submit()]);
+  assert.deepEqual(p.requests.map(item => item.message), ["First question", "Second question"]);
+  assert.equal(p.submitButton.disabled, true);
+  assert.equal(p.window.location.href, "/thank-you/?ref=" + p.requests[1].reference);
+});
+
 test("a started form left unsent reports the last question, never the answers", () => {
   const current = page({ analytics: "granted" });
   current.formFields.name.value = "Private Name";
@@ -493,6 +543,56 @@ function spamWorker(envExtra = {}) {
   };
   return { context, env, sent, kv, submit };
 }
+
+test("review forms accept bare domains and Contact still accepts a blank website", async () => {
+  const stored = [];
+  const { submit, sent } = spamWorker({ ENQUIRIES: { put: async (_, v) => stored.push(JSON.parse(v)) } });
+  const buyer = { name: "Example Buyer", email: "buyer@example.com", form_location: "free-seo-review" };
+  for (const website of ["", " ", "not a site", "ftp://example.com", "https://user:pw@example.com", "https://a..com", "https://", "example.com/" + "a".repeat(290)]) {
+    const result = await submit({ ...buyer, website });
+    assert.equal(result.code, "invalid_website", website);
+    assert.equal(result.delivered, undefined);
+  }
+  assert.equal(sent.length, 0);
+  assert.equal(stored.length, 0);
+  for (const [website, expected] of [
+    ["  example.com  ", "https://example.com"],
+    ["https://example.com/path?test=1", "https://example.com/path?test=1"],
+    ["http://example.co.in/seo", "http://example.co.in/seo"],
+  ]) {
+    assert.equal((await submit({ ...buyer, website })).delivered, true);
+    assert.equal(stored.at(-1).website, expected);
+  }
+  assert.equal((await submit({ ...buyer, form_location: "contact", offer: "General enquiry", website: "" })).delivered, true);
+});
+
+test("the Worker never confirms a lead when mail delivery fails", async () => {
+  const { submit } = spamWorker({ ENQUIRY_EMAIL: { async send() { throw new Error("test mail failure"); } } });
+  const result = await submit({ name: "Example Buyer", email: "buyer@example.com", website: "example.com", form_location: "home" });
+  assert.equal(result.code, "send_failed");
+  assert.equal(result.delivered, undefined);
+});
+
+test("each published plan reaches the owner and the existing lead sheet column", async () => {
+  const stored = [];
+  const { context, submit, sent } = spamWorker({ ENQUIRIES: { put: async (_, v) => stored.push(JSON.parse(v)) } });
+  const buyer = { name: "Example Buyer", email: "buyer@example.com", form_location: "contact", offer: "General enquiry" };
+  for (const group of ["SEO", "Google Ads"]) {
+    for (const tier of ["Starter", "Growth", "Advanced"]) {
+      const plan = group + " " + tier;
+      const service = group === "SEO" ? "SEO Services" : "Google Ads Management";
+      assert.equal((await submit({ ...buyer, plan, service })).delivered, true);
+      const record = stored.at(-1);
+      assert.equal(record.plan, plan);
+      assert.equal(context.leadSheetRow(record).split("\t")[7], service + " / " + plan);
+      const mail = context.buildMessage("site@example.com", "owner@example.com", record);
+      const body = Buffer.from(mail.split("\r\n\r\n").at(-1), "base64").toString("utf8");
+      assert.ok(body.includes("Monthly plan: " + plan));
+    }
+  }
+  assert.equal((await submit({ ...buyer, plan: "unknown" })).code, "invalid_plan");
+  assert.equal(sent.length, 6);
+});
 
 const subjectOf = (message) => {
   const line = message.split("\r\n").find((item) => item.startsWith("Subject: ")).slice(9);

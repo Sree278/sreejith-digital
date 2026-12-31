@@ -22,9 +22,9 @@ SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
-SITE_UPDATED = "2026-12-05"
-SITE_VERSION = "2026-12-30.2"
-ASSET_VERSION = "2026-12-26.6"  # Update when the shared stylesheet or script changes.
+SITE_UPDATED = "2026-12-31"
+SITE_VERSION = "2026-12-31.1"
+ASSET_VERSION = "2026-12-31.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -3424,120 +3424,90 @@ def branded(title: str, limit: int = 62) -> str:
     return title + suffix
 
 
-def child_links(root: str, label: str, items: list[dict], overview: str) -> list[dict]:
-    links = [{
-        "label": f"All {label.lower()}",
-        "href": root,
-        "description": overview,
-        "featured": True,
-    }]
-    for item in items:
-        links.append(
-            {
-                "label": item["name"],
-                "href": f"{root}{item['slug']}/",
-                "description": item["short"],
-            }
-        )
-    return links
+def service_label(item: dict) -> str:
+    """Keep the original submitted value for existing lead integrations."""
+    return "Monthly SEO" if item["slug"] == "seo-services" else item["name"]
 
 
 NAV_ITEMS = [
-    {"label": "About", "href": "/about/"},
-    {
-        "label": "Services",
-        "href": "/services/",
-        "children": child_links(
-            "/services/", "Services", SERVICES, "See every service and how they connect"
-        ),
-    },
-    {"label": "Work", "href": "/case-studies/"},
-    {
-        "label": "Industries",
-        "href": "/industries/",
-        "children": child_links(
-            "/industries/", "Industries", INDUSTRIES + NICHES, "See sector-specific search approaches"
-        ),
-    },
-    {
-        "label": "Locations",
-        "href": "/locations/",
-        "children": child_links(
-            "/locations/", "Locations", LOCATIONS, "Where I work and what I’ve done there"
-        ),
-    },
-    {
-        "label": "Resources",
-        "href": "/resources/",
-        "children": child_links(
-            "/resources/", "Resources", RESOURCES, "Browse practical guides and checklists"
-        ),
-    },
-    {"label": "Contact", "href": "/contact/"},
+    ("Services", "/services/"),
+    ("Locations", "/locations/"),
+    ("Results", "/case-studies/"),
+    ("Fees & hiring", HIRE_URL),
+    ("Guides", "/resources/"),
+    ("About", "/about/"),
+    ("Contact", "/contact/"),
 ]
 
 
-def is_active(href: str, current: str) -> bool:
-    if href == "/":
-        return current == "/"
-    return current == href or current.startswith(href)
+def render_locations_menu(current: str) -> str:
+    """Keep the approved location hierarchy, using the same data as the pages."""
+    def link(label: str, href: str, description: str = "", extra: str = "") -> str:
+        active = ' aria-current="page"' if current == href else ""
+        detail = f'<span>{e(description)}</span>' if description else ""
+        return (
+            f'<a class="nav-panel__link{extra}" href="{e(href)}"{active}>'
+            f'<strong>{e(label)}</strong>{detail}</a>'
+        )
 
-
-def render_nav(current: str) -> str:
-    output = []
-    for item in NAV_ITEMS:
-        active = is_active(item["href"], current)
-        if item.get("children"):
-            group_active = any(is_active(child["href"], current) for child in item["children"])
-            children = []
-            in_sub = False
-            for child in item["children"]:
-                current_attr = ' aria-current="page"' if current == child["href"] else ""
-                link_class = (
-                    "nav-panel__link nav-panel__link--overview"
-                    if child.get("featured")
-                    else "nav-panel__link"
-                )
-                if child.get("sub"):
-                    link_class += " nav-panel__link--sub"
-                    if child.get("wide"):
-                        link_class += " nav-panel__link--wide"
-                description = "" if child.get("sub") else f'<span>{e(child["description"])}</span>'
-                link = (
-                    f'<a class="{link_class}" href="{e(child["href"])}"{current_attr}>'
-                    f'<strong>{e(child["label"])}</strong>{description}</a>'
-                )
-                if child.get("sub"):
-                    if not in_sub:
-                        children.append('<div class="nav-panel__sub">')
-                        in_sub = True
-                    children.append(link)
-                    continue
-                if in_sub:
-                    children.append("</div>")
-                    in_sub = False
-                children.append(link)
-            if in_sub:
-                children.append("</div>")
-            output.append(
-                f'''<li>
-  <details class="nav-group"{' data-active="true"' if group_active else ''}>
-    <summary class="nav-link"{' data-current="true"' if active else ''}>
-      {e(item["label"])}<span class="nav-chevron" aria-hidden="true">⌄</span>
+    sub = " nav-panel__link--sub"
+    wide = sub + " nav-panel__link--wide"
+    links = [link("All locations", "/locations/", "Where I work and what I’ve done there", " nav-panel__link--overview")]
+    for location in LOCATIONS:
+        slug = location["slug"]
+        links.append(link(location["name"], f"/locations/{slug}/", location["short"]))
+        if slug == "chennai":
+            links.append(link("Tambaram (Chennai)", TAMBARAM_PATH, TAMBARAM["short"]))
+            links.append('<div class="nav-panel__sub">')
+            for area in CHENNAI_AREAS:
+                links.append(link(area["name"], chennai_area_path(area["slug"]), extra=sub))
+            links.append("</div>")
+        elif slug == "kerala":
+            links.append('<div class="nav-panel__sub">')
+            for city in KERALA_CITIES:
+                links.append(link(city_label(city), f'/locations/kerala/{city["slug"]}/', extra=sub))
+            links.append(link("Digital marketer in Calicut", CALICUT_DM_PATH, extra=wide))
+            links.append(link("Digital marketer in Kochi", KOCHI_DM_PATH, extra=wide))
+            links.append("</div>")
+    selected = current.startswith("/locations/")
+    return f'''<li>
+  <details class="nav-group"{' data-active="true"' if selected else ''}>
+    <summary class="nav-link"{' data-current="true"' if selected else ''}>
+      Locations<span class="nav-chevron" aria-hidden="true">⌄</span>
     </summary>
     <div class="nav-panel">
-      <p class="nav-panel__label">Explore {e(item["label"])}</p>
-      {''.join(children)}
+      <p class="nav-panel__label">Explore Locations</p>
+      {''.join(links)}
     </div>
   </details>
 </li>'''
-            )
+
+
+def render_nav(current: str) -> str:
+    """Keep every service in reach. Each directory links to its full collection."""
+    items = []
+    for label, path in NAV_ITEMS:
+        if path == "/locations/":
+            items.append(render_locations_menu(current))
+        elif path == "/services/":
+            choices = [("All services", path)] + [
+                (service_label(item), f'/services/{item["slug"]}/') for item in SERVICES
+            ]
+            links = []
+            for name, href in choices:
+                active = ' aria-current="page"' if current == href else ""
+                links.append(f'<a class="nav-panel__link" href="{href}"{active}><strong>{e(name)}</strong></a>')
+            selected = ' data-current="true"' if current.startswith(path) else ""
+            items.append(f'''<li>
+  <details class="nav-group">
+    <summary class="nav-link"{selected}>Services<span class="nav-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="nav-panel">{"".join(links)}</div>
+  </details>
+</li>''')
         else:
-            current_attr = ' aria-current="page"' if active else ""
-            output.append(
-                f'<li><a class="nav-link" href="{e(item["href"])}"{current_attr}>{e(item["label"])}</a></li>'
-            )
-    return f'<ul class="nav-list">{"".join(output)}</ul>'
+            active = ' aria-current="page"' if current == path else ""
+            items.append(f'<li><a class="nav-link" href="{path}"{active}>{e(label)}</a></li>')
+    return f'<ul class="nav-list">{"".join(items)}</ul>'
 
 
 def render_header(current: str) -> str:
@@ -3582,7 +3552,7 @@ def kerala_city_section(title: str, description: str) -> str:
 
 def render_footer() -> str:
     service_links = "".join(
-        f'<li><a href="/services/{e(item["slug"])}/">{e(item["name"])}</a></li>'
+        f'<li><a href="/services/{e(item["slug"])}/">{e(service_label(item))}</a></li>'
         for item in SERVICES[:6]
     )
     explore_links = "".join(
@@ -4104,29 +4074,69 @@ def plan_cards(plans: list[dict]) -> str:
     return "\n".join(line for line in grid.splitlines() if line.strip())
 
 
+SEO_PLANS = [
+        {"title": "Starter", "price": SEO_STARTER_FEE, "hours": SEO_STARTER_HOURS, "text": "Focus on the most important SEO priorities for one website."},
+        {"title": "Growth", "price": "₹10,000", "hours": 10, "text": "More time for page and technical improvements on one website."},
+        {"title": "Advanced", "price": "₹12,000", "hours": 12, "text": "Deeper work across pages, technical issues and content planning for one website."},
+]
+ADS_PLANS = [
+        {"title": "Starter", "price": "₹20,000", "hours": 10, "text": "A focused campaign setup and its main management priorities."},
+        {"title": "Growth", "price": "₹35,000", "hours": 17, "text": "Broader campaign scope with more analysis and optimisation."},
+        {"title": "Advanced", "price": "₹50,000", "hours": 25, "text": "Deeper analysis and planning for a more complex account."},
+]
+
+
+def monthly_plans(service: str) -> list[dict]:
+    """The same prices, names and identifiers drive the cards, form and offers."""
+    group = "SEO" if service == "seo" else "Google Ads"
+    cards = []
+    for item in SEO_PLANS if service == "seo" else ADS_PLANS:
+        key = f'{service}-{item["title"].lower()}'
+        cards.append({
+            **item, "key": key, "amount": int(item["price"].replace("₹", "").replace(",", "")),
+            "label": f'{group} {item["title"]}', "after": "/ month",
+            "terms": f'Up to {item["hours"]} hours',
+            "href": f"/contact/?plan={key}#enquiry-form",
+            "link_label": f'Enquire about {item["title"]}',
+        })
+    return cards
+
+
+def monthly_offers(service: str) -> list[dict]:
+    """Describe only published monthly fees, without treating the hour cap as a rate."""
+    scope = "One website." if service == "seo" else "Advertising spend is separate."
+    return [
+        {
+            "@type": "Offer",
+            "name": plan["label"],
+            "url": BASE_URL + plan["href"],
+            "seller": {"@id": BUSINESS_ID},
+            "price": plan["amount"],
+            "priceCurrency": "INR",
+            "description": f'Up to {plan["hours"]} hours per month, including the update. {scope}',
+            "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": plan["amount"], "priceCurrency": "INR", "unitText": "month",
+                "billingDuration": "P1M",
+            },
+        }
+        for plan in monthly_plans(service)
+    ]
+
+
 def pricing_section(service: str) -> str:
     """Show the agreed monthly scope and separate hourly support for one service."""
     if service == "seo":
         title = "SEO plans for one website"
         intro = "Choose the amount of support your site needs. Every plan receives professional attention; higher plans provide more time and wider scope."
-        plans = [
-            {"title": "Starter", "price": SEO_STARTER_FEE, "hours": SEO_STARTER_HOURS, "text": "Focus on the most important SEO priorities for one website."},
-            {"title": "Growth", "price": "₹10,000", "hours": 10, "text": "More time for page and technical improvements on one website."},
-            {"title": "Advanced", "price": "₹12,000", "hours": 12, "text": "Deeper work across pages, technical issues and content planning for one website."},
-        ]
         hourly = f"One-off SEO support: {SEO_HOURLY_FEE} per hour."
         detail = "One website is included in each SEO plan."
     else:
         title = "Google Ads management plans"
         intro = "Choose the support that fits your account. Every plan receives professional attention; higher plans provide more time for a broader or more complex account."
-        plans = [
-            {"title": "Starter", "price": "₹20,000", "hours": 10, "text": "A focused campaign setup and its main management priorities."},
-            {"title": "Growth", "price": "₹35,000", "hours": 17, "text": "Broader campaign scope with more analysis and optimisation."},
-            {"title": "Advanced", "price": "₹50,000", "hours": 25, "text": "Deeper analysis and planning for a more complex account."},
-        ]
         hourly = "One-off Google Ads support: ₹2,000 per hour."
         detail = "Advertising spend is separate from my fee and is paid to Google."
-    plans = [{**plan, "after": "/ month", "terms": f'Up to {plan["hours"]} hours'} for plan in plans]
+    plans = monthly_plans(service)
     section = f'''<section class="section section--surface" id="pricing">
   <div class="container">
     {section_header("Pricing", title, intro)}
@@ -4460,7 +4470,7 @@ def inline_review_section(*, form_location: str, title: str, text: str) -> str:
         <h3>What you can check</h3>
       </div>
       {check_list([f"Published fees: from {SEO_STARTER_FEE} a month or {SEO_HOURLY_FEE} an hour", f"Dated client results, recorded {RESULTS_DATE}", "One independent consultant, not an agency", "No ranking guarantees"])}
-      <a class="btn btn--secondary" href="{HIRE_URL}">How hiring me works <span aria-hidden="true">→</span></a>
+      <a class="btn btn--secondary" href="{'#pricing' if form_location == 'hire-page' else HIRE_URL + '#pricing'}">Compare SEO fees <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>'''
@@ -4470,7 +4480,7 @@ def service_cards(items: list[dict], columns: int = 3) -> str:
     return card_grid(
         [
             {
-                "title": item["name"],
+                "title": service_label(item),
                 "text": item["short"],
                 "href": f'/services/{item["slug"]}/',
                 "link_label": "View service",
@@ -4509,15 +4519,37 @@ BUDGET_OPTIONS = [
 ]
 
 
+def plan_field() -> str:
+    choices = []
+    for service, slug in [("seo", "seo-services"), ("ads", "google-ads-management")]:
+        for plan in monthly_plans(service):
+            budget = BUDGET_OPTIONS[1 if plan["amount"] < 15000 else 2 if plan["amount"] < 40000 else 3]
+            choices.append(
+                f'<option value="{e(plan["label"])}" data-key="{plan["key"]}" '
+                f'data-service="{e(SERVICE_BY_SLUG[slug]["name"])}" data-budget="{e(budget)}">'
+                f'{e(plan["label"])} — {e(plan["price"])}/month</option>'
+            )
+    return f'''<div class="field field--full">
+      <label for="plan">Monthly plan (optional)</label>
+      <select id="plan" name="plan" aria-describedby="plan-help">
+        <option value="">No plan selected</option>
+        {"".join(choices)}
+      </select>
+      <p id="plan-help" class="form-note" role="status">Choose a plan or ask a question. Sending this form is free.</p>
+    </div>'''
+
+
 def enquiry_form(*, offer: str, form_location: str, message_required: bool, website_required: bool, submit_label: str, compact: bool | None = None) -> str:
     service_options = "".join(
-        f'<option value="{e(item["name"])}">{e(item["name"])}</option>' for item in SERVICES
+        f'<option value="{e(item["name"])}"'
+        + (' selected' if form_location == f'service-{item["slug"]}' else '')
+        + f'>{e(service_label(item))}</option>' for item in SERVICES
     )
     budget_options = "".join(f'<option value="{e(value)}">{e(value)}</option>' for value in BUDGET_OPTIONS)
     if compact is None:
         compact = form_location == "free-seo-review"
     next_key = ' enterkeyhint="next"' if compact else ""
-    website_keys = ' inputmode="url" enterkeyhint="next"' if compact else ""
+    website_keys = ' inputmode="url"' + next_key
     star = '&nbsp;<span aria-hidden="true">*</span>'
     message_label = "What would you like help with on your website?" + ("" if message_required else " (optional)")
     optional_fields = f"""    <div class="field">
@@ -4528,7 +4560,7 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
         <option value="Something else">Something else</option>
       </select>
     </div>
-    <div class="field field--full">
+    {plan_field() if form_location == "contact" else ""}<div class="field field--full">
       <label for="budget">Monthly service fee budget</label>
       <p class="form-note">For Google Ads, this excludes the advertising spend paid to Google. If known, include that amount in your message.</p>
       <select id="budget" name="budget">
@@ -4568,7 +4600,9 @@ def enquiry_form(*, offer: str, form_location: str, message_required: bool, webs
     </div>
     <div class="{"field" if message_required else "field field--full"}">
       <label for="website">Website{star if website_required else ""}</label>
-      <input id="website" name="website" type="url" placeholder="https://" autocomplete="url" maxlength="300"{website_keys}{" required" if website_required else ""}>
+      <input id="website" name="website" type="text" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" aria-describedby="website-help website-error"{website_keys}{" required" if website_required else ""}>
+      <p class="form-note" id="website-help">Enter a domain or a full website address.</p>
+      <p class="form-note" id="website-error" role="alert" hidden></p>
     </div>{fields_end}
   <label class="checkbox-field">
     <input type="checkbox" name="consent" value="yes" required>
@@ -4660,6 +4694,18 @@ def home_page() -> None:
     <li><strong>~3 months</strong><span>From brand-only visibility</span></li>
     <li><strong>Verified</strong><span>{e(RESULTS_DATE)}</span></li>
   </ul>
+</section>
+
+<section class="start-options" aria-labelledby="start-options-title">
+  <div class="container">
+    <h2 id="start-options-title">What kind of help do you need?</h2>
+    <div class="start-options__links">
+      <a href="/services/seo-consulting/"><strong>I need advice</strong><span>SEO consulting at {SEO_HOURLY_FEE} an hour</span></a>
+      <a href="/services/seo-services/"><strong>I need monthly SEO</strong><span>From {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours on one website</span></a>
+      <a href="/services/"><strong>I have a specific problem</strong><span>Compare technical SEO, local search, Ads and other services</span></a>
+    </div>
+    <a class="text-link" href="{HIRE_URL}#pricing">Compare fees and hours <span aria-hidden="true">→</span></a>
+  </div>
 </section>
 
 {inline_review_section(form_location="home", title="Send your website for a free SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing.")}
@@ -4857,6 +4903,7 @@ def about_page() -> None:
 
 
 SERVICES_GUIDE = [
+    ("I need someone to carry out SEO each month", "seo-services", "Monthly SEO", f"Agreed work and a monthly update for one website, from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours."),
     ("I am not sure what is wrong or where to start", "seo-consulting", "SEO consulting", "A written baseline and a short list of priorities, with a free review as the first step."),
     ("Pages are indexed but rankings are flat, or the site is slow", "technical-seo", "Technical SEO", "Fixes the crawl, speed and structure problems that hold good pages back."),
     ("My customers search for a city or area", "local-seo", "Local SEO", "Google Business Profile, consistent business details and useful city pages."),
@@ -4888,13 +4935,14 @@ def services_hub() -> None:
         eyebrow="Services",
         title="SEO services that connect strategy and delivery",
         lede="Use one focused service, or combine consulting, technical SEO, local search, AI search, content and measurement into a single programme.",
-        meta=[f"{len(SERVICES)} focused services", "Strategy + implementation", "No fixed packages"],
+        meta=[f"{len(SERVICES)} focused services", "Strategy + implementation", "Fixed hours, agreed scope"],
     )}
 
 <section class="section">
   <div class="container">
     {section_header("Which service fits?", "Start from your situation", "Match what you are seeing to the service that usually addresses it. If two apply, start with the first and add the second later.")}
     {services_guide_table()}
+    <p class="prose">Explore <a href="/industries/">work by industry</a>, check <a href="/locations/">service areas</a> or <a href="{HIRE_URL}#pricing">compare monthly fees</a>.</p>
   </div>
 </section>
 
@@ -5037,13 +5085,15 @@ def service_page(service: dict) -> None:
     service_schema = {
         "@type": "Service",
         "@id": BASE_URL + path + "#service",
-        "name": service["name"],
-        "serviceType": service["name"],
+        "name": service_label(service),
+        "serviceType": service_label(service),
         "description": service["description"],
         "provider": {"@id": BUSINESS_ID},
         "areaServed": {"@type": "Country", "name": "India"},
         "url": BASE_URL + path,
     }
+    if service["slug"] in {"seo-services", "google-ads-management"}:
+        service_schema["offers"] = monthly_offers("seo" if service["slug"] == "seo-services" else "ads")
     proof_html = ""
     if service["slug"] in SERVICE_PROOF:
         proof_html = f'''<section class="section">
@@ -5920,7 +5970,19 @@ def state_city_page(state_slug: str, city: dict) -> None:
     <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
     <p><a href="#review-form">Get a free written SEO review →</a></p>
     <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” in a Google India check from Kerala; Search Console averages for 24 November to 21 December 2026 were 9.2 for “MEP companies in Chennai” (a different search from the one checked on 30 November) and 10.6 for “MEP contractors in Delhi”, so treat those as page 1 to 2. These are results for Mindtech in other cities, not Kerala searches. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
-    city_services_html = ""
+    examples = {
+        "kannur": "A handloom shop could use [category content](/services/content-strategy/) to help shoppers compare fabrics and find the right collection.",
+        "kollam": "For an exporter, a [technical SEO review](/services/technical-seo/) can check whether buyers can find product specifications and certificates through search.",
+        "malappuram": "If you also serve customers abroad, [enquiry tracking](/services/analytics-reporting/) can separate overseas requests from local ones.",
+        "palakkad": "A Kanjikode supplier could [organise product pages](/services/content-strategy/) around the materials, quantities and lead times a buyer needs for a quote.",
+        "trivandrum": "For a software team near Technopark, I’d [plan comparison pages](/services/content-strategy/) around the questions buyers ask before a demo.",
+        "coimbatore": "For a pump supplier, a [technical SEO audit](/services/technical-seo/) can show whether filters hide individual model pages from search.",
+        "madurai": "A college can use [local SEO](/services/local-seo/) to show visiting families the right campus, directions and admissions contact.",
+        "salem": "For a steel supplier, I’d [plan product content](/services/content-strategy/) around grades, order sizes and delivery areas.",
+        "trichy": "An engineering supplier could start with a [technical review](/services/technical-seo/) of how buyers reach quotation forms from product specifications.",
+    }
+    example = examples.get(city["slug"])
+    city_services_html = f"<p>{inline_links(example)}</p>" if example else ""
     if state_slug == "kerala" and city["slug"] in {"thrissur", "calicut", "kochi"}:
         city_services_html = (
             f'<p>Services that fit most {e(label)} businesses: <a href="/services/local-seo/">local SEO and Google Business Profile</a>, '
@@ -6127,11 +6189,6 @@ TAMBARAM = {
 }
 
 LABEL_LOOKUP[TAMBARAM["slug"]] = TAMBARAM["crumb"]
-for _nav in NAV_ITEMS:
-    if _nav.get("href") == "/locations/":
-        _children = _nav["children"]
-        _at = next(i for i, link in enumerate(_children) if link["href"] == "/locations/chennai/") + 1
-        _children.insert(_at, {"label": "Tambaram (Chennai)", "href": TAMBARAM_PATH, "description": TAMBARAM["short"]})
 
 
 def tambaram_place() -> dict:
@@ -6517,14 +6574,6 @@ def chennai_area_path(slug: str) -> str:
 
 for _area in CHENNAI_AREAS:
     LABEL_LOOKUP[_area["slug"]] = _area["name"]
-for _nav in NAV_ITEMS:
-    if _nav.get("href") == "/locations/":
-        _children = _nav["children"]
-        _at = next(i for i, link in enumerate(_children) if link["href"] == TAMBARAM_PATH) + 1
-        _children[_at:_at] = [
-            {"label": _area["name"], "href": chennai_area_path(_area["slug"]), "description": "", "sub": True}
-            for _area in CHENNAI_AREAS
-        ]
 
 
 def chennai_area_links(*, tambaram: bool = True) -> str:
@@ -6744,18 +6793,6 @@ CALICUT_DM = {
 
 LABEL_LOOKUP["digital-marketer"] = "Digital marketer"
 
-# 24 Dec 2026: the Kerala city pages and the Calicut digital marketer page were reachable only
-# from inside the Kerala page. List them under "Kerala" in the Locations menu, as short sub-links.
-for _nav in NAV_ITEMS:
-    if _nav.get("href") == "/locations/":
-        _children = _nav["children"]
-        _at = next(i for i, link in enumerate(_children) if link["href"] == "/locations/kerala/") + 1
-        _sub = []
-        for _city in KERALA_CITIES:
-            _sub.append({"label": city_label(_city), "href": f'/locations/kerala/{_city["slug"]}/', "description": "", "sub": True})
-        _sub.append({"label": "Digital marketer in Calicut", "href": CALICUT_DM_PATH, "description": "", "sub": True, "wide": True})
-        _sub.append({"label": "Digital marketer in Kochi", "href": KOCHI_DM_PATH, "description": "", "sub": True, "wide": True})
-        _children[_at:_at] = _sub
 
 
 
@@ -7240,6 +7277,19 @@ def resource_page(resource: dict) -> None:
     path = f'/resources/{resource["slug"]}/'
     sections = []
     toc = []
+    if resource["slug"] == "seo-cost-india":
+        examples = "".join(
+            f'<li><strong>{e(plan["title"])}</strong> costs {e(plan["price"])} per month for up to {plan["hours"]} hours.</li>'
+            for plan in SEO_PLANS
+        )
+        toc.append('<li><a href="#my-fees">What I charge</a></li>')
+        sections.append(f'''<section class="prose-section" id="my-fees">
+  <h2>What I charge for one website</h2>
+  <p>For a single question or a second opinion, I charge {SEO_HOURLY_FEE} an hour. For ongoing work, these are my own monthly fees. Other providers set their own prices.</p>
+  <ul>{examples}</ul>
+  <p>The monthly update counts towards your hours. On Starter, for example, we might fix a technical issue and improve one service page. We agree the priorities in writing first. Extra work is quoted separately.</p>
+  <p><a href="{HIRE_URL}#pricing">Compare the plans and ask about one</a></p>
+</section>''')
     for index, section in enumerate(resource["sections"], start=1):
         anchor = f'section-{index}'
         toc.append(f'<li><a href="#{anchor}">{e(section["heading"])}</a></li>')
@@ -7574,7 +7624,7 @@ def hire_page() -> None:
         ("How do we start?", "Send your website through the form on this page. I reply with the three changes I’d make first, usually within one business day. Work begins only when we both agree a defined scope in writing."),
     ]
     hero_aside = f'''<p class="eyebrow">Published fees</p>
-  <h3>Know the cost before you ask</h3>
+  <h2>Know the cost before you ask</h2>
   {check_list([f"One-off consulting: {SEO_HOURLY_FEE} an hour", f"Monthly SEO: from {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours", "Free written review first", "No ranking guarantees"])}
   <a class="btn btn--primary btn--full" href="#review-form">Get a free SEO review <span aria-hidden="true">→</span></a>'''
     steps = numbered_steps([
@@ -7599,6 +7649,7 @@ def hire_page() -> None:
         "@id": BASE_URL + path + "#service",
         "name": "Freelance SEO consulting",
         "serviceType": "SEO consulting",
+        "offers": monthly_offers("seo"),
         "description": "Hire Sreejith, an independent SEO consultant in India: published fees, a free written review first and a written scope before work starts.",
         "provider": {"@id": BUSINESS_ID},
         "areaServed": {"@type": "Country", "name": "India"},
@@ -8087,7 +8138,9 @@ def write_llms_txt() -> None:
         *[f"- [{area['h1']}]({BASE_URL}{chennai_area_path(area['slug'])}): {area['short']}" for area in CHENNAI_AREAS],
         f"- [Hire a freelance SEO consultant]({BASE_URL}{HIRE_URL}): fees, steps and fit",
         *[f"- [{n['h1']}]({BASE_URL}/industries/{n['slug']}/): {n['short']}" for n in NICHES],
-        f"- [SEO consulting]({BASE_URL}/services/seo-consulting/): plans and pricing",
+        f"- [All services]({BASE_URL}/services/): compare advice, implementation and specialist services",
+        *[f"- [{service_label(item)}]({BASE_URL}/services/{item['slug']}/): {item['short']}" for item in SERVICES],
+        f"- [Free SEO review]({BASE_URL}/free-seo-review/): written feedback, with permission to reply",
         f"- [Case study: MEP contractor]({BASE_URL}{CASE_STUDY_URL}): dated results",
         f"- [How to choose an SEO expert in Kerala]({BASE_URL}/resources/choose-seo-expert-kerala/)",
         f"- [SEO cost in India]({BASE_URL}/resources/seo-cost-india/)",
