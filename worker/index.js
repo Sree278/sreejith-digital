@@ -386,8 +386,9 @@ const SPAM_TLDS = "com|in|net|org|co|io|pro|online|site|xyz|info|biz|me|app|dev|
 const DOMAIN_RE = new RegExp(`\\b((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+(?:${SPAM_TLDS}))\\b`, "gi");
 const PITCH_RULES = [
   // Selling SEO, links or indexing to the site owner
-  [/\bseo (?:packages?|plans?|proposal)\b/, 3, "offers SEO packages"],
-  [/\b(?:link[- ]building|backlinks?|guest[- ]post(?:ing|s)?)\b.{0,40}\b(?:services?|packages?|offer|sites?)\b|\bguest[- ]post/, 3, "offers links or guest posts"],
+  // (true: buyers use these words too, so the rule is skipped when buyerAsks() says so)
+  [/\bseo (?:packages?|plans?|proposal)\b/, 3, "offers SEO packages", true],
+  [/\b(?:link[- ]building|backlinks?|guest[- ]post(?:ing|s)?)\b.{0,40}\b(?:services?|packages?|offer|sites?)\b|\bguest[- ]post/, 3, "offers links or guest posts", true],
   [/\bwhite[- ]label (?:seo |link |marketing )?(?:services|packages|reseller)\b/, 2, "white-label offer"],
   [/\b(?:search (?:engine )?(?:index|registration|submission)|google.?s (?:search )?index|index(?:ing)? (?:registration|submission))\b/, 3, "search-index registration offer"],
   [/\b(?:register|submit|add|include|list)\b.{0,30}\b(?:your|this|the)?\s?(?:site|website|domain)\b.{0,20}\b(?:here|to google|in google|on google|with google)\b/, 3, "asks to register this site somewhere"],
@@ -398,7 +399,7 @@ const PITCH_RULES = [
   [/\b(?:we|i) (?:help|helped|can help) (?:businesses|companies|brands|clients|websites|you rank)\b/, 2, "sales line"],
   [/\b(?:can|may|shall|could) i (?:send|share|email|show) (?:you|over)?\b/, 2, "asks permission to send an offer"],
   [/\bwould you (?:be interested|like (?:me|us) to|like to (?:optimi[sz]e|improve|grow|rank))\b/, 2, "asks if the owner is interested"],
-  [/\b(?:price list|pricing list|rate card|quote (?:&|and) price)\b/, 2, "offers a price list"],
+  [/\b(?:price list|pricing list|rate card|quote (?:&|and) price)\b/, 2, "offers a price list", true],
   [/\bour (?:seo|marketing|digital|web|design|development|link building) (?:services|packages|team|experts)\b/, 2, "describes the sender's own services"],
   [/\b(?:website owner|business owner|site owner|dear webmaster|dear (?:sir|madam|sir\/madam))\b/, 1, "generic greeting"],
   // Bulk messaging, form-spam services and scams
@@ -412,6 +413,33 @@ const PITCH_RULES = [
   [/\b(?:rank higher|first page|page one|top of google|top position)\b/, 1, "ranking wording"],
   [/\b(?:affordable|cheap|lowest price|budget[- ]friendly)\b/, 1, "price wording"],
 ];
+
+// Buyers and sellers both write "SEO plan", "proposal", "backlinks" and "price
+// list". A buyer asks for one of them, in the same sentence. Any sign of selling
+// wins, so a pitch that also says "please send me" still counts as a pitch.
+const PLAN_WORDS = String.raw`(?:\bseo (?:packages?|plans?|proposal)\b|\b(?:link[- ]building|backlinks?|guest[- ]post)|\b(?:price list|pricing list|rate card|quote (?:&|and) price)\b)`;
+const SAME_SENTENCE = String.raw`(?:[^.?!]|\.(?=\S)){0,120}?`;
+const BUYER_ASKS_RE = new RegExp([
+  String.raw`\b(?:i|we|she|he|they)(?:'d| would)? (?:also )?(?:need|want|require|like)\b${SAME_SENTENCE}${PLAN_WORDS}`,
+  String.raw`\b(?:i|we)\b${SAME_SENTENCE}\band (?:need|want|require)\b${SAME_SENTENCE}${PLAN_WORDS}`,
+  String.raw`\b(?:looking for|interested in|comparing)\b${SAME_SENTENCE}${PLAN_WORDS}`,
+  String.raw`\b(?:please|kindly|can you|could you)(?: also)? (?:send|share|give|provide|email|confirm|quote)\b${SAME_SENTENCE}${PLAN_WORDS}`,
+  String.raw`\b(?:which|how much (?:is|are|for)|do you (?:offer|provide))\b${SAME_SENTENCE}${PLAN_WORDS}`,
+  String.raw`${PLAN_WORDS}${SAME_SENTENCE}\bfor (?:my|our) (?!clients|customers|partners)`,
+].join("|"));
+const SELLER_OFFERS_RE = new RegExp([
+  String.raw`\bour (?:[a-z-]+ ){0,2}(?:packages?|plans?|proposals?|price list|pricing|backlinks?)\b`,
+  String.raw`\b(?:i|we)(?:'ll|'d| will| can| could| would)?(?: (?:like|love|want) to)? (?:offer|sell|provide|send|share|prepare|show|give|deliver)\b(?:(?!\b(?:need|want|require|looking|please)\b)[^.?!]){0,40}${PLAN_WORDS}`,
+  String.raw`\b(?:i|we) (?:can )?help (?:[a-z]+ ){0,2}(?:businesses|companies|brands|clients|shops|stores|websites|you)\b`,
+  String.raw`\b(?:do|if) you (?:[a-z]+ ){0,5}(?:need|want)\b`,
+  String.raw`\b(?:are|if) you(?:'re| are)? (?:interested|looking)\b`,
+  String.raw`(?<!\b(?:i am|i'm|we are|we're|is|also|now) )\b(?:interested in|looking for) [^.?!]{0,60}\?`,
+  String.raw`\b(?:website|business|site) owners\b`,
+].join("|"));
+function buyerAsks(value) {
+  const text = value.replace(/\brs\. ?/g, "rs "); // "Rs. 10,000" does not end a sentence
+  return BUYER_ASKS_RE.test(text) && !SELLER_OFFERS_RE.test(text);
+}
 
 function normaliseForSpam(value) {
   return String(value || "").toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ");
@@ -497,7 +525,9 @@ function assessSpam(record, signals = {}, extraRules = []) {
 
   let phrasePoints = 0;
   const phraseReasons = [];
-  for (const [pattern, weight, reason] of PITCH_RULES) {
+  const asking = buyerAsks(text);
+  for (const [pattern, weight, reason, buyersSayItToo] of PITCH_RULES) {
+    if (buyersSayItToo && asking) continue;
     if (pattern.test(text)) { phrasePoints += weight; phraseReasons.push(reason); }
   }
   for (const rule of extraRules) {
