@@ -3429,120 +3429,39 @@ def service_label(item: dict) -> str:
     return "Monthly SEO" if item["slug"] == "seo-services" else item["name"]
 
 
-def child_links(root: str, label: str, items: list[dict], overview: str) -> list[dict]:
-    links = [{
-        "label": f"All {label.lower()}",
-        "href": root,
-        "description": overview,
-        "featured": True,
-    }]
-    for item in items:
-        links.append(
-            {
-                "label": service_label(item) if root == "/services/" else item["name"],
-                "href": f"{root}{item['slug']}/",
-                "description": item["short"],
-            }
-        )
-    return links
-
-
 NAV_ITEMS = [
-    {"label": "About", "href": "/about/"},
-    {
-        "label": "Services",
-        "href": "/services/",
-        "children": child_links(
-            "/services/", "Services", SERVICES, "See every service and how they connect"
-        ),
-    },
-    {"label": "Work", "href": "/case-studies/"},
-    {
-        "label": "Industries",
-        "href": "/industries/",
-        "children": child_links(
-            "/industries/", "Industries", INDUSTRIES + NICHES, "See sector-specific search approaches"
-        ),
-    },
-    {
-        "label": "Locations",
-        "href": "/locations/",
-        "children": child_links(
-            "/locations/", "Locations", LOCATIONS, "Where I work and what I’ve done there"
-        ),
-    },
-    {
-        "label": "Resources",
-        "href": "/resources/",
-        "children": child_links(
-            "/resources/", "Resources", RESOURCES, "Browse practical guides and checklists"
-        ),
-    },
-    {"label": "Contact", "href": "/contact/"},
+    ("Services", "/services/"),
+    ("Results", "/case-studies/"),
+    ("Fees & hiring", HIRE_URL),
+    ("Guides", "/resources/"),
+    ("About", "/about/"),
+    ("Contact", "/contact/"),
 ]
 
 
-def is_active(href: str, current: str) -> bool:
-    if href == "/":
-        return current == "/"
-    return current == href or current.startswith(href)
-
-
 def render_nav(current: str) -> str:
-    output = []
-    for item in NAV_ITEMS:
-        active = is_active(item["href"], current)
-        if item.get("children"):
-            group_active = any(is_active(child["href"], current) for child in item["children"])
-            children = []
-            in_sub = False
-            for child in item["children"]:
-                current_attr = ' aria-current="page"' if current == child["href"] else ""
-                link_class = (
-                    "nav-panel__link nav-panel__link--overview"
-                    if child.get("featured")
-                    else "nav-panel__link"
-                )
-                if child.get("sub"):
-                    link_class += " nav-panel__link--sub"
-                    if child.get("wide"):
-                        link_class += " nav-panel__link--wide"
-                description = "" if child.get("sub") else f'<span>{e(child["description"])}</span>'
-                link = (
-                    f'<a class="{link_class}" href="{e(child["href"])}"{current_attr}>'
-                    f'<strong>{e(child["label"])}</strong>{description}</a>'
-                )
-                if child.get("sub"):
-                    if not in_sub:
-                        children.append('<div class="nav-panel__sub">')
-                        in_sub = True
-                    children.append(link)
-                    continue
-                if in_sub:
-                    children.append("</div>")
-                    in_sub = False
-                children.append(link)
-            if in_sub:
-                children.append("</div>")
-            output.append(
-                f'''<li>
-  <details class="nav-group"{' data-active="true"' if group_active else ''}>
-    <summary class="nav-link"{' data-current="true"' if active else ''}>
-      {e(item["label"])}<span class="nav-chevron" aria-hidden="true">⌄</span>
-    </summary>
-    <div class="nav-panel">
-      <p class="nav-panel__label">Explore {e(item["label"])}</p>
-      {''.join(children)}
-    </div>
+    """Keep every service in reach. Each directory links to its full collection."""
+    items = []
+    for label, path in NAV_ITEMS:
+        if path == "/services/":
+            choices = [("All services", path)] + [
+                (service_label(item), f'/services/{item["slug"]}/') for item in SERVICES
+            ]
+            links = []
+            for name, href in choices:
+                active = ' aria-current="page"' if current == href else ""
+                links.append(f'<a class="nav-panel__link" href="{href}"{active}><strong>{e(name)}</strong></a>')
+            selected = ' data-current="true"' if current.startswith(path) else ""
+            items.append(f'''<li>
+  <details class="nav-group">
+    <summary class="nav-link"{selected}>Services<span class="nav-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="nav-panel">{"".join(links)}</div>
   </details>
-</li>'''
-            )
+</li>''')
         else:
-            current_attr = ' aria-current="page"' if active else ""
-            output.append(
-                f'<li><a class="nav-link" href="{e(item["href"])}"{current_attr}>{e(item["label"])}</a></li>'
-            )
-    return f'<ul class="nav-list">{"".join(output)}</ul>'
+            active = ' aria-current="page"' if current == path else ""
+            items.append(f'<li><a class="nav-link" href="{path}"{active}>{e(label)}</a></li>')
+    return f'<ul class="nav-list">{"".join(items)}</ul>'
 
 
 def render_header(current: str) -> str:
@@ -4731,6 +4650,18 @@ def home_page() -> None:
   </ul>
 </section>
 
+<section class="start-options" aria-labelledby="start-options-title">
+  <div class="container">
+    <h2 id="start-options-title">What kind of help do you need?</h2>
+    <div class="start-options__links">
+      <a href="/services/seo-consulting/"><strong>I need advice</strong><span>SEO consulting at {SEO_HOURLY_FEE} an hour</span></a>
+      <a href="/services/seo-services/"><strong>I need monthly SEO</strong><span>From {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours on one website</span></a>
+      <a href="/services/"><strong>I have a specific problem</strong><span>Compare technical SEO, local search, Ads and other services</span></a>
+    </div>
+    <a class="text-link" href="{HIRE_URL}#pricing">Compare fees and hours <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
 {inline_review_section(form_location="home", title="Send your website for a free SEO review", text="Three fields: your name, email and website. You get the three changes I’d make first, in writing.")}
 
 <section class="section">
@@ -4965,6 +4896,7 @@ def services_hub() -> None:
   <div class="container">
     {section_header("Which service fits?", "Start from your situation", "Match what you are seeing to the service that usually addresses it. If two apply, start with the first and add the second later.")}
     {services_guide_table()}
+    <p class="prose">Explore <a href="/industries/">work by industry</a>, check <a href="/locations/">service areas</a> or <a href="{HIRE_URL}#pricing">compare monthly fees</a>.</p>
   </div>
 </section>
 
@@ -5992,7 +5924,19 @@ def state_city_page(state_slug: str, city: dict) -> None:
     <p>One-off consulting is {SEO_HOURLY_FEE} per hour. Monthly SEO for one website starts at {SEO_STARTER_FEE} for up to {SEO_STARTER_HOURS} hours.</p>
     <p><a href="#review-form">Get a free written SEO review →</a></p>
     <p>On 30 November 2026, Mindtech’s Chennai and Delhi pages each appeared at #7 for “MEP contractors in Chennai” and “MEP contractors in Delhi” in a Google India check from Kerala; Search Console averages for 24 November to 21 December 2026 were 9.2 for “MEP companies in Chennai” (a different search from the one checked on 30 November) and 10.6 for “MEP contractors in Delhi”, so treat those as page 1 to 2. These are results for Mindtech in other cities, not Kerala searches. <a href="{CASE_STUDY_URL}">See the contractor case study</a>.</p>{thrissur_links}</div>'''
-    city_services_html = ""
+    examples = {
+        "kannur": "A handloom shop could use [category content](/services/content-strategy/) to help shoppers compare fabrics and find the right collection.",
+        "kollam": "For an exporter, a [technical SEO review](/services/technical-seo/) can check whether buyers can find product specifications and certificates through search.",
+        "malappuram": "If you also serve customers abroad, [enquiry tracking](/services/analytics-reporting/) can separate overseas requests from local ones.",
+        "palakkad": "A Kanjikode supplier could [organise product pages](/services/content-strategy/) around the materials, quantities and lead times a buyer needs for a quote.",
+        "trivandrum": "For a software team near Technopark, I’d [plan comparison pages](/services/content-strategy/) around the questions buyers ask before a demo.",
+        "coimbatore": "For a pump supplier, a [technical SEO audit](/services/technical-seo/) can show whether filters hide individual model pages from search.",
+        "madurai": "A college can use [local SEO](/services/local-seo/) to show visiting families the right campus, directions and admissions contact.",
+        "salem": "For a steel supplier, I’d [plan product content](/services/content-strategy/) around grades, order sizes and delivery areas.",
+        "trichy": "An engineering supplier could start with a [technical review](/services/technical-seo/) of how buyers reach quotation forms from product specifications.",
+    }
+    example = examples.get(city["slug"])
+    city_services_html = f"<p>{inline_links(example)}</p>" if example else ""
     if state_slug == "kerala" and city["slug"] in {"thrissur", "calicut", "kochi"}:
         city_services_html = (
             f'<p>Services that fit most {e(label)} businesses: <a href="/services/local-seo/">local SEO and Google Business Profile</a>, '
@@ -6199,11 +6143,6 @@ TAMBARAM = {
 }
 
 LABEL_LOOKUP[TAMBARAM["slug"]] = TAMBARAM["crumb"]
-for _nav in NAV_ITEMS:
-    if _nav.get("href") == "/locations/":
-        _children = _nav["children"]
-        _at = next(i for i, link in enumerate(_children) if link["href"] == "/locations/chennai/") + 1
-        _children.insert(_at, {"label": "Tambaram (Chennai)", "href": TAMBARAM_PATH, "description": TAMBARAM["short"]})
 
 
 def tambaram_place() -> dict:
@@ -6589,14 +6528,6 @@ def chennai_area_path(slug: str) -> str:
 
 for _area in CHENNAI_AREAS:
     LABEL_LOOKUP[_area["slug"]] = _area["name"]
-for _nav in NAV_ITEMS:
-    if _nav.get("href") == "/locations/":
-        _children = _nav["children"]
-        _at = next(i for i, link in enumerate(_children) if link["href"] == TAMBARAM_PATH) + 1
-        _children[_at:_at] = [
-            {"label": _area["name"], "href": chennai_area_path(_area["slug"]), "description": "", "sub": True}
-            for _area in CHENNAI_AREAS
-        ]
 
 
 def chennai_area_links(*, tambaram: bool = True) -> str:
@@ -6816,18 +6747,6 @@ CALICUT_DM = {
 
 LABEL_LOOKUP["digital-marketer"] = "Digital marketer"
 
-# 24 Dec 2026: the Kerala city pages and the Calicut digital marketer page were reachable only
-# from inside the Kerala page. List them under "Kerala" in the Locations menu, as short sub-links.
-for _nav in NAV_ITEMS:
-    if _nav.get("href") == "/locations/":
-        _children = _nav["children"]
-        _at = next(i for i, link in enumerate(_children) if link["href"] == "/locations/kerala/") + 1
-        _sub = []
-        for _city in KERALA_CITIES:
-            _sub.append({"label": city_label(_city), "href": f'/locations/kerala/{_city["slug"]}/', "description": "", "sub": True})
-        _sub.append({"label": "Digital marketer in Calicut", "href": CALICUT_DM_PATH, "description": "", "sub": True, "wide": True})
-        _sub.append({"label": "Digital marketer in Kochi", "href": KOCHI_DM_PATH, "description": "", "sub": True, "wide": True})
-        _children[_at:_at] = _sub
 
 
 

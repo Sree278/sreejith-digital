@@ -71,3 +71,28 @@ test("every service is selectable by need and listed in the text summary", () =>
   assert.ok(summary.includes("/free-seo-review/"));
   for (const price of ["₹8,000", "₹10,000", "₹12,000"]) assert.ok(page("/resources/seo-cost-india/").includes(price));
 });
+
+test("the shorter navigation keeps all sitemap pages within two links from home", () => {
+  const site = "https://sreejithdigital.com";
+  const pages = new Map(paths.map(path => [path, page(path)]));
+  const services = paths.filter(path => /^\/services\/[^/]+\/$/.test(path));
+  const depth = new Map([["/", 0]]);
+  const queue = ["/"];
+  for (const path of queue) {
+    const html = pages.get(path);
+    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)[1];
+    for (const service of services) assert.ok(header.includes('href="' + service + '"'), path + " needs " + service);
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const url = new URL(href, site + path);
+      if (url.origin !== site || !pages.has(url.pathname)) continue;
+      if (url.hash) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        assert.ok(pages.get(url.pathname).includes('id="' + id + '"'), path + " links to missing " + href);
+      }
+      if (depth.has(url.pathname)) continue;
+      depth.set(url.pathname, depth.get(path) + 1);
+      queue.push(url.pathname);
+    }
+  }
+  for (const path of paths) assert.ok(depth.get(path) <= 2, path + " is too deep or unreachable");
+});

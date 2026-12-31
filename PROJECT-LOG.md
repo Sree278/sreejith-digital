@@ -89,6 +89,7 @@ This file is the permanent log book of the website. It lives in the repo and is 
 | X50 | 30 Dec | Sections and FAQs on the five main service pages | New prose sections and FAQs on consulting, technical, local, AI search and SEO services; AI search copy matched to Google's current guidance; outside sources linked; indexing requested for the AI search page | PR #101, release 2026-12-30.1 | Merged 30 Dec, 08:27 UTC; verified live (see X51) |
 | X51 | 30 Dec, 13:30 UTC | Lead review: what limits enquiries | Search Console, GA4, Google Ads and the inbox read together; the enquiry forms ask for "Email" instead of "Business email"; the promised three-point review drafted, unsent, for the one genuine enquiry | PR #102, release 2026-12-30.2 | Merged 30 Dec, 13:30 UTC; verified live (see X52) |
 | X52 | 30 Dec, 14:02 UTC | Bot Fight Mode switched off | Cloudflare had challenged PerplexityBot and Perplexity-User since 6 Dec; read-only check, then switched off with Sree's approval; Perplexity's reader now gets through | Cloudflare dashboard; PR #103 (log and notes only, no release) | Done; re-check in a week |
+| X53 | 31 Dec, 05:02 UTC | Enquiries, fees and navigation | Editable plans, domain handling, service comparison, structured offers and shorter menus | PR #104, release `2026-12-31.1` | Checked locally, awaiting owner merge |
 
 ---
 
@@ -764,6 +765,8 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 
 ## Where things stand (5 Dec 2026; Direction B merged; touch sizing pending)
 
+**31 Dec 2026 update.** PR #104 prepares release `2026-12-31.1`. The tested build keeps 68 indexable pages and all six monthly plan choices. See X53 for the local checks and release steps.
+
 | Area | State |
 | --- | --- |
 | Pages | 53 indexable pages. PR #56 merged. The touch sizing update passed local checks on all 55 generated routes. |
@@ -797,6 +800,8 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - Three days after launch, Google had indexed most pages while Bing had indexed none. Check every engine that feeds AI answers, not only Google.
 
 ## Open items and next milestones
+
+- **X53.** Review PR #104 and verify the release on production after merge. Check actual enquiry delivery, crawler access and subsequent form completion.
 
 - **Phase W5:** Merge the site and Worker change together, test consent paths in GTM Preview, then publish the GTM draft and verify one labelled internal lead against its email reference. Do not count that test as an organic lead or paid win.
 - **Phase X1:** After a complete Search Console window is available, compare homepage and SEO consultant page queries/CTR; confirm canonical/indexing and evaluate qualified enquiries. Build independent entity evidence only from accurate, owner-approved profiles and client-authorized mentions.
@@ -1100,3 +1105,13 @@ Recorded by Codex in the earlier log format and moved here. Merged by the owner 
 - **X51 live evidence:** `version.txt` reported `2026-12-30.2` at 13:32:12 UTC. All 73 URLs returned 200 and matched the build at 13:33:37 UTC without a cache bypass (the home page still served the old label at 13:33:09 UTC and matched 14 seconds later). The label read "Email" on the six live pages spot-checked. An empty POST to `/api/enquiry` answered 422 `{"ok":false,"code":"invalid"}` at 13:33:50 UTC, so the Worker answers and validates; nothing was stored or sent.
 - **Sign-in note:** The dashboard was already signed in when it was opened for the check. Audit Logs show a Google sign-in (SSO_LOGIN) at 13:04:46 UTC, when the sign-in page was open during the X51 evidence run. Perplexity Computer did not press the sign-in button and, by its session notes, stopped the browser at that page. Whether Google's automatic sign-in or Sree completed it: not verified.
 - **Open:** Re-check AI Crawl Control in about a week: PerplexityBot and Perplexity-User should show allowed requests. Not verified: when PerplexityBot next fetches pages by itself, and whether Perplexity's index refreshes (on 30 Dec its search returned only the home page as it read on 1 Dec). OAI-SearchBot had no allowed request in the seven days and no genuine refused one was identified, so its access is not confirmed either way. The Audit Logs entry for this change had not appeared at about 14:06 UTC. With Bot Fight Mode off, watch the inbox for more form spam and Cloudflare's traffic for unwanted bots; if either becomes a problem, use the IP Access alternative under Decision instead of switching Bot Fight Mode back on alone. Owner items from X51 are unchanged.
+
+### X53. Keep plan choices, simplify enquiries and connect service pages (PR #104, proposed release `2026-12-31.1`)
+
+- **What** — All 47 enquiry forms accept domains and full web addresses, explain errors inline and prevent a second submission while a request is pending. Visitors can select any of six monthly SEO or Google Ads plans, review it on Contact and change it. The owner email and existing lead sheet service column include the plan. All nine services appear in the comparison and text summary. Visible pricing, plan links and structured offers use the same existing prices. The shorter header, home page choices and nine local examples point to the relevant services.
+- **Why** — Sree asked to implement the most important site and AI usability findings in order. A valid domain could fail browser validation, choosing a plan lost the selection at Contact, and the service comparison omitted Monthly SEO. The full menu repeated 60 header links per page. The priority was to help visitors compare services and send a clear enquiry while keeping every existing search landing page reachable.
+- **When** — 31 Dec 2026, 05:02 UTC, branch checks recorded for PR #104. The production baseline was `2026-12-30.2`. Deployment is pending.
+- **Where** — `scripts/generate_site.py`, generated files in `public/`, `public/assets/js/main.js`, `public/assets/css/styles.css`, `worker/index.js`, `tests/measurement.test.mjs` and `tests/enquiry-pages.test.mjs`.
+- **How** — The browser and Worker normalise domains without visiting them. A known plan key selects an editable service and fee range. A conflicting choice clears the plan. Contact still accepts a blank website. All forms still require permission to reply. The Services menu works with Tab, Enter and Escape and stays open when keyboard navigation scrolls the page. No account, fee, advertising, anti-spam or analytics configuration changes.
+- **Evidence** — `python scripts/generate_site.py`, `node --check` on both changed scripts and `node --test tests/*.test.mjs` passed locally (39 tests). A local crawl compared the build against `f1e6c0c`. The sitemap, titles, descriptions, H1s and canonicals were unchanged. All 68 sitemap pages were reachable from home (53 at one link and 14 at two links), with zero unresolved internal links or fragments. Each header had 17 links. All 47 enquiry pages were checked. Local Chrome exercised all six plan choices at 390 and 1366 px, consent, repeated submissions, validation errors and the confirmation page with simulated responses. Menu, keyboard and page width checks passed at 320, 390, 768, 1080 and 1366 px. No production enquiry or email was sent.
+- **Open** — Owner merge and production checks. Confirm `/version.txt`, the home, hire, Contact and service pages, `/sitemap.xml` and `/llms.txt` after deployment. Confirm delivery and the chosen plan on the next consented enquiry. Review genuine crawler requests after a week and compare qualified enquiries and form completion over the next 28 days against the prior period. Search indexing, AI citations and lead volume are unverified.

@@ -74,8 +74,16 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    const openGroup = navGroups.find(group => group.open);
+    if (openGroup) {
+      closeNavGroups();
+      openGroup.querySelector("summary").focus();
+      return;
+    }
+    const menuOpen = nav && nav.classList.contains("is-open");
     closeNavGroups();
     closeNav();
+    if (menuOpen && navToggle) navToggle.focus();
   });
 
   window.addEventListener("resize", () => {
@@ -87,7 +95,9 @@
   };
   const handleWindowScroll = () => {
     updateHeader();
-    if (window.matchMedia("(min-width: 1080px)").matches) {
+    // Tab or Enter can scroll the page while the menu still has keyboard focus.
+    if (window.matchMedia("(min-width: 1080px)").matches &&
+        !document.querySelector(".nav-group[open] :focus-visible")) {
       closeNavGroups();
     }
   };
@@ -747,6 +757,8 @@
       const key = new URLSearchParams(window.location.search).get("plan");
       const match = key && Array.from(plan.options).find(option => option.dataset.key === key);
       if (match && !plan.value) {
+        // Show the choice above the personal fields when arriving from a pricing card.
+        plan.closest(".form-grid").prepend(plan.closest(".field"));
         plan.value = match.value;
         applyPlan();
       }
