@@ -574,6 +574,72 @@ test("spam check delivers real enquiries as leads, even ones that mention rankin
   assert.equal(sent.length, realEnquiries.length);
 });
 
+// Buyers use the words sellers use. Each of these was marked "[Possible spam]"
+// or dropped before 31 Dec 2026, because it names a plan, a proposal, backlinks
+// or a price list (PROJECT-LOG.md X54).
+const buyersWhoNameAPlan = [
+  "I would like the Growth SEO plan at Rs 10,000 per month for our clinic website.",
+  "Enquiry on behalf of Priya Nair, Acme Clinic, Kochi. She is interested in the Growth SEO plan (up to 10 hours, Rs 10,000 per month) for acmeclinic.in. Please confirm availability and next steps.",
+  "Please send an SEO proposal for our dental clinic in Kochi. Goal: more appointment enquiries.",
+  "Please share an SEO proposal and price list for our website acmeclinic.in. We are a dental clinic in Kochi.",
+  "I am comparing three freelance SEO consultants for a clinic in Kochi. Could you confirm what is included in the Starter and Growth SEO plans, and share a proposal?",
+  "We need technical SEO and backlinks services for our store. Please share an SEO proposal.",
+  "Looking for an SEO package for my furniture shop in Chennai.",
+  "Hi, can you send me your price list?",
+  "Which SEO plan suits a small textile shop?",
+  "We provide dental services in Kochi. Please send an SEO proposal.",
+  "We sell pumps in Coimbatore and need an SEO package.",
+  "Interested in your Growth SEO plan. Please call me.",
+  "Need SEO package for my hotel in Munnar",
+  "How much is the Starter SEO plan per month?",
+  "Do you offer backlinks services?",
+  "I want to know more about your SEO plans.",
+  "Kindly provide an SEO proposal for our school website, budget Rs. 15,000.",
+  "I'm looking for an SEO package, what do you charge?",
+];
+// The same words from someone selling. None of these may count as a lead.
+const sellersWhoNameAPlan = [
+  "We offer SEO packages from $99 a month. Reply for details.",
+  "Our SEO plans start at $99. Interested?",
+  "I can send you an SEO proposal for your website. Would you like me to?",
+  "Affordable SEO packages, 50% off this week only.",
+  "We provide high quality backlinks service and guest posts on DA 50 sites. Please send me your target URLs.",
+  "Are you interested in our SEO plans? We need your website details to prepare an SEO proposal.",
+  "I would like to offer you an SEO proposal for sreejithdigital.com.",
+  "We are looking for website owners who need SEO packages.",
+  "I want to share our SEO packages with you.",
+  "Please send me your number and I will share an SEO proposal.",
+  "Do you need an SEO package? Please share your budget.",
+  "If you run a shop and need an SEO package, reply to this email.",
+  "Interested in SEO packages? Reply YES and we will call you.",
+  "Looking for an SEO package? We can help.",
+  "Grow faster with monthly SEO packages. Please share your phone number.",
+  "Your SEO proposal is ready. Please confirm your email to receive it.",
+  "We help shops that rank low and need an SEO package.",
+  "SEO packages for our clients start at $49. Please send your website.",
+  "Can you share your website URL? I want to prepare an SEO proposal.",
+];
+
+test("a buyer who names a plan, a proposal, backlinks or a price list is a lead", async () => {
+  for (const env of [{}, { TURNSTILE_SECRET: "test-secret" }]) {
+    const { submit } = spamWorker(env);
+    for (const message of buyersWhoNameAPlan) {
+      const result = await submit({ name: "Priya Nair", email: "priya@acmeclinic.example", website: "https://acmeclinic.in", message });
+      assert.equal(result.delivered, true, message);
+    }
+  }
+});
+
+test("a seller using the same words is never a lead", async () => {
+  for (const env of [{}, { TURNSTILE_SECRET: "test-secret" }]) {
+    const { submit } = spamWorker(env);
+    for (const message of sellersWhoNameAPlan) {
+      const result = await submit({ name: "Sam Seller", email: "sam@example.com", message });
+      assert.equal(result.delivered, undefined, message);
+    }
+  }
+});
+
 test("a borderline enquiry is emailed with [Possible spam] and not counted", async () => {
   const { context, submit, sent } = spamWorker();
   // Sent within a second of opening the page: suspicious, but could be a person.

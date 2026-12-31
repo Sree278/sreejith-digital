@@ -344,5 +344,6 @@ How it works is in PROJECT-LOG.md X29. Day to day:
 - **"[Possible spam]" in a subject:** the form thought it might be a pitch. If it is a real enquiry, reply as normal and set its lead-sheet status to Open.
 - **Find blocked messages (last 30 days):** Cloudflare dashboard → Storage & databases → Workers KV → the namespace bound as `CONTACT_KV` → filter keys by `spam:SD-`. Each value shows the name, email, message and the reasons. Or in Workers & Pages → sreejith-digital → Observability, search for `enquiry_blocked`.
 - **A real enquiry was blocked:** copy its details from the KV entry and reply. If a phrase caused it, tell Claude which one so the rule can be relaxed.
+- **Buyers who name a plan (31 Dec 2026, X54):** asking for an SEO plan, proposal, backlinks or a price list does not count against a sender. Offering one still does.
 - **New spam got through:** add a phrase without a code change. In the same KV namespace, create or edit key `spam:phrases` with a JSON list, for example `[{"pattern":"guest post offer","weight":8}]`. Weight 8 blocks on its own; 3 tags it "[Possible spam]".
 - **Turn the human check off in an emergency:** delete the `TURNSTILE_SECRET` secret (the check then stops counting); full rollback is reverting the PR.
