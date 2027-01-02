@@ -1,5 +1,5 @@
-release: 2026-12-31.3
-updated: 2026-12-31
+release: 2027-01-02.1
+updated: 2027-01-02
 indexable-pages: 69
 homepage-title: Freelance SEO Expert in India | Sreejith Digital
 locations: Bengaluru, Delhi NCR, Hyderabad, Chennai, Kerala, Tamil Nadu

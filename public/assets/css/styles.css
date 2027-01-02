@@ -2045,6 +2045,10 @@ ol {
   padding-bottom: 24px;
 }
 
+.footer-kerala ul + h2 {
+  margin-top: 24px;
+}
+
 .kerala-city-links,
 .footer-column ul.kerala-city-links {
   display: flex;
@@ -4338,10 +4342,10 @@ p { color: var(--muted); }
   body.has-mobile-cta:not(.kerala-review-journey) .site-footer { padding-bottom: 84px; }
 }
 
-/* Locations menu: compact Kerala city grid on desktop (mouse); phones keep 44px tap targets. */
+/* Locations menu: compact city grid on desktop (mouse); phones keep 44px tap targets. */
 @media (min-width: 1080px) and (pointer: fine) {
   .nav-panel:has(.nav-panel__sub) {
-    width: min(420px, calc(100vw - 32px));
+    width: min(540px, calc(100vw - 32px));
   }
 
   .nav-panel__sub {
