@@ -79,6 +79,7 @@ test("Locations keeps the approved city and digital marketer links in every head
     "/locations/kerala/",
     ...["kochi", "trivandrum", "calicut", "thrissur", "malappuram", "kannur", "kollam", "palakkad"].map(slug => "/locations/kerala/" + slug + "/"),
     "/locations/kerala/calicut/digital-marketer/", "/locations/kerala/kochi/digital-marketer/", "/locations/tamil-nadu/",
+    ...["coimbatore", "madurai", "salem", "trichy"].map(slug => "/locations/tamil-nadu/" + slug + "/"),
   ];
   for (const path of [...paths, "/thank-you/", "/404.html"]) {
     const html = path === "/404.html" ? read("404.html") : page(path);
@@ -88,6 +89,18 @@ test("Locations keeps the approved city and digital marketer links in every head
     assert.ok(locations, path + " needs the Locations menu");
     assert.deepEqual([...locations.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]), expected, path);
     assert.equal(menus.length, 2, path + " should keep only Services and Locations as dropdowns");
+  }
+});
+
+test("every sitemap page has its own recorded change date, never later than the release", () => {
+  const release = read("version.txt").match(/release: (\d{4}-\d{2}-\d{2})/)[1];
+  const recorded = JSON.parse(readFileSync(new URL("../scripts/page_dates.json", import.meta.url), "utf8"));
+  const entries = [...read("sitemap.xml").matchAll(/<loc>https:\/\/sreejithdigital\.com([^<]*)<\/loc>\s*<lastmod>([^<]*)<\/lastmod>/g)];
+  assert.equal(entries.length, paths.length);
+  for (const [, path, date] of entries) {
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/, path);
+    assert.ok(date <= release, path + " is dated after the release");
+    assert.equal(date, recorded[path].changed, path);
   }
 });
 

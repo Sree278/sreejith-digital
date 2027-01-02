@@ -11,22 +11,24 @@ Run this script from anywhere to regenerate every page and the sitemap:
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 import re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_ROOT = REPO_ROOT / "public"
+PAGE_DATES_FILE = REPO_ROOT / "scripts" / "page_dates.json"
 BASE_URL = "https://sreejithdigital.com"
 SITE_NAME = "Sreejith Digital"
 CONTACT_EMAIL = "hello@sreejithdigital.com"
 LAST_UPDATED = "2026-11-27"
 PRIVACY_UPDATED = "2026-12-12"
-SITE_UPDATED = "2026-12-31"
-SITE_VERSION = "2026-12-31.3"
-ASSET_VERSION = "2026-12-31.2"  # Update when the shared stylesheet or script changes.
+SITE_UPDATED = "2027-01-02"
+SITE_VERSION = "2027-01-02.1"
+ASSET_VERSION = "2027-01-02.1"  # Update when the shared stylesheet or script changes.
 SEO_STARTER_FEE = "₹8,000"
 SEO_STARTER_HOURS = 8
 SEO_HOURLY_FEE = "₹1,000"
@@ -3489,6 +3491,11 @@ def render_locations_menu(current: str) -> str:
             links.append(link("Digital marketer in Calicut", CALICUT_DM_PATH, extra=wide))
             links.append(link("Digital marketer in Kochi", KOCHI_DM_PATH, extra=wide))
             links.append("</div>")
+        elif slug == "tamil-nadu":
+            links.append('<div class="nav-panel__sub">')
+            for city in STATE_CITIES["tamil-nadu"]:
+                links.append(link(city_label(city), f'/locations/tamil-nadu/{city["slug"]}/', extra=sub))
+            links.append("</div>")
     selected = current.startswith("/locations/")
     return f'''<li>
   <details class="nav-group"{' data-active="true"' if selected else ''}>
@@ -3553,12 +3560,16 @@ def analytics_enabled() -> bool:
     return bool(GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or CLARITY_PROJECT_ID)
 
 
-def kerala_city_links(label: str) -> str:
+def state_city_link_list(state_slug: str, cities: list[dict], label: str) -> str:
     links = "".join(
-        f'<li><a href="/locations/kerala/{e(city["slug"])}/">{e(label.format(city=city_label(city)))}</a></li>'
-        for city in KERALA_CITIES
+        f'<li><a href="/locations/{state_slug}/{e(city["slug"])}/">{e(label.format(city=city_label(city)))}</a></li>'
+        for city in cities
     )
     return f'<ul class="kerala-city-links">{links}</ul>'
+
+
+def kerala_city_links(label: str) -> str:
+    return state_city_link_list("kerala", KERALA_CITIES, label)
 
 
 def kerala_city_section(title: str, description: str) -> str:
@@ -3623,6 +3634,8 @@ def render_footer() -> str:
   <div class="container footer-column footer-kerala">
     <h2>Kerala SEO guides</h2>
     {kerala_city_links("{city} SEO guide")}
+    <h2>Tamil Nadu SEO guides</h2>
+    {state_city_link_list("tamil-nadu", STATE_CITIES["tamil-nadu"], "{city} SEO guide")}
   </div>
   <div class="container footer-bottom">
     <p>© <span data-year>2026</span> {e(SITE_NAME)} · Designed, developed, maintained &amp; optimized by {e(OWNER_NAME)}</p>
@@ -8431,10 +8444,40 @@ def sitemap_paths() -> list[str]:
     return sorted(set(paths), key=lambda value: (value.count("/"), value))
 
 
+def page_fingerprint(html: str) -> str:
+    """Hash of what a visitor reads: title, description and main text, without menus, footer or forms."""
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    description = re.search(r'<meta name="description" content="([^"]*)"', html)
+    main = re.search(r"<main\b.*?</main>", html, re.S)
+    body = re.sub(r"<(form|script|style|svg)\b.*?</\1>", " ", main.group(0) if main else "", flags=re.S)
+    text = " ".join([
+        title.group(1) if title else "",
+        description.group(1) if description else "",
+        re.sub(r"<[^>]+>", " ", body),
+    ])
+    return hashlib.sha256(" ".join(unescape(text).split()).encode("utf-8")).hexdigest()[:16]
+
+
+def update_page_dates() -> dict[str, str]:
+    """Real last-changed date per page. A date moves to the release date only when the page's own text changes."""
+    known = json.loads(PAGE_DATES_FILE.read_text(encoding="utf-8")) if PAGE_DATES_FILE.exists() else {}
+    release_date = SITE_VERSION.split(".")[0]
+    dates = {}
+    for path in sitemap_paths():
+        fingerprint = page_fingerprint(output_path(path).read_text(encoding="utf-8"))
+        previous = known.get(path, {})
+        same = previous.get("text") == fingerprint
+        dates[path] = {"changed": previous["changed"] if same else release_date, "text": fingerprint}
+    write_text(PAGE_DATES_FILE, json.dumps(dates, indent=1) + "\n")
+    return {path: entry["changed"] for path, entry in dates.items()}
+
+
 def write_sitemap() -> None:
+    dates = update_page_dates()
     entries = "".join(
         f'''  <url>
     <loc>{BASE_URL}{e(path)}</loc>
+    <lastmod>{dates[path]}</lastmod>
   </url>
 '''
         for path in sitemap_paths()
